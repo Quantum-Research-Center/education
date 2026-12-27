@@ -3,7 +3,9 @@
 Each course is a node coloured by its field (the quantum-map continent its chapters are placed in, as on
 the homepage). An arrow runs from a course to every course whose prerequisite names it; a dashed arrow
 means the prerequisite calls it helpful rather than required. Columns are the length of the longest
-chain of required courses before a course. Selecting a course shows its panel."""
+chain of required courses before a course. Selecting a course shows its panel beside the map: what the course
+covers, a link to open it, its chapters and the courses around it. Below, every course is listed by the same
+columns; on a phone, where the map is wider than the screen, that list comes first (catalog.css)."""
 
 import html
 import json
@@ -11,17 +13,21 @@ import re
 
 import frame
 
-ROW = 70          # vertical spacing of courses, SVG units
-WIDTH = 960
+ROW = 66          # vertical spacing of courses, SVG units
+WIDTH = 848
 TOP = 58
 FONT = 14
 CHAR = 0.57       # average glyph width in ems
-WRAP = 19         # characters per title line
+WRAP = 18         # characters per title line
 HEADINGS = ('Entry courses', 'Second courses', 'Third courses', 'Fourth courses')
 
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+
+def level_of(course):
+    return 'Foundational' if course['level'] == 'basics' else 'Advanced'
 
 
 def slug(course):
@@ -40,6 +46,14 @@ def prerequisites(courses):
                     edges.append((path, c['path'], 'helpful' not in sentence))
                     text = text.replace(title, '')
     return edges
+
+
+def chapters_of(root, course):
+    """[(number, title, href)] of a course's numbered chapters, from its chapters.json; appendices and exams are left out."""
+    listed = root / slug(course) / 'chapters.json'
+    rows = json.loads(listed.read_text()) if listed.is_file() else []
+    pairs = [(r['stem'], r['title']) if isinstance(r, dict) else (r[0], r[1]) for r in rows]
+    return [(int(stem[:2]), title, f'{slug(course)}/{stem}.html') for stem, title in pairs if re.match(r'\d\d-', stem)]
 
 
 def wrap(title):
@@ -165,7 +179,7 @@ def education_map(root, courses):
         nodes += (f'<a class="cm-node{on}" href="#course-{slug(c)}" data-select="{slug(c)}" style="--field:{colour}">'
                   f'<circle class="cm-halo" cx="{x:.0f}" cy="{y:.0f}" r="12"/><circle class="cm-dot" cx="{x:.0f}" cy="{y:.0f}" r="6"/>'
                   f'<text x="{x + 14:.0f}" y="{y_text:.0f}">{spans}</text></a>')
-    svg = (f'<svg class="course-map-figure" viewBox="0 0 {WIDTH + 30} {height:.0f}" role="img" aria-labelledby="course-map-title course-map-desc">'
+    svg = (f'<svg class="course-map-figure" viewBox="-6 0 {WIDTH} {height:.0f}" role="img" aria-labelledby="course-map-title course-map-desc">'
            '<defs>'
            '<marker id="cm-arrow" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">'
            '<path class="cm-arrow-head" d="M0 1.5L8.5 5L0 8.5L2 5Z"/></marker>'
@@ -198,35 +212,43 @@ def education_map(root, courses):
         needs = [x for x, t, req in edges if t == c['path']]
         leads = [t for s, t, req in edges if s == c['path']]
         nav = ''
-        if needs:
-            nav += '<h3>Comes after</h3><ul class="course-chips">' + ''.join(f'<li><a href="#course-{slug_of(p)}" data-select="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in needs) + '</ul>'
-        if leads:
-            nav += '<h3>Leads to</h3><ul class="course-chips">' + ''.join(f'<li><a href="#course-{slug_of(p)}" data-select="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in leads) + '</ul>'
-        meta = ' · '.join(part for part in (f['name'] if f else '', 'Foundational' if c['level'] == 'basics' else 'Advanced', c.get('format', '').split(' · ')[-1]) if part)
+        for heading, linked in (('Comes after', needs), ('Leads to', leads)):
+            if linked:
+                nav += f'<h3>{heading}</h3><ul class="course-chips">' + ''.join(
+                    f'<li><a class="course-chip" href="#course-{slug_of(p)}" data-select="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in linked) + '</ul>'
+        chapters = chapters_of(root, c)
+        contents = ''
+        if chapters:
+            contents = ('<details class="course-chapters"><summary>Chapters</summary><ol>' + ''.join(
+                f'<li value="{n}"><a class="course-chapter" href="{esc(href)}">{esc(title)}</a></li>' for n, title, href in chapters) + '</ol></details>')
+        meta = ' · '.join(part for part in (f['name'] if f else '', level_of(c), c.get('format', '').split(' · ')[-1]) if part)
         panels += (f'<section class="course-panel" id="course-{slug(c)}" data-panel="{slug(c)}" style="--field:var({f["colour"] if f else "--muted"})" aria-labelledby="ch-{slug(c)}">'
                    f'<p class="course-panel-field">{esc(meta)}</p>'
                    f'<h2 id="ch-{slug(c)}">{esc(c["title"])}</h2><p class="course-panel-desc">{esc(c["description"])}</p>'
-                   f'<p class="course-panel-details">{esc(c["details"])}</p>'
-                   f'<h3>Prerequisites</h3><p>{esc(c["prerequisite"])}</p>{nav}'
-                   f'<p class="course-open"><a href="{esc(rel(c["path"]))}">Open the course →</a></p></section>')
+                   f'<p class="course-open"><a class="course-open-link" href="{esc(rel(c["path"]))}" aria-label="Open the course: {esc(c["title"])}">Open the course <span aria-hidden="true">→</span></a></p>'
+                   f'{contents}<p class="course-panel-details">{esc(c["details"])}</p>'
+                   f'<h3>Prerequisites</h3><p class="course-panel-needs">{esc(c["prerequisite"])}</p>{nav}</section>')
 
     directory_groups = ''
-    for level, heading in (('basics', 'Foundational courses'), ('advanced', 'Advanced courses')):
-        items = [c for c in sorted(courses, key=lambda c: (depth[c['path']], row[c['path']])) if c['level'] == level]
+    for k in range(ncol):
         cards = ''
-        for c in items:
+        for c in sorted(columns[k], key=lambda c: row[c['path']]):
             f = field_of.get(c['path'])
             colour = f'var({f["colour"]})' if f else 'var(--muted)'
-            field_name = f['name'] if f else ''
+            meta = ' · '.join(part for part in (f['name'] if f else '', level_of(c)) if part)
+            after = [title_of[x] for x, t, req in edges if t == c['path'] and req]
+            foot = f'<span>{esc(c["details"].split(" · ")[0])}</span>'
+            if after:
+                foot += f'<span>After {esc(" and ".join(after))}</span>'
             cards += (
                 f'<li class="course-card" style="--field:{colour}">'
-                f'<p class="course-card-meta"><i aria-hidden="true"></i>{esc(field_name)}</p>'
-                f'<h3><a href="{esc(rel(c["path"]))}">{esc(c["title"])}</a></h3>'
+                f'<p class="course-card-meta"><i aria-hidden="true"></i>{esc(meta)}</p>'
+                f'<h4><a class="course-card-link" href="{esc(rel(c["path"]))}">{esc(c["title"])}</a></h4>'
                 f'<p class="course-card-summary">{esc(c.get("summary", c["description"]))}</p>'
-                f'<p class="course-card-details">{esc(c["details"])}</p>'
+                f'<p class="course-card-details">{foot}</p>'
                 '</li>'
             )
-        directory_groups += f'<div class="course-dir-group"><h3>{heading}</h3><ul class="course-grid">{cards}</ul></div>'
+        directory_groups += f'<div class="course-dir-group"><h3>{HEADINGS[k]}</h3><ul class="course-grid">{cards}</ul></div>'
 
     directory = (
         '<section id="all-courses" class="course-directory" aria-labelledby="all-courses-heading">'
@@ -236,12 +258,13 @@ def education_map(root, courses):
     )
 
     return ('<link rel="stylesheet" href="catalog.css"><script defer src="../figure-panels.js"></script>'
-            '<div class="course-catalog course-map" data-panels="course-" data-stack="760"><header class="title-page"><p class="kicker">Education</p>'
+            '<div class="course-catalog course-map" data-panels="course-" data-stack="1180"><header class="title-page">'
             '<h1 id="course-map-title">Courses in quantum science</h1>'
-            '<p class="lead">Select a course on the prerequisite map to inspect its scope and path, or browse the complete catalog below.</p></header>'
+            f'<p class="lead">{esc(" and ".join(c["title"] for c in columns[0]))} is the entry course; the others build on it. '
+            'The map shows the order in which they can be taken. <a class="course-jump" href="#all-courses">List of all courses</a></p></header>'
             '<p id="course-map-desc" class="visually-hidden">Courses arranged by the order in which they can be taken: an arrow runs from a course to the courses that require it, dashed where it is only helpful. Colour shows the field of quantum science each course belongs to.</p>'
-            '<section id="course-map" class="course-map-wrap" aria-label="Course map">' + svg + legend + '</section>'
-            '<div id="course-panels" class="course-panels">' + panels + '</div>'
+            '<div class="course-explorer"><section id="course-map" class="course-map-wrap" aria-label="Course map">' + svg + legend + '</section>'
+            '<div id="course-panels" class="course-panels">' + panels + '</div></div>'
             + directory + '</div>')
 
 
