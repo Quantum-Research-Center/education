@@ -263,7 +263,7 @@ def render_course_landing_map(course, chapters, drafts=None):
         f'<a class="cmap-btn-primary" href="{esc(first_stem)}.html">Begin reading →</a>'
         '<a id="resume-reading" class="cmap-btn" hidden>Continue where you left off →</a>'
         f'{extra_btns}'
-        f'<a class="cmap-btn" href="../../index.html#layers=courses&amp;course={esc(slug)}">On the Quantum Map</a>'
+        f'<a class="cmap-btn" href="../../map/index.html#layers=courses&amp;course={esc(slug)}">On the Quantum Map</a>'
         '</div>'
         '<details><summary>Prerequisites and approach</summary>'
         f'<p>{course.prerequisites}</p>'

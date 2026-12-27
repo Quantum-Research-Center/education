@@ -24,7 +24,7 @@ def crumbs(source, title, middle=()):
     """Map › Courses › the steps in `middle` ((path inside this repository, label)) › the page."""
     depth = source.count('/')
     root, here = '../' * (depth + 1), '../' * depth
-    items = [(root + 'index.html', 'Map')] + ([] if source == 'index.html' else [(here + 'index.html', 'Courses')])
+    items = [(root + 'map/index.html', 'Map')] + ([] if source == 'index.html' else [(here + 'index.html', 'Courses')])
     items += [(here + path, label) for path, label in middle]
     links = ''.join(f'<li><a href="{escape(h, quote=True)}">{escape(label)}</a></li>' for h, label in items)
     return f'<nav class="breadcrumbs site-crumbs" aria-label="Breadcrumb"><ol>{links}<li><span aria-current="page">{escape(title)}</span></li></ol></nav>'

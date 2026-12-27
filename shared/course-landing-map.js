@@ -616,7 +616,7 @@
 
     const placesHtml = (c.places && c.places.length)
       ? `<h3>On the Quantum Map</h3><ul class="cmap-chips">${c.places.map(pid =>
-          `<li><a href="../../index.html#place=${escHtml(pid)}">${escHtml(pid.replace(/-/g, ' '))}</a></li>`
+          `<li><a href="../../map/index.html#place=${escHtml(pid)}">${escHtml(pid.replace(/-/g, ' '))}</a></li>`
         ).join('')}</ul>`
       : '';
 
@@ -658,7 +658,7 @@
 
     const placesHtml = (sec.places && sec.places.length)
       ? `<h3>On the Quantum Map</h3><ul class="cmap-chips">${sec.places.map(pid =>
-          `<li><a href="../../index.html#place=${escHtml(pid)}">${escHtml(pid.replace(/-/g, ' '))}</a></li>`
+          `<li><a href="../../map/index.html#place=${escHtml(pid)}">${escHtml(pid.replace(/-/g, ' '))}</a></li>`
         ).join('')}</ul>`
       : '';
 
