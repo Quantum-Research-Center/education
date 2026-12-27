@@ -54,7 +54,7 @@ def build_catalogue():
     body = education_map(ROOT, courses())
     (ROOT / 'index.html').write_text(frame.page(
         'index.html', 'Courses', 'Courses in quantum science and computing, arranged by the order in which they can be taken.', body))
-    # The old address of the plain list forwards to the catalogue, which lists every course below its map.
+    # The old address of the plain list forwards to the catalogue.
     (ROOT / 'list.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Courses | Quantum Research Center</title>'
         '<meta name="robots" content="noindex"><link rel="canonical" href="https://quantumresearch.center/education/">'

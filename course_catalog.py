@@ -4,8 +4,8 @@ Each course is a node coloured by its field (the quantum-map continent its chapt
 the homepage). An arrow runs from a course to every course whose prerequisite names it; a dashed arrow
 means the prerequisite calls it helpful rather than required. Columns are the length of the longest
 chain of required courses before a course. Selecting a course shows its panel beside the map: what the course
-covers, a link to open it, its chapters and the courses around it. Below, every course is listed by the same
-columns; on a phone, where the map is wider than the screen, that list comes first (catalog.css)."""
+covers, a link to open it, its chapters and the courses around it.
+On a phone, where the map is wider than the screen, it scrolls sideways (catalog.css)."""
 
 import html
 import json
@@ -229,43 +229,15 @@ def education_map(root, courses):
                    f'{contents}<p class="course-panel-details">{esc(c["details"])}</p>'
                    f'<h3>Prerequisites</h3><p class="course-panel-needs">{esc(c["prerequisite"])}</p>{nav}</section>')
 
-    directory_groups = ''
-    for k in range(ncol):
-        cards = ''
-        for c in sorted(columns[k], key=lambda c: row[c['path']]):
-            f = field_of.get(c['path'])
-            colour = f'var({f["colour"]})' if f else 'var(--muted)'
-            meta = ' · '.join(part for part in (f['name'] if f else '', level_of(c)) if part)
-            after = [title_of[x] for x, t, req in edges if t == c['path'] and req]
-            foot = f'<span>{esc(c["details"].split(" · ")[0])}</span>'
-            if after:
-                foot += f'<span>After {esc(" and ".join(after))}</span>'
-            cards += (
-                f'<li class="course-card" style="--field:{colour}">'
-                f'<p class="course-card-meta"><i aria-hidden="true"></i>{esc(meta)}</p>'
-                f'<h4><a class="course-card-link" href="{esc(rel(c["path"]))}">{esc(c["title"])}</a></h4>'
-                f'<p class="course-card-summary">{esc(c.get("summary", c["description"]))}</p>'
-                f'<p class="course-card-details">{foot}</p>'
-                '</li>'
-            )
-        directory_groups += f'<div class="course-dir-group"><h3>{HEADINGS[k]}</h3><ul class="course-grid">{cards}</ul></div>'
-
-    directory = (
-        '<section id="all-courses" class="course-directory" aria-labelledby="all-courses-heading">'
-        '<h2 id="all-courses-heading">All courses</h2>'
-        + directory_groups
-        + '</section>'
-    )
-
     return ('<link rel="stylesheet" href="catalog.css"><script defer src="../figure-panels.js"></script>'
             '<div class="course-catalog course-map" data-panels="course-" data-stack="1180"><header class="title-page">'
             '<h1 id="course-map-title">Courses in quantum science</h1>'
             f'<p class="lead">{esc(" and ".join(c["title"] for c in columns[0]))} is the entry course; the others build on it. '
-            'The map shows the order in which they can be taken. <a class="course-jump" href="#all-courses">List of all courses</a></p></header>'
+            'The map shows the order in which they can be taken.</p></header>'
             '<p id="course-map-desc" class="visually-hidden">Courses arranged by the order in which they can be taken: an arrow runs from a course to the courses that require it, dashed where it is only helpful. Colour shows the field of quantum science each course belongs to.</p>'
             '<div class="course-explorer"><section id="course-map" class="course-map-wrap" aria-label="Course map">' + svg + legend + '</section>'
             '<div id="course-panels" class="course-panels">' + panels + '</div></div>'
-            + directory + '</div>')
+            '</div>')
 
 
 def slug_of(path):
