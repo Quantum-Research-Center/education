@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+
+# Build output: python3 build_all.py writes the pages, search indexes, the offline edition and the manifest.
+/index.html
+/list.html
+/*/*.html
+/*/assets/search-index.js
+/computing/downloads/
+/qrc.json
+/_site/
