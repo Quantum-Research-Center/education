@@ -66,7 +66,7 @@ def inline_figures(soup):
   img.replace_with(BeautifulSoup(svg,'html.parser'))
 def shell(stem,title,body,data,styles=(),scripts=(),classes=()):
  _logo,_crumbs=course_bits('computing','Quantum Computing',stem,title)
- css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../../assets/slides.css','../../assets/classical.css','../../assets/math.css',*styles,*(['../shared/topic-map.css'] if stem=='index' or stem in {m[0] for m in META} else []),'../shared/book.css','../../styles.css','../shared/learning.css']))
+ css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../shared/slides.css','../shared/classical.css','../shared/math.css',*styles,*(['../shared/topic-map.css'] if stem=='index' or stem in {m[0] for m in META} else []),'../shared/book.css','../../styles.css','../shared/learning.css']))
  css+='<link rel="stylesheet" href="assets/reader.css">'
  js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js',*scripts,'assets/experiments.js','assets/search-index.js','assets/book.js','../shared/learning.js'])
  return f'''<!doctype html>
