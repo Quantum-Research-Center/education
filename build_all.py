@@ -24,6 +24,7 @@ import frame  # noqa: E402
 from frame import MOUNT  # noqa: E402
 import course_outline  # noqa: E402
 from course_catalog import education_map  # noqa: E402
+from asset_versions import version_pages  # noqa: E402
 
 # Never served (the rule the site applied when it held the courses): manuscripts (a course's content/, built into its
 # pages), templates, build scripts and the shared build modules at the top, the checks, and this repository's own files.
@@ -59,6 +60,7 @@ def build_catalogue():
         '<meta name="robots" content="noindex"><link rel="canonical" href="https://quantumresearch.center/education/">'
         '<meta http-equiv="refresh" content="0;url=index.html"></head><body><main><h1>Courses</h1>'
         '<p><a href="index.html">All courses →</a></p></main></body></html>')
+    version_pages(ROOT)  # catalog.css and the shared files get content stamps, as every course page's do
 
 
 def public(path):
@@ -114,6 +116,48 @@ def manifest():
             'pages': pages, 'courses': out}
 
 
+def part(built):
+    """part.json, contract 1: what the site reads from the courses in the reader's browser, so that a new build of the
+    courses reaches the site's landing page, search and bar menu without a build of the site.
+
+        pages:   [[title, site path, kind, context, [place ids]]]  every course, chapter, page and section, for the search
+        menu:    [[label, site path, note]]                       the bar's menu for the courses, the front page last
+        courses: [[title, site path, level, [[number, title, site path, [place ids]]]]]  each course by its chapters,
+                 each chapter with the places it and its sections teach
+    """
+    site = lambda href: f'{MOUNT}/{href}'
+    titles = {c['id']: c['title'] for c in built['courses']}
+    kinds = {'course': 'Course', 'chapter': 'Chapter', 'list': 'Courses', 'page': 'Courses'}
+    pages = [[p['title'], site(p['href']), kinds[p['kind']], titles.get(p['href'].split('/')[0], '') if p['kind'] != 'course' else '',
+              p.get('places', [])] for p in built['pages']]
+
+    def walk(course, nodes, depth):
+        for n, title, href, ids, kids in nodes:
+            if depth and href:
+                pages.append([title.rstrip(' §'), site(href), 'Course section', f'{course["title"]} {n}', list(ids)])
+            walk(course, kids, depth + 1)
+
+    def places(node):
+        return list(node[3]) + [p for kid in node[4] for p in places(kid)]
+
+    for c in built['courses']:
+        walk(c, c.get('tree') or [], 0)
+    menu = [[c['title'], site(c['path']), 'entry course' if c.get('level') == 'basics' and i == 0 else '']
+            for i, c in enumerate(built['courses'])] + [['All courses', site('index.html'), '']]
+    courses = [[c['title'], site(c['path']), c.get('level'),
+                [[n[0], n[1], site(n[2]), list(dict.fromkeys(places(n)))] for n in c.get('tree') or []]] for c in built['courses']]
+    return {'contract': 1, 'part': 'education', 'pages': pages, 'menu': menu, 'courses': courses}
+
+
+def sitemap(built):
+    """sitemap.xml: the courses' pages, which the site's sitemap index lists with the other parts'."""
+    base = frame.shell()['site']['url'].rstrip('/')
+    urls = ''.join(f'<url><loc>{html.escape(base)}/{MOUNT}/{html.escape(p["href"].removesuffix("index.html"))}</loc></url>'
+                   for p in built['pages'])
+    return ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + urls + '</urlset>\n')
+
+
 def publish(target):
     target = Path(target)
     if target.exists():
@@ -133,8 +177,11 @@ def main():
     args = parser.parse_args()
     build_courses(args.course)
     build_catalogue()
-    (ROOT / 'qrc.json').write_text(json.dumps(manifest(), indent=1, ensure_ascii=False) + '\n')
-    print('Built the catalogue and qrc.json.')
+    built = manifest()
+    (ROOT / 'qrc.json').write_text(json.dumps(built, indent=1, ensure_ascii=False) + '\n')
+    (ROOT / 'part.json').write_text(json.dumps(part(built), ensure_ascii=False, separators=(',', ':')) + '\n')
+    (ROOT / 'sitemap.xml').write_text(sitemap(built))
+    print('Built the catalogue, qrc.json, part.json and sitemap.xml.')
     if args.publish:
         publish(args.publish)
         print(f'Published to {args.publish}.')

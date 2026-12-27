@@ -8,4 +8,6 @@ __pycache__/
 /*/assets/search-index.js
 /computing/downloads/
 /qrc.json
+/part.json
+/sitemap.xml
 /_site/
