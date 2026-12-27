@@ -7,7 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
-from frame import ROOT, shell, site_path
+from frame import MOUNT, ROOT, shell, site_path
 
 
 def version_assets(source, directory):
@@ -16,10 +16,10 @@ def version_assets(source, directory):
 
     def stamp(match):
         attribute, url = match.groups()
-        target = (directory / url).resolve()
-        if target.is_file() and target.is_relative_to(ROOT):
-            return f'{attribute}="{url}?v={sha256(target.read_bytes()).hexdigest()[:10]}"'
-        shared = site_path(directory, url)
+        shared = site_path(directory, url)  # where the URL points on the site, whatever this checkout's folder is called
+        own = ROOT / shared.removeprefix(MOUNT + '/') if shared and shared.startswith(MOUNT + '/') else None
+        if own is not None and own.is_file():
+            return f'{attribute}="{url}?v={sha256(own.read_bytes()).hexdigest()[:10]}"'
         return f'{attribute}="{url}?v={versions[shared]}"' if shared in versions else match.group(0)
 
     return re.sub(r'(href|src)="((?![a-z]+:|//)[^"?#]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', stamp, source)
