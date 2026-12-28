@@ -206,28 +206,36 @@ def education_map(root, courses):
 
     rel = lambda p: p.removeprefix('education/')
     title_of = {x['path']: x['title'] for x in courses}
+    colour_of = lambda p: f'var({field_of[p]["colour"]})' if p in field_of else 'var(--muted)'
+
+    def related(linked):
+        """Courses before or after a course, each with its field's colour as on the map; [(path, required)]."""
+        return '<ul class="course-related">' + ''.join(
+            f'<li><a class="course-related-link" href="#course-{slug_of(p)}" data-select="{slug_of(p)}" style="--field:{colour_of(p)}">'
+            f'<span>{esc(title_of[p])}</span>{"" if req else "<small>Helpful</small>"}</a></li>' for p, req in linked) + '</ul>' if linked else ''
+
     panels = ''
     for c in sorted(courses, key=lambda c: (depth[c['path']], row[c['path']])):
         f = field_of.get(c['path'])
-        needs = [x for x, t, req in edges if t == c['path']]
-        leads = [t for s, t, req in edges if s == c['path']]
-        nav = ''
-        for heading, linked in (('Comes after', needs), ('Leads to', leads)):
-            if linked:
-                nav += f'<h3>{heading}</h3><ul class="course-chips">' + ''.join(
-                    f'<li><a class="course-chip" href="#course-{slug_of(p)}" data-select="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in linked) + '</ul>'
+        needs = [(x, req) for x, t, req in edges if t == c['path']]
+        leads = [(t, req) for s, t, req in edges if s == c['path']]
         chapters = chapters_of(root, c)
         contents = ''
         if chapters:
-            contents = ('<details class="course-chapters"><summary>Chapters</summary><ol>' + ''.join(
+            contents = (f'<details class="course-chapters"><summary>Chapters <span class="course-count">{len(chapters)}</span></summary><ol>' + ''.join(
                 f'<li value="{n}"><a class="course-chapter" href="{esc(href)}">{esc(title)}</a></li>' for n, title, href in chapters) + '</ol></details>')
-        meta = ' · '.join(part for part in (f['name'] if f else '', level_of(c), c.get('format', '').split(' · ')[-1]) if part)
-        panels += (f'<section class="course-panel" id="course-{slug(c)}" data-panel="{slug(c)}" style="--field:var({f["colour"] if f else "--muted"})" aria-labelledby="ch-{slug(c)}">'
-                   f'<p class="course-panel-field">{esc(meta)}</p>'
+        facts = ''.join(f'<li>{esc(fact)}</li>' for fact in c['details'].split(' · ')
+                        if fact != f'{len(chapters)} chapters')  # the chapter list already shows the count
+        meta = ' · '.join(part for part in (level_of(c), c.get('format', '').split(' · ')[-1]) if part)
+        field = f'<span class="course-panel-field">{esc(f["name"])}</span>' if f else ''
+        after = f'<div class="course-panel-part"><h3>Leads to</h3>{related(leads)}</div>' if leads else ''
+        panels += (f'<section class="course-panel" id="course-{slug(c)}" data-panel="{slug(c)}" style="--field:{colour_of(c["path"])}" aria-labelledby="ch-{slug(c)}">'
+                   f'<p class="course-panel-meta">{field}<span>{esc(meta)}</span></p>'
                    f'<h2 id="ch-{slug(c)}">{esc(c["title"])}</h2><p class="course-panel-desc">{esc(c["description"])}</p>'
                    f'<p class="course-open"><a class="course-open-link" href="{esc(rel(c["path"]))}" aria-label="Open the course: {esc(c["title"])}">Open the course <span aria-hidden="true">→</span></a></p>'
-                   f'{contents}<p class="course-panel-details">{esc(c["details"])}</p>'
-                   f'<h3>Prerequisites</h3><p class="course-panel-needs">{esc(c["prerequisite"])}</p>{nav}</section>')
+                   f'{contents}<div class="course-panel-part"><h3>What it includes</h3><ul class="course-facts">{facts}</ul></div>'
+                   f'<div class="course-panel-part"><h3>Prerequisites</h3><p class="course-panel-needs">{esc(c["prerequisite"])}</p>{related(needs)}</div>'
+                   f'{after}</section>')
 
     return ('<link rel="stylesheet" href="catalog.css"><script defer src="../figure-panels.js"></script>'
             '<div class="course-catalog course-map" data-panels="course-" data-stack="1180"><header class="title-page">'
