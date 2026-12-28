@@ -151,10 +151,10 @@
  "qsvt-pipeline": {
   "kind": "scheme",
   "title": "Spectral processing via block encodings and QSVT",
-  "caption": "Chapters 7–9 embed a non-unitary operator \\(A\\) inside a unitary \\(U\\), reshape its singular values by a degree-\\(d\\) polynomial \\(P\\), and unify linear systems, spectral filtering, and Hamiltonian simulation.",
+  "caption": "Operator embedding places a non-unitary operator \\(A\\) inside a unitary \\(U\\), polynomial transformations reshape its singular values by a degree-\\(d\\) polynomial \\(P\\), and unify linear systems, spectral filtering, and Hamiltonian simulation.",
   "groups": [
-   {"from": 0, "to": 1, "label": "Chapter 7 · Embed", "tone": "q"},
-   {"from": 2, "to": 3, "label": "Chapters 8–9 · Transform", "tone": "c"}
+   {"from": 0, "to": 1, "label": "Operator embedding", "tone": "q"},
+   {"from": 2, "to": 3, "label": "Polynomial transformation", "tone": "c"}
   ],
   "stages": [
    {"title": "Matrix", "sub": "\\(A\\) (non-unitary)", "tone": "q"},
@@ -629,61 +629,61 @@
  },
  "technique-map": {
   "kind": "table",
-  "title": "Techniques of the course and where they are used",
-  "caption": "Named algorithms are applications or compositions of techniques. Later chapters reuse the analysis of earlier ones rather than repeating it.",
+  "title": "Core algorithmic techniques and where they are used",
+  "caption": "Named algorithms are applications or compositions of reusable techniques rather than isolated inventions.",
   "headers": [
-   "Chapter",
+   "Engine",
    "Technique",
    "Representative uses"
   ],
   "rows": [
    [
-    "2",
+    "Structure & symmetry",
     "Coherent computation",
     "Clean oracles, reversible arithmetic, reflections"
    ],
    [
-    "3",
+    "Structure & symmetry",
     "Phase encoding",
     "Bernstein–Vazirani, Deutsch–Jozsa, phase arithmetic"
    ],
    [
-    "4",
+    "Structure & symmetry",
     "Fourier methods",
     "Phase estimation, period finding, factoring"
    ],
    [
-    "5",
+    "Geometry & search",
     "Amplitude manipulation",
     "Amplification, amplitude estimation, minimum finding"
    ],
    [
-    "6",
+    "Geometry & search",
     "Quantum walks",
     "Walk search, element distinctness"
    ],
    [
-    "7",
+    "Operator polynomials",
     "Operator embedding",
     "Block encodings, linear combinations of unitaries"
    ],
    [
-    "8",
+    "Operator polynomials",
     "Polynomial transformations",
     "Signal processing, filtering, matrix inversion"
    ],
    [
-    "9",
+    "Operator polynomials",
     "Evolution engineering",
     "Product formulas, simulation, adiabatic evolution"
    ],
    [
-    "10",
+    "Heuristics & feedback",
     "Variational methods",
     "Variational eigensolver, QAOA"
    ],
    [
-    "11",
+    "Heuristics & feedback",
     "Adaptive measurement",
     "Iterative phase estimation, measurement-based computation"
    ]

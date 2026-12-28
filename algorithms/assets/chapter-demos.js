@@ -1,5 +1,5 @@
 // Colorful interactive SVG + MathJax animated figures for Quantum Algorithms Chapter 1:
-// 1) pipeline: 6-stage quantum algorithm scheme (Input -> Unitary -> Output -> Measure -> Analysis -> Inference)
+// 1) pipeline: 6-stage quantum algorithm workflow (Input -> Unitary -> Output -> Measure -> Analysis -> Inference)
 // 2) kickback: Phase kickback (target |->) vs which-path record (target |0>) interference simulator
 // 3) fourier:  Periodic superposition -> Quantum Fourier Transform constructive peaks
 // 4) rotation: Two-reflection planar rotation (amplitude amplification & overshoot)
@@ -12,17 +12,17 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const texCache = new Map();
 
-  // Vivid, color-vision-friendly palette that reads crisply in both light and dark themes
+  // Harmonized scholarly palette matching figures.py in both light and dark themes
   const C = {
-    teal: '#0d9488',
-    blue: '#2563eb',
-    indigo: '#4f46e5',
-    violet: '#7c3aed',
-    magenta: '#c026d3',
-    amber: '#d97706',
-    coral: '#e11d48',
-    emerald: '#059669',
-    cyan: '#0284c7',
+    teal: '#2b6e6d',
+    blue: '#246593',
+    indigo: '#3f5185',
+    violet: '#6b4c9a',
+    magenta: '#964178',
+    amber: '#a64d26',
+    coral: '#b43b4e',
+    emerald: '#2f7a5a',
+    cyan: '#2d6f9e',
   };
 
   function el(tag, attrs = {}, parent = null) {
@@ -127,7 +127,7 @@
     return g;
   }
 
-  // --- 1. Six-stage generic pipeline animation (directly clickable stages) ---
+  // --- 1. Six-stage quantum algorithm workflow animation (directly clickable stages) ---
   function initPipeline(fig) {
     const W = 720, H = 306;
     const svg = fig.querySelector('svg.qa-demo-svg');
@@ -204,7 +204,7 @@
 
         if (i < 5) {
           const ax1 = x + bw + 2, ax2 = x + bw + gap - 2, ay = y0 + bh / 2;
-          const acol = i < stage ? st.col : 'var(--line-strong)';
+          const acol = i < stage ? st.col : 'var(--line-strong, var(--line, #c4d1dc))';
           el('line', { x1: ax1, y1: ay, x2: ax2 - 4, y2: ay, stroke: acol, 'stroke-width': 1.8 }, svg);
           el('polygon', { points: `${ax2},${ay} ${ax2 - 5},${ay - 3.5} ${ax2 - 5},${ay + 3.5}`, fill: acol }, svg);
         }
@@ -222,7 +222,7 @@
         points: `${tx},${y0 + bh + 2} ${tx - 4},${y0 + bh + 8} ${tx + 4},${y0 + bh + 8}`,
         fill: stage >= 4 ? C.amber : 'var(--muted)', 'fill-opacity': stage >= 4 ? 0.9 : 0.45,
       }, svg);
-      svgMath(svg, (fx + tx) / 2, fy - 7, 'R\\text{ independent runs (or feedback)}', { size: 10.5, color: stage >= 4 ? C.amber : 'var(--muted)' });
+      svgMath(svg, (fx + tx) / 2, fy - 7, 'R\\text{ independent runs (or feedback)}', { size: 11.5, color: stage >= 4 ? C.amber : 'var(--muted)' });
 
       const baseY = stage <= 2 ? 226 : 262;
       const maxBar = stage <= 2 ? 62 : 94;
@@ -236,7 +236,7 @@
         stroke: stages[stage].col, 'stroke-opacity': 0.22, 'stroke-width': 1,
       }, svg);
 
-      el('line', { x1: startX - 10, y1: baseY, x2: W - startX + 10, y2: baseY, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
+      el('line', { x1: startX - 10, y1: baseY, x2: W - startX + 10, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
       if (stage <= 2) {
         svgText(svg, startX - 6, 148, 'Signed amplitudes', { 'font-size': 12, 'font-weight': 600, fill: stages[stage].col });
         svgMath(svg, startX + 114, 144, '\\psi_x', { size: 13, anchor: 'start', color: stages[stage].col });
@@ -267,8 +267,8 @@
         if (Math.abs(v) > 0.001) {
           const lbl = stage >= 4 ? String(v) : (v > 0 ? `+${v.toFixed(2)}` : v.toFixed(2));
           svgText(svg, bx + barW / 2, h >= 0 ? baseY - h - 6 : baseY - h + 13, lbl, {
-            'text-anchor': 'middle', 'font-size': 11, 'font-weight': isTarget ? 700 : 500,
-            'font-family': 'ui-monospace, monospace', fill: isTarget ? fill : 'var(--ink-soft)',
+            'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': isTarget ? 700 : 500,
+            'font-family': 'ui-monospace, monospace', fill: isTarget ? fill : 'var(--ink-soft, var(--ink, #272c30))',
           });
         }
       });
@@ -349,11 +349,11 @@
       // Middle panel: Live 2-qubit circuit adapting to target |-> vs |0>
       const y1 = 84, y2 = 132, mX = 594;
       const activeCol = stepDefs[step][2];
-      el('rect', { x: 18, y: 48, width: 684, height: 106, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong)', 'stroke-opacity': 0.55 }, svg);
+      el('rect', { x: 18, y: 48, width: 684, height: 106, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.55 }, svg);
 
       // Quantum wires & top classical double wire after measurement
-      el('line', { x1: 94, y1, x2: mX, y2: y1, stroke: 'var(--ink-soft)', 'stroke-width': 1.8 }, svg);
-      el('line', { x1: 94, y1: y2, x2: 632, y2: y2, stroke: 'var(--ink-soft)', 'stroke-width': 1.8 }, svg);
+      el('line', { x1: 94, y1, x2: mX, y2: y1, stroke: 'var(--ink-soft, var(--ink, #272c30))', 'stroke-width': 1.8 }, svg);
+      el('line', { x1: 94, y1: y2, x2: 632, y2: y2, stroke: 'var(--ink-soft, var(--ink, #272c30))', 'stroke-width': 1.8 }, svg);
       el('line', { x1: mX + 18, y1: y1 - 2.5, x2: 644, y2: y1 - 2.5, stroke: C.violet, 'stroke-width': 1.5 }, svg);
       el('line', { x1: mX + 18, y1: y1 + 2.5, x2: 644, y2: y1 + 2.5, stroke: C.violet, 'stroke-width': 1.5 }, svg);
 
@@ -367,13 +367,13 @@
       const gPrep = makeClickable(svg, 'Step 1: Prepare superposition', () => { step = 0; draw(); });
       el('rect', {
         x: 162, y: y1 - 18, width: 42, height: 36, rx: 5,
-        fill: step === 0 ? C.teal : 'var(--card)', stroke: C.teal, 'stroke-width': step === 0 ? 2.2 : 1.7,
+        fill: step === 0 ? C.teal : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.teal, 'stroke-width': step === 0 ? 2.2 : 1.7,
       }, gPrep);
       svgMath(gPrep, 183, y1, 'H', { size: 13.5, color: step === 0 ? '#ffffff' : C.teal });
       if (st.kick) {
         el('rect', {
           x: 162, y: y2 - 18, width: 42, height: 36, rx: 5,
-          fill: step === 0 ? C.teal : 'var(--card)', stroke: C.teal, 'stroke-width': step === 0 ? 2.2 : 1.7,
+          fill: step === 0 ? C.teal : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.teal, 'stroke-width': step === 0 ? 2.2 : 1.7,
         }, gPrep);
         svgMath(gPrep, 183, y2, 'H', { size: 13.5, color: step === 0 ? '#ffffff' : C.teal });
       }
@@ -382,7 +382,7 @@
       const gUf = makeClickable(svg, 'Step 2: Oracle U_f', () => { step = 1; draw(); });
       el('rect', {
         x: 294, y: y1 - 20, width: 78, height: (y2 - y1) + 40, rx: 6,
-        fill: step === 1 ? C.blue : 'var(--card)', stroke: C.blue, 'stroke-width': step === 1 ? 2.2 : 1.8,
+        fill: step === 1 ? C.blue : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.blue, 'stroke-width': step === 1 ? 2.2 : 1.8,
       }, gUf);
       svgMath(gUf, 333, (y1 + y2) / 2, 'U_f', { size: 15, color: step === 1 ? '#ffffff' : C.blue });
 
@@ -390,13 +390,13 @@
       const gRead = makeClickable(svg, 'Step 3: Hadamard readout', () => { step = 2; draw(); });
       el('rect', {
         x: 462, y: y1 - 18, width: 42, height: 36, rx: 5,
-        fill: step === 2 ? C.violet : 'var(--card)', stroke: C.violet, 'stroke-width': step === 2 ? 2.2 : 1.7,
+        fill: step === 2 ? C.violet : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.violet, 'stroke-width': step === 2 ? 2.2 : 1.7,
       }, gRead);
       svgMath(gRead, 483, y1, 'H', { size: 13.5, color: step === 2 ? '#ffffff' : C.violet });
 
       el('rect', {
         x: mX - 18, y: y1 - 16, width: 36, height: 32, rx: 5,
-        fill: step === 2 ? C.violet : 'var(--card)', stroke: C.violet, 'stroke-width': step === 2 ? 2.2 : 1.7,
+        fill: step === 2 ? C.violet : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.violet, 'stroke-width': step === 2 ? 2.2 : 1.7,
       }, gRead);
       el('path', {
         d: `M ${mX - 10} ${y1 + 6} A 10 10 0 0 1 ${mX + 10} ${y1 + 6}`,
@@ -419,7 +419,7 @@
       const baseY = 252, maxH = 60;
       const n = st.texLabels.length, bw = n === 2 ? 76 : 52, gap = n === 2 ? 44 : 24, x0 = 50;
       el('rect', { x: 18, y: 164, width: 416, height: 174, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.2 }, svg);
-      el('line', { x1: x0 - 16, y1: baseY, x2: x0 + n * bw + (n - 1) * gap + 16, y2: baseY, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
+      el('line', { x1: x0 - 16, y1: baseY, x2: x0 + n * bw + (n - 1) * gap + 16, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
 
       st.amps.forEach((a, i) => {
         const bx = x0 + i * (bw + gap);
@@ -432,7 +432,7 @@
         svgMath(svg, bx + bw / 2, 324, st.texLabels[i], { size: 12.5, color: 'var(--ink)', maxWidth: bw + 18 });
         if (Math.abs(a) > 0.01) {
           svgText(svg, bx + bw / 2, h >= 0 ? baseY - h - 7 : baseY - h + 13, (a > 0 ? '+' : '') + a.toFixed(2), {
-            'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, 'font-family': 'ui-monospace, monospace', fill: col,
+            'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, 'font-family': 'ui-monospace, monospace', fill: col,
           });
         }
       });
@@ -455,6 +455,160 @@
 
     modeSel.addEventListener('change', draw);
     fnSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- 3a. Common 4-stage strategy for global-symmetry algorithms ---
+  function initSymmetryEngine(fig) {
+    const W = 720, H = 274;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const stageBtns = [...fig.querySelectorAll('[data-stage]')];
+    const exSel = fig.querySelector('[data-control="sym-ex"]');
+    let stage = 0;
+
+    const stages = [
+      { title: '1. Superposition', sub: 'Spread over domain', col: C.teal },
+      { title: '2. Phase pattern', sub: 'Encode global f', col: C.blue },
+      { title: '3. Interference', sub: 'Basis transform', col: C.violet },
+      { title: '4. Measure', sub: 'Reveal solution', col: C.emerald },
+    ];
+
+    const N = 8;
+    const examples = {
+      constant: {
+        name: 'Constant function (f ≡ 0)',
+        transform: 'H⊗3',
+        amps: [
+          Array(N).fill(0.5),
+          Array(N).fill(0.5),
+          [1, 0, 0, 0, 0, 0, 0, 0],
+          [1, 0, 0, 0, 0, 0, 0, 0],
+        ],
+        outcomeLabel: 'Measured 000 → Constant',
+        notes: [
+          '<strong>Stage 1 (Superposition):</strong> spread equal amplitude across all \\(8\\) inputs so the entire domain participates at once.',
+          '<strong>Stage 2 (Global phase pattern):</strong> because \\(f\\) is constant, clean phase encoding gives every input the exact same \\(+\\) sign.',
+          '<strong>Stage 3 (Interference):</strong> the Hadamard transform combines all \\(8\\) equal signs constructively onto \\(\\ket{000}\\), cancelling every other state.',
+          '<strong>Stage 4 (Measure):</strong> measuring returns \\(000\\) with probability \\(1\\), certifying that \\(f\\) is constant.',
+        ],
+      },
+      balanced: {
+        name: 'Balanced function (f(x) = x₁)',
+        transform: 'H⊗3',
+        amps: [
+          Array(N).fill(0.5),
+          [0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5],
+          [0, 0, 0, 0, 1, 0, 0, 0],
+          [0, 0, 0, 0, 1, 0, 0, 0],
+        ],
+        outcomeLabel: 'Measured 100 ≠ 000 → Balanced',
+        notes: [
+          '<strong>Stage 1 (Superposition):</strong> spread equal amplitude across all \\(8\\) inputs so the entire domain participates at once.',
+          '<strong>Stage 2 (Global phase pattern):</strong> clean phase encoding gives half the inputs \\(+\\) and half \\(-\\)—the balanced symmetry lives in the signs.',
+          '<strong>Stage 3 (Interference):</strong> the Hadamard transform cancels the \\(000\\) amplitude completely (\\(+\\) and \\(-\\) pair off) and concentrates amplitude on \\(\\ket{100}\\).',
+          '<strong>Stage 4 (Measure):</strong> measuring returns a nonzero string (\\(100\\)) with certainty, proving \\(f\\) is balanced.',
+        ],
+      },
+      periodic: {
+        name: 'Periodic function (period r = 4)',
+        transform: 'QFT',
+        amps: [
+          Array(N).fill(0.5),
+          [0.85, 0, 0, 0, 0.85, 0, 0, 0],
+          [0.75, 0, 0.75, 0, 0.75, 0, 0.75, 0],
+          [0, 0, 1, 0, 0, 0, 0, 0],
+        ],
+        outcomeLabel: 'Measured k = 2 (multiple of N/r = 2) → reveals r = 4',
+        notes: [
+          '<strong>Stage 1 (Superposition):</strong> spread equal amplitude across all \\(8\\) inputs so every point of the periodic domain is present.',
+          '<strong>Stage 2 (Global pattern):</strong> evaluating the periodic function cleanly leaves amplitude repeating every \\(r=4\\) steps across the register.',
+          '<strong>Stage 3 (Interference):</strong> the Quantum Fourier Transform cancels non-resonant frequencies and concentrates \\(100\\%\\) probability onto multiples of \\(N/r=2\\).',
+          '<strong>Stage 4 (Measure):</strong> a single measurement lands on a peak (here \\(k=2\\)), directly exposing the hidden period \\(r=4\\).',
+        ],
+      },
+    };
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const exKey = exSel ? exSel.value : 'periodic';
+      const ex = examples[exKey];
+      stageBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.stage) === stage)));
+
+      // Top 4-stage strategy strip (clickable)
+      const sw = 158, sh = 46, gap = 18, sx0 = 16, sy0 = 10;
+      stages.forEach((st, i) => {
+        const x = sx0 + i * (sw + gap);
+        const on = i === stage;
+        const done = i < stage;
+        const g = makeClickable(svg, st.title, () => { stage = i; draw(); });
+        g.setAttribute('aria-pressed', String(on));
+        el('rect', {
+          x, y: sy0, width: sw, height: sh, rx: 7,
+          fill: st.col, 'fill-opacity': on ? 0.94 : (done ? 0.16 : 0.08),
+          stroke: st.col, 'stroke-width': on ? 2 : 1.2,
+        }, g);
+        svgText(g, x + sw / 2, sy0 + 20, st.title, {
+          'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700,
+          fill: on ? '#ffffff' : st.col,
+        });
+        svgText(g, x + sw / 2, sy0 + 37, st.sub, {
+          'text-anchor': 'middle', 'font-size': 11.5,
+          fill: on ? '#ffffff' : 'var(--muted)',
+        });
+        if (i < 3) {
+          const ax1 = x + sw + 2, ax2 = x + sw + gap - 2, ay = sy0 + sh / 2;
+          const ac = i < stage ? st.col : 'var(--line-strong, var(--line, #c4d1dc))';
+          el('line', { x1: ax1, y1: ay, x2: ax2 - 5, y2: ay, stroke: ac, 'stroke-width': 1.8 }, svg);
+          el('polygon', { points: `${ax2},${ay} ${ax2 - 6},${ay - 4} ${ax2 - 6},${ay + 4}`, fill: ac }, svg);
+        }
+      });
+
+      // Main visual canvas: state across 8 basis states at the selected stage
+      const col = stages[stage].col;
+      el('rect', { x: 16, y: 70, width: 688, height: 192, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+      const headerTxt = stage === 2
+        ? `${ex.name} · After ${ex.transform} interference`
+        : stage === 3
+          ? `${ex.name} · ${ex.outcomeLabel}`
+          : `${ex.name} · ${stages[stage].title}`;
+      svgText(svg, 360, 94, headerTxt, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+
+      const vals = ex.amps[stage];
+      const hasNeg = vals.some(v => v < 0);
+      const baseY = hasNeg ? 174 : 220;
+      const maxH = hasNeg ? 56 : 102;
+      const bw = 54, bgap = 22, startX = 64;
+
+      el('line', { x1: 42, y1: baseY, x2: 678, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      vals.forEach((v, i) => {
+        const bx = startX + i * (bw + bgap);
+        const h = Math.abs(v) * maxH;
+        const isPos = v >= 0;
+        const barCol = stage === 3 ? C.emerald : (isPos ? col : C.coral);
+        if (h > 0.5) {
+          el('rect', {
+            x: bx, y: isPos ? baseY - h : baseY, width: bw, height: h, rx: 4,
+            fill: barCol, 'fill-opacity': stage >= 2 ? 0.9 : 0.78,
+          }, svg);
+        }
+        if (stage === 1 && exKey !== 'periodic') {
+          svgText(svg, bx + bw / 2, isPos ? baseY - h - 7 : baseY + h + 15, isPos ? '+' : '−', {
+            'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: barCol,
+          });
+        }
+        const lbl = exKey === 'periodic' ? (stage >= 2 ? `k=${i}` : `x=${i}`) : i.toString(2).padStart(3, '0');
+        svgText(svg, bx + bw / 2, hasNeg ? 248 : 242, lbl, {
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': Math.abs(v) > 0.6 ? 700 : 400,
+          'font-family': 'ui-monospace, monospace', fill: Math.abs(v) > 0.6 ? barCol : 'var(--muted)',
+        });
+      });
+
+      setReadout(readout, ex.notes[stage]);
+    }
+
+    stageBtns.forEach(b => b.addEventListener('click', () => { stage = Number(b.dataset.stage); draw(); }));
+    if (exSel) exSel.addEventListener('change', draw);
     draw();
   }
 
@@ -487,7 +641,7 @@
         svgMath(svg, startX + 286, 28, `N/r = ${stepK}`, { size: 12.5, anchor: 'start', color: C.magenta });
       }
 
-      el('line', { x1: startX - 10, y1: baseY, x2: W - startX + 10, y2: baseY, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
+      el('line', { x1: startX - 10, y1: baseY, x2: W - startX + 10, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
 
       for (let i = 0; i < N; i++) {
         const isPeak = isQft ? (i % stepK === 0) : (i % r === 0);
@@ -507,7 +661,7 @@
         rect.style.transition = reduced.matches ? 'none' : 'y 320ms ease, height 320ms ease, fill 220ms ease';
 
         svgText(svg, bx + bw / 2, baseY + 16, String(i), {
-          'text-anchor': 'middle', 'font-size': 11, 'font-weight': isPeak ? 700 : 400,
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': isPeak ? 700 : 400,
           'font-family': 'ui-monospace, monospace', fill: isPeak ? barCol : 'var(--muted)',
         });
       }
@@ -520,9 +674,11 @@
         : `Period \\(r=${r}\\): uniform amplitude sits on \\(x\\in\\{${inputs}\\}\\).`);
     }
 
+    toggleBtn.setAttribute('aria-pressed', String(isQft));
     toggleBtn.addEventListener('click', () => {
       isQft = !isQft;
       toggleBtn.textContent = isQft ? 'Show before QFT' : 'Apply QFT →';
+      toggleBtn.setAttribute('aria-pressed', String(isQft));
       build();
     });
     periodSel.addEventListener('change', build);
@@ -555,7 +711,7 @@
         d: `M ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`,
         fill: 'none', stroke: C.blue, 'stroke-opacity': 0.4, 'stroke-width': 1.4,
       }, svg);
-      el('line', { x1: cx - 16, y1: cy, x2: cx + R + 22, y2: cy, stroke: 'var(--line-strong)', 'stroke-width': 1.3 }, svg);
+      el('line', { x1: cx - 16, y1: cy, x2: cx + R + 22, y2: cy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
       el('line', { x1: cx, y1: cy + 16, x2: cx, y2: cy - R - 20, stroke: C.emerald, 'stroke-width': 1.5 }, svg);
 
       svgMath(svg, cx + R + 28, cy, '\\ket{\\text{bad}}', { size: 12.5, anchor: 'start', color: 'var(--muted)' });
@@ -585,7 +741,7 @@
       const rx = 382, ry = 204, rw = 304, rh = 136;
       const maxK = Math.max(8, optK * 2 + 1);
       el('rect', { x: rx - 14, y: ry - rh - 34, width: rw + 28, height: rh + 66, rx: 8, fill: C.violet, 'fill-opacity': 0.04, stroke: C.violet, 'stroke-opacity': 0.2 }, svg);
-      el('path', { d: `M ${rx} ${ry - rh} V ${ry} H ${rx + rw}`, fill: 'none', stroke: 'var(--line-strong)', 'stroke-width': 1.1 }, svg);
+      el('path', { d: `M ${rx} ${ry - rh} V ${ry} H ${rx + rw}`, fill: 'none', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.1 }, svg);
       svgText(svg, rx, ry - rh - 14, 'Success probability', { 'font-size': 12, 'font-weight': 600, fill: C.violet });
       svgMath(svg, rx + 124, ry - rh - 18, '\\sin^2\\big((2k+1)\\theta\\big)', { size: 12.5, anchor: 'start', color: C.violet });
 
@@ -688,7 +844,7 @@
           x: bx, y: by, width: 104, height: 30, rx: 6,
           fill: isPick ? C.emerald : (isM ? C.emerald : 'var(--paper)'),
           'fill-opacity': isPick ? 0.92 : (isM ? 0.16 : 1),
-          stroke: isM ? C.emerald : 'var(--line-strong)',
+          stroke: isM ? C.emerald : 'var(--line-strong, var(--line, #c4d1dc))',
           'stroke-width': isPick ? 2.2 : 1.2,
         }, svg);
         const bits = i.toString(2).padStart(3, '0');
@@ -736,11 +892,11 @@
       } else if (current === 'estimation') {
         // Number line [0, 1] with true p = 0.375, tolerance band [p-eps, p+eps], and estimate p-tilde
         const lx = rx + 30, lw = 316, ly = 122;
-        el('line', { x1: lx, y1: ly, x2: lx + lw, y2: ly, stroke: 'var(--line-strong)', 'stroke-width': 2 }, svg);
+        el('line', { x1: lx, y1: ly, x2: lx + lw, y2: ly, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 2 }, svg);
         [0, 0.25, 0.5, 0.75, 1].forEach(v => {
           const x = lx + v * lw;
           el('line', { x1: x, y1: ly - 5, x2: x, y2: ly + 5, stroke: 'var(--muted)', 'stroke-width': 1.2 }, svg);
-          svgText(svg, x, ly + 22, v.toFixed(2), { 'text-anchor': 'middle', 'font-size': 10.5, 'font-family': 'ui-monospace, monospace', fill: 'var(--muted)' });
+          svgText(svg, x, ly + 22, v.toFixed(2), { 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'ui-monospace, monospace', fill: 'var(--muted)' });
         });
         const px = lx + 0.375 * lw, epsW = 0.10 * lw;
         el('rect', { x: px - epsW, y: ly - 22, width: 2 * epsW, height: 44, rx: 6, fill: C.amber, 'fill-opacity': 0.2, stroke: C.amber, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg);
@@ -755,12 +911,12 @@
         const sx = rx + 26, bw = 32, gap = 10, baseY = 174;
         const probs = [0.02, 0.02, 0.30, 0.02, 0.02, 0.31, 0.29, 0.02];
         const drops = [2, 5, 6, 5, 2, 6, 5];
-        el('line', { x1: sx - 6, y1: baseY, x2: rx + rw - 18, y2: baseY, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
+        el('line', { x1: sx - 6, y1: baseY, x2: rx + rw - 18, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
         probs.forEach((pr, i) => {
           const x = sx + i * (bw + gap), h = pr * 320;
           const isM = marked.has(i);
           el('rect', { x, y: baseY - h, width: bw, height: h, rx: 3, fill: isM ? C.violet : 'var(--muted)', 'fill-opacity': isM ? 0.78 : 0.25 }, svg);
-          svgText(svg, x + bw / 2, baseY + 14, i.toString(2).padStart(3, '0'), { 'text-anchor': 'middle', 'font-size': 9.5, 'font-family': 'ui-monospace, monospace', fill: isM ? C.violet : 'var(--muted)' });
+          svgText(svg, x + bw / 2, baseY + 15, i.toString(2).padStart(3, '0'), { 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'ui-monospace, monospace', fill: isM ? C.violet : 'var(--muted)' });
         });
         drops.forEach((idx, j) => {
           const x = sx + idx * (bw + gap) + bw / 2 + ((j % 3) - 1) * 7;
@@ -772,7 +928,7 @@
         // Quantum state amplitude vector flowing directly into next unitary U_2
         const sx = rx + 24, baseY = 136;
         const amps = [0.18, -0.15, 0.52, -0.14, 0.16, 0.56, -0.52, 0.14];
-        el('line', { x1: sx - 4, y1: baseY, x2: sx + 196, y2: baseY, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
+        el('line', { x1: sx - 4, y1: baseY, x2: sx + 196, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
         amps.forEach((a, i) => {
           const x = sx + i * 24, h = a * 82;
           el('rect', { x, y: h >= 0 ? baseY - h : baseY, width: 16, height: Math.abs(h), rx: 2, fill: a >= 0 ? C.indigo : C.magenta, 'fill-opacity': 0.85 }, svg);
@@ -782,7 +938,7 @@
         el('polygon', { points: `${sx + 250},122 ${sx + 242},117 ${sx + 242},127`, fill: C.indigo }, svg);
         el('rect', { x: sx + 254, y: 92, width: 82, height: 60, rx: 8, fill: C.indigo }, svg);
         svgMath(svg, sx + 295, 114, 'U_2', { size: 15, color: '#ffffff' });
-        svgText(svg, sx + 295, 138, 'next stage', { 'text-anchor': 'middle', 'font-size': 10.5, fill: '#ffffff' });
+        svgText(svg, sx + 295, 138, 'next stage', { 'text-anchor': 'middle', 'font-size': 11.5, fill: '#ffffff' });
         svgMath(svg, rx + rw / 2, 200, '\\text{Reading all } 2^n \\text{ entries costs } \\Omega(2^n)', { size: 11.5, color: C.coral });
       }
 
@@ -836,15 +992,15 @@
 
       // Middle panel: Quantum circuit diagram with live vertical slice indicator
       const y1 = 84, y2 = 132;
-      el('rect', { x: 16, y: 50, width: 688, height: 106, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong)', 'stroke-opacity': 0.55 }, svg);
+      el('rect', { x: 16, y: 50, width: 688, height: 106, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.55 }, svg);
 
       // Quantum wires (left of meters) and classical double wires (right of meters)
       const mX = 548;
-      el('line', { x1: 96, y1, x2: mX, y2: y1, stroke: 'var(--ink-soft)', 'stroke-width': 1.8 }, svg);
-      el('line', { x1: 96, y1: y2, x2: mX, y2: y2, stroke: 'var(--ink-soft)', 'stroke-width': 1.8 }, svg);
+      el('line', { x1: 96, y1, x2: mX, y2: y1, stroke: 'var(--ink-soft, var(--ink, #272c30))', 'stroke-width': 1.8 }, svg);
+      el('line', { x1: 96, y1: y2, x2: mX, y2: y2, stroke: 'var(--ink-soft, var(--ink, #272c30))', 'stroke-width': 1.8 }, svg);
       // 2-qubit register slash on top wire
-      el('line', { x1: 112, y1: y1 + 7, x2: 122, y2: y1 - 7, stroke: 'var(--ink-soft)', 'stroke-width': 1.5 }, svg);
-      svgText(svg, 124, y1 - 8, '2', { 'font-size': 10.5, 'font-weight': 600, fill: 'var(--muted)' });
+      el('line', { x1: 112, y1: y1 + 7, x2: 122, y2: y1 - 7, stroke: 'var(--ink-soft, var(--ink, #272c30))', 'stroke-width': 1.5 }, svg);
+      svgText(svg, 124, y1 - 8, '2', { 'font-size': 11.5, 'font-weight': 600, fill: 'var(--muted)' });
       // Classical double wires after measurement
       [y1, y2].forEach(y => {
         el('line', { x1: mX + 18, y1: y - 2.5, x2: 644, y2: y - 2.5, stroke: C.violet, 'stroke-width': 1.5 }, svg);
@@ -861,7 +1017,7 @@
       const gH = makeClickable(svg, 'Superpose: Hadamard layer', () => { step = 1; draw(); });
       el('rect', {
         x: 186, y: y1 - 20, width: 64, height: 40, rx: 5,
-        fill: step === 1 ? C.blue : 'var(--card)', stroke: C.blue, 'stroke-width': step === 1 ? 2.2 : 1.7,
+        fill: step === 1 ? C.blue : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.blue, 'stroke-width': step === 1 ? 2.2 : 1.7,
       }, gH);
       svgMath(gH, 218, y1, 'H^{\\otimes 2}', { size: 13, color: step === 1 ? '#ffffff' : C.blue });
 
@@ -869,7 +1025,7 @@
       const gU = makeClickable(svg, 'Oracle U_f', () => { step = 2; draw(); });
       el('rect', {
         x: 344, y: y1 - 20, width: 82, height: (y2 - y1) + 40, rx: 6,
-        fill: step === 2 ? C.emerald : 'var(--card)', stroke: C.emerald, 'stroke-width': step === 2 ? 2.2 : 1.8,
+        fill: step === 2 ? C.emerald : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.emerald, 'stroke-width': step === 2 ? 2.2 : 1.8,
       }, gU);
       svgMath(gU, 385, (y1 + y2) / 2, 'U_f', { size: 15, color: step === 2 ? '#ffffff' : C.emerald });
 
@@ -878,7 +1034,7 @@
       [y1, y2].forEach(y => {
         el('rect', {
           x: mX - 18, y: y - 16, width: 36, height: 32, rx: 5,
-          fill: step === 3 ? C.violet : 'var(--card)', stroke: C.violet, 'stroke-width': step === 3 ? 2.2 : 1.7,
+          fill: step === 3 ? C.violet : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.violet, 'stroke-width': step === 3 ? 2.2 : 1.7,
         }, gM);
         el('path', {
           d: `M ${mX - 10} ${y + 6} A 10 10 0 0 1 ${mX + 10} ${y + 6}`,
@@ -901,7 +1057,7 @@
       // Lower panel: four input-output branches |x>|y>
       el('rect', { x: 16, y: 168, width: 688, height: 170, rx: 8, fill: activeCol, 'fill-opacity': 0.04, stroke: activeCol, 'stroke-opacity': 0.22 }, svg);
       const startX = 56, bw = 132, gap = 26, baseY = 294, maxH = 88;
-      el('line', { x1: 36, y1: baseY, x2: 684, y2: baseY, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
+      el('line', { x1: 36, y1: baseY, x2: 684, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
 
       const picked = 2;
       for (let i = 0; i < 4; i++) {
@@ -986,11 +1142,11 @@
 
       // Middle panel: Live controlled-U circuit with clickable gates and vertical slice line
       const y1 = 84, y2 = 132, mX = 594;
-      el('rect', { x: 16, y: 48, width: 688, height: 106, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong)', 'stroke-opacity': 0.55 }, svg);
+      el('rect', { x: 16, y: 48, width: 688, height: 106, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.55 }, svg);
 
       // Quantum wires & top classical double wire after measurement
-      el('line', { x1: 94, y1, x2: mX, y2: y1, stroke: 'var(--ink-soft)', 'stroke-width': 1.8 }, svg);
-      el('line', { x1: 94, y1: y2, x2: 634, y2: y2, stroke: 'var(--ink-soft)', 'stroke-width': 1.8 }, svg);
+      el('line', { x1: 94, y1, x2: mX, y2: y1, stroke: 'var(--ink-soft, var(--ink, #272c30))', 'stroke-width': 1.8 }, svg);
+      el('line', { x1: 94, y1: y2, x2: 634, y2: y2, stroke: 'var(--ink-soft, var(--ink, #272c30))', 'stroke-width': 1.8 }, svg);
       el('line', { x1: mX + 18, y1: y1 - 2.5, x2: 644, y2: y1 - 2.5, stroke: C.violet, 'stroke-width': 1.5 }, svg);
       el('line', { x1: mX + 18, y1: y1 + 2.5, x2: 644, y2: y1 + 2.5, stroke: C.violet, 'stroke-width': 1.5 }, svg);
 
@@ -1004,7 +1160,7 @@
       const gH1 = makeClickable(svg, 'Step 2: Hadamard on control qubit', () => { step = 1; draw(); });
       el('rect', {
         x: 170, y: y1 - 18, width: 42, height: 36, rx: 5,
-        fill: step === 1 ? C.blue : 'var(--card)', stroke: C.blue, 'stroke-width': step === 1 ? 2.2 : 1.7,
+        fill: step === 1 ? C.blue : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.blue, 'stroke-width': step === 1 ? 2.2 : 1.7,
       }, gH1);
       svgMath(gH1, 191, y1, 'H', { size: 13.5, color: step === 1 ? '#ffffff' : C.blue });
 
@@ -1015,7 +1171,7 @@
       el('circle', { cx: cuX, cy: y1, r: 5.5, fill: C.indigo }, gCU);
       el('rect', {
         x: cuX - 26, y: y2 - 19, width: 52, height: 38, rx: 5,
-        fill: step === 2 ? C.indigo : 'var(--card)', stroke: C.indigo, 'stroke-width': step === 2 ? 2.2 : 1.8,
+        fill: step === 2 ? C.indigo : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.indigo, 'stroke-width': step === 2 ? 2.2 : 1.8,
       }, gCU);
       svgMath(gCU, cuX, y2, 'U', { size: 14, color: step === 2 ? '#ffffff' : C.indigo });
 
@@ -1023,13 +1179,13 @@
       const gRead = makeClickable(svg, 'Step 4: Hadamard readout', () => { step = 3; draw(); });
       el('rect', {
         x: 464, y: y1 - 18, width: 42, height: 36, rx: 5,
-        fill: step === 3 ? C.violet : 'var(--card)', stroke: C.violet, 'stroke-width': step === 3 ? 2.2 : 1.7,
+        fill: step === 3 ? C.violet : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.violet, 'stroke-width': step === 3 ? 2.2 : 1.7,
       }, gRead);
       svgMath(gRead, 485, y1, 'H', { size: 13.5, color: step === 3 ? '#ffffff' : C.violet });
 
       el('rect', {
         x: mX - 18, y: y1 - 16, width: 36, height: 32, rx: 5,
-        fill: step === 3 ? C.violet : 'var(--card)', stroke: C.violet, 'stroke-width': step === 3 ? 2.2 : 1.7,
+        fill: step === 3 ? C.violet : 'var(--sidebar, var(--paper, #fcfcfb))', stroke: C.violet, 'stroke-width': step === 3 ? 2.2 : 1.7,
       }, gRead);
       el('path', {
         d: `M ${mX - 10} ${y1 + 6} A 10 10 0 0 1 ${mX + 10} ${y1 + 6}`,
@@ -1067,9 +1223,9 @@
       });
 
       const cx = 178, cy = 290, R = 48;
-      el('circle', { cx, cy, r: R, fill: ph.col, 'fill-opacity': 0.06, stroke: 'var(--line-strong)', 'stroke-width': 1.2 }, svg);
-      el('line', { x1: cx - R - 10, y1: cy, x2: cx + R + 10, y2: cy, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
-      el('line', { x1: cx, y1: cy - R - 10, x2: cx, y2: cy + R + 10, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
+      el('circle', { cx, cy, r: R, fill: ph.col, 'fill-opacity': 0.06, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      el('line', { x1: cx - R - 10, y1: cy, x2: cx + R + 10, y2: cy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
+      el('line', { x1: cx, y1: cy - R - 10, x2: cx, y2: cy + R + 10, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
       svgMath(svg, cx + R + 18, cy, '+1', { size: 10.5, color: 'var(--muted)' });
       svgMath(svg, cx - R - 18, cy, '-1', { size: 10.5, color: 'var(--muted)' });
       svgMath(svg, cx, cy - R - 16, '+i', { size: 10.5, color: 'var(--muted)' });
@@ -1115,190 +1271,1066 @@
     draw();
   }
 
-  // --- 2c. Universality illustration (Clifford finite grid vs Clifford+T dense coverage vs Continuous) ---
+  // --- 2c. Universality illustration (exact 3D Bloch projection: Clifford octahedron vs Clifford+T vs Continuous) ---
   function initUniversality(fig) {
-    const W = 720, H = 286;
+    const W = 720, H = 276;
     const svg = fig.querySelector('svg.qa-demo-svg');
     const readout = fig.querySelector('.qa-demo-readout');
+    const modeBtns = [...fig.querySelectorAll('[data-mode]')];
+    const depthSel = fig.querySelector('[data-control="depth"]');
+    const depthWrap = fig.querySelector('[data-depth-wrap]');
 
-    const modes = [
-      { id: 'clifford', label: 'Clifford only', tex: '\\{H,S,\\text{CNOT}\\}', col: C.coral },
-      { id: 'cliffordT', label: 'Clifford + T', tex: '\\{H,S,\\text{CNOT},T\\}', col: C.violet },
-      { id: 'continuous', label: 'Continuous', tex: '\\{R_x,R_y,R_z,\\text{CNOT}\\}', col: C.emerald },
-    ];
-    const depths = [2, 4, 6, 8];
-    let mode = 'cliffordT', depthIdx = 2;
+    const modes = {
+      clifford: { label: 'Clifford only', tex: '\\{H, S, \\text{CNOT}\\}', col: C.coral },
+      cliffordT: { label: 'Clifford + T', tex: '\\{H, S, T, \\text{CNOT}\\}', col: C.violet },
+      continuous: { label: 'Continuous', tex: '\\{R_x, R_y, R_z, \\text{CNOT}\\}', col: C.emerald },
+    };
+    let mode = 'cliffordT';
 
-    // Generate reachable single-qubit Bloch (x, z) projections from |0> under {H, S} or {H, T}
-    function mul2(A, B) {
-      return [
-        [A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]],
-        [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]],
-      ];
-    }
-    // Complex helper [re, im]
-    const cAdd = (a, b) => [a[0] + b[0], a[1] + b[1]];
-    const cMul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
     const invSqrt2 = 1 / Math.SQRT2;
-    const applyGate = (st, g) => {
-      const [a, b] = st;
+    const cMul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+    const applyGate = ([a, b], g) => {
       if (g === 'H') return [
         [(a[0] + b[0]) * invSqrt2, (a[1] + b[1]) * invSqrt2],
         [(a[0] - b[0]) * invSqrt2, (a[1] - b[1]) * invSqrt2],
       ];
       if (g === 'S') return [a, [-b[1], b[0]]];
       if (g === 'T') return [a, cMul([invSqrt2, invSqrt2], b)];
-      return st;
+      return [a, b];
     };
     const bloch = ([a, b]) => {
-      // x = 2 Re(a* b), y = 2 Im(a* b), z = |a|^2 - |b|^2
       const ab = [a[0] * b[0] + a[1] * b[1], a[0] * b[1] - a[1] * b[0]];
       return [2 * ab[0], 2 * ab[1], (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1])];
     };
 
+    const cache = new Map();
     function reachable(gateList, maxD) {
-      const pts = [];
-      const seen = new Set();
-      let frontier = [[[1, 0], [0, 0]]];
-      const add = (st) => {
-        const [x, y, z] = bloch(st);
-        const key = `${Math.round(x * 25)},${Math.round(y * 25)},${Math.round(z * 25)}`;
-        if (!seen.has(key)) { seen.add(key); pts.push([x, y, z]); return true; }
+      const ck = gateList.join('') + ':' + maxD;
+      if (cache.has(ck)) return cache.get(ck);
+      const seen = new Map();
+      let frontier = [{ st: [[1, 0], [0, 0]], seq: [] }];
+      const add = (item) => {
+        const p = bloch(item.st);
+        const key = p.map(v => Math.round(v * 60)).join(',');
+        if (!seen.has(key)) { seen.set(key, { p, seq: item.seq }); return true; }
         return false;
       };
       add(frontier[0]);
       for (let d = 0; d < maxD; d++) {
         const next = [];
-        for (const st of frontier) {
+        for (const item of frontier) {
           for (const g of gateList) {
-            const ns = applyGate(st, g);
-            if (add(ns)) next.push(ns);
+            const ni = { st: applyGate(item.st, g), seq: [g, ...item.seq] };
+            if (add(ni)) next.push(ni);
           }
         }
-        frontier = next.slice(0, 180);
+        frontier = next;
       }
-      return pts;
+      const res = [...seen.values()];
+      cache.set(ck, res);
+      return res;
     }
 
-    // Target arbitrary state on Bloch sphere (non-Clifford point)
-    const target = [0.58, 0.36, 0.73]; // unit-ish vector in upper-right octant
+    // Normalized non-Clifford target in front-upper-right octant: |psi*> = Rz(phi) Ry(theta) |0>
+    const targetTheta = 1.05, targetPhi = 1.05;
+    const target = [
+      Math.sin(targetTheta) * Math.cos(targetPhi),
+      Math.sin(targetTheta) * Math.sin(targetPhi),
+      Math.cos(targetTheta),
+    ];
+
+    // Exact orthonormal 3D camera basis (every unit Bloch vector projects strictly inside radius R)
+    const camPhi = 0.44, camEl = 0.31;
+    const eU = [-Math.sin(camPhi), Math.cos(camPhi), 0];
+    const eW = [Math.cos(camEl) * Math.cos(camPhi), Math.cos(camEl) * Math.sin(camPhi), Math.sin(camEl)];
+    const eV = [-Math.sin(camEl) * Math.cos(camPhi), -Math.sin(camEl) * Math.sin(camPhi), Math.cos(camEl)];
+
+    const cx = 176, cy = 140, R = 96;
+    const proj = ([x, y, z]) => {
+      const u = x * eU[0] + y * eU[1] + z * eU[2];
+      const v = x * eV[0] + y * eV[1] + z * eV[2];
+      const w = x * eW[0] + y * eW[1] + z * eW[2];
+      return { x: cx + u * R, y: cy - v * R, w };
+    };
+
+    function curvePath(points) {
+      return points.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`).join(' ');
+    }
+
+    function drawGreatCircle(fn, attrs) {
+      const front = [], back = [];
+      for (let i = 0; i <= 72; i++) {
+        const a = (2 * Math.PI * i) / 72;
+        const p = proj(fn(a));
+        (p.w >= 0 ? front : back).push(p);
+      }
+      const drawArcs = (pred, extra) => {
+        let seg = [];
+        for (let i = 0; i <= 72; i++) {
+          const a = (2 * Math.PI * i) / 72;
+          const p = proj(fn(a));
+          if (pred(p.w)) {
+            seg.push(p);
+          } else if (seg.length > 1) {
+            el('path', { d: curvePath(seg), fill: 'none', ...attrs, ...extra }, svg);
+            seg = [];
+          } else {
+            seg = [];
+          }
+        }
+        if (seg.length > 1) el('path', { d: curvePath(seg), fill: 'none', ...attrs, ...extra }, svg);
+      };
+      drawArcs(w => w < 0, { 'stroke-dasharray': '3 3', 'stroke-opacity': 0.35 });
+      drawArcs(w => w >= 0, { 'stroke-opacity': 0.7 });
+    }
 
     function draw() {
       clearSvg(svg, W, H);
-      const cur = modes.find(m => m.id === mode);
+      const cur = modes[mode];
       const col = cur.col;
+      const maxD = Number(depthSel.value);
 
-      // Top clickable gate-set tabs
-      modes.forEach((m, i) => {
-        const x = 16 + i * 232, on = m.id === mode;
-        const g = makeClickable(svg, m.label, () => { mode = m.id; draw(); });
-        g.setAttribute('aria-pressed', String(on));
-        el('rect', {
-          x, y: 10, width: 220, height: 34, rx: 17,
-          fill: m.col, 'fill-opacity': on ? 0.94 : 0.1,
-          stroke: m.col, 'stroke-width': on ? 1.8 : 1.2,
-        }, g);
-        svgText(g, x + 56, 31, m.label, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: on ? '#ffffff' : m.col });
-        svgMath(g, x + 158, 27, m.tex, { size: 10.5, color: on ? '#ffffff' : m.col, maxWidth: 112 });
-      });
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      depthSel.disabled = mode !== 'cliffordT';
+      if (depthWrap) depthWrap.style.opacity = mode === 'cliffordT' ? '1' : '0.45';
 
-      // Left panel: Bloch sphere projection showing reachable states vs target state
-      el('rect', { x: 16, y: 54, width: 320, height: 222, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.24 }, svg);
-      const cx = 176, cy = 166, R = 86;
-      // Sphere outline & equator
-      el('circle', { cx, cy, r: R, fill: mode === 'continuous' ? C.emerald : col, 'fill-opacity': mode === 'continuous' ? 0.16 : 0.04, stroke: 'var(--line-strong)', 'stroke-width': 1.3 }, svg);
-      el('ellipse', { cx, cy, rx: R, ry: R * 0.28, fill: 'none', stroke: 'var(--line-strong)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, svg);
-      el('line', { x1: cx, y1: cy - R - 8, x2: cx, y2: cy + R + 8, stroke: 'var(--line-strong)', 'stroke-width': 1 }, svg);
-      svgMath(svg, cx, cy - R - 16, '\\ket{0}', { size: 11.5, color: 'var(--muted)' });
-      svgMath(svg, cx, cy + R + 16, '\\ket{1}', { size: 11.5, color: 'var(--muted)' });
-      svgMath(svg, cx + R + 18, cy, '\\ket{+}', { size: 11, color: 'var(--muted)' });
-      svgMath(svg, cx - R - 18, cy, '\\ket{-}', { size: 11, color: 'var(--muted)' });
+      // Left panel: 3D Bloch sphere
+      el('rect', { x: 16, y: 12, width: 320, height: 252, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.24 }, svg);
 
-      // Simple orthographic projection of Bloch (x, y, z)
-      const proj = ([x, y, z]) => [cx + (x + 0.32 * y) * R, cy - (z - 0.18 * y) * R];
-      const [tx, ty] = proj(target);
+      // Sphere outline & projected great circles (equator z=0 and prime meridian y=0)
+      el('circle', {
+        cx, cy, r: R,
+        fill: mode === 'continuous' ? C.emerald : col,
+        'fill-opacity': mode === 'continuous' ? 0.14 : 0.04,
+        stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.4,
+      }, svg);
+      drawGreatCircle(a => [Math.cos(a), Math.sin(a), 0], { stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.1 });
+      drawGreatCircle(a => [Math.sin(a), 0, Math.cos(a)], { stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 0.9 });
 
-      let bestDist = 0, count = 0;
+      // Projected coordinate axes & pole labels
+      const pZ0 = proj([0, 0, 1]), pZ1 = proj([0, 0, -1]);
+      const pXp = proj([1, 0, 0]), pXm = proj([-1, 0, 0]);
+      const pYp = proj([0, 1, 0]), pYm = proj([0, -1, 0]);
+      el('line', { x1: pZ0.x, y1: pZ0.y, x2: pZ1.x, y2: pZ1.y, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1, 'stroke-opacity': 0.65 }, svg);
+      svgMath(svg, pZ0.x, pZ0.y - 16, '\\ket{0}', { size: 12, color: 'var(--muted)' });
+      svgMath(svg, pZ1.x, pZ1.y + 18, '\\ket{1}', { size: 12, color: 'var(--muted)' });
+      svgMath(svg, pXp.x - 16, pXp.y + 16, '\\ket{+}', { size: 11.5, color: 'var(--muted)' });
+      svgMath(svg, pYp.x + 18, pYp.y + 4, '\\ket{+i}', { size: 11.5, color: 'var(--muted)' });
+
+      const ptT = proj(target);
+      let bestDist = 0, count = 0, bestItem = null;
+
       if (mode === 'clifford') {
-        const pts = reachable(['H', 'S'], 6);
-        count = pts.length;
-        bestDist = Math.min(...pts.map(p => Math.hypot(p[0] - target[0], p[1] - target[1], p[2] - target[2])));
-        pts.forEach(p => {
-          const [px, py] = proj(p);
-          el('circle', { cx: px, cy: py, r: 4.5, fill: C.coral, stroke: '#ffffff', 'stroke-width': 1.2 }, svg);
+        const items = reachable(['H', 'S'], 6);
+        count = items.length;
+        // Draw the stabilizer octahedron edges connecting the 6 poles
+        const poles = [[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+        const edges = [];
+        for (let i = 0; i < poles.length; i++) {
+          for (let j = i + 1; j < poles.length; j++) {
+            const dot = poles[i][0]*poles[j][0] + poles[i][1]*poles[j][1] + poles[i][2]*poles[j][2];
+            if (Math.abs(dot) < 1e-6) edges.push([poles[i], poles[j]]);
+          }
+        }
+        edges.forEach(([a, b]) => {
+          const pa = proj(a), pb = proj(b);
+          const front = (pa.w + pb.w) >= 0;
+          el('line', {
+            x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y,
+            stroke: C.coral, 'stroke-width': front ? 1.3 : 1,
+            'stroke-opacity': front ? 0.55 : 0.22,
+            'stroke-dasharray': front ? '' : '3 3',
+          }, svg);
         });
-      } else if (mode === 'cliffordT') {
-        const maxD = depths[depthIdx];
-        const pts = reachable(['H', 'T'], maxD);
-        count = pts.length;
-        let bestP = pts[0];
+
         bestDist = Infinity;
-        pts.forEach(p => {
-          const d = Math.hypot(p[0] - target[0], p[1] - target[1], p[2] - target[2]);
-          if (d < bestDist) { bestDist = d; bestP = p; }
-          const [px, py] = proj(p);
-          el('circle', { cx: px, cy: py, r: maxD >= 6 ? 2.1 : 3.0, fill: C.violet, 'fill-opacity': 0.72 }, svg);
+        items.sort((a, b) => proj(a.p).w - proj(b.p).w).forEach(item => {
+          const d = Math.hypot(item.p[0] - target[0], item.p[1] - target[1], item.p[2] - target[2]);
+          if (d < bestDist) { bestDist = d; bestItem = item; }
+          const pr = proj(item.p);
+          el('circle', {
+            cx: pr.x, cy: pr.y, r: pr.w >= 0 ? 5 : 4,
+            fill: C.coral, 'fill-opacity': pr.w >= 0 ? 0.95 : 0.4,
+            stroke: '#ffffff', 'stroke-width': 1.2,
+          }, svg);
         });
-        // Highlight closest approximation & epsilon circle around target
-        const [bx, by] = proj(bestP);
-        el('circle', { cx: tx, cy: ty, r: Math.max(8, bestDist * R), fill: C.emerald, 'fill-opacity': 0.12, stroke: C.emerald, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
-        el('circle', { cx: bx, cy: by, r: 4.5, fill: C.blue, stroke: '#ffffff', 'stroke-width': 1.2 }, svg);
+        const pb = proj(bestItem.p);
+        el('line', { x1: pb.x, y1: pb.y, x2: ptT.x, y2: ptT.y, stroke: C.coral, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
+      } else if (mode === 'cliffordT') {
+        const items = reachable(['H', 'S', 'T'], maxD);
+        count = items.length;
+        bestDist = Infinity;
+        const projected = items.map(item => {
+          const d = Math.hypot(item.p[0] - target[0], item.p[1] - target[1], item.p[2] - target[2]);
+          if (d < bestDist) { bestDist = d; bestItem = item; }
+          return { item, pr: proj(item.p) };
+        });
+        // Depth-sort back to front so hemisphere shading reads clearly as 3D
+        projected.sort((a, b) => a.pr.w - b.pr.w).forEach(({ pr }) => {
+          const isFront = pr.w >= 0;
+          el('circle', {
+            cx: pr.x, cy: pr.y, r: maxD >= 9 ? 2.4 : 3.2,
+            fill: C.violet, 'fill-opacity': isFront ? 0.78 : 0.2,
+          }, svg);
+        });
+        // Highlight closest synthesized state and chord to target
+        const pb = proj(bestItem.p);
+        el('line', { x1: pb.x, y1: pb.y, x2: ptT.x, y2: ptT.y, stroke: C.blue, 'stroke-width': 1.8, 'stroke-dasharray': '3 2' }, svg);
+        el('circle', { cx: pb.x, cy: pb.y, r: 5, fill: C.blue, stroke: '#ffffff', 'stroke-width': 1.4 }, svg);
       } else {
+        // Continuous: draw exact 2-angle Euler path from |0> via Ry(theta) then Rz(phi) to |psi*>
         bestDist = 0;
         count = Infinity;
-        el('circle', { cx: tx, cy: ty, r: 10, fill: C.emerald, 'fill-opacity': 0.25 }, svg);
+        const ryPts = [];
+        for (let i = 0; i <= 24; i++) {
+          const t = (targetTheta * i) / 24;
+          ryPts.push(proj([Math.sin(t), 0, Math.cos(t)]));
+        }
+        el('path', { d: curvePath(ryPts), fill: 'none', stroke: C.blue, 'stroke-width': 2.4 }, svg);
+        const rzPts = [];
+        for (let i = 0; i <= 24; i++) {
+          const ph = (targetPhi * i) / 24;
+          rzPts.push(proj([Math.sin(targetTheta) * Math.cos(ph), Math.sin(targetTheta) * Math.sin(ph), Math.cos(targetTheta)]));
+        }
+        el('path', { d: curvePath(rzPts), fill: 'none', stroke: C.emerald, 'stroke-width': 2.4 }, svg);
+        el('circle', { cx: pZ0.x, cy: pZ0.y, r: 4, fill: C.blue, stroke: '#ffffff', 'stroke-width': 1.2 }, svg);
+        el('circle', { cx: ptT.x, cy: ptT.y, r: 10, fill: C.emerald, 'fill-opacity': 0.22 }, svg);
       }
 
-      // Target state marker (gold/emerald star dot)
-      el('circle', { cx: tx, cy: ty, r: 5.5, fill: C.emerald, stroke: '#ffffff', 'stroke-width': 1.6 }, svg);
-      svgMath(svg, tx + 22, ty - 10, '\\ket{\\psi^*}', { size: 12, color: C.emerald });
+      // Target state marker (always on top)
+      el('circle', { cx: ptT.x, cy: ptT.y, r: 5.5, fill: C.emerald, stroke: '#ffffff', 'stroke-width': 1.6 }, svg);
+      svgMath(svg, ptT.x + 20, ptT.y - 12, '\\ket{\\psi^*}', { size: 12, color: C.emerald });
 
-      // Right panel: depth selector (for Clifford+T) & universality summary
-      el('rect', { x: 352, y: 54, width: 352, height: 222, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong)', 'stroke-opacity': 0.6 }, svg);
-      svgText(svg, 370, 78, cur.label + ' reachability', { 'font-size': 13, 'font-weight': 700, fill: col });
+      // Right panel: structured synthesis summary
+      el('rect', { x: 352, y: 12, width: 352, height: 252, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgText(svg, 372, 38, cur.label, { 'font-size': 14, 'font-weight': 700, fill: col });
+      svgMath(svg, 686, 34, cur.tex, { size: 11.5, anchor: 'end', color: 'var(--muted)' });
+      el('line', { x1: 372, y1: 50, x2: 686, y2: 50, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.5 }, svg);
 
-      if (mode === 'cliffordT') {
-        svgText(svg, 370, 102, 'Select circuit depth (number of H, T gates):', { 'font-size': 11.5, fill: 'var(--muted)' });
-        depths.forEach((d, idx) => {
-          const dx = 370 + idx * 80, dy = 112;
-          const on = idx === depthIdx;
-          const g = makeClickable(svg, `Depth ${d}`, () => { depthIdx = idx; draw(); });
-          g.setAttribute('aria-pressed', String(on));
-          el('rect', {
-            x: dx, y: dy, width: 72, height: 28, rx: 6,
-            fill: C.violet, 'fill-opacity': on ? 0.94 : 0.1,
-            stroke: C.violet, 'stroke-width': on ? 1.8 : 1.1,
-          }, g);
-          svgMath(g, dx + 36, dy + 14, `d=${d}`, { size: 11.5, color: on ? '#ffffff' : C.violet });
-        });
-      }
-
-      const infoY = mode === 'cliffordT' ? 168 : 114;
       const reachTex = mode === 'continuous'
-        ? '\\text{Reachable states: entire Bloch sphere (exact)}'
-        : `\\text{Distinct states shown: } ${count}`;
-      svgMath(svg, 370, infoY, reachTex, { size: 12, anchor: 'start', color: 'var(--ink)' });
+        ? '\\text{Reachable states: entire sphere (uncountable)}'
+        : `\\text{Reachable states from }\\ket{0}:\\; ${count}`;
+      svgMath(svg, 372, 76, reachTex, { size: 12, anchor: 'start', color: 'var(--ink)' });
 
       const errTex = mode === 'continuous'
-        ? '\\text{Approximation error: } \\epsilon = 0'
-        : `\\text{Closest distance to } \\ket{\\psi^*}:\\; \\epsilon \\approx ${bestDist.toFixed(2)}`;
-      svgMath(svg, 370, infoY + 28, errTex, { size: 12, anchor: 'start', color: mode === 'clifford' ? C.coral : C.emerald });
+        ? '\\text{Bloch distance to }\\ket{\\psi^*}:\\; \\epsilon = 0\\text{ (exact)}'
+        : `\\text{Closest Bloch distance to }\\ket{\\psi^*}:\\; \\epsilon = ${bestDist.toFixed(3)}`;
+      svgMath(svg, 372, 108, errTex, { size: 12, anchor: 'start', color: mode === 'clifford' ? C.coral : C.emerald });
+
+      // Concrete gate sequence box
+      el('rect', { x: 372, y: 128, width: 314, height: 64, rx: 6, fill: col, 'fill-opacity': 0.07, stroke: col, 'stroke-opacity': 0.28 }, svg);
+      const seqLabel = mode === 'continuous'
+        ? 'Exact Euler synthesis from |0⟩:'
+        : mode === 'clifford'
+          ? 'Closest stabilizer pole (stuck at vertex):'
+          : `Best depth-${maxD} approximation (blue dot):`;
+      svgText(svg, 384, 148, seqLabel, { 'font-size': 11.5, 'font-weight': 600, fill: col });
+
+      const seqStr = bestItem && bestItem.seq.length ? bestItem.seq.join('\\,') : 'I';
+      const seqTex = mode === 'continuous'
+        ? `R_z(${targetPhi.toFixed(2)})\\,R_y(${targetTheta.toFixed(2)})\\ket{0} = \\ket{\\psi^*}`
+        : `${seqStr}\\ket{0}`;
+      svgMath(svg, 384, 174, seqTex, { size: 12.5, anchor: 'start', color: 'var(--ink)', maxWidth: 290 });
 
       const scaleTex = mode === 'clifford'
         ? '\\text{Finite group (Gottesman–Knill: classically simulable)}'
         : mode === 'cliffordT'
-          ? '\\text{Dense in } SU(2):\\; O(\\operatorname{polylog}(1/\\epsilon)) \\text{ gates}'
-          : '\\text{Exact synthesis in finite continuous rotations + CNOT}';
-      svgMath(svg, 370, infoY + 58, scaleTex, { size: 11.5, anchor: 'start', color: col, maxWidth: 320 });
+          ? '\\text{Dense in } SU(2):\\; O(\\operatorname{polylog}(1/\\epsilon))\\text{ gates (Solovay–Kitaev)}'
+          : '\\text{Exact synthesis in 2 continuous rotations per qubit}';
+      svgMath(svg, 372, 222, scaleTex, { size: 11.5, anchor: 'start', color: 'var(--muted)', maxWidth: 314 });
 
       const notes = {
-        clifford: '<strong>Clifford only (not universal):</strong> \\(\\{H,S\\}\\) generates only \\(6\\) stabilizer states on the Bloch sphere—it can never approach an arbitrary target \\(\\ket{\\psi^*}\\).',
-        cliffordT: `<strong>Clifford + \\(T\\) (approximately universal):</strong> at depth \\(d=${depths[depthIdx]}\\), \\(${count}\\) distinct states cover the sphere and approach \\(\\ket{\\psi^*}\\) to within \\(\\epsilon\\approx ${bestDist.toFixed(2)}\\); Solovay–Kitaev shrinks \\(\\epsilon\\) exponentially with gate count.`,
-        continuous: '<strong>Continuous universal set:</strong> arbitrary single-qubit rotations plus CNOT hit any target \\(\\ket{\\psi^*}\\) exactly (\\(\\epsilon=0\\)) in finitely many gates.',
+        clifford: `<strong>Clifford only (not universal):</strong> \\(\\{H,S\\}\\) is trapped on the \\(6\\) vertices of the stabilizer octahedron—the closest pole sits at Bloch distance \\(\\epsilon = ${bestDist.toFixed(3)}\\) from \\(\\ket{\\psi^*}\\) and can never get closer.`,
+        cliffordT: `<strong>Clifford + \\(T\\) (approximately universal):</strong> at depth \\(d=${maxD}\\), \\(${count}\\) distinct states populate the Bloch sphere; the sequence \\(${seqStr}\\ket{0}\\) reaches within \\(\\epsilon = ${bestDist.toFixed(3)}\\) of \\(\\ket{\\psi^*}\\).`,
+        continuous: `<strong>Continuous universal set:</strong> rotating along the meridian by \\(R_y(${targetTheta.toFixed(2)})\\) (blue arc) and then around the equator by \\(R_z(${targetPhi.toFixed(2)})\\) (green arc) lands directly on \\(\\ket{\\psi^*}\\) with \\(\\epsilon = 0\\).`,
       };
       setReadout(readout, notes[mode]);
     }
 
+    modeBtns.forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; draw(); }));
+    depthSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- 5. Common 4-stage strategy for block encodings & polynomial transforms (1.2.3) ---
+  function initSpectralEngine(fig) {
+    const W = 720, H = 276;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const stageBtns = [...fig.querySelectorAll('[data-sstage]')];
+    const fnSel = fig.querySelector('[data-control="spec-fn"]');
+    let stage = 0;
+
+    const stages = [
+      { title: '1. Matrix A', sub: 'Non-unitary input', col: C.teal },
+      { title: '2. Block encode', sub: 'Embed A/α in U', col: C.blue },
+      { title: '3. Polynomial P', sub: 'Phase rotations', col: C.violet },
+      { title: '4. Output', sub: 'P(A/α) spectrum', col: C.emerald },
+    ];
+
+    const sigmas = [0.22, 0.42, 0.65, 0.88];
+    const apps = {
+      filter: {
+        name: 'Ground-state filter (step)',
+        fn: x => x < 0.52 ? 0.96 : 0.06,
+        curve: x => 1 / (1 + Math.exp(18 * (x - 0.52))),
+        outLabel: 'Low eigenvalues kept, high ones suppressed',
+        note: '<strong>Ground-state filter:</strong> a polynomial step keeps singular values below the threshold and suppresses excited components.',
+      },
+      inverse: {
+        name: 'Matrix inversion (scaled 1/x)',
+        fn: x => Math.min(0.98, 0.21 / x),
+        curve: x => Math.min(0.98, 0.21 / Math.max(0.21, x)),
+        outLabel: 'Small singular values amplified as 1/σ',
+        note: '<strong>Matrix inversion (linear systems):</strong> an odd polynomial approximating \\(c/x\\) maps each singular value \\(\\sigma\\) to \\(c/\\sigma\\).',
+      },
+      evolution: {
+        name: 'Hamiltonian simulation (cos(tx))',
+        fn: x => Math.abs(Math.cos(4.2 * x)),
+        curve: x => Math.abs(Math.cos(4.2 * x)),
+        outLabel: 'Oscillatory phase evolution across spectrum',
+        note: '<strong>Hamiltonian simulation:</strong> Chebyshev polynomials approximate \\(\\cos(tx)\\) and \\(\\sin(tx)\\) to implement \\(e^{-iHt}\\) with optimal scaling.',
+      },
+    };
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const app = apps[fnSel ? fnSel.value : 'filter'];
+      stageBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.sstage) === stage)));
+
+      const sw = 158, sh = 46, gap = 18, sx0 = 16, sy0 = 10;
+      stages.forEach((st, i) => {
+        const x = sx0 + i * (sw + gap);
+        const on = i === stage, done = i < stage;
+        const g = makeClickable(svg, st.title, () => { stage = i; draw(); });
+        g.setAttribute('aria-pressed', String(on));
+        el('rect', {
+          x, y: sy0, width: sw, height: sh, rx: 7,
+          fill: st.col, 'fill-opacity': on ? 0.94 : (done ? 0.16 : 0.08),
+          stroke: st.col, 'stroke-width': on ? 2 : 1.2,
+        }, g);
+        svgText(g, x + sw / 2, sy0 + 20, st.title, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: on ? '#ffffff' : st.col });
+        svgText(g, x + sw / 2, sy0 + 37, st.sub, { 'text-anchor': 'middle', 'font-size': 11.5, fill: on ? '#ffffff' : 'var(--muted)' });
+        if (i < 3) {
+          const ax1 = x + sw + 2, ax2 = x + sw + gap - 2, ay = sy0 + sh / 2;
+          const ac = i < stage ? st.col : 'var(--line-strong, var(--line, #c4d1dc))';
+          el('line', { x1: ax1, y1: ay, x2: ax2 - 5, y2: ay, stroke: ac, 'stroke-width': 1.8 }, svg);
+          el('polygon', { points: `${ax2},${ay} ${ax2 - 6},${ay - 4} ${ax2 - 6},${ay + 4}`, fill: ac }, svg);
+        }
+      });
+
+      const col = stages[stage].col;
+      el('rect', { x: 16, y: 70, width: 688, height: 194, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+
+      if (stage === 0) {
+        svgText(svg, 360, 96, 'Raw singular values of non-unitary matrix A (norms may exceed 1)', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+        const baseY = 224;
+        el('line', { x1: 90, y1: baseY, x2: 630, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+        sigmas.forEach((s, i) => {
+          const bx = 140 + i * 124, h = s * 112;
+          el('rect', { x: bx, y: baseY - h, width: 58, height: h, rx: 4, fill: C.teal, 'fill-opacity': 0.85 }, svg);
+          svgText(svg, bx + 29, baseY + 18, `σ${i + 1}`, { 'text-anchor': 'middle', 'font-size': 12, 'font-family': 'ui-monospace, monospace', fill: 'var(--muted)' });
+        });
+        setReadout(readout, '<strong>Stage 1 (Non-unitary matrix):</strong> \\(A\\) stretches different directions by singular values \\(\\sigma_1,\\dots,\\sigma_4\\)—not a valid quantum gate on its own.');
+      } else if (stage === 1) {
+        svgText(svg, 360, 96, 'Block encoding: place rescaled A/α inside top-left block of a larger unitary U', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+        const mx = 230, my = 116, mw = 260, mh = 122;
+        el('rect', { x: mx, y: my, width: mw, height: mh, rx: 8, fill: 'var(--paper)', stroke: C.blue, 'stroke-width': 1.8 }, svg);
+        el('rect', { x: mx + 8, y: my + 8, width: 118, height: 54, rx: 6, fill: C.blue, 'fill-opacity': 0.9 }, svg);
+        svgMath(svg, mx + 67, my + 36, 'A/\\alpha', { size: 14, color: '#ffffff' });
+        el('rect', { x: mx + 134, y: my + 8, width: 118, height: 54, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.14 }, svg);
+        svgText(svg, mx + 193, my + 40, '∗', { 'text-anchor': 'middle', 'font-size': 16, fill: 'var(--muted)' });
+        el('rect', { x: mx + 8, y: my + 66, width: 118, height: 48, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.14 }, svg);
+        svgText(svg, mx + 67, my + 95, '∗', { 'text-anchor': 'middle', 'font-size': 16, fill: 'var(--muted)' });
+        el('rect', { x: mx + 134, y: my + 66, width: 118, height: 48, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.14 }, svg);
+        svgText(svg, mx + 193, my + 95, '∗', { 'text-anchor': 'middle', 'font-size': 16, fill: 'var(--muted)' });
+        svgText(svg, 160, my + 40, 'ancilla |0⟩', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: C.blue });
+        svgText(svg, 560, my + 70, 'U is unitary (‖A/α‖ ≤ 1)', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+        setReadout(readout, '<strong>Stage 2 (Block encoding):</strong> adding ancillas embeds \\(A/\\alpha\\) in the \\(\\ket{0}_a\\) corner of a unitary \\(U\\), making it executable on quantum hardware.');
+      } else if (stage === 2) {
+        svgText(svg, 360, 96, `Interleaving U with phases applies polynomial P(x) for ${app.name}`, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+        const gx = 120, gy = 228, gw = 480, gh = 104;
+        el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+        el('line', { x1: gx, y1: gy, x2: gx, y2: gy - gh, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+        const pts = [];
+        for (let i = 0; i <= 60; i++) {
+          const x = i / 60;
+          pts.push(`${(gx + x * gw).toFixed(1)},${(gy - app.curve(x) * gh).toFixed(1)}`);
+        }
+        el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.violet, 'stroke-width': 2.6 }, svg);
+        sigmas.forEach((s, i) => {
+          const px = gx + s * gw, py = gy - app.fn(s) * gh;
+          el('line', { x1: px, y1: gy, x2: px, y2: py, stroke: C.violet, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
+          el('circle', { cx: px, cy: py, r: 5, fill: C.violet, stroke: '#ffffff', 'stroke-width': 1.4 }, svg);
+          svgText(svg, px, gy + 18, `σ${i + 1}`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'ui-monospace, monospace', fill: 'var(--muted)' });
+        });
+        setReadout(readout, app.note);
+      } else {
+        svgText(svg, 360, 96, `${app.name} · ${app.outLabel}`, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+        const baseY = 224;
+        el('line', { x1: 90, y1: baseY, x2: 630, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+        sigmas.forEach((s, i) => {
+          const bx = 140 + i * 124, h0 = s * 106, h1 = app.fn(s) * 106;
+          el('rect', { x: bx - 10, y: baseY - h0, width: 26, height: h0, rx: 3, fill: 'var(--muted)', 'fill-opacity': 0.25 }, svg);
+          el('rect', { x: bx + 20, y: baseY - h1, width: 38, height: h1, rx: 4, fill: C.emerald, 'fill-opacity': 0.9 }, svg);
+          svgText(svg, bx + 29, baseY + 18, `P(σ${i + 1})`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'ui-monospace, monospace', fill: C.emerald });
+        });
+        setReadout(readout, `<strong>Stage 4 (Transformed spectrum):</strong> grey bars show the original \\(\\sigma_j\\); green bars show \\(P(\\sigma_j)\\) after QSVT. ${app.note}`);
+      }
+    }
+
+    stageBtns.forEach(b => b.addEventListener('click', () => { stage = Number(b.dataset.sstage); draw(); }));
+    if (fnSel) fnSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- 6. Variational vs Adaptive feedback visual (1.3.1) ---
+  function initFeedbackEngine(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const modeBtns = [...fig.querySelectorAll('[data-fmode]')];
+    let fmode = 'variational';
+
+    function draw() {
+      clearSvg(svg, W, H);
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fmode === fmode)));
+
+      if (fmode === 'variational') {
+        const col = C.amber;
+        el('rect', { x: 16, y: 12, width: 688, height: 212, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+        svgText(svg, 360, 36, 'Variational loop: classical optimizer updates circuit angles θ between runs', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+
+        const boxes = [
+          { x: 46, y: 66, w: 148, t: 'Shallow U(θ)', s: 'Parameterized gates', c: C.blue },
+          { x: 244, y: 66, w: 148, t: 'Measure R shots', s: 'Estimate energy E(θ)', c: C.violet },
+          { x: 442, y: 66, w: 220, t: 'Classical optimizer', s: 'Choose next angles θ′', c: C.amber },
+        ];
+        boxes.forEach((b, i) => {
+          el('rect', { x: b.x, y: b.y, width: b.w, height: 58, rx: 7, fill: b.c, 'fill-opacity': 0.14, stroke: b.c, 'stroke-width': 1.6 }, svg);
+          svgText(svg, b.x + b.w / 2, b.y + 24, b.t, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: b.c });
+          svgText(svg, b.x + b.w / 2, b.y + 44, b.s, { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+          if (i < 2) {
+            const ax1 = b.x + b.w + 4, ax2 = boxes[i + 1].x - 4, ay = b.y + 29;
+            el('line', { x1: ax1, y1: ay, x2: ax2 - 5, y2: ay, stroke: b.c, 'stroke-width': 1.8 }, svg);
+            el('polygon', { points: `${ax2},${ay} ${ax2 - 6},${ay - 4} ${ax2 - 6},${ay + 4}`, fill: b.c }, svg);
+          }
+        });
+        // Feedback arrow back to U(theta)
+        el('path', { d: 'M 552 126 V 164 H 120 V 130', fill: 'none', stroke: C.amber, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+        el('polygon', { points: '120,126 115,134 125,134', fill: C.amber }, svg);
+        svgText(svg, 336, 156, 'Outer loop: fresh circuit preparation each iteration', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: C.amber });
+        svgText(svg, 360, 200, 'Trade-off: shallow depth for noisy hardware · heuristic, O(1/ε²) shots, barren plateaus', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+
+        setReadout(readout, '<strong>Variational methods (VQE, QAOA):</strong> keep each quantum run shallow and let a classical optimizer tune \\(\\vec{\\theta}\\) across runs—trading provable guarantees for near-term feasibility.');
+      } else {
+        const col = C.teal;
+        el('rect', { x: 16, y: 12, width: 688, height: 212, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+        svgText(svg, 360, 36, 'Adaptive measurement: mid-circuit outcome steers later gates in real time', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+
+        // Two wires: ancilla (top) and system (bottom)
+        el('line', { x1: 72, y1: 88, x2: 648, y2: 88, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.6 }, svg);
+        el('line', { x1: 72, y1: 146, x2: 648, y2: 146, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.6 }, svg);
+        svgText(svg, 46, 92, 'anc', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+        svgText(svg, 46, 150, 'sys', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+
+        // Entangle -> Mid-circuit measure -> Classical bit -> Conditional gate
+        el('rect', { x: 110, y: 70, width: 96, height: 94, rx: 7, fill: C.blue, 'fill-opacity': 0.14, stroke: C.blue, 'stroke-width': 1.5 }, svg);
+        svgText(svg, 158, 121, 'Step k', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: C.blue });
+
+        el('rect', { x: 256, y: 68, width: 106, height: 40, rx: 6, fill: C.violet, 'fill-opacity': 0.9 }, svg);
+        svgText(svg, 309, 92, 'Measure → b', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#ffffff' });
+
+        // Classical feed-forward wire
+        el('path', { d: 'M 362 88 H 496 V 124', fill: 'none', stroke: C.teal, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, svg);
+        el('polygon', { points: '496,126 491,118 501,118', fill: C.teal }, svg);
+        svgText(svg, 434, 80, 'classical bit b', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: C.teal });
+
+        el('rect', { x: 438, y: 126, width: 116, height: 40, rx: 6, fill: C.teal, 'fill-opacity': 0.9 }, svg);
+        svgText(svg, 496, 150, 'Gate V(b)', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#ffffff' });
+
+        svgText(svg, 360, 200, 'Trade-off: fewer qubits (ancilla reuse & MBQC) · requires fast mid-circuit classical control', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+
+        setReadout(readout, '<strong>Adaptive measurement (iterative phase estimation, MBQC):</strong> measure mid-circuit and condition later operations on the live classical bit \\(b\\), trading circuit width for real-time control.');
+      }
+    }
+
+    modeBtns.forEach(b => b.addEventListener('click', () => { fmode = b.dataset.fmode; draw(); }));
+    draw();
+  }
+
+  // --- 7. Interactive technique-to-algorithm composition map (1.3.2) ---
+  function initCompositionMap(fig) {
+    const W = 720, H = 586;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const algBtns = [...fig.querySelectorAll('[data-alg]')];
+
+    const groups = [
+      { name: 'Structure & symmetry', col: C.blue, y: 14, h: 148 },
+      { name: 'Geometry & search', col: C.indigo, y: 176, h: 110 },
+      { name: 'Operator polynomials', col: C.violet, y: 300, h: 148 },
+      { name: 'Heuristics & feedback', col: C.amber, y: 462, h: 110 },
+    ];
+
+    const techs = [
+      { id: 'coherent', label: 'Coherent computation', col: C.blue, y: 58 },
+      { id: 'phase', label: 'Phase encoding', col: C.blue, y: 96 },
+      { id: 'fourier', label: 'Fourier methods', col: C.blue, y: 134 },
+      { id: 'amp', label: 'Amplitude manipulation', col: C.indigo, y: 220 },
+      { id: 'walks', label: 'Quantum walks', col: C.indigo, y: 258 },
+      { id: 'embed', label: 'Operator embedding', col: C.violet, y: 344 },
+      { id: 'poly', label: 'Polynomial transforms', col: C.violet, y: 382 },
+      { id: 'evol', label: 'Evolution engineering', col: C.violet, y: 420 },
+      { id: 'var', label: 'Variational methods', col: C.amber, y: 506 },
+      { id: 'adapt', label: 'Adaptive measurement', col: C.amber, y: 544 },
+    ];
+
+    const algs = [
+      {
+        id: 'qpe', label: 'Phase estimation', sub: 'Eigenphase readout', col: C.blue, y: 74,
+        uses: ['coherent', 'phase', 'fourier'],
+        note: '<strong>Phase estimation</strong> composes controlled unitary powers (coherent computation), phase kickback (phase encoding), and the inverse QFT (Fourier methods).',
+      },
+      {
+        id: 'shor', label: 'Shor’s factoring', sub: 'Order finding + CF', col: C.teal, y: 162,
+        uses: ['coherent', 'fourier'],
+        note: '<strong>Shor’s factoring</strong> feeds coherent modular arithmetic into phase estimation / Fourier period finding, followed by classical continued fractions.',
+      },
+      {
+        id: 'ae', label: 'Amplitude estimation', sub: 'O(1/ε) mean readout', col: C.indigo, y: 250,
+        uses: ['amp', 'fourier', 'walks'],
+        note: '<strong>Amplitude estimation</strong> applies Fourier phase estimation to the reflection iterate of amplitude amplification (and generalizes to quantum walk spectral gaps).',
+      },
+      {
+        id: 'qsvt', label: 'QSVT & linear systems', sub: 'Filters, HHL, simulation', col: C.violet, y: 338,
+        uses: ['embed', 'amp', 'poly', 'evol'],
+        note: '<strong>QSVT</strong> composes block encodings (operator embedding), invariant-subspace reflections (amplitude manipulation), and polynomial transforms—unifying filtering, inversion, and simulation.',
+      },
+      {
+        id: 'iqpe', label: 'Iterative phase est.', sub: '1-ancilla feedback', col: C.cyan, y: 426,
+        uses: ['phase', 'adapt'],
+        note: '<strong>Iterative phase estimation</strong> replaces a wide Fourier register by pairing phase kickback with mid-circuit adaptive measurement and classical feedback.',
+      },
+      {
+        id: 'vqe', label: 'VQE / QAOA', sub: 'Shallow hybrid loops', col: C.amber, y: 514,
+        uses: ['evol', 'var'],
+        note: '<strong>VQE / QAOA</strong> pair Hamiltonian cost operators (evolution engineering) with shallow parameterized circuits tuned by variational classical optimization.',
+      },
+    ];
+
+    let selType = 'alg'; // 'alg' | 'tech'
+    let selId = 'all';
+
+    function draw() {
+      clearSvg(svg, W, H);
+      algBtns.forEach(b => b.setAttribute('aria-pressed', String(selType === 'alg' && b.dataset.alg === selId)));
+
+      // Left engine cluster backgrounds
+      groups.forEach(g => {
+        el('rect', {
+          x: 16, y: g.y, width: 312, height: g.h, rx: 8,
+          fill: g.col, 'fill-opacity': 0.045, stroke: g.col, 'stroke-opacity': 0.24,
+        }, svg);
+        svgText(svg, 28, g.y + 20, g.name, { 'font-size': 11.5, 'font-weight': 700, fill: g.col });
+      });
+
+      // Column header for right side
+      svgText(svg, 594, 24, 'Named algorithms', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: 'var(--muted)' });
+
+      // Determine active sets
+      const activeTechs = new Set();
+      const activeAlgs = new Set();
+      if (selId === 'all') {
+        techs.forEach(t => activeTechs.add(t.id));
+        algs.forEach(a => activeAlgs.add(a.id));
+      } else if (selType === 'alg') {
+        const a = algs.find(x => x.id === selId);
+        if (a) { activeAlgs.add(a.id); a.uses.forEach(t => activeTechs.add(t)); }
+      } else {
+        activeTechs.add(selId);
+        algs.forEach(a => { if (a.uses.includes(selId)) activeAlgs.add(a.id); });
+      }
+
+      // Draw connecting cubic Bezier edges
+      const techById = Object.fromEntries(techs.map(t => [t.id, t]));
+      algs.forEach(a => {
+        a.uses.forEach(tid => {
+          const t = techById[tid];
+          const x1 = 316, y1 = t.y;
+          const x2 = 486, y2 = a.y;
+          const active = selId === 'all'
+            || (selType === 'alg' && selId === a.id)
+            || (selType === 'tech' && selId === tid);
+          const mx = (x1 + x2) / 2;
+          el('path', {
+            d: `M ${x1} ${y1} C ${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`,
+            fill: 'none',
+            stroke: active ? (selType === 'tech' ? t.col : a.col) : 'var(--line-strong, var(--line, #c4d1dc))',
+            'stroke-width': active ? (selId === 'all' ? 1.5 : 2.4) : 1,
+            'stroke-opacity': active ? (selId === 'all' ? 0.55 : 0.92) : 0.22,
+          }, svg);
+        });
+      });
+
+      // Draw left technique nodes (clickable)
+      techs.forEach(t => {
+        const on = activeTechs.has(t.id);
+        const focused = selType === 'tech' && selId === t.id;
+        const x = 26, w = 290, h = 30, y = t.y - h / 2;
+        const g = makeClickable(svg, `Technique: ${t.label}`, () => {
+          if (selType === 'tech' && selId === t.id) { selType = 'alg'; selId = 'all'; }
+          else { selType = 'tech'; selId = t.id; }
+          draw();
+        });
+        g.setAttribute('aria-pressed', String(focused));
+        el('rect', {
+          x, y, width: w, height: h, rx: 6,
+          fill: focused ? t.col : 'var(--paper)',
+          'fill-opacity': on ? 1 : 0.55,
+          stroke: on ? t.col : 'var(--line-strong, var(--line, #c4d1dc))',
+          'stroke-width': focused ? 2 : (on ? 1.4 : 1),
+        }, g);
+        svgText(g, x + w / 2, y + 19, t.label, {
+          'text-anchor': 'middle', 'font-size': 12, 'font-weight': on ? 600 : 400,
+          fill: focused ? '#ffffff' : (on ? t.col : 'var(--muted)'),
+        });
+      });
+
+      // Draw right algorithm nodes (clickable)
+      algs.forEach(a => {
+        const on = activeAlgs.has(a.id);
+        const focused = selType === 'alg' && selId === a.id;
+        const x = 486, w = 218, h = 54, y = a.y - h / 2;
+        const g = makeClickable(svg, `Algorithm: ${a.label}`, () => {
+          if (selType === 'alg' && selId === a.id) { selId = 'all'; }
+          else { selType = 'alg'; selId = a.id; }
+          draw();
+        });
+        g.setAttribute('aria-pressed', String(focused));
+        el('rect', {
+          x, y, width: w, height: h, rx: 7,
+          fill: focused ? a.col : (on ? a.col : 'var(--paper)'),
+          'fill-opacity': focused ? 0.94 : (on ? 0.1 : 0.5),
+          stroke: on ? a.col : 'var(--line-strong, var(--line, #c4d1dc))',
+          'stroke-width': focused ? 2 : (on ? 1.5 : 1),
+        }, g);
+        svgText(g, x + w / 2, y + 23, a.label, {
+          'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700,
+          fill: focused ? '#ffffff' : (on ? a.col : 'var(--muted)'),
+        });
+        svgText(g, x + w / 2, y + 42, a.sub, {
+          'text-anchor': 'middle', 'font-size': 11.5,
+          fill: focused ? '#ffffff' : 'var(--muted)',
+        });
+      });
+
+      // Update live readout
+      if (selId === 'all') {
+        setReadout(readout, '<strong>All compositions:</strong> ten reusable techniques on the left wire together into the major quantum algorithms on the right. Select any algorithm or technique to trace its connections.');
+      } else if (selType === 'alg') {
+        const a = algs.find(x => x.id === selId);
+        setReadout(readout, a.note);
+      } else {
+        const t = techById[selId];
+        const usedBy = algs.filter(a => a.uses.includes(selId)).map(a => a.label).join(', ');
+        setReadout(readout, `<strong>${t.label}</strong> is reused in: ${usedBy}.`);
+      }
+    }
+
+    algBtns.forEach(b => b.addEventListener('click', () => {
+      selType = 'alg';
+      selId = b.dataset.alg;
+      draw();
+    }));
+    draw();
+  }
+
+  // --- 8. Asymptotic growth classes & O / Omega / Theta visual (1.4.1) ---
+  function initBigOGrowth(fig) {
+    const W = 720, H = 266;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const modeBtns = [...fig.querySelectorAll('[data-growth]')];
+    const nSel = fig.querySelector('[data-control="nsize"]');
+    let gmode = 'all';
+
+    function fmtNum(v) {
+      if (v >= 1e9) return (v / 1e9).toFixed(0) + '×10⁹';
+      if (v >= 1e6) return (v / 1e6).toFixed(0) + '×10⁶';
+      if (v >= 1e3) return Math.round(v).toLocaleString();
+      return String(Math.round(v));
+    }
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const N = Number(nSel ? nSel.value : 1000000);
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.growth === gmode)));
+
+      if (gmode === 'all') {
+        // Left: growth curves on linear scale
+        el('rect', { x: 16, y: 12, width: 374, height: 242, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.24 }, svg);
+        svgText(svg, 203, 34, 'Asymptotic growth curves', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--ink)' });
+
+        const gx = 56, gy = 216, gw = 304, gh = 152;
+        el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+        el('line', { x1: gx, y1: gy, x2: gx, y2: gy - gh, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+        svgText(svg, gx + gw / 2, gy + 24, 'Input size N →', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+        svgText(svg, gx - 16, gy - gh / 2, 'Steps', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)', transform: `rotate(-90 ${gx - 16} ${gy - gh / 2})` });
+
+        const curves = [
+          { lbl: 'O(N²)', col: C.coral, fn: t => Math.pow(t, 2) },
+          { lbl: 'O(N)', col: C.amber, fn: t => t * 0.72 },
+          { lbl: 'O(√N)', col: C.blue, fn: t => Math.sqrt(t) * 0.40 },
+          { lbl: 'O(log N)', col: C.emerald, fn: t => Math.log2(1 + 15 * t) / 4 * 0.16 },
+        ];
+        curves.forEach(c => {
+          const pts = [];
+          for (let i = 0; i <= 40; i++) {
+            const t = i / 40;
+            pts.push(`${(gx + t * gw).toFixed(1)},${(gy - c.fn(t) * gh).toFixed(1)}`);
+          }
+          el('polyline', { points: pts.join(' '), fill: 'none', stroke: c.col, 'stroke-width': 2.5 }, svg);
+          svgText(svg, gx + gw - 4, gy - c.fn(1) * gh - 6, c.lbl, { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: c.col });
+        });
+
+        // Right: concrete operation counts at chosen N
+        el('rect', { x: 406, y: 12, width: 298, height: 242, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+        svgText(svg, 555, 34, `Operation counts at N = ${fmtNum(N)}`, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--ink)' });
+
+        const rows = [
+          { name: 'O(log₂ N)', val: Math.log2(N), col: C.emerald, ex: 'Binary search / QFT bits' },
+          { name: 'O(√N)', val: Math.sqrt(N), col: C.blue, ex: 'Grover search' },
+          { name: 'O(N)', val: N, col: C.amber, ex: 'Classical scan / loading' },
+          { name: 'O(N²)', val: N * N, col: C.coral, ex: 'Dense pairwise work' },
+        ];
+        rows.forEach((r, i) => {
+          const y = 64 + i * 46;
+          el('rect', { x: 422, y: y - 14, width: 266, height: 36, rx: 6, fill: r.col, 'fill-opacity': 0.08, stroke: r.col, 'stroke-opacity': 0.25 }, svg);
+          svgText(svg, 434, y + 3, r.name, { 'font-size': 12, 'font-weight': 700, fill: r.col });
+          svgText(svg, 434, y + 17, r.ex, { 'font-size': 11.5, fill: 'var(--muted)' });
+          svgText(svg, 676, y + 8, fmtNum(r.val), { 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'ui-monospace, monospace', fill: r.col });
+        });
+
+        setReadout(readout, `<strong>Scaling gap at \\(N = ${fmtNum(N)}\\):</strong> \\(\\log_2 N \\approx ${Math.round(Math.log2(N))}\\), \\(\\sqrt{N} = ${fmtNum(Math.sqrt(N))}\\), \\(N = ${fmtNum(N)}\\), and \\(N^2 = ${fmtNum(N * N)}\\).`);
+      } else {
+        // O vs Omega vs Theta envelope visualization
+        el('rect', { x: 16, y: 12, width: 688, height: 242, rx: 8, fill: C.violet, 'fill-opacity': 0.04, stroke: C.violet, 'stroke-opacity': 0.24 }, svg);
+        svgText(svg, 360, 34, 'Tight bound Θ(g(N)): T(N) stays sandwiched between c₁·g(N) and c₂·g(N) for N ≥ N₀', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--ink)' });
+
+        const gx = 70, gy = 216, gw = 580, gh = 152;
+        el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+        el('line', { x1: gx, y1: gy, x2: gx, y2: gy - gh, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+        svgText(svg, gx + gw / 2, gy + 24, 'Input size N →', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+
+        // Threshold N0
+        const n0x = gx + gw * 0.28;
+        el('line', { x1: n0x, y1: gy, x2: n0x, y2: gy - gh + 8, stroke: 'var(--muted)', 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }, svg);
+        svgText(svg, n0x, gy + 16, 'N₀', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: 'var(--muted)' });
+
+        const upper = t => 0.92 * Math.pow(t, 0.85);
+        const lower = t => 0.42 * Math.pow(t, 0.85);
+        const actual = t => 0.66 * Math.pow(t, 0.85) + 0.14 * Math.exp(-5 * t) + 0.05 * Math.sin(14 * t) * Math.min(1, t * 2);
+
+        const poly = (fn) => {
+          const pts = [];
+          for (let i = 0; i <= 50; i++) {
+            const t = i / 50;
+            pts.push(`${(gx + t * gw).toFixed(1)},${(gy - fn(t) * gh).toFixed(1)}`);
+          }
+          return pts.join(' ');
+        };
+        el('polyline', { points: poly(upper), fill: 'none', stroke: C.coral, 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }, svg);
+        el('polyline', { points: poly(lower), fill: 'none', stroke: C.emerald, 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }, svg);
+        el('polyline', { points: poly(actual), fill: 'none', stroke: C.blue, 'stroke-width': 2.8 }, svg);
+
+        svgText(svg, gx + gw - 4, gy - upper(1) * gh - 6, 'Upper bound: c₂·g(N)  [O]', { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: C.coral });
+        svgText(svg, gx + gw - 4, gy - actual(1) * gh - 6, 'Actual cost: T(N)  [Θ]', { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: C.blue });
+        svgText(svg, gx + gw - 4, gy - lower(1) * gh + 16, 'Lower bound: c₁·g(N)  [Ω]', { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: C.emerald });
+
+        setReadout(readout, '<strong>Envelope meaning:</strong> small-\\(N\\) bumps before \\(N_0\\) do not matter. Once \\(N \\ge N_0\\), \\(T(N) = O(g(N))\\) stays below \\(c_2 g(N)\\), \\(\\Omega(g(N))\\) stays above \\(c_1 g(N)\\), and \\(\\Theta(g(N))\\) means both hold.');
+      }
+    }
+
+    modeBtns.forEach(b => b.addEventListener('click', () => { gmode = b.dataset.growth; draw(); }));
+    if (nSel) nSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- 8b. Interactive random asymptotic comparison practice set (1.4.1) ---
+  function initBigOPractice(fig) {
+    const promptEl = fig.querySelector('[data-prompt]');
+    const choicesEl = fig.querySelector('[data-choices]');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const scoreEl = fig.querySelector('[data-score]');
+    const modeSel = fig.querySelector('[data-control="pmode"]');
+    const nextBtn = fig.querySelector('[data-action="next"]');
+
+    const classes = [
+      { rank: 0, tex: '1', name: 'constant' },
+      { rank: 1, tex: '\\log N', name: 'logarithmic' },
+      { rank: 2, tex: '(\\log N)^2', name: 'polylogarithmic (log²)' },
+      { rank: 3, tex: '(\\log N)^3', name: 'polylogarithmic (log³)' },
+      { rank: 4, tex: 'N^{1/3}', name: 'cube-root' },
+      { rank: 5, tex: '\\sqrt{N}', name: 'square-root' },
+      { rank: 6, tex: 'N^{3/4}', name: 'sublinear polynomial' },
+      { rank: 7, tex: 'N', name: 'linear' },
+      { rank: 8, tex: 'N \\log N', name: 'linearithmic' },
+      { rank: 9, tex: 'N^{3/2}', name: 'N^{3/2}' },
+      { rank: 10, tex: 'N^2', name: 'quadratic' },
+      { rank: 11, tex: 'N^3', name: 'cubic' },
+      { rank: 12, tex: '2^N', name: 'exponential' },
+    ];
+    const smallCoeffs = ['0.1', '0.5', '2', '3', '5', '8'];
+    const bigCoeffs = ['25', '50', '100', '250', '500', '1000'];
+
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const shuffle = arr => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    function formatTerm(coeff, cls) {
+      if (cls.rank === 0) return coeff;
+      return `${coeff}\\,${cls.tex}`;
+    }
+
+    function buildExpr(domIdx, preferBigCoeff, addNoise) {
+      const dom = classes[domIdx];
+      const c = preferBigCoeff ? pick(bigCoeffs) : pick(smallCoeffs);
+      let tex = formatTerm(c, dom);
+      if (addNoise && domIdx > 0) {
+        const lowIdx = Math.floor(Math.random() * domIdx);
+        const lowC = pick(bigCoeffs);
+        tex += ` + ${formatTerm(lowC, classes[lowIdx])}`;
+      }
+      return tex;
+    }
+
+    let correctCount = 0, totalCount = 0, streak = 0;
+    let current = null, answered = false, lastSig = '';
+
+    function generateProblem() {
+      const m = modeSel ? modeSel.value : 'mixed';
+      const kind = m === 'mixed' ? (Math.random() < 0.65 ? 'compare' : 'theta') : m;
+
+      for (let attempt = 0; attempt < 10; attempt++) {
+        if (kind === 'compare') {
+          const relation = Math.random();
+          let i, j;
+          if (relation < 0.34) {
+            // Equal rank (same Theta!) with very different constants to test constant-factor invariance
+            i = 1 + Math.floor(Math.random() * (classes.length - 2));
+            j = i;
+          } else {
+            i = 1 + Math.floor(Math.random() * (classes.length - 1));
+            do {
+              j = 1 + Math.floor(Math.random() * (classes.length - 1));
+            } while (j === i);
+          }
+          const sig = `c:${i}:${j}`;
+          if (sig === lastSig && attempt < 8) continue;
+          lastSig = sig;
+
+          // Make the slower function have a large constant to test true asymptotic thinking
+          const fBig = i <= j;
+          const gBig = j < i;
+          const fTex = buildExpr(i, fBig, Math.random() < 0.55);
+          const gTex = buildExpr(j, gBig, Math.random() < 0.35);
+
+          let ansIdx, explain;
+          if (i < j) {
+            ansIdx = 0;
+            explain = `Dominant terms are \\(${classes[i].tex}\\) vs. \\(${classes[j].tex}\\). Since \\(${classes[i].tex}\\) grows strictly slower than \\(${classes[j].tex}\\), \\(f(N) = O(g(N))\\) (and not \\(\\Omega\\)) regardless of constant factors.`;
+          } else if (i === j) {
+            ansIdx = 1;
+            explain = `Both \\(f(N)\\) and \\(g(N)\\) share the same dominant term \\(${classes[i].tex}\\). Constant factors and lower-order terms drop out as \\(N\\to\\infty\\), so \\(f(N) = \\Theta(g(N))\\).`;
+          } else {
+            ansIdx = 2;
+            explain = `Dominant terms are \\(${classes[i].tex}\\) vs. \\(${classes[j].tex}\\). Since \\(${classes[i].tex}\\) grows strictly faster than \\(${classes[j].tex}\\), \\(f(N) = \\Omega(g(N))\\) (and not \\(O\\)) for all sufficiently large \\(N\\).`;
+          }
+          return {
+            prompt: `Compare \\(f(N) = ${fTex}\\) and \\(g(N) = ${gTex}\\) as \\(N \\to \\infty\\):`,
+            choices: [
+              '\\(f(N) = O(g(N))\\) only (slower)',
+              '\\(f(N) = \\Theta(g(N))\\) (same rate)',
+              '\\(f(N) = \\Omega(g(N))\\) only (faster)',
+            ],
+            ansIdx,
+            explain,
+          };
+        } else {
+          // Find tight Theta bound of a multi-term expression
+          const domIdx = 2 + Math.floor(Math.random() * (classes.length - 3));
+          const low1 = Math.floor(Math.random() * domIdx);
+          let low2 = Math.floor(Math.random() * domIdx);
+          if (low2 === low1 && domIdx > 1) low2 = (low1 + 1) % domIdx;
+          const sig = `t:${domIdx}:${low1}`;
+          if (sig === lastSig && attempt < 8) continue;
+          lastSig = sig;
+
+          const terms = shuffle([
+            formatTerm(pick(smallCoeffs), classes[domIdx]),
+            formatTerm(pick(bigCoeffs), classes[low1]),
+            ...(low2 !== low1 ? [formatTerm(pick(bigCoeffs), classes[low2])] : []),
+          ]);
+          const expr = terms.join(' + ');
+
+          const distractors = [low1];
+          const alt = domIdx + 1 < classes.length ? domIdx + 1 : Math.max(0, domIdx - 1);
+          if (!distractors.includes(alt) && alt !== domIdx) distractors.push(alt);
+          else {
+            const alt2 = (domIdx + 2) % classes.length;
+            distractors.push(alt2 === domIdx ? 0 : alt2);
+          }
+          const optionRanks = shuffle([domIdx, distractors[0], distractors[1]]);
+          const ansIdx = optionRanks.indexOf(domIdx);
+
+          return {
+            prompt: `What is the tight asymptotic bound for \\(T(N) = ${expr}\\)?`,
+            choices: optionRanks.map(r => `\\(\\Theta(${classes[r].tex})\\)`),
+            ansIdx,
+            explain: `Among the terms, \\(${classes[domIdx].tex}\\) grows fastest as \\(N \\to \\infty\\); all lower-order terms and constant multipliers are absorbed, giving \\(T(N) = \\Theta(${classes[domIdx].tex})\\).`,
+          };
+        }
+      }
+      return null;
+    }
+
+    function updateScore() {
+      if (scoreEl) scoreEl.textContent = `Score: ${correctCount} / ${totalCount}${streak >= 2 ? ` · Streak: ${streak}` : ''}`;
+    }
+
+    function renderProblem() {
+      current = generateProblem();
+      answered = false;
+      promptEl.innerHTML = current.prompt;
+      choicesEl.innerHTML = '';
+      current.choices.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = ch;
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          totalCount++;
+          const btns = [...choicesEl.querySelectorAll('button')];
+          btns.forEach(b => { b.disabled = true; });
+          if (idx === current.ansIdx) {
+            correctCount++;
+            streak++;
+            btn.classList.add('is-correct');
+            setReadout(readout, `<strong>Correct.</strong> ${current.explain}`);
+          } else {
+            streak = 0;
+            btn.classList.add('is-wrong');
+            btns[current.ansIdx].classList.add('is-correct');
+            setReadout(readout, `<strong>Not quite.</strong> ${current.explain}`);
+          }
+          updateScore();
+        });
+        choicesEl.appendChild(btn);
+      });
+      setReadout(readout, 'Choose an answer above to check your reasoning.');
+      waitMathJax().then(() => {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          window.MathJax.typesetPromise([promptEl, choicesEl]).catch(() => {});
+        }
+      });
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', renderProblem);
+    if (modeSel) modeSel.addEventListener('change', renderProblem);
+    updateScore();
+    renderProblem();
+  }
+
+  // --- 9. Quantum resource ledger visual (1.4.2) ---
+  function initResourceLedger(fig) {
+    const W = 720, H = 264;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const algBtns = [...fig.querySelectorAll('[data-alg]')];
+    let cur = 'shor';
+
+    const profiles = {
+      shor: {
+        title: 'Shor’s factoring (n-bit integer L)',
+        badge: 'Exponential speedup',
+        col: C.emerald,
+        metrics: [
+          { k: 'Qubits (width)', v: 'O(n)', d: 'Data + modular arithmetic ancillas', c: C.blue },
+          { k: 'Gates & T-count', v: 'Õ(n² – n³)', d: 'Dominated by modular exponentiation', c: C.blue },
+          { k: 'Loading & readout', v: 'O(n) / O(1)', d: 'Tiny input; O(1) runs + continued fractions', c: C.emerald },
+          { k: 'Classical baseline', v: 'exp(Õ(n¹/³))', d: 'General number field sieve (sub-exp)', c: C.coral },
+        ],
+        note: '<strong>Shor’s factoring:</strong> polynomial width \\(O(n)\\) and gates \\(\\tilde{O}(n^2)\\) with \\(O(1)\\) repetitions outperform the best classical sub-exponential baseline.',
+      },
+      grover: {
+        title: 'Grover search (N = 2ⁿ items)',
+        badge: 'Optimal quadratic speedup',
+        col: C.blue,
+        metrics: [
+          { k: 'Qubits (width)', v: 'O(log N)', d: 'n index qubits + oracle workspace', c: C.blue },
+          { k: 'Queries (tight)', v: 'Θ(√N)', d: 'Matches Ω(√N) lower bound', c: C.blue },
+          { k: 'Loading & readout', v: 'Procedural / O(1)', d: 'Oracle must be computed, not loaded from RAM', c: C.amber },
+          { k: 'Classical baseline', v: 'Θ(N)', d: 'Unstructured linear search', c: C.coral },
+        ],
+        note: '<strong>Grover search:</strong> achieves the optimal \\(\\Theta(\\sqrt{N})\\) query complexity, but total gate cost multiplies by the oracle circuit size and requires procedural (not raw-database) access.',
+      },
+      qsvt: {
+        title: 'QSVT / Linear systems (N×N sparse A, cond. κ)',
+        badge: 'Conditional exponential',
+        col: C.violet,
+        metrics: [
+          { k: 'Qubits (width)', v: 'O(log N)', d: 'System register + block-encoding ancillas', c: C.blue },
+          { k: 'Block-encoding calls', v: 'O(κ log(1/ε))', d: 'Scales linearly with condition number κ', c: C.violet },
+          { k: 'Loading & readout', v: 'O(polylog N) or Ω(N)', d: 'Scalar expectation fast; full vector is Ω(N)', c: C.amber },
+          { k: 'Classical baseline', v: 'O(N√κ log(1/ε))', d: 'Conjugate gradient for sparse systems', c: C.coral },
+        ],
+        note: '<strong>QSVT linear systems:</strong> exponential speedup holds only when \\(\\kappa\\) is small, \\(A\\) and \\(\\ket{b}\\) load efficiently, and only a compact observable (not all \\(N\\) entries) is read out.',
+      },
+      vqe: {
+        title: 'Variational eigensolver (VQE, M Pauli terms)',
+        badge: 'Near-term heuristic',
+        col: C.amber,
+        metrics: [
+          { k: 'Qubits & depth', v: 'O(n), shallow', d: 'Designed to fit noisy hardware', c: C.blue },
+          { k: 'Shot budget', v: 'O(M / ε²)', d: 'Independent sampling (Chebyshev / Hoeffding)', c: C.amber },
+          { k: 'Optimization', v: 'Heuristic', d: 'No worst-case bound; barren plateaus at depth', c: C.coral },
+          { k: 'Classical baseline', v: 'Problem-dependent', d: 'Tensor networks, QMC, DFT, coupled cluster', c: C.coral },
+        ],
+        note: '<strong>VQE:</strong> trades deep coherent circuits for shallow depth, but pays \\(O(1/\\epsilon^2)\\) measurement shots per step and lacks general asymptotic speedup guarantees.',
+      },
+    };
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const p = profiles[cur];
+      algBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.alg === cur)));
+
+      el('rect', { x: 16, y: 12, width: 688, height: 240, rx: 8, fill: p.col, 'fill-opacity': 0.04, stroke: p.col, 'stroke-opacity': 0.26 }, svg);
+      svgText(svg, 34, 38, p.title, { 'font-size': 13.5, 'font-weight': 700, fill: 'var(--ink)' });
+      el('rect', { x: 492, y: 18, width: 196, height: 28, rx: 14, fill: p.col, 'fill-opacity': 0.92 }, svg);
+      svgText(svg, 590, 36, p.badge, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#ffffff' });
+      el('line', { x1: 34, y1: 54, x2: 688, y2: 54, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.5 }, svg);
+
+      p.metrics.forEach((m, i) => {
+        const y = 76 + i * 44;
+        el('rect', { x: 34, y: y - 12, width: 654, height: 36, rx: 6, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.55 }, svg);
+        svgText(svg, 48, y + 10, m.k, { 'font-size': 12, 'font-weight': 700, fill: 'var(--ink)' });
+        svgText(svg, 224, y + 10, m.v, { 'font-size': 12.5, 'font-weight': 700, 'font-family': 'ui-monospace, monospace', fill: m.c });
+        svgText(svg, 392, y + 10, m.d, { 'font-size': 11.5, fill: 'var(--muted)' });
+      });
+
+      setReadout(readout, p.note);
+    }
+
+    algBtns.forEach(b => b.addEventListener('click', () => { cur = b.dataset.alg; draw(); }));
     draw();
   }
 
@@ -1310,7 +2342,14 @@
     else if (kind === 'kickback') initKickback(fig);
     else if (kind === 'ctrl-u') initCtrlU(fig);
     else if (kind === 'universality') initUniversality(fig);
+    else if (kind === 'symmetry-engine') initSymmetryEngine(fig);
     else if (kind === 'fourier') initFourier(fig);
     else if (kind === 'rotation') initRotation(fig);
+    else if (kind === 'spectral-engine') initSpectralEngine(fig);
+    else if (kind === 'feedback-engine') initFeedbackEngine(fig);
+    else if (kind === 'composition-map') initCompositionMap(fig);
+    else if (kind === 'bigo-growth') initBigOGrowth(fig);
+    else if (kind === 'bigo-practice') initBigOPractice(fig);
+    else if (kind === 'resource-ledger') initResourceLedger(fig);
   });
 })();

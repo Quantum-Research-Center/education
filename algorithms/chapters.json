@@ -14,7 +14,7 @@
      {
       "id": "topic-1-1-1",
       "number": "1.1.1",
-      "title": "The six-stage scheme"
+      "title": "The quantum algorithm workflow"
      },
      {
       "id": "topic-1-1-2",
@@ -70,17 +70,17 @@
    {
     "id": "section-1-4",
     "number": "1.4",
-    "title": "What Makes a Quantum Advantage Real",
+    "title": "Algorithm Resource Analysis",
     "topics": [
      {
       "id": "topic-1-4-1",
       "number": "1.4.1",
-      "title": "Access contracts, hidden costs, and repetition"
+      "title": "Asymptotic growth and Big-O notation"
      },
      {
       "id": "topic-1-4-2",
       "number": "1.4.2",
-      "title": "Input families, promises, and classical baselines"
+      "title": "Quantum resource metrics and end-to-end cost"
      }
     ]
    }
@@ -89,15 +89,15 @@
   "development": {
    "obstacle": "Exponential Hilbert space with linear readout: superposition stores all values, yet direct measurement reveals only one.",
    "calculation": "Trace phase kickback, interference, and which-path suppression in Deutsch’s problem and its n-bit extension, then frame the scaling laws of Fourier, reflection, and polynomial engines.",
-   "application": "A complete conceptual map of Chapters 2–11: Fourier structure, reflection geometry, operator polynomials, variational heuristics, and adaptive feedback.",
+   "application": "A complete conceptual map of the course’s algorithmic techniques: Fourier structure, reflection geometry, operator polynomials, variational heuristics, and adaptive feedback.",
    "limits": "Every speedup is conditional on its access contract, data-loading cost, repetition budget, and fair classical baseline.",
-   "handoff": "Chapter 2 builds the first pillar: compiling classical logic into clean, uncomputed coherent subroutines.",
-   "review_status": "Rewritten big-picture overview: 4 sections, 9 topics framing the entire course architecture, with worked problems and checks."
+   "handoff": "Coherent computation builds the first pillar: compiling classical logic into clean, uncomputed reversible subroutines.",
+   "review_status": "Rewritten big-picture overview: 4 sections, 10 topics framing the course’s conceptual architecture, with worked problems and checks."
   },
   "opening": [
-   "Every quantum algorithm runs the same six-stage scheme: input → unitary → output state → measurement → analysis → inference. Although the unitary acts in \\(2^n\\) dimensions, measurement returns only \\(n\\) classical bits, so superposition alone gives nothing beyond a random sample. Quantum advantage comes from orchestrating global interference inside the unitary, reading it out cleanly, and inferring the answer honestly. This opening chapter lays out that generic scheme, maps the ten composable techniques of Chapters 2–11 onto it, and states what separates a real speedup from an illusion."
+   "Every quantum algorithm runs the same six-stage workflow: input → unitary → output state → measurement → analysis → inference. Although the unitary acts in \\(2^n\\) dimensions, measurement returns only \\(n\\) classical bits, so superposition alone gives nothing beyond a random sample. Quantum advantage comes from orchestrating global interference inside the unitary, reading it out cleanly, and inferring the answer honestly. This opening chapter lays out that workflow, maps the core composable techniques—Fourier structure, reflection geometry, operator polynomials, variational heuristics, and adaptive measurement—onto it, and states what separates a real speedup from an illusion."
   ],
-  "intro": "The big picture of quantum algorithm design: why interference is the engine, what the ten technique chapters build, and what makes an advantage real."
+  "intro": "The big picture of quantum algorithm design: why interference is the engine, how the core algorithmic techniques compose, and what makes an advantage real."
  },
  {
   "stem": "02-coherent-computation",

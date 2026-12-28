@@ -473,10 +473,13 @@ def extract_paragraph_concept(p_tag, heading_text: str, used_in_section: set) ->
 
     # 4. Fallback to cleaned subsection heading (<= 4 words) if not yet used in this subsection
     h_clean = re.sub(r'^\d+(?:\.\d+)*\s*', '', heading_text.replace('§', '')).strip()
-    h_cand = _valid_concept_phrase(' '.join(h_clean.split()[:4]))
-    if h_cand and h_cand.lower() not in used_in_section:
-        used_in_section.add(h_cand.lower())
-        return h_cand
+    if ':' in h_clean:
+        h_clean = h_clean.split(':', 1)[0].strip()
+    if len(h_clean.split()) <= 4:
+        h_cand = _valid_concept_phrase(h_clean)
+        if h_cand and h_cand.lower() not in used_in_section:
+            used_in_section.add(h_cand.lower())
+            return h_cand
     return None
 
 
@@ -492,17 +495,16 @@ SKIP_SECTION_IDS = {'explore', 'worked', 'practice', 'takeaways', 'sources', 'ap
 def inject_concept_asides(soup: BeautifulSoup) -> int:
     """Insert <aside class="concept-aside"> before substantive prose paragraphs in chapter sections."""
     inserted = 0
+    used_in_chapter = set()
     for sec in soup.select('section.book-section, section.reading-topic'):
         if sec.get('id') in SKIP_SECTION_IDS or 'qe-part' in (sec.get('class') or []):
             continue
-        used_in_section = set()
         current_heading = ''
         for h in sec.find_all(['h2', 'h3'], limit=1):
             current_heading = h.get_text(' ', strip=True)
         for el in list(sec.descendants):
             if getattr(el, 'name', None) in ('h2', 'h3'):
                 current_heading = el.get_text(' ', strip=True)
-                used_in_section.clear()
             elif getattr(el, 'name', None) == 'p':
                 if el.find_parent(['aside', 'details', 'figure', 'li', 'blockquote', 'table', 'header']):
                     continue
@@ -518,7 +520,7 @@ def inject_concept_asides(soup: BeautifulSoup) -> int:
                 prose_only = MATH_RE.sub('', el.get_text(' ', strip=True)).strip()
                 if len(prose_only) < 75:
                     continue
-                label = extract_paragraph_concept(el, current_heading, used_in_section)
+                label = extract_paragraph_concept(el, current_heading, used_in_chapter)
                 if not label:
                     continue
                 aside = soup.new_tag('aside', attrs={'class': 'concept-aside', 'aria-label': 'Concept'})

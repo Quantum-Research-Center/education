@@ -37,8 +37,7 @@
     "number": "1.5",
     "subsections": [
      "A Quantum Die",
-     "Two Independent Quantum Dice",
-     "Connected (Entangled) Dice",
+     "Two Dice: Independent vs. Connected (Entangled)",
      "Practice: Model a System as Quantum"
     ]
    },
@@ -67,9 +66,7 @@
     "id": "section-2-1",
     "title": "Qubit",
     "number": "2.1",
-    "subsections": [
-     "Exercise"
-    ]
+    "subsections": []
    },
    {
     "id": "section-2-2",
@@ -79,33 +76,33 @@
    },
    {
     "id": "section-2-3",
-    "title": "Creating state vectors in qiskit",
+    "title": "Creating statevectors in Qiskit",
     "number": "2.3",
-    "subsections": [
-     "Exercise:"
-    ]
+    "subsections": []
    },
    {
     "id": "section-2-4",
-    "title": "States with angles",
+    "title": "Special states",
     "number": "2.4",
     "subsections": []
    },
    {
     "id": "section-2-5",
-    "title": "Normalizing states",
+    "title": "Density operator of a qubit",
     "number": "2.5",
-    "subsections": []
+    "subsections": [
+     "Exercise"
+    ]
    },
    {
     "id": "section-2-6",
-    "title": "Special states",
+    "title": "Density operator from statevector",
     "number": "2.6",
     "subsections": []
    },
    {
     "id": "section-2-7",
-    "title": "Density operator of a qubit",
+    "title": "Pauli matrices",
     "number": "2.7",
     "subsections": [
      "Exercise"
@@ -113,45 +110,31 @@
    },
    {
     "id": "section-2-8",
-    "title": "Density operator from statevector",
+    "title": "Bloch sphere",
     "number": "2.8",
     "subsections": []
    },
    {
     "id": "section-2-9",
-    "title": "Pauli matrices",
+    "title": "Projective measurement and bases",
     "number": "2.9",
-    "subsections": [
-     "Exercise"
-    ]
+    "subsections": []
    },
    {
     "id": "section-2-10",
-    "title": "Bloch sphere",
-    "number": "2.10",
-    "subsections": []
-   },
-   {
-    "id": "section-2-11",
-    "title": "Measurement",
-    "number": "2.11",
-    "subsections": []
-   },
-   {
-    "id": "section-2-12",
     "title": "Two qubits",
-    "number": "2.12",
+    "number": "2.10",
     "subsections": [
      "Random quantum state",
-     "Ordering in qiskit",
+     "Ordering in Qiskit",
      "Measurement",
      "Entanglement"
     ]
    },
    {
-    "id": "section-2-13",
+    "id": "section-2-11",
     "title": "Density operators",
-    "number": "2.13",
+    "number": "2.11",
     "subsections": [
      "Inner product",
      "Outer product",

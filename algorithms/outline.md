@@ -6,7 +6,7 @@
 
 ## 1 Quantum Algorithmic Thinking {quantum-algorithms}
 ### 1.1 Anatomy of a Quantum Algorithm
-#### 1.1.1 The six-stage scheme§
+#### 1.1.1 The quantum algorithm workflow§
 #### 1.1.2 Elements of quantum computation§
 #### 1.1.3 Universal gate sets§ {universal-gate-sets}
 ### 1.2 The Three Coherent Engines
@@ -16,9 +16,9 @@
 ### 1.3 Beyond Ideal Circuits: Heuristics and Feedback
 #### 1.3.1 Variational circuits and adaptive measurement§ {variational-quantum-circuits}
 #### 1.3.2 How algorithms are built by composition§
-### 1.4 What Makes a Quantum Advantage Real {quantum-advantage}
-#### 1.4.1 Access contracts, hidden costs, and repetition§
-#### 1.4.2 Input families, promises, and classical baselines§
+### 1.4 Algorithm Resource Analysis {quantum-advantage}
+#### 1.4.1 Asymptotic growth and Big-O notation§
+#### 1.4.2 Quantum resource metrics and end-to-end cost§
 
 ## 2 Coherent Computation {reversible-computation}
 ### 2.1 Reversible Evaluation

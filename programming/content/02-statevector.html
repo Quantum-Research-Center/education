@@ -1,90 +1,359 @@
-<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/02-statevector.ipynb" download>02-statevector.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
-def showState(label, state):
-    stateSource = state.draw(&quot;latex_source&quot;)
-    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/02-statevector.ipynb" download>02-statevector.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p></div>
 <section class="book-section" id="section-2-1" aria-labelledby="section-2-1-heading"><h2 id="section-2-1-heading">2.1 Qubit</h2>
-<ul>
-<li>Any physical system that has a property that assumes only two possible values can act as a quantum bit.</li>
-<li>Some examples are <ul>
-<li>spin of an electron</li>
-<li>polarization of a photon</li>
-<li>first two states of an anharmonic oscillator (superconduction LC circuits)</li>
-</ul>
-</li>
-<li>The state describing the property is a unit vector in a Hilbert space \(\mathcal{H}\) of dimension 2.</li>
-<li>Two orthogonal vectors forming a basis are selected as \(\ket{0}\) (read as <strong>ket 0</strong>) and \(\ket{1}\).  </li>
-<li>Any state of a qubit can be written as \[\ket{\psi} = a\ket{0} + b\ket{1}\] such that \(a,b\) are complex numbers satisfying the normalization condition \[|a|^2 + |b|^2 = 1\]</li>
-</ul>
-<h3>2.1.1 Exercise</h3>
-<ul>
-<li>Show that \[\ket{\psi} = e^{i\gamma}(\cos\frac{\theta}{2} \ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1})\] with \(0\leq \theta\leq \pi\) and \(0\leq \varphi\leq 2\pi\).<ul>
-<li>The reason for using \(\frac{\theta}{2}\) instead of \(\theta\) will become clear when we consider visualization of the state.</li>
-</ul>
-</li>
-</ul>
+<p>Any two-level physical system can act as a <strong>qubit</strong>—represented mathematically as a unit vector in a 2-dimensional complex Hilbert space.</p>
+<figure class="book-drawing" id="fig-qubit-concept" data-qp-anim="qubit-concept">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Physical qubits and complex statevectors">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Physical qubits</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Complex statevector</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-prev>Back</button>
+<button type="button" data-qp-step>Next</button>
+<button type="button" data-qp-reset>Reset</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Visual tour of physical qubit realizations and complex amplitude normalization">
+<svg class="qp-svg" viewBox="0 0 680 210" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Physical qubit realizations and unit-norm statevector">
+<rect x="8" y="8" width="664" height="194" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<g data-panel="0">
+<g data-beat="0" class="qp-fade">
+<rect x="36" y="34" width="286" height="142" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<text x="179" y="58" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Electron spin (↑ / ↓)</text>
+<circle cx="122" cy="112" r="24" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<line x1="122" y1="130" x2="122" y2="94" stroke="var(--accent, #225c66)" stroke-width="2.4"/>
+<polygon points="117,98 122,89 127,98" fill="var(--accent, #225c66)"/>
+<text x="122" y="156" text-anchor="middle" font-size="12" fill="var(--accent, #225c66)" data-tex="\ket{0}">|0⟩</text>
+<circle cx="236" cy="112" r="24" fill="#f8ede6" stroke="#b27142" stroke-width="1.6"/>
+<line x1="236" y1="94" x2="236" y2="130" stroke="#b27142" stroke-width="2.4"/>
+<polygon points="231,126 236,135 241,126" fill="#b27142"/>
+<text x="236" y="156" text-anchor="middle" font-size="12" fill="#8a4a20" data-tex="\ket{1}">|1⟩</text>
+
+<rect x="358" y="34" width="286" height="142" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<text x="501" y="58" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Photon polarization (H / V)</text>
+<line x1="406" y1="112" x2="474" y2="112" stroke="var(--accent, #225c66)" stroke-width="2.4"/>
+<polygon points="406,112 414,107 414,117" fill="var(--accent, #225c66)"/>
+<polygon points="474,112 466,107 466,117" fill="var(--accent, #225c66)"/>
+<text x="440" y="156" text-anchor="middle" font-size="12" fill="var(--accent, #225c66)" data-tex="\ket{0}">|0⟩</text>
+<line x1="560" y1="84" x2="560" y2="140" stroke="#b27142" stroke-width="2.4"/>
+<polygon points="560,82 555,90 565,90" fill="#b27142"/>
+<polygon points="560,142 555,134 565,134" fill="#b27142"/>
+<text x="560" y="156" text-anchor="middle" font-size="12" fill="#8a4a20" data-tex="\ket{1}">|1⟩</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="96" y="28" width="488" height="154" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<text x="340" y="52" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Superconducting anharmonic LC oscillator</text>
+<path d="M 180 68 Q 280 218 380 68" fill="none" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.6"/>
+<line x1="234" y1="150" x2="326" y2="150" stroke="var(--accent, #225c66)" stroke-width="2.8"/>
+<line x1="216" y1="112" x2="344" y2="112" stroke="#b27142" stroke-width="2.8"/>
+<line x1="202" y1="84" x2="358" y2="84" stroke="var(--line, #c8d2ce)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="374" y="154" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="\ket{0}">|0⟩</text>
+<text x="374" y="116" font-size="11.5" font-weight="700" fill="#8a4a20" data-tex="\ket{1}">|1⟩</text>
+<text x="374" y="88" font-size="11" fill="var(--muted, #6b7175)" data-tex="\ket{2}">|2⟩ (unused)</text>
+<text x="498" y="128" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--accent, #225c66)">Unequal spacing isolates</text>
+<text x="498" y="144" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--accent, #225c66)">the |0⟩ ↔ |1⟩ transition</text>
+</g>
+</g>
+<g data-panel="1" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="64" y="34" width="552" height="142" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<text x="340" y="64" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="600" fill="var(--ink, #272c30)" data-qp-math="Superposition in \(\mathbb{C}^2\): \(\ket{\psi} = a\ket{0} + b\ket{1}\)">Superposition in ℂ²: |ψ⟩ = a|0⟩ + b|1⟩</text>
+<rect x="116" y="86" width="176" height="58" rx="5" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.4"/>
+<text x="204" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="a\ket{0}">a|0⟩</text>
+<text x="204" y="132" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--muted, #535d61)">Complex amplitude a ∈ ℂ</text>
+<text x="340" y="120" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="20" font-weight="700" fill="var(--accent, #225c66)">+</text>
+<rect x="388" y="86" width="176" height="58" rx="5" fill="#f8ede6" stroke="#b27142" stroke-width="1.4"/>
+<text x="476" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="b\ket{1}">b|1⟩</text>
+<text x="476" y="132" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--muted, #535d61)">Complex amplitude b ∈ ℂ</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="64" y="34" width="552" height="142" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<circle cx="220" cy="108" r="52" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="158" y1="108" x2="282" y2="108" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.2"/>
+<line x1="220" y1="46" x2="220" y2="168" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.2"/>
+<line x1="220" y1="108" x2="258" y2="72" stroke="var(--accent, #225c66)" stroke-width="2.6"/>
+<circle cx="258" cy="72" r="5" fill="var(--accent, #225c66)"/>
+<text x="278" y="70" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="\ket{\psi}">|ψ⟩</text>
+<text x="456" y="92" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="var(--ink, #272c30)" data-qp-math="Unit length: \(|a|^2 + |b|^2 = 1\)">Unit length: |a|² + |b|² = 1</text>
+<text x="456" y="118" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Total probability across orthogonal</text>
+<text x="456" y="135" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">basis outcomes must equal 100%</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">1. Physical realizations (Step 1/2): Any physical system with a two-valued property can act as a qubit—such as electron spin (↑/↓) or photon polarization (H/V).</figcaption>
+</figure>
+<aside class="exercise-box">
+<h4>Exercise</h4>
+<p>Show that \[\ket{\psi} = e^{i\gamma}\left(\cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}\right)\] with \(0\leq \theta\leq \pi\) and \(0\leq \varphi\leq 2\pi\).</p>
+<p class="exercise-note">The reason for using \(\frac{\theta}{2}\) instead of \(\theta\) will become clear when we visualize the state on the Bloch sphere.</p>
+<details><summary>Solution</summary><p>Write \(a = r_0 e^{i\gamma_0}\) and \(b = r_1 e^{i\gamma_1}\) in polar form with \(r_0, r_1 \ge 0\). Since \(r_0^2 + r_1^2 = 1\), set \(r_0 = \cos(\theta/2)\) and \(r_1 = \sin(\theta/2)\) for \(\theta \in [0, \pi]\). Factoring out the global phase \(e^{i\gamma_0}\) gives \(\ket{\psi} = e^{i\gamma_0}(\cos\frac{\theta}{2}\ket{0} + e^{i(\gamma_1 - \gamma_0)}\sin\frac{\theta}{2}\ket{1})\), with \(\varphi = \gamma_1 - \gamma_0 \pmod{2\pi}\).</p></details>
+</aside>
 </section>
 <section class="book-section" id="section-2-2" aria-labelledby="section-2-2-heading"><h2 id="section-2-2-heading">2.2 Measurement</h2>
-<ul>
-<li>Measurement is a process via which a qubit interacts with a measuring device and its state collapses to one of the basis vectors.</li>
-<li>If a qubit is in state \(\ket{\psi} = a\ket{0} + b\ket{1}\), then after measurement, it's state becomes either<ul>
-<li>\(\ket{0}\) with probability \(|a|^2\), or</li>
-<li>\(\ket{1}\) with probability \(|b|^2\)</li>
-</ul>
-</li>
-<li>Due to this probability interpretation, the coefficients \(a\) and \(b\) are called <strong>probability amplitudes</strong> (or simply amplitudes).<ul>
-<li>This is also the reason why we require the state vector to be of unit length.</li>
-</ul>
-</li>
-</ul>
+<p>Measuring a qubit converts its complex <strong>probability amplitudes</strong> into random basis outcomes via the Born rule and collapses the state.</p>
+<figure class="book-drawing" id="fig-born-collapse" data-qp-anim="born-collapse">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Born rule and measurement collapse">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Born rule</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. State collapse</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-prev>Back</button>
+<button type="button" data-qp-step>Next</button>
+<button type="button" data-qp-reset>Reset</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Visual illustration of Born rule probabilities and irreversible measurement collapse">
+<svg class="qp-svg" viewBox="0 0 680 198" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Born rule squared amplitudes and measurement collapse">
+<rect x="8" y="8" width="664" height="182" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<g data-panel="0">
+<g data-beat="0" class="qp-fade">
+<rect x="44" y="34" width="236" height="130" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<text x="162" y="62" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">Amplitudes before readout</text>
+<text x="162" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="\ket{\psi} = \frac{\sqrt{3}}{2}\ket{0} + \frac{i}{2}\ket{1}">|ψ⟩ = (√3/2)|0⟩ + (i/2)|1⟩</text>
+<text x="162" y="142" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Complex numbers (can be negative or i)</text>
+<text x="320" y="106" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="22" fill="var(--muted, #6b7175)">→</text>
+<rect x="360" y="34" width="276" height="130" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="498" y="104" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" fill="var(--muted, #6b7175)">Square magnitudes |a|², |b|² → probabilities</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="44" y="34" width="236" height="130" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<text x="162" y="62" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">Amplitudes</text>
+<text x="162" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="\ket{\psi} = \frac{\sqrt{3}}{2}\ket{0} + \frac{i}{2}\ket{1}">|ψ⟩ = (√3/2)|0⟩ + (i/2)|1⟩</text>
+<text x="320" y="106" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="22" fill="var(--accent, #225c66)">→</text>
+<rect x="360" y="34" width="276" height="130" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.4"/>
+<text x="498" y="58" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">Born probabilities (sum = 100%)</text>
+<rect x="404" y="76" width="144" height="22" rx="4" fill="var(--accent, #225c66)"/>
+<text x="394" y="91" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\ket{0}">|0⟩</text>
+<text x="556" y="91" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)">75%</text>
+<rect x="404" y="112" width="48" height="22" rx="4" fill="#b27142"/>
+<text x="394" y="127" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\ket{1}">|1⟩</text>
+<text x="460" y="127" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="#8a4a20">25%</text>
+</g>
+</g>
+<g data-panel="1" style="display:none">
+<g data-beat="0" class="qp-fade">
+<line x1="86" y1="100" x2="594" y2="100" stroke="var(--ink, #272c30)" stroke-width="1.5"/>
+<rect x="116" y="74" width="136" height="52" rx="6" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="184" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="a\ket{0}+b\ket{1}">a|0⟩ + b|1⟩</text>
+<rect x="314" y="72" width="64" height="56" rx="6" fill="#ffffff" stroke="#b27142" stroke-width="1.8"/>
+<path d="M 326 110 A 20 20 0 0 1 366 110" fill="none" stroke="#b27142" stroke-width="2"/>
+<line x1="346" y1="110" x2="358" y2="88" stroke="#b27142" stroke-width="2"/>
+<text x="346" y="148" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="600" fill="#8a4a20">Measure</text>
+<rect x="444" y="74" width="124" height="52" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="506" y="105" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" fill="var(--muted, #6b7175)">|0⟩ or |1⟩ ?</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="86" y1="100" x2="346" y2="100" stroke="var(--ink, #272c30)" stroke-width="1.5"/>
+<line x1="378" y1="96" x2="594" y2="96" stroke="var(--accent, #225c66)" stroke-width="1.4"/>
+<line x1="378" y1="104" x2="594" y2="104" stroke="var(--accent, #225c66)" stroke-width="1.4"/>
+<rect x="116" y="74" width="136" height="52" rx="6" fill="#f7f9fa" stroke="var(--line, #c8d2ce)"/>
+<text x="184" y="105" text-anchor="middle" font-size="12" fill="var(--muted, #6b7175)" data-tex="a\ket{0}+b\ket{1}">a|0⟩ + b|1⟩</text>
+<rect x="314" y="72" width="64" height="56" rx="6" fill="#f8ede6" stroke="#b27142" stroke-width="1.8"/>
+<path d="M 326 110 A 20 20 0 0 1 366 110" fill="none" stroke="#b27142" stroke-width="2"/>
+<line x1="346" y1="110" x2="362" y2="90" stroke="#b27142" stroke-width="2"/>
+<rect x="444" y="74" width="124" height="52" rx="6" fill="#eaf4ee" stroke="#347449" stroke-width="1.8"/>
+<text x="506" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c663f" data-tex="\ket{0}">|0⟩ (collapsed)</text>
+<text x="340" y="160" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#8a4a20">Superposition is erased; state is now definite |0⟩</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">1. Born rule (Step 1/2): For \(\ket{\psi} = a\ket{0} + b\ket{1}\), the complex coefficients \(a\) and \(b\) are probability amplitudes.</figcaption>
+</figure>
+
+<figure class="book-drawing" id="fig-measurement-practice" data-qp-practice="single-qubit-measurement">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="group" aria-label="Problem category">
+<button type="button" class="is-active" aria-pressed="true" data-pr-cat="any">Any</button>
+<button type="button" aria-pressed="false" data-pr-cat="exact">Exact</button>
+<button type="button" aria-pressed="false" data-pr-cat="complex">Complex &amp; phase</button>
+<button type="button" aria-pressed="false" data-pr-cat="trig">Trigonometric</button>
+<button type="button" aria-pressed="false" data-pr-cat="unnorm">Unnormalized</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-pr-new>New random problem</button>
+<button type="button" data-pr-toggle-hint>Show hint</button>
+<button type="button" data-pr-toggle-sol>Reveal solution</button>
+</div>
+</div>
+<div class="qp-practice-card">
+<span class="qp-practice-tag" data-pr-tag>Symbolic trigonometry</span>
+<p class="qp-practice-prompt" data-pr-prompt>A single qubit is in the state \(\ket{\psi} = \cos\frac{\pi}{6}\ket{0} + e^{i\pi/3}\sin\frac{\pi}{6}\ket{1}\).</p>
+<p class="qp-practice-q" data-pr-question>What are the standard-basis measurement probabilities \(P(0)\) and \(P(1)\)?</p>
+<div class="qp-practice-choices" data-pr-choices></div>
+<p class="qp-practice-feedback" data-pr-feedback aria-live="polite"></p>
+<div class="qp-practice-box" data-pr-hint hidden><p><strong>Hint:</strong> Recall \(\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}\) and \(|e^{i\pi/3}| = 1\).</p></div>
+<div class="qp-practice-box" data-pr-solution hidden><p><strong>Solution:</strong> \(P(0) = \cos^2\frac{\pi}{6} = \frac{3}{4}\) and \(P(1) = \sin^2\frac{\pi}{6} = \frac{1}{4}\).</p></div>
+</div>
+<figcaption>Practice computing exact single-qubit measurement probabilities (symbolic fractions, radicals, trigonometry, and complex phases—no decimals).</figcaption>
+</figure>
 </section>
-<section class="book-section" id="section-2-3" aria-labelledby="section-2-3-heading"><h2 id="section-2-3-heading">2.3 Creating state vectors in qiskit</h2>
-<p><a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info">quantum_info</a></p>
-<ul>
-<li>Import <code>Statevector</code> from <code>qiskit.quantum_info</code></li>
-<li>Import <code>numpy</code> for mathematics</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
-import numpy as np</code></pre></div>
-<ul>
-<li>Create coefficient array</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">a = 1/np.sqrt(2)
+<section class="book-section" id="section-2-3" aria-labelledby="section-2-3-heading"><h2 id="section-2-3-heading">2.3 Creating statevectors in Qiskit</h2>
+<p>Creating a qubit state in Qiskit’s <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info"><code>qiskit.quantum_info</code></a> module covers five essentials: importing the tools, building a coefficient array, constructing &amp; drawing <code>Statevector</code>, parameterizing with angles, and normalizing arbitrary vectors.</p>
+<figure class="book-drawing" id="fig-qiskit-statevector-steps" data-qp-anim="qiskit-statevector-steps">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Three steps to create a Statevector in Qiskit">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Import</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Coefficient array</button>
+<button type="button" role="tab" aria-selected="false" data-tab="2">3. Create &amp; draw</button>
+<button type="button" role="tab" aria-selected="false" data-tab="3">4. States with angles</button>
+<button type="button" role="tab" aria-selected="false" data-tab="4">5. Normalizing states</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-prev>Back</button>
+<button type="button" data-qp-step>Next</button>
+<button type="button" data-qp-reset>Reset</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Three-step interactive walkthrough of creating and drawing a Statevector in Qiskit">
+<svg class="qp-svg" viewBox="0 0 680 192" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three steps to create a Statevector in Qiskit">
+<rect x="8" y="8" width="664" height="176" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+
+<!-- PANEL 0: Import -->
+<g data-panel="0">
+<g data-beat="0" class="qp-fade">
+<rect x="44" y="42" width="296" height="108" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="192" y="68" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="var(--accent, #225c66)">1a. Quantum state class</text>
+<rect x="64" y="84" width="256" height="44" rx="5" fill="#e0eaec"/>
+<text x="192" y="103" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.8" font-weight="600" fill="var(--ink, #272c30)">from qiskit.quantum_info</text>
+<text x="192" y="119" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.8" font-weight="700" fill="var(--accent, #225c66)">import Statevector</text>
+<rect x="372" y="42" width="264" height="108" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="504" y="100" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" fill="var(--muted, #6b7175)">+ NumPy for math helpers</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="44" y="42" width="296" height="108" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.4"/>
+<text x="192" y="68" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="var(--accent, #225c66)">1a. Quantum state class</text>
+<rect x="64" y="84" width="256" height="44" rx="5" fill="#e0eaec"/>
+<text x="192" y="103" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.8" fill="var(--ink, #272c30)">from qiskit.quantum_info</text>
+<text x="192" y="119" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.8" font-weight="700" fill="var(--accent, #225c66)">import Statevector</text>
+<rect x="372" y="42" width="264" height="108" rx="6" fill="#ffffff" stroke="#347449" stroke-width="1.6"/>
+<text x="504" y="68" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="#2c663f">1b. Math library</text>
+<rect x="404" y="84" width="200" height="44" rx="5" fill="#eaf4ee"/>
+<text x="504" y="111" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="#2c663f">import numpy as np</text>
+</g>
+</g>
+
+<!-- PANEL 1: Coefficient array -->
+<g data-panel="1" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="52" y="40" width="248" height="112" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.4"/>
+<text x="176" y="66" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="var(--ink, #272c30)">Define amplitudes</text>
+<text x="176" y="98" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="600" fill="var(--accent, #225c66)">a = 1 / np.sqrt(2)</text>
+<text x="176" y="124" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="600" fill="#8a4a20">b = 1 / np.sqrt(2)</text>
+<text x="340" y="102" text-anchor="middle" font-size="20" fill="var(--muted, #6b7175)">→</text>
+<rect x="380" y="40" width="248" height="112" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="504" y="100" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" fill="var(--muted, #6b7175)">Pack into coef = [a, b]</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="52" y="40" width="248" height="112" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<text x="176" y="66" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--muted, #6b7175)">Amplitudes</text>
+<text x="176" y="98" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--accent, #225c66)">a = 1 / np.sqrt(2)</text>
+<text x="176" y="124" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="#8a4a20">b = 1 / np.sqrt(2)</text>
+<text x="340" y="102" text-anchor="middle" font-size="20" fill="var(--accent, #225c66)">→</text>
+<rect x="380" y="40" width="248" height="112" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="504" y="64" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="var(--ink, #272c30)">coef = [ a , b ]</text>
+<rect x="404" y="78" width="94" height="44" rx="5" fill="#e0eaec" stroke="var(--accent, #225c66)"/>
+<text x="451" y="98" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)">index 0</text>
+<text x="451" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted, #535d61)">coeff of |0⟩</text>
+<rect x="510" y="78" width="94" height="44" rx="5" fill="#f8ede6" stroke="#b27142"/>
+<text x="557" y="98" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="#8a4a20">index 1</text>
+<text x="557" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted, #535d61)">coeff of |1⟩</text>
+</g>
+</g>
+
+<!-- PANEL 2: Create & draw -->
+<g data-panel="2" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="52" y="62" width="136" height="68" rx="6" fill="#ffffff" stroke="var(--line-strong, #b9c5c8)"/>
+<text x="120" y="101" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">coef = [a, b]</text>
+<text x="218" y="102" text-anchor="middle" font-size="20" fill="var(--accent, #225c66)">→</text>
+<rect x="248" y="54" width="194" height="84" rx="6" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="345" y="92" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="var(--accent, #225c66)">psi = Statevector(coef)</text>
+<text x="345" y="114" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--muted, #535d61)">Creates Qiskit state object</text>
+<text x="472" y="102" text-anchor="middle" font-size="20" fill="var(--muted, #6b7175)">→</text>
+<rect x="500" y="62" width="132" height="68" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="566" y="101" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--muted, #6b7175)">psi.draw("latex")</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="44" y="62" width="196" height="68" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="142" y="92" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="600" fill="var(--accent, #225c66)">psi = Statevector(coef)</text>
+<text x="142" y="112" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--muted, #535d61)">psi.draw("latex")</text>
+<text x="274" y="102" text-anchor="middle" font-size="20" fill="#347449">→</text>
+<rect x="308" y="48" width="324" height="96" rx="6" fill="#eaf4ee" stroke="#347449" stroke-width="1.8"/>
+<text x="470" y="76" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" fill="#2c663f">RENDERED DIRAC STATE</text>
+<text x="470" y="114" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e5130" data-tex="\frac{\sqrt{2}}{2}\ket{0} + \frac{\sqrt{2}}{2}\ket{1}">(√2/2)|0⟩ + (√2/2)|1⟩</text>
+</g>
+</g>
+
+<!-- PANEL 3: States with angles -->
+<g data-panel="3" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="44" y="38" width="286" height="116" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="187" y="62" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="var(--accent, #225c66)">NumPy trig &amp; imaginary unit 1j</text>
+<text x="187" y="88" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">theta = phi = np.pi / 3</text>
+<text x="187" y="110" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--accent, #225c66)">a = np.cos(theta / 2)</text>
+<text x="187" y="132" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="#8a4a20">b = np.exp(1j*phi)*np.sin(theta/2)</text>
+<text x="358" y="102" text-anchor="middle" font-size="20" fill="var(--muted, #6b7175)">→</text>
+<rect x="386" y="48" width="250" height="96" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="511" y="100" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" fill="var(--muted, #6b7175)">Statevector([a, b])</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="44" y="48" width="218" height="96" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="153" y="84" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="600" fill="var(--accent, #225c66)">θ = π/3, φ = π/3</text>
+<text x="153" y="110" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--muted, #535d61)">Statevector([a, b])</text>
+<text x="292" y="102" text-anchor="middle" font-size="20" fill="#347449">→</text>
+<rect x="322" y="42" width="314" height="108" rx="6" fill="#eaf4ee" stroke="#347449" stroke-width="1.8"/>
+<text x="479" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" fill="#2c663f">AUTOMATICALLY UNIT-LENGTH</text>
+<text x="479" y="110" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e5130" data-tex="\frac{\sqrt{3}}{2}\ket{0} + \left(\frac{1}{4}+\frac{\sqrt{3}}{4}i\right)\ket{1}">(√3/2)|0⟩ + (1/4 + (√3/4)i)|1⟩</text>
+</g>
+</g>
+
+<!-- PANEL 4: Normalizing states -->
+<g data-panel="4" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="44" y="42" width="256" height="108" rx="6" fill="#f8ede6" stroke="#b27142" stroke-width="1.6"/>
+<text x="172" y="68" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="#8a4a20">UNNORMALIZED VECTOR</text>
+<text x="172" y="96" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">coeff = [1/np.sqrt(2), 2j]</text>
+<text x="172" y="124" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#8a4a20">|a|² + |b|² = 4.5 ≠ 1</text>
+<text x="334" y="102" text-anchor="middle" font-size="20" fill="#b27142">→</text>
+<rect x="366" y="42" width="270" height="108" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="501" y="72" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)">COMPUTE EUCLIDEAN NORM</text>
+<text x="501" y="102" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="var(--ink, #272c30)">norm = np.linalg.norm(coeff)</text>
+<text x="501" y="126" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)" data-qp-math="\(\text{norm} = \sqrt{|a|^2 + |b|^2} = \frac{3}{\sqrt{2}}\)">norm = √(|a|² + |b|²) = 3/√2</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="44" y="48" width="236" height="96" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="162" y="86" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)">ket = Statevector(coeff/norm)</text>
+<text x="162" y="114" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #535d61)">Divides every entry by norm</text>
+<text x="312" y="102" text-anchor="middle" font-size="20" fill="#347449">→</text>
+<rect x="344" y="42" width="292" height="108" rx="6" fill="#eaf4ee" stroke="#347449" stroke-width="1.8"/>
+<text x="490" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" fill="#2c663f">NORMALIZED UNIT STATE</text>
+<text x="490" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1e5130" data-tex="\frac{1}{3}\ket{0} + \frac{2\sqrt{2}}{3}i\ket{1}">(1/3)|0⟩ + (2√2/3)i|1⟩</text>
+<text x="490" y="130" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="#2c663f">1/9 + 8/9 = 1 ✓</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">1. Import (Step 1/2): Import Statevector from qiskit.quantum_info to represent and manipulate pure quantum states.</figcaption>
+</figure>
+<details class="nb-collapsible"><summary>Show runnable Qiskit Statevector cells &amp; outputs (5 cells)</summary><div class="nb-collapsible-body"><div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
+import numpy as np</code></pre></div><div class="nb-cell"><pre><code class="language-python">a = 1/np.sqrt(2)
 b = 1/np.sqrt(2)
-coef = [a, b]</code></pre></div>
-<ul>
-<li>Use the coefficient array in <code>Statevector</code> to create state \(\ket{\psi}\).</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">psi = Statevector(coef)
+coef = [a, b]</code></pre></div><div class="nb-cell"><pre><code class="language-python">psi = Statevector(coef)
 print(&quot;A qubit state:&quot;)
-psi.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>A qubit state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\]</div></div>
-<h3>2.3.1 Exercise:</h3>
-<p>Create following states:</p>
-<ul>
-<li>\(\frac{1}{\sqrt{2}}|0\rangle - \frac{1}{\sqrt{2}}|1\rangle\)</li>
-<li>\(\frac{\sqrt{3}}{2}|0\rangle + \frac{1}{2}|1\rangle\)</li>
-<li>\(\frac{\sqrt{3}}{2}|0\rangle + i\frac{1}{2}|1\rangle\)</li>
-</ul>
-</section>
-<section class="book-section" id="section-2-4" aria-labelledby="section-2-4-heading"><h2 id="section-2-4-heading">2.4 States with angles</h2>
-<ul>
-<li>Use <code>numpy</code> built-in functions <code>cos, sin, exp</code>.</li>
-<li>Complex number \(i=\sqrt{-1}\) is represented by <code>j</code> in <code>numpy</code>. </li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">theta = np.pi/3
+psi.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>A qubit state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\]</div></div><div class="nb-cell"><pre><code class="language-python">theta = np.pi/3
 phi = np.pi/3
 a = np.cos(theta/2)
 b = np.exp(1j * phi) * np.sin(theta/2)
 coef = [a, b]
 psi = Statevector(coef)
 print(&quot;State from angles:&quot;)
-psi.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>State from angles:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{3}}{2} |0\rangle+(\frac{1}{4} + \frac{\sqrt{3} i}{4}) |1\rangle\]</div></div>
-</section>
-<section class="book-section" id="section-2-5" aria-labelledby="section-2-5-heading"><h2 id="section-2-5-heading">2.5 Normalizing states</h2>
-<ul>
-<li>Sometimes the normalization condition may not be there to start with, i.e. we may have vector \(a\ket{0} + b\ket{1}\) but \(|a|^2 + |b|^2\neq 1\).</li>
-<li>To normalize, divide the state with \(\sqrt{|a|^2 + |b|^2}\).</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">a = 1/np.sqrt(2)
+psi.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>State from angles:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{3}}{2} |0\rangle+(\frac{1}{4} + \frac{\sqrt{3} i}{4}) |1\rangle\]</div></div><div class="nb-cell"><pre><code class="language-python">a = 1/np.sqrt(2)
 b = 2j
 coeff = [a, b]
 norm = np.linalg.norm(coeff) # calculates norm sqrt{|a|^2 + |b|^2}
@@ -93,9 +362,33 @@ ket = Statevector(coeff/norm) # normalized state
 print(&quot;Un-normalized state:&quot;)
 display(unket.draw(&#x27;latex&#x27;)) # prints un-normalized state
 print(&quot;Normalized state:&quot;)
-display(ket.draw(&#x27;latex&#x27;)) # prints normalized state</code></pre><pre class="nb-output"><code>Un-normalized state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+2 i |1\rangle\]</div><pre class="nb-output"><code>Normalized state:</code></pre><div class="nb-output nb-math">\[\frac{1}{3} |0\rangle+\frac{2 \sqrt{2} i}{3} |1\rangle\]</div></div>
+display(ket.draw(&#x27;latex&#x27;)) # prints normalized state</code></pre><pre class="nb-output"><code>Un-normalized state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+2 i |1\rangle\]</div><pre class="nb-output"><code>Normalized state:</code></pre><div class="nb-output nb-math">\[\frac{1}{3} |0\rangle+\frac{2 \sqrt{2} i}{3} |1\rangle\]</div></div></div></details>
+<figure class="book-drawing" id="fig-qiskit-sv-practice" data-qp-practice="qiskit-statevector-code">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="group" aria-label="Problem category">
+<button type="button" class="is-active" aria-pressed="true" data-pr-cat="any">Any</button>
+<button type="button" aria-pressed="false" data-pr-cat="real">Real</button>
+<button type="button" aria-pressed="false" data-pr-cat="complex">Complex (j)</button>
+<button type="button" aria-pressed="false" data-pr-cat="angles">Angles</button>
+<button type="button" aria-pressed="false" data-pr-cat="unnorm">Normalizing</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-pr-new>New random problem</button>
+<button type="button" data-pr-toggle-hint>Show hint</button>
+<button type="button" data-pr-toggle-sol>Reveal solution</button>
+</div>
+</div>
+<div class="qp-practice-card">
+<span class="qp-practice-tag" data-pr-tag>Real amplitudes</span>
+<p class="qp-practice-prompt" data-pr-prompt>Construct the single-qubit state \(\ket{\psi} = \frac{\sqrt{3}}{2}\ket{0} + \frac{1}{2}\ket{1}\) in Qiskit (with <code>import numpy as np</code>).</p>
+<p class="qp-practice-q" data-pr-question>Write the Python / Qiskit <code>Statevector([...])</code> code, then check your answer below.</p>
+<div class="qp-practice-box" data-pr-hint hidden><p><strong>Hint:</strong> Use <code>np.sqrt(3)/2</code> for \(\ket{0}\) and <code>1/2</code> for \(\ket{1}\).</p></div>
+<div class="qp-practice-box" data-pr-solution hidden><p><strong>Solution:</strong> <code>Statevector([np.sqrt(3)/2, 1/2])</code>.</p></div>
+</div>
+<figcaption>Practice translating symbolic, angle-parameterized, and unnormalized single-qubit states into Qiskit <code>Statevector</code> code.</figcaption>
+</figure>
 </section>
-<section class="book-section" id="section-2-6" aria-labelledby="section-2-6-heading"><h2 id="section-2-6-heading">2.6 Special states</h2>
+<section class="book-section" id="section-2-4" aria-labelledby="section-2-4-heading"><h2 id="section-2-4-heading">2.4 Special states</h2>
 <ul>
 <li>There are some special qubit states that occur frequently. Qiskit provides labels for them to create.
 \[\begin{aligned}
@@ -105,12 +398,49 @@ display(ket.draw(&#x27;latex&#x27;)) # prints normalized state</code></pre><pre 
 \ket{l} &amp;= \frac{1}{\sqrt{2}}[\ket{0} - i\ket{1}]
 \end{aligned}\]</li>
 </ul>
+<figure class="book-drawing" id="fig-special-states">
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Six canonical single-qubit states on the X, Y, and Z axes of the Bloch sphere">
+<svg class="qp-svg" viewBox="0 0 680 176" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six special qubit states grouped by Z, X, and Y axes">
+<rect x="8" y="8" width="664" height="160" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<rect x="26" y="24" width="196" height="128" rx="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.3"/>
+<text x="124" y="46" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)">Z-AXIS (COMPUTATIONAL)</text>
+<line x1="124" y1="68" x2="124" y2="126" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<circle cx="124" cy="68" r="11" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<circle cx="124" cy="126" r="11" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="124" y="72" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" fill="var(--accent, #225c66)">0</text>
+<text x="124" y="130" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" fill="var(--accent, #225c66)">1</text>
+<text x="150" y="72" font-size="11" fill="var(--ink, #272c30)" data-tex="\ket{0}">|0⟩ (+z)</text>
+<text x="150" y="130" font-size="11" fill="var(--ink, #272c30)" data-tex="\ket{1}">|1⟩ (−z)</text>
+
+<rect x="242" y="24" width="196" height="128" rx="6" fill="#ffffff" stroke="#347449" stroke-width="1.3"/>
+<text x="340" y="46" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="#2c663f">X-AXIS (HADAMARD)</text>
+<line x1="286" y1="96" x2="394" y2="96" stroke="#347449" stroke-width="2"/>
+<circle cx="286" cy="96" r="12" fill="#eaf4ee" stroke="#347449" stroke-width="1.6"/>
+<circle cx="394" cy="96" r="12" fill="#ffffff" stroke="#347449" stroke-width="1.6"/>
+<text x="286" y="100" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="#2c663f">+</text>
+<text x="394" y="100" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="#2c663f">−</text>
+<text x="286" y="134" text-anchor="middle" font-size="10.5" fill="var(--muted, #535d61)" data-tex="\frac{\ket{0}+\ket{1}}{\sqrt{2}}">(|0⟩+|1⟩)/√2</text>
+<text x="394" y="134" text-anchor="middle" font-size="10.5" fill="var(--muted, #535d61)" data-tex="\frac{\ket{0}-\ket{1}}{\sqrt{2}}">(|0⟩−|1⟩)/√2</text>
+
+<rect x="458" y="24" width="196" height="128" rx="6" fill="#ffffff" stroke="#b27142" stroke-width="1.3"/>
+<text x="556" y="46" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="#8a4a20">Y-AXIS (CIRCULAR)</text>
+<line x1="502" y1="96" x2="610" y2="96" stroke="#b27142" stroke-width="2"/>
+<circle cx="502" cy="96" r="12" fill="#f8ede6" stroke="#b27142" stroke-width="1.6"/>
+<circle cx="610" cy="96" r="12" fill="#ffffff" stroke="#b27142" stroke-width="1.6"/>
+<text x="502" y="100" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="#8a4a20">r</text>
+<text x="610" y="100" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" fill="#8a4a20">l</text>
+<text x="502" y="134" text-anchor="middle" font-size="10.5" fill="var(--muted, #535d61)" data-tex="\frac{\ket{0}+i\ket{1}}{\sqrt{2}}">(|0⟩+i|1⟩)/√2</text>
+<text x="610" y="134" text-anchor="middle" font-size="10.5" fill="var(--muted, #535d61)" data-tex="\frac{\ket{0}-i\ket{1}}{\sqrt{2}}">(|0⟩−i|1⟩)/√2</text>
+</svg>
+</div>
+<figcaption>The six special single-qubit states form three mutually orthogonal pairs along the Z, X, and Y Bloch axes (Qiskit labels: <code>0, 1, +, -, r, l</code>).</figcaption>
+</figure>
 <div class="nb-cell"><pre><code class="language-python">display(Statevector.from_label(&#x27;+&#x27;).draw(&quot;latex&quot;))
 display(Statevector.from_label(&#x27;-&#x27;).draw(&quot;latex&quot;))
 display(Statevector.from_label(&#x27;r&#x27;).draw(&quot;latex&quot;))
 display(Statevector.from_label(&#x27;l&#x27;).draw(&quot;latex&quot;))</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\]</div><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle- \frac{\sqrt{2}}{2} |1\rangle\]</div><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2} i}{2} |1\rangle\]</div><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle- \frac{\sqrt{2} i}{2} |1\rangle\]</div></div>
 </section>
-<section class="book-section" id="section-2-7" aria-labelledby="section-2-7-heading"><h2 id="section-2-7-heading">2.7 Density operator of a qubit</h2>
+<section class="book-section" id="section-2-5" aria-labelledby="section-2-5-heading"><h2 id="section-2-5-heading">2.5 Density operator of a qubit</h2>
 <ul>
 <li>In addition to representing state of a qubit using a vector \(\ket{\psi}\), there is an equivalent representation as an outer product.</li>
 <li>This outer product is called density operator \(\rho\) given by
@@ -125,7 +455,89 @@ display(Statevector.from_label(&#x27;l&#x27;).draw(&quot;latex&quot;))</code></p
         \end{aligned}\]</li>
 <li>Normalization condition implies that the sum of diagonal elements must be equal to 1. This is stated as <strong>trace</strong> function \[tr(\rho) = |a|^2 + |b|^2 = 1\]</li>
 </ul>
-<h3>2.7.1 Exercise</h3>
+<figure class="book-drawing" id="fig-density-anatomy" data-qp-anim="density-anatomy">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Density operator construction and anatomy">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Outer product |ψ⟩⟨ψ|</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Populations vs. coherences</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-prev>Back</button>
+<button type="button" data-qp-step>Next</button>
+<button type="button" data-qp-reset>Reset</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Visual breakdown of the qubit density matrix outer product and its diagonal and off-diagonal entries">
+<svg class="qp-svg" viewBox="0 0 680 198" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Density operator outer product and matrix anatomy">
+<rect x="8" y="8" width="664" height="182" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<g data-panel="0">
+<g data-beat="0" class="qp-fade">
+<rect x="116" y="48" width="54" height="92" rx="6" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="143" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="a">a</text>
+<text x="143" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="b">b</text>
+<text x="143" y="160" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">ket |ψ⟩</text>
+<text x="206" y="100" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="18" font-weight="700" fill="var(--muted, #6b7175)">×</text>
+<rect x="240" y="72" width="112" height="44" rx="6" fill="#f8ede6" stroke="#b27142" stroke-width="1.5"/>
+<text x="272" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="a^*">a*</text>
+<text x="322" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="b^*">b*</text>
+<text x="296" y="138" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">bra ⟨ψ| (conjugate transpose)</text>
+<text x="412" y="100" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="20" fill="var(--accent, #225c66)">=</text>
+<rect x="456" y="52" width="120" height="86" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="516" y="100" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" fill="var(--muted, #6b7175)">2×2 matrix ρ</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="88" y="52" width="50" height="86" rx="6" fill="#e0eaec" stroke="var(--accent, #225c66)"/>
+<text x="113" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="a">a</text>
+<text x="113" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="b">b</text>
+<text x="164" y="100" text-anchor="middle" font-size="16" fill="var(--muted, #6b7175)">×</text>
+<rect x="190" y="74" width="96" height="42" rx="6" fill="#f8ede6" stroke="#b27142"/>
+<text x="218" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a4a20" data-tex="a^*">a*</text>
+<text x="258" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a4a20" data-tex="b^*">b*</text>
+<text x="320" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="var(--accent, #225c66)">=</text>
+<rect x="356" y="42" width="112" height="52" rx="4" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<rect x="472" y="42" width="112" height="52" rx="4" fill="#f8ede6" stroke="#b27142" stroke-width="1.5"/>
+<rect x="356" y="98" width="112" height="52" rx="4" fill="#f8ede6" stroke="#b27142" stroke-width="1.5"/>
+<rect x="472" y="98" width="112" height="52" rx="4" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="412" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="|a|^2">|a|²</text>
+<text x="528" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="ab^*">ab*</text>
+<text x="412" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="ba^*">ba*</text>
+<text x="528" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="|b|^2">|b|²</text>
+</g>
+</g>
+<g data-panel="1" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="80" y="42" width="108" height="52" rx="4" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<rect x="192" y="42" width="108" height="52" rx="4" fill="#ffffff" stroke="var(--line, #dce3ea)"/>
+<rect x="80" y="98" width="108" height="52" rx="4" fill="#ffffff" stroke="var(--line, #dce3ea)"/>
+<rect x="192" y="98" width="108" height="52" rx="4" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<text x="134" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="|a|^2">|a|²</text>
+<text x="246" y="73" text-anchor="middle" font-size="12" fill="var(--muted, #9aa4a8)" data-tex="ab^*">ab*</text>
+<text x="134" y="129" text-anchor="middle" font-size="12" fill="var(--muted, #9aa4a8)" data-tex="ba^*">ba*</text>
+<text x="246" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="|b|^2">|b|²</text>
+<text x="478" y="84" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="var(--accent, #225c66)">Diagonal = Populations</text>
+<text x="478" y="108" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--ink, #272c30)" data-qp-math="\(P(0) = |a|^2,\; P(1) = |b|^2\)">P(0) = |a|², P(1) = |b|²</text>
+<text x="478" y="130" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="Trace condition: \(\mathrm{Tr}(\rho) = |a|^2 + |b|^2 = 1\)">Trace condition: Tr(ρ) = |a|² + |b|² = 1</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="80" y="42" width="108" height="52" rx="4" fill="#ffffff" stroke="var(--line, #dce3ea)"/>
+<rect x="192" y="42" width="108" height="52" rx="4" fill="#f8ede6" stroke="#b27142" stroke-width="2"/>
+<rect x="80" y="98" width="108" height="52" rx="4" fill="#f8ede6" stroke="#b27142" stroke-width="2"/>
+<rect x="192" y="98" width="108" height="52" rx="4" fill="#ffffff" stroke="var(--line, #dce3ea)"/>
+<text x="134" y="73" text-anchor="middle" font-size="12" fill="var(--muted, #9aa4a8)" data-tex="|a|^2">|a|²</text>
+<text x="246" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="ab^*">ab*</text>
+<text x="134" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="ba^*">ba*</text>
+<text x="246" y="129" text-anchor="middle" font-size="12" fill="var(--muted, #9aa4a8)" data-tex="|b|^2">|b|²</text>
+<text x="478" y="84" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="#8a4a20">Off-diagonal = Coherences</text>
+<text x="478" y="108" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--ink, #272c30)">Encode relative phase φ between |0⟩ and |1⟩</text>
+<text x="478" y="130" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Decoherence shrinks these toward 0</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">1. Outer product (Step 1/2): Taking the conjugate transpose of |ψ⟩ gives the row bra ⟨ψ| = [a*, b*].</figcaption>
+</figure>
+<h3>2.5.1 Exercise</h3>
 <ul>
 <li>Express the density operator for the general representation of a qubit state.
 \[\rho = \begin{bmatrix}
@@ -135,8 +547,9 @@ e^{i\varphi}\sin\frac{\theta}{2}\cos\frac{\theta}{2} &amp; \sin^2\frac{\theta}{2
 1 + \cos\theta &amp; e^{-i\varphi}\sin\theta\\
 e^{i\varphi}\sin\theta &amp; 1-\cos\theta\end{bmatrix}\]</li>
 </ul>
+<details><summary>Solution</summary><p>Multiply \(\ket{\psi}\bra{\psi}\) directly using \(\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}\) and apply the half-angle identities \(\cos^2\frac{\theta}{2} = \frac{1+\cos\theta}{2}\), \(\sin^2\frac{\theta}{2} = \frac{1-\cos\theta}{2}\), and \(2\sin\frac{\theta}{2}\cos\frac{\theta}{2} = \sin\theta\).</p></details>
 </section>
-<section class="book-section" id="section-2-8" aria-labelledby="section-2-8-heading"><h2 id="section-2-8-heading">2.8 Density operator from statevector</h2>
+<section class="book-section" id="section-2-6" aria-labelledby="section-2-6-heading"><h2 id="section-2-6-heading">2.6 Density operator from statevector</h2>
 <ul>
 <li>Use <code>DensityMatrix</code> from <code>qiskit.quantum_info</code></li>
 </ul>
@@ -155,35 +568,203 @@ rho.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\[\begin{
  \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \end{bmatrix}\]</div></div>
 </section>
-<section class="book-section" id="section-2-9" aria-labelledby="section-2-9-heading"><h2 id="section-2-9-heading">2.9 Pauli matrices</h2>
+<section class="book-section" id="section-2-7" aria-labelledby="section-2-7-heading"><h2 id="section-2-7-heading">2.7 Pauli matrices</h2>
 <p>\[\begin{aligned}
 \sigma_1 = \sigma_x &amp;= \begin{bmatrix}0 &amp; 1\\ 1 &amp; 0\end{bmatrix} = \vert 0\rangle\langle 1\vert  + \vert 1\rangle\langle 0\vert \\
 \sigma_2 = \sigma_y &amp;= \begin{bmatrix}0 &amp; -i\\ i &amp; 0\end{bmatrix} = -i\vert 0\rangle\langle 1\vert  + i\vert 1\rangle\langle 0\vert \\
 \sigma_3 = \sigma_z &amp;= \begin{bmatrix}1 &amp; 0\\ 0 &amp; -1\end{bmatrix} = \vert 0\rangle\langle 0\vert  - \vert 1\rangle\langle 1\vert \\
 \end{aligned}\]</p>
-<h3>2.9.1 Exercise</h3>
+<figure class="book-drawing" id="fig-pauli-actions" data-qp-anim="pauli-actions">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Pauli matrix actions">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Pauli-X (bit flip)</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Pauli-Y (bit + phase)</button>
+<button type="button" role="tab" aria-selected="false" data-tab="2">3. Pauli-Z (phase flip)</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-prev>Back</button>
+<button type="button" data-qp-step>Next</button>
+<button type="button" data-qp-reset>Reset</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Visual actions of Pauli X, Y, and Z matrices on basis states and Bloch axes">
+<svg class="qp-svg" viewBox="0 0 680 186" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pauli X, Y, and Z actions">
+<rect x="8" y="8" width="664" height="170" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<g data-panel="0">
+<g data-beat="0" class="qp-fade">
+<rect x="52" y="42" width="112" height="102" rx="6" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="108" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="\sigma_x">σₓ</text>
+<text x="108" y="104" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">[0  1]</text>
+<text x="108" y="124" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">[1  0]</text>
+<rect x="224" y="46" width="176" height="40" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="312" y="71" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\sigma_x\ket{0} = \ket{1}">σₓ|0⟩ = |1⟩</text>
+<rect x="224" y="98" width="176" height="40" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="312" y="123" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\sigma_x\ket{1} = \ket{0}">σₓ|1⟩ = |0⟩</text>
+<text x="530" y="96" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--accent, #225c66)">Quantum NOT gate</text>
+<text x="530" y="116" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Swaps |0⟩ ↔ |1⟩ amplitudes</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<circle cx="200" cy="94" r="54" fill="rgba(34,92,102,0.06)" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.3"/>
+<line x1="200" y1="34" x2="200" y2="154" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<path d="M 188 52 A 42 42 0 0 1 188 136" fill="none" stroke="var(--accent, #225c66)" stroke-width="2.4"/>
+<polygon points="184,132 192,140 194,129" fill="var(--accent, #225c66)"/>
+<circle cx="200" cy="40" r="5" fill="var(--accent, #225c66)"/>
+<circle cx="200" cy="148" r="5" fill="#b27142"/>
+<text x="214" y="44" font-size="11" fill="var(--accent, #225c66)" data-tex="\ket{0}">|0⟩</text>
+<text x="214" y="152" font-size="11" fill="#8a4a20" data-tex="\ket{1}">|1⟩</text>
+<text x="456" y="86" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="var(--accent, #225c66)">π rotation around X-axis</text>
+<text x="456" y="110" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="Eigenstates: \(\ket{+}\) (+1) and \(\ket{-}\) (−1)">Eigenstates: |+⟩ (+1) and |−⟩ (−1)</text>
+</g>
+</g>
+<g data-panel="1" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="52" y="42" width="112" height="102" rx="6" fill="#f8ede6" stroke="#b27142" stroke-width="1.5"/>
+<text x="108" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="\sigma_y">σᵧ</text>
+<text x="108" y="104" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">[0 −i]</text>
+<text x="108" y="124" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">[i  0]</text>
+<rect x="224" y="46" width="176" height="40" rx="5" fill="#ffffff" stroke="#b27142"/>
+<text x="312" y="71" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\sigma_y\ket{0} = i\ket{1}">σᵧ|0⟩ = i|1⟩</text>
+<rect x="224" y="98" width="176" height="40" rx="5" fill="#ffffff" stroke="#b27142"/>
+<text x="312" y="123" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\sigma_y\ket{1} = -i\ket{0}">σᵧ|1⟩ = −i|0⟩</text>
+<text x="530" y="96" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="#8a4a20">Bit flip + phase flip</text>
+<text x="530" y="116" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Adds ±i phase while swapping</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<circle cx="200" cy="94" r="54" fill="rgba(178,113,66,0.08)" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.3"/>
+<line x1="140" y1="94" x2="260" y2="94" stroke="#b27142" stroke-width="1.6"/>
+<circle cx="146" cy="94" r="5" fill="#b27142"/>
+<circle cx="254" cy="94" r="5" fill="#b27142"/>
+<text x="456" y="86" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="#8a4a20">π rotation around Y-axis</text>
+<text x="456" y="110" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="Eigenstates: \(\ket{r}\) (+1) and \(\ket{l}\) (−1)">Eigenstates: |r⟩ (+1) and |l⟩ (−1)</text>
+</g>
+</g>
+<g data-panel="2" style="display:none">
+<g data-beat="0" class="qp-fade">
+<rect x="52" y="42" width="112" height="102" rx="6" fill="#eaf4ee" stroke="#347449" stroke-width="1.5"/>
+<text x="108" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2c663f" data-tex="\sigma_z">σ_z</text>
+<text x="108" y="104" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">[1  0]</text>
+<text x="108" y="124" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">[0 −1]</text>
+<rect x="224" y="46" width="176" height="40" rx="5" fill="#ffffff" stroke="#347449"/>
+<text x="312" y="71" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\sigma_z\ket{0} = \ket{0}">σ_z|0⟩ = |0⟩</text>
+<rect x="224" y="98" width="176" height="40" rx="5" fill="#ffffff" stroke="#347449"/>
+<text x="312" y="123" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-tex="\sigma_z\ket{1} = -\ket{1}">σ_z|1⟩ = −|1⟩</text>
+<text x="530" y="96" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="#2c663f">Phase flip</text>
+<text x="530" y="116" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Negates |1⟩ relative phase</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<circle cx="200" cy="94" r="54" fill="rgba(52,116,73,0.06)" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.3"/>
+<ellipse cx="200" cy="94" rx="54" ry="18" fill="none" stroke="#347449" stroke-width="2"/>
+<circle cx="146" cy="94" r="5" fill="#347449"/>
+<circle cx="254" cy="94" r="5" fill="#b27142"/>
+<text x="136" y="98" text-anchor="end" font-size="11" fill="#2c663f" data-tex="\ket{+}">|+⟩</text>
+<text x="264" y="98" text-anchor="start" font-size="11" fill="#8a4a20" data-tex="\ket{-}">|−⟩</text>
+<text x="456" y="86" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="#2c663f">π rotation around Z-axis</text>
+<text x="456" y="110" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="Swaps \(\ket{+} \leftrightarrow \ket{-}\); eigenstates \(\ket{0},\ket{1}\)">Swaps |+⟩ ↔ |−⟩; eigenstates |0⟩, |1⟩</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">1. Pauli-X (Step 1/2): σₓ = |0⟩⟨1| + |1⟩⟨0| swaps |0⟩ ↔ |1⟩ (quantum NOT / bit flip).</figcaption>
+</figure>
+<h3>2.7.1 Exercise</h3>
 <ul>
 <li>Show that for any state vector, the density operator can be written as 
             \[\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})\]
   where \(\vec{r} = (r_x, r_y, r_z)\) are real with \(|\vec{r}| = 1\) and \(\vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)\).</li>
 </ul>
+<details><summary>Solution</summary><p>Compare \(\rho = \frac{1}{2}\begin{bmatrix}1+\cos\theta &amp; e^{-i\varphi}\sin\theta\\ e^{i\varphi}\sin\theta &amp; 1-\cos\theta\end{bmatrix}\) entry-by-entry with \(\frac{1}{2}(I + r_x\sigma_x + r_y\sigma_y + r_z\sigma_z) = \frac{1}{2}\begin{bmatrix}1+r_z &amp; r_x - ir_y\\ r_x + ir_y &amp; 1-r_z\end{bmatrix}\). Matching entries gives \(r_x = \sin\theta\cos\varphi\), \(r_y = \sin\theta\sin\varphi\), \(r_z = \cos\theta\), so \(r_x^2 + r_y^2 + r_z^2 = 1\).</p></details>
 </section>
-<section class="book-section" id="section-2-10" aria-labelledby="section-2-10-heading"><h2 id="section-2-10-heading">2.10 Bloch sphere</h2>
+<section class="book-section" id="section-2-8" aria-labelledby="section-2-8-heading"><h2 id="section-2-8-heading">2.8 Bloch sphere</h2>
 <ul>
 <li>For \(\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}\), the real 3-d vector \(\vec{r} = (\cos\varphi\sin\theta, \sin\varphi\sin\theta, \cos\theta)\) which is a point on sphere of radius 1. </li>
 <li>This provides a way to visually represent a state as a point on a sphere called Bloch sphere.</li>
 </ul>
+<figure class="book-drawing" id="fig-bloch-explorer" data-qp-widget="bloch-explorer">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="group" aria-label="Special qubit state presets">
+<button type="button" data-bloch-preset="0,0">|0⟩</button>
+<button type="button" data-bloch-preset="180,0">|1⟩</button>
+<button type="button" data-bloch-preset="90,0">|+⟩</button>
+<button type="button" data-bloch-preset="90,180">|−⟩</button>
+<button type="button" data-bloch-preset="90,90">|r⟩</button>
+<button type="button" data-bloch-preset="90,270">|l⟩</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-reset>Reset</button>
+</div>
+</div>
+<div class="qp-explorer-grid">
+<svg class="qp-svg" viewBox="0 0 240 240" width="100%" style="max-width:240px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Bloch sphere showing the qubit state vector and its equatorial projection">
+<circle cx="120" cy="120" r="82" fill="rgba(34,92,102,0.06)" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.3"/>
+<ellipse cx="120" cy="120" rx="82" ry="22" fill="none" stroke="var(--line, #c8d2ce)" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="120" y1="26" x2="120" y2="214" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.1"/>
+<line x1="32" y1="120" x2="208" y2="120" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.1"/>
+<line x1="154" y1="100" x2="86" y2="140" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.1"/>
+<g font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="600" fill="var(--muted, #6b7175)" text-anchor="middle">
+<text x="120" y="18">|0⟩ (+z)</text>
+<text x="120" y="232">|1⟩ (−z)</text>
+<text x="218" y="124">+y</text>
+<text x="76" y="150">+x</text>
+</g>
+<line data-bloch-eq x1="120" y1="120" x2="150" y2="130" stroke="rgba(34,92,102,0.35)" stroke-width="1.3"/>
+<line data-bloch-drop x1="150" y1="80" x2="150" y2="130" stroke="#b27142" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line data-bloch-vec x1="120" y1="120" x2="150" y2="80" stroke="var(--accent, #225c66)" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="120" cy="120" r="3" fill="var(--ink, #272c30)"/>
+<circle data-bloch-tip cx="150" cy="80" r="5.5" fill="var(--accent, #225c66)"/>
+</svg>
+<div>
+<div class="qp-slider-group">
+<div class="qp-slider-row">
+<label for="bloch-theta">Polar θ</label>
+<input id="bloch-theta" type="range" min="0" max="180" step="5" value="60" data-bloch-theta>
+<output data-bloch-theta-out>60°</output>
+</div>
+<div class="qp-slider-row">
+<label for="bloch-phi">Phase φ</label>
+<input id="bloch-phi" type="range" min="0" max="360" step="15" value="45" data-bloch-phi>
+<output data-bloch-phi-out>45°</output>
+</div>
+</div>
+<div class="qp-readout-cards">
+<div class="qp-readout-card">
+<h5>Statevector |ψ⟩</h5>
+<div class="qp-readout-mono" data-bloch-ket>0.87|0⟩ + (0.35+0.35i)|1⟩</div>
+<h5 style="margin-top:8px">Bloch vector (rₓ, rᵧ, r_z)</h5>
+<div class="qp-readout-mono" data-bloch-r>(0.61, 0.61, 0.50)</div>
+</div>
+<div class="qp-readout-card">
+<h5>Measurement probabilities</h5>
+<div class="qp-prob-row"><span>P(0)</span><div class="qp-prob-track"><div class="qp-prob-fill" data-prob-fill="0" style="width:75%"></div></div><span data-prob-txt="0">75%</span></div>
+<div class="qp-prob-row"><span>P(1)</span><div class="qp-prob-track"><div class="qp-prob-fill" data-prob-fill="1" style="width:25%"></div></div><span data-prob-txt="1">25%</span></div>
+<div class="qp-prob-row"><span>P(+)</span><div class="qp-prob-track"><div class="qp-prob-fill is-alt" data-prob-fill="+" style="width:81%"></div></div><span data-prob-txt="+">81%</span></div>
+<div class="qp-prob-row"><span>P(−)</span><div class="qp-prob-track"><div class="qp-prob-fill is-alt" data-prob-fill="-" style="width:19%"></div></div><span data-prob-txt="-">19%</span></div>
+</div>
+<div class="qp-readout-card">
+<h5>Density matrix ρ = |ψ⟩⟨ψ|</h5>
+<div class="qp-matrix-grid m2">
+<div class="qp-matrix-cell" data-bloch-rho="0">0.75</div>
+<div class="qp-matrix-cell" data-bloch-rho="1">0.31−0.31i</div>
+<div class="qp-matrix-cell" data-bloch-rho="2">0.31+0.31i</div>
+<div class="qp-matrix-cell" data-bloch-rho="3">0.25</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">Drag θ and φ (or pick a special-state preset) to see the Bloch vector, measurement probabilities, and density matrix update together.</figcaption>
+</figure>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_bloch_vector
 x = 1
 y = 1
 z = -1 
 coef = [x, y, z]
 norm = np.linalg.norm(coef)
-plot_bloch_vector(coef/norm, title=&quot;Bloch (x, y, z)&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-025-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+plot_bloch_vector(coef/norm, title=&quot;Bloch (x, y, z)&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-020-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
 <div class="nb-cell"><pre><code class="language-python"># You can use spherical coordinates instead of cartesian.
 theta_by_2 = np.pi/2
 phi = np.pi
-plot_bloch_vector([1, theta_by_2, phi], coord_type=&#x27;spherical&#x27;, title=&quot;Bloch angles&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-026-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+plot_bloch_vector([1, theta_by_2, phi], coord_type=&#x27;spherical&#x27;, title=&quot;Bloch angles&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-021-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
 <div class="nb-cell"><pre><code class="language-python">import matplotlib.pyplot as plt
 from qiskit.quantum_info import Statevector
 from qiskit.visualization import plot_bloch_multivector
@@ -206,9 +787,9 @@ B.add_annotation(l, r&#x27;$|l\rangle$&#x27;, fontsize=10, color=&quot;purple&qu
 B.render()
 
 plt.show()
-</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-027-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-022-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
 </section>
-<section class="book-section" id="section-2-11" aria-labelledby="section-2-11-heading"><h2 id="section-2-11-heading">2.11 Measurement</h2>
+<section class="book-section" id="section-2-9" aria-labelledby="section-2-9-heading"><h2 id="section-2-9-heading">2.9 Projective measurement and bases</h2>
 <ul>
 <li>First one selects a basis for the measurement.</li>
 <li>\(\{\ket{0},\ket{1}\}\) is called <strong>standard basis</strong>.</li>
@@ -230,6 +811,71 @@ plt.show()
 </ul>
 </li>
 </ul>
+<figure class="book-drawing" id="fig-measurement-bases" data-qp-anim="measurement-bases">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Comparing standard and Hadamard measurement bases">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Standard basis {|0⟩, |1⟩}</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Hadamard basis {|+⟩, |−⟩}</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-prev>Back</button>
+<button type="button" data-qp-step>Next</button>
+<button type="button" data-qp-reset>Reset</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Visual comparison of projective measurement in standard Z basis versus Hadamard X basis">
+<svg class="qp-svg" viewBox="0 0 680 188" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projective measurement in standard vs Hadamard basis">
+<rect x="8" y="8" width="664" height="172" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<g data-panel="0">
+<g data-beat="0" class="qp-fade">
+<line x1="150" y1="146" x2="150" y2="42" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<line x1="150" y1="146" x2="262" y2="146" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<line x1="150" y1="146" x2="226" y2="70" stroke="#b27142" stroke-width="2.6"/>
+<line x1="226" y1="70" x2="150" y2="70" stroke="var(--accent, #225c66)" stroke-width="1.3" stroke-dasharray="3 3"/>
+<line x1="226" y1="70" x2="226" y2="146" stroke="var(--accent, #225c66)" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="142" y="42" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="\ket{0}">|0⟩</text>
+<text x="270" y="150" font-size="11.5" font-weight="700" fill="var(--accent, #225c66)" data-tex="\ket{1}">|1⟩</text>
+<text x="236" y="68" font-size="12" font-weight="700" fill="#8a4a20" data-tex="\ket{\psi}">|ψ⟩</text>
+<text x="486" y="86" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="var(--ink, #272c30)" data-qp-math="Project onto \(\{\ket{0}, \ket{1}\}\)">Project onto {|0⟩, |1⟩}</text>
+<text x="486" y="112" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="\(\ket{\psi} = a\ket{0} + b\ket{1}\)">|ψ⟩ = a|0⟩ + b|1⟩</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="92" y1="96" x2="410" y2="96" stroke="var(--ink, #272c30)" stroke-width="1.5"/>
+<rect x="218" y="68" width="60" height="56" rx="6" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<path d="M 228 106 A 20 20 0 0 1 268 106" fill="none" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<line x1="248" y1="106" x2="260" y2="84" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<text x="148" y="84" text-anchor="middle" font-size="12" fill="var(--ink, #272c30)" data-tex="\ket{\psi}">|ψ⟩</text>
+<text x="530" y="82" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="var(--accent, #225c66)" data-qp-math="\(P(0) = |a|^2,\; P(1) = |b|^2\)">P(0) = |a|², P(1) = |b|²</text>
+<text x="530" y="108" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Direct native Qiskit readout</text>
+</g>
+</g>
+<g data-panel="1" style="display:none">
+<g data-beat="0" class="qp-fade">
+<line x1="150" y1="146" x2="236" y2="60" stroke="#347449" stroke-width="1.8"/>
+<line x1="150" y1="146" x2="84" y2="80" stroke="#347449" stroke-width="1.8"/>
+<line x1="150" y1="146" x2="226" y2="70" stroke="#b27142" stroke-width="2.6"/>
+<text x="242" y="58" font-size="11.5" font-weight="700" fill="#2c663f" data-tex="\ket{+}">|+⟩</text>
+<text x="76" y="76" text-anchor="end" font-size="11.5" font-weight="700" fill="#2c663f" data-tex="\ket{-}">|−⟩</text>
+<text x="476" y="86" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="700" fill="#2c663f" data-qp-math="Rotated basis \(\{\ket{+}, \ket{-}\}\)">Rotated basis {|+⟩, |−⟩}</text>
+<text x="476" y="112" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="\(\ket{\psi} = \frac{a+b}{\sqrt{2}}\ket{+} + \frac{a-b}{\sqrt{2}}\ket{-}\)">|ψ⟩ = ((a+b)/√2)|+⟩ + ((a−b)/√2)|−⟩</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="84" y1="96" x2="424" y2="96" stroke="var(--ink, #272c30)" stroke-width="1.5"/>
+<rect x="156" y="72" width="48" height="48" rx="6" fill="#eaf4ee" stroke="#347449" stroke-width="1.8"/>
+<text x="180" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#2c663f" data-tex="H">H</text>
+<rect x="256" y="68" width="60" height="56" rx="6" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<path d="M 266 106 A 20 20 0 0 1 306 106" fill="none" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<line x1="286" y1="106" x2="298" y2="84" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<text x="116" y="84" text-anchor="middle" font-size="12" fill="var(--ink, #272c30)" data-tex="\ket{\psi}">|ψ⟩</text>
+<text x="540" y="84" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="#2c663f">Rotate with H, then measure Z</text>
+<text x="540" y="108" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)" data-qp-math="\(P(\pm) = \left|\frac{a \pm b}{\sqrt{2}}\right|^2\)">P(±) = |(a ± b)/√2|²</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">1. Standard basis (Step 1/2): Express |ψ⟩ = a|0⟩ + b|1⟩ along the Z-axis (Qiskit’s native measurement basis).</figcaption>
+</figure>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
 import numpy as np
 
@@ -241,9 +887,9 @@ outcome, result = psi.measure() # Measurement
 print(&quot;A qubit state:&quot;)
 display(psi.draw(&quot;latex&quot;))
 print(outcome)
-display(result.draw(&quot;latex&quot;))</code></pre><pre class="nb-output"><code>A qubit state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2} i}{2} |1\rangle\]</div><pre class="nb-output"><code>1</code></pre><div class="nb-output nb-math">\[i |1\rangle\]</div></div>
+display(result.draw(&quot;latex&quot;))</code></pre><pre class="nb-output"><code>A qubit state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2} i}{2} |1\rangle\]</div><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[|0\rangle\]</div></div>
 </section>
-<section class="book-section" id="section-2-12" aria-labelledby="section-2-12-heading"><h2 id="section-2-12-heading">2.12 Two qubits</h2>
+<section class="book-section" id="section-2-10" aria-labelledby="section-2-10-heading"><h2 id="section-2-10-heading">2.10 Two qubits</h2>
 <ul>
 <li>Formally, the Hilbert space of a two qubit system is equal to tensor product of Hilbert spaces of each of the qubits, written as \[\mathcal{H}^{\otimes 2} = \mathcal{H}\otimes\mathcal{H}\]</li>
 <li>Two qubit basis vectors are
@@ -273,18 +919,48 @@ coeff_norm = coeff/norm
 ket = Statevector(coeff_norm)
 
 ket.draw(&#x27;latex&#x27;) </code></pre><div class="nb-output nb-math">\[\frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div></div>
-<h3>2.12.1 Random quantum state</h3>
+<h3>2.10.1 Random quantum state</h3>
 <ul>
 <li>use <code>random_statevector(n)</code> to create random state of dimension <code>n</code>.</li>
 </ul>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import random_statevector
 psi_2 = random_statevector(4) # two qubits
-psi_2.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\[(0.1672066389 - 0.2819428798 i) |00\rangle+(0.1052019045 - 0.4695750227 i) |01\rangle+(0.4563656528 - 0.6069487703 i) |10\rangle+(-0.2588124453 + 0.131687923 i) |11\rangle\]</div></div>
-<h3>2.12.2 Ordering in qiskit</h3>
+psi_2.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\[(0.3906556688 + 0.6006204911 i) |00\rangle+(0.5255811464 + 0.1177069612 i) |01\rangle+(-0.1376671446 + 0.3231319095 i) |10\rangle+(0.1715094912 - 0.2092145424 i) |11\rangle\]</div></div>
+<h3>2.10.2 Ordering in Qiskit</h3>
 <ul>
 <li>The qubits in qiskit are arranged from right to left \[\ket{q_{n-1}q_{n-2}\cdots q_1q_0}\]</li>
 </ul>
-<h3>2.12.3 Measurement</h3>
+<figure class="book-drawing" id="fig-qiskit-ordering">
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Qiskit little-endian qubit ordering from right to left">
+<svg class="qp-svg" viewBox="0 0 680 154" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qiskit little-endian qubit ordering diagram">
+<rect x="8" y="8" width="664" height="138" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<text x="150" y="34" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="var(--muted, #6b7175)">CIRCUIT WIRES (TOP → BOTTOM)</text>
+<line x1="88" y1="58" x2="216" y2="58" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<line x1="88" y1="88" x2="216" y2="88" stroke="#347449" stroke-width="2"/>
+<line x1="88" y1="118" x2="216" y2="118" stroke="#b27142" stroke-width="2"/>
+<text x="76" y="62" text-anchor="end" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="var(--accent, #225c66)">q0</text>
+<text x="76" y="92" text-anchor="end" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="#2c663f">q1</text>
+<text x="76" y="122" text-anchor="end" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="#8a4a20">q2</text>
+
+<path d="M 222 58 C 310 58, 490 48, 560 72" fill="none" stroke="var(--accent, #225c66)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M 222 88 C 320 88, 420 88, 494 88" fill="none" stroke="#347449" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M 222 118 C 300 118, 360 118, 428 102" fill="none" stroke="#b27142" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+<text x="510" y="34" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="var(--ink, #272c30)">QISKIT KET / BITSTRING (LITTLE-ENDIAN)</text>
+<text x="394" y="96" font-family="var(--sans, system-ui, sans-serif)" font-size="24" fill="var(--muted, #6b7175)">|</text>
+<rect x="406" y="68" width="54" height="40" rx="5" fill="#f8ede6" stroke="#b27142" stroke-width="1.6"/>
+<text x="433" y="93" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" font-weight="700" fill="#8a4a20">q2</text>
+<rect x="470" y="68" width="54" height="40" rx="5" fill="#eaf4ee" stroke="#347449" stroke-width="1.6"/>
+<text x="497" y="93" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" font-weight="700" fill="#2c663f">q1</text>
+<rect x="534" y="68" width="54" height="40" rx="5" fill="#e0eaec" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="561" y="93" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" font-weight="700" fill="var(--accent, #225c66)">q0</text>
+<text x="598" y="96" font-family="var(--sans, system-ui, sans-serif)" font-size="24" fill="var(--muted, #6b7175)">⟩</text>
+<text x="561" y="128" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="600" fill="var(--accent, #225c66)">rightmost = q0</text>
+</svg>
+</div>
+<figcaption>Qiskit uses little-endian ordering: top circuit wire <code>q0</code> is the rightmost bit in ket strings <code>|q₂q₁q₀⟩</code> and measurement counts.</figcaption>
+</figure>
+<h3>2.10.3 Measurement</h3>
 <ul>
 <li>A full measurement performed on \(\ket{\psi} = a\ket{00} + b\ket{01} + c\ket{10} + d\ket{11}\) results in<ul>
 <li>\(\ket{00}\) with probability \(|a|^2\), or</li>
@@ -324,6 +1000,7 @@ psi_2.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\[(0.16
 </ol>
 </li>
 </ul>
+<details><summary>Solution</summary><p>1. Measuring the 2nd qubit (\(q_1\), leftmost in Qiskit) yields \(\ket{0}\) or \(\ket{1}\) each with probability \(1/2\), collapsing \(q_0\) to \(\ket{0}\) or \(\ket{1}\) respectively. 2. The state factors as \(\ket{+}\otimes\ket{+}\), so measuring \(q_1\) always leaves \(q_0\) in \(\ket{+}\). 3. The state factors as \((\frac{1}{2}\ket{0}+\frac{\sqrt{3}}{2}\ket{1})\otimes\ket{+}\), so measuring \(q_1\) always leaves \(q_0\) in \(\ket{+}\).</p></details>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
 import numpy as np
 
@@ -344,15 +1021,15 @@ ket.draw(&#x27;latex&#x27;) </code></pre><div class="nb-output nb-math">\[\frac{
 outcome, collapsed_ket = ket.measure()
 
 print(f&quot;outcome: {outcome}&quot;)
-collapsed_ket.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>outcome: 00</code></pre><div class="nb-output nb-math">\[|00\rangle\]</div></div>
+collapsed_ket.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>outcome: 01</code></pre><div class="nb-output nb-math">\[|01\rangle\]</div></div>
 <div class="nb-cell"><pre><code class="language-python"># Measure only 1st qubit
 outcome, measured_ket0 = ket.measure([0])
 prob_q0 = ket.probabilities([0])
 print(f&quot;outcome: {outcome}&quot;)
 print(f&quot;probability: {prob_q0}&quot;)
-measured_ket0.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>outcome: 0
-probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |00\rangle+\frac{\sqrt{2}}{2} |10\rangle\]</div></div>
-<h3>2.12.4 Entanglement</h3>
+measured_ket0.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>outcome: 1
+probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |01\rangle+\frac{\sqrt{2}}{2} |11\rangle\]</div></div>
+<h3>2.10.4 Entanglement</h3>
 <ul>
 <li>What are the states of individual qubits when \(\ket{\psi}\) is the state of the two-qubit system?</li>
 <li>Consider two possible states \[\begin{aligned}\ket{\psi_s} &amp;= \frac{1}{2}[\ket{00} - \ket{01} + \ket{10} - \ket{11}]\\ \ket{\psi_e} &amp;= \frac{1}{\sqrt{2}}[\ket{00} + \ket{11}]\end{aligned}\]</li>
@@ -368,6 +1045,28 @@ probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{
 </li>
 <li>Checking whether a general (mixed) multipartite state is entangled is NP-hard.</li>
 </ul>
+<figure class="book-drawing" id="fig-separable-vs-entangled">
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Visual comparison of a factorable separable two-qubit state versus a non-factorable entangled Bell state">
+<svg class="qp-svg" viewBox="0 0 680 170" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Separable product state vs entangled state">
+<rect x="8" y="8" width="664" height="154" rx="8" fill="#fafcfb" stroke="var(--line, #dce3ea)" stroke-width="1"/>
+<rect x="26" y="24" width="298" height="122" rx="6" fill="#ffffff" stroke="#347449" stroke-width="1.4"/>
+<text x="175" y="46" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="#2c663f">SEPARABLE (PRODUCT STATE)</text>
+<circle cx="110" cy="92" r="24" fill="#eaf4ee" stroke="#347449" stroke-width="1.6"/>
+<text x="110" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2c663f" data-tex="\ket{+}">|+⟩</text>
+<text x="175" y="98" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="18" font-weight="700" fill="#347449">⊗</text>
+<circle cx="240" cy="92" r="24" fill="#eaf4ee" stroke="#347449" stroke-width="1.6"/>
+<text x="240" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2c663f" data-tex="\ket{-}">|−⟩</text>
+<text x="175" y="134" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #535d61)">Each qubit has its own pure statevector</text>
+
+<rect x="356" y="24" width="298" height="122" rx="6" fill="rgba(178,113,66,0.06)" stroke="#b27142" stroke-width="1.4"/>
+<text x="505" y="46" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="#8a4a20">ENTANGLED (BELL STATE)</text>
+<rect x="422" y="64" width="166" height="54" rx="27" fill="#f8ede6" stroke="#b27142" stroke-width="1.8"/>
+<text x="505" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4a20" data-tex="\frac{\ket{00}+\ket{11}}{\sqrt{2}}">(|00⟩ + |11⟩) / √2</text>
+<text x="505" y="134" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="#8a4a20">Cannot factor as |ψ₁⟩ ⊗ |ψ₀⟩ — indivisible joint state</text>
+</svg>
+</div>
+<figcaption>A separable state factors cleanly into independent single-qubit states; an entangled state exists only as a joint two-qubit superposition.</figcaption>
+</figure>
 <h4>Exercise</h4>
 <ul>
 <li>Which of the states are entangled?<ol>
@@ -377,15 +1076,16 @@ probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{
 </ol>
 </li>
 </ul>
+<details><summary>Solution</summary><p>1. <strong>Separable</strong>: \(\ket{+}\otimes\ket{+}\). 2. <strong>Separable</strong>: \(\ket{+}\otimes(\frac{1}{2}\ket{0}+\frac{\sqrt{3}}{2}\ket{1})\). 3. <strong>Entangled</strong>: \(\frac{3}{5}\ket{01} + \frac{4}{5}\ket{10}\) has coefficient matrix determinant \(-\frac{12}{25} \neq 0\), so it cannot factor.</p></details>
 </section>
-<section class="book-section" id="section-2-13" aria-labelledby="section-2-13-heading"><h2 id="section-2-13-heading">2.13 Density operators</h2>
+<section class="book-section" id="section-2-11" aria-labelledby="section-2-11-heading"><h2 id="section-2-11-heading">2.11 Density operators</h2>
 <ul>
 <li>If statevectors can not be assigned to individual qubits, how do can we describe them?</li>
 <li>This is done using density operators.</li>
 <li>The idea is to start with the density operator of the two-qubit system and then compute <strong>partial trace</strong> to obtain <strong>reduced density operator</strong> for each qubit.</li>
 <li>To compute these, let's first introduce inner and outer product.</li>
 </ul>
-<h3>2.13.1 Inner product</h3>
+<h3>2.11.1 Inner product</h3>
 <ul>
 <li>Inner product is a function \(f: V\times V \to C\) that maps two vectors to a complex number.</li>
 <li>It is generalization of the dot product of standard vector calculus, it keeps track of angle between vectors.</li>
@@ -412,11 +1112,11 @@ phi_L = r&quot;$|\phi\rangle $&quot;
 
 # Calculate the inner product &lt;phi | psi&gt;
 result = phi.inner(psi)
-showState(psi_L, psi)
-showState(phi_L, phi)
+display(psi.draw(&quot;latex&quot;, prefix=psi_L.strip(&quot;$ &quot;) + &quot; = &quot;))
+display(phi.draw(&quot;latex&quot;, prefix=phi_L.strip(&quot;$ &quot;) + &quot; = &quot;))
 print(f&quot;Inner Product &lt;phi|psi&gt;: {result}&quot;)
-# Output: (0.7071067811865475+0j) which is 1/sqrt(2)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(=  |0\rangle\)</div><div class="nb-output nb-math">\(|\phi\rangle\) \(= \frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\)</div><pre class="nb-output"><code>Inner Product &lt;phi|psi&gt;: (0.7071067811865475+0j)</code></pre></div>
-<h3>2.13.2 Outer product</h3>
+# Output: (0.7071067811865475+0j) which is 1/sqrt(2)</code></pre><div class="nb-output nb-math">\[|\psi\rangle =  |0\rangle\]</div><div class="nb-output nb-math">\[|\phi\rangle = \frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\]</div><pre class="nb-output"><code>Inner Product &lt;phi|psi&gt;: (0.7071067811865475+0j)</code></pre></div>
+<h3>2.11.2 Outer product</h3>
 <ul>
 <li>Outer product is a linear function \(g : V\times V \to \mathcal{L}(V)\) that maps two vectors to a linear operator.</li>
 <li>The outer product of \(\ket{\phi}\) with \(\ket{\psi}\) is obtained by multiplying \(\ket{\phi}\) to \(\bra{\psi}\), denoted as \(|\phi\rangle\langle\psi|\).</li>
@@ -444,15 +1144,15 @@ outer_matrix = np.outer(psi.data, np.conj(phi.data))
 # Convert to a Qiskit Operator
 op = Operator(outer_matrix)
 
-showState(psi_L, psi)
-showState(phi_L, phi)
+display(psi.draw(&quot;latex&quot;, prefix=psi_L.strip(&quot;$ &quot;) + &quot; = &quot;))
+display(phi.draw(&quot;latex&quot;, prefix=phi_L.strip(&quot;$ &quot;) + &quot; = &quot;))
 print(&quot;Outer Product Matrix:&quot;)
 # print(op.data)
-op.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(= (0.3935522927 - 0.3365522442 i) |00\rangle+(-0.6277112527 - 0.0471284543 i) |01\rangle+(0.1864839371 + 0.4874218602 i) |10\rangle+(0.1664054769 - 0.1885724278 i) |11\rangle\)</div><div class="nb-output nb-math">\(|\phi\rangle\) \(= (-0.5507774884 + 0.2023077465 i) |00\rangle+(0.5212109815 - 0.0163553003 i) |01\rangle+(0.4083178982 + 0.2203278565 i) |10\rangle+(-0.3497515511 - 0.2149263433 i) |11\rangle\)</div><pre class="nb-output"><code>Outer Product Matrix:</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
--0.2848468694 + 0.1057467223 i &amp;amp; 0.2106281898 - 0.1689780596 i &amp;amp; 0.0865426104 - 0.2241308381 i &amp;amp; -0.0653115817 + 0.2022944246 i  \\
- 0.3361947758 + 0.1529481407 i &amp;amp; -0.3263991981 - 0.034830274 i &amp;amp; -0.2666894507 + 0.1190588834 i &amp;amp; 0.2296721306 - 0.1184284342 i  \\
- -0.0041019364 - 0.306188133 i &amp;amp; 0.089225545 + 0.257099627 i &amp;amp; 0.1835373429 + 0.1579354634 i &amp;amp; -0.1699828443 - 0.130396241 i  \\
- -0.1298020535 + 0.0701963312 i &amp;amp; 0.0898165206 - 0.0955644086 i &amp;amp; 0.0263985757 - 0.1136612594 i &amp;amp; -0.0176713913 + 0.1017184198 i  \\
+op.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\[|\psi\rangle = (0.3659732515 - 0.4530217782 i) |00\rangle+(0.3791992843 - 0.1310870374 i) |01\rangle+(0.0322007861 - 0.6691570659 i) |10\rangle+(-0.1514495051 - 0.1676720521 i) |11\rangle\]</div><div class="nb-output nb-math">\[|\phi\rangle = (0.2832943539 - 0.0520931463 i) |00\rangle+(0.5269896281 + 0.1772395168 i) |01\rangle+(0.4149379018 - 0.2184597103 i) |10\rangle+(0.5906897749 + 0.1977022537 i) |11\rangle\]</div><pre class="nb-output"><code>Outer Product Matrix:</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+0.1272774856 - 0.1092738138 i &amp;amp; 0.1125707467 - 0.3036027007 i &amp;amp; 0.2508231796 - 0.1080254956 i &amp;amp; 0.126613231 - 0.3399490688 i  \\
+ 0.1142537525 - 0.0173825338 i &amp;amp; 0.1766002866 - 0.136290607 i &amp;amp; 0.1859813916 + 0.0284467856 i &amp;amp; 0.1980729371 - 0.1524003257 i  \\
+ 0.0439807978 - 0.1878909784 i &amp;amp; -0.1016315947 - 0.3583460851 i &amp;amp; 0.1595451854 - 0.2706240545 i &amp;amp; -0.1132731849 - 0.4016304046 i  \\
+ -0.034170225 - 0.0553900269 i &amp;amp; -0.1095304319 - 0.0615185953 i &amp;amp; -0.026212552 - 0.1026591045 i &amp;amp; -0.1226088167 - 0.0691002582 i  \\
  \end{bmatrix}\]</div></div>
 <h4>Inner product and outer product</h4>
 <ul>
@@ -480,10 +1180,11 @@ op.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\(|\psi\ra
 </ul>
 <h4>Exercise</h4>
 <ul>
-<li>Calculate of Pauli matrices.</li>
+<li>Calculate the trace of the Pauli matrices.</li>
 <li>Show that trace is a cyclic function, i.e. \(tr(AB) = tr(BA)\)</li>
 </ul>
-<h3>2.13.3 Partial trace</h3>
+<details><summary>Solution</summary><p>Each Pauli matrix is traceless: \(\mathrm{Tr}(\sigma_x) = \mathrm{Tr}(\sigma_y) = \mathrm{Tr}(\sigma_z) = 0\). For cyclicity, \(\mathrm{Tr}(AB) = \sum_i (AB)_{ii} = \sum_{i,k} A_{ik}B_{ki} = \sum_k \sum_i B_{ki}A_{ik} = \sum_k (BA)_{kk} = \mathrm{Tr}(BA)\).</p></details>
+<h3>2.11.3 Partial trace</h3>
 <ul>
 <li>
 <p>Density operator for a two qubit system can be written as 
@@ -530,6 +1231,50 @@ op.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\(|\psi\ra
 </ul>
 </li>
 </ul>
+<figure class="book-drawing" id="fig-partial-trace-explorer" data-qp-widget="partial-trace-explorer">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="group" aria-label="Choose a two-qubit state">
+<button type="button" data-pt-state="0">|00⟩</button>
+<button type="button" data-pt-state="1">|+⟩⊗|−⟩</button>
+<button type="button" class="is-active" aria-pressed="true" data-pt-state="2">(|00⟩+|11⟩)/√2</button>
+<button type="button" data-pt-state="3">(√3/2)|01⟩+(1/2)|10⟩</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" class="is-active" aria-pressed="true" data-pt-trace="0">Trace out q₀ → ρ₁</button>
+<button type="button" aria-pressed="false" data-pt-trace="1">Trace out q₁ → ρ₀</button>
+</div>
+</div>
+<div class="qp-readout-cards">
+<div class="qp-readout-card">
+<h5>Joint 4×4 density matrix ρ (Qiskit order |q₁q₀⟩)</h5>
+<div class="qp-matrix-grid m4">
+<div class="qp-matrix-cell" data-pt-full="0">0.50</div><div class="qp-matrix-cell" data-pt-full="1">0</div><div class="qp-matrix-cell" data-pt-full="2">0</div><div class="qp-matrix-cell" data-pt-full="3">0.50</div>
+<div class="qp-matrix-cell" data-pt-full="4">0</div><div class="qp-matrix-cell" data-pt-full="5">0</div><div class="qp-matrix-cell" data-pt-full="6">0</div><div class="qp-matrix-cell" data-pt-full="7">0</div>
+<div class="qp-matrix-cell" data-pt-full="8">0</div><div class="qp-matrix-cell" data-pt-full="9">0</div><div class="qp-matrix-cell" data-pt-full="10">0</div><div class="qp-matrix-cell" data-pt-full="11">0</div>
+<div class="qp-matrix-cell" data-pt-full="12">0.50</div><div class="qp-matrix-cell" data-pt-full="13">0</div><div class="qp-matrix-cell" data-pt-full="14">0</div><div class="qp-matrix-cell" data-pt-full="15">0.50</div>
+</div>
+</div>
+<div class="qp-readout-card">
+<h5>Reduced 2×2 density matrix &amp; purity</h5>
+<div style="display:grid;grid-template-columns:1fr 82px;gap:10px;align-items:center">
+<div>
+<div class="qp-matrix-grid m2">
+<div class="qp-matrix-cell" data-pt-red="0">0.50</div><div class="qp-matrix-cell" data-pt-red="1">0</div>
+<div class="qp-matrix-cell" data-pt-red="2">0</div><div class="qp-matrix-cell" data-pt-red="3">0.50</div>
+</div>
+<div class="qp-readout-mono" style="margin-top:6px" data-pt-purity>Tr(ρ²) = 0.500 · |r| = 0.00</div>
+<span class="qp-verdict-badge is-mixed" data-pt-verdict>Entangled · Mixed reduced state</span>
+</div>
+<svg viewBox="0 0 80 80" width="76" height="76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reduced state purity circle">
+<circle cx="40" cy="40" r="32" fill="rgba(34,92,102,0.06)" stroke="var(--line-strong, #b9c5c8)" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle data-pt-radius cx="40" cy="40" r="3" fill="rgba(178,113,66,0.3)" stroke="#b27142" stroke-width="1.8"/>
+<circle cx="40" cy="40" r="2.2" fill="var(--ink, #272c30)"/>
+</svg>
+</div>
+</div>
+</div>
+<figcaption class="qp-anim-status" data-qp-status aria-live="polite">Compare product and entangled two-qubit states: tracing out one qubit of an entangled state produces a mixed reduced density matrix with Tr(ρ²) &lt; 1.</figcaption>
+</figure>
 <h4>Exercise</h4>
 <p>Calculate reduced density operators </p>
 <ul>
@@ -537,8 +1282,9 @@ op.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\(|\psi\ra
 <li>\(\frac{1}{\sqrt{2}}[\ket{00} + \ket{10}]\) </li>
 <li>\(\frac{1}{\sqrt{2}}[\ket{00} + \ket{11}]\) </li>
 <li>\(\frac{1}{\sqrt{2}}[\ket{01} - \ket{10}]\) </li>
-<li>\(\frac{\sqrt{3}}{2}\ket{01} + \frac{1}{2}\ket{10}\) </li>
+<li>\(\frac{\sqrt{3}}{2}\ket{01} + \frac{1}{2}\ket{10}\)</li>
 </ul>
+<details><summary>Solution</summary><p>1. \(\ket{00}\): \(\rho_0 = \rho_1 = \ket{0}\bra{0}\) (pure). 2. \(\frac{1}{\sqrt{2}}(\ket{00}+\ket{10}) = \ket{+}\otimes\ket{0}\): \(\rho_1 = \ket{+}\bra{+}\), \(\rho_0 = \ket{0}\bra{0}\) (pure). 3. \(\frac{1}{\sqrt{2}}(\ket{00}+\ket{11})\): \(\rho_0 = \rho_1 = \frac{1}{2}I\) (maximally mixed). 4. \(\frac{1}{\sqrt{2}}(\ket{01}-\ket{10})\): \(\rho_0 = \rho_1 = \frac{1}{2}I\) (maximally mixed). 5. \(\frac{\sqrt{3}}{2}\ket{01} + \frac{1}{2}\ket{10}\): \(\rho_1 = \mathrm{diag}(\frac{3}{4}, \frac{1}{4})\) and \(\rho_0 = \mathrm{diag}(\frac{1}{4}, \frac{3}{4})\) (mixed).</p></details>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector, partial_trace
 
 # Example for Exercise 4
@@ -546,25 +1292,25 @@ psi = Statevector([1/2, 1/2, 1/2, 1/2]) # Order |00&gt;, |01&gt;, |10&gt;, |11&g
 psi_L = r&quot;$|\psi\rangle$&quot;
 rho0 = partial_trace(psi, [1]) # Trace out qubit 1 (index 1)
 rho1 = partial_trace(psi, [0])
-showState(psi_L, psi)
+display(psi.draw(&quot;latex&quot;, prefix=psi_L.strip(&quot;$ &quot;) + &quot; = &quot;))
 display(rho0.draw(&quot;latex&quot;))
 display(rho1.draw(&quot;latex&quot;))
-# print(rho0.data)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(= \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\)</div><div class="nb-output nb-math">\[\begin{bmatrix}
+# print(rho0.data)</code></pre><div class="nb-output nb-math">\[|\psi\rangle = \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
 \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
 \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \end{bmatrix}\]</div></div>
-<h3>2.13.4 Visualizing two qubit states</h3>
+<h3>2.11.4 Visualizing two qubit states</h3>
 <h4>Multivector on Bloch sphere</h4>
 <ul>
 <li>Plot reduced density matrices for each qubit.</li>
 <li>Use <code>plot_bloch_multivector</code></li>
 </ul>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_bloch_multivector
-plot_bloch_multivector(psi)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-054-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
-<h3>2.13.5 Qsphere</h3>
+plot_bloch_multivector(psi)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-049-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+<h3>2.11.5 Qsphere</h3>
 <ul>
 <li>For a state \(\ket{\psi}\), the coefficients of each computational basis \(\ket{k}\) can be written as \(\sqrt{p_k}e^{i\varphi_k}\).</li>
 <li>Many visualization methods find a way to represent these coefficients. <code>plot_state_qsphere</code></li>
@@ -577,9 +1323,9 @@ plot_bloch_multivector(psi)</code></pre><figure class="nb-figure"><img src="asse
 <li>Size of disk shows \(\sqrt{p_k}\) and phase \(\varphi_k\) is shown by color.</li>
 </ul>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_state_qsphere
-showState(psi_L, psi)
-plot_state_qsphere(psi, show_state_phases = True, use_degrees = True)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(= \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\)</div><figure class="nb-figure"><img src="assets/notebooks/02-statevector-056-1.png" alt="Q-sphere drawn by the code above" loading="lazy"></figure></div>
-<h3>2.13.6 Other Visualization methods</h3>
+display(psi.draw(&quot;latex&quot;, prefix=psi_L.strip(&quot;$ &quot;) + &quot; = &quot;))
+plot_state_qsphere(psi, show_state_phases = True, use_degrees = True)</code></pre><div class="nb-output nb-math">\[|\psi\rangle = \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div><figure class="nb-figure"><img src="assets/notebooks/02-statevector-051-1.png" alt="Q-sphere drawn by the code above" loading="lazy"></figure></div>
+<h3>2.11.6 Other Visualization methods</h3>
 <ul>
 <li>qiskit.visualization<ul>
 <li>plot_histogram</li>
@@ -591,7 +1337,7 @@ plot_state_qsphere(psi, show_state_phases = True, use_degrees = True)</code></pr
 </ul>
 </li>
 </ul>
-<h3>2.13.7 Multi-qubit systems</h3>
+<h3>2.11.7 Multi-qubit systems</h3>
 <ul>
 <li>For \(n\) qubit systems, the basis states are \(\ket{x}\) where \(x\) is all possible sequence of 0s and 1s of length \(n\). \[x = 00101011\quad \ket{x}=\ket{00101011}\]</li>
 <li>Again we require the states to be unit. \[\ket{\psi} = \sum_x c_x\ket{x}\] such that \(\sum_x|c_x|^2 = 1\)</li>
@@ -599,7 +1345,7 @@ plot_state_qsphere(psi, show_state_phases = True, use_degrees = True)</code></pr
 <li>Visualization of multi-qubit system is challenging.</li>
 <li>A key aspect is determining amount of entanglement in the system.</li>
 </ul>
-<h3>2.13.8 Entanglement as a resource</h3>
+<h3>2.11.8 Entanglement as a resource</h3>
 <ul>
 <li>
 <p>Maximally entangled two qubit states
@@ -647,5 +1393,5 @@ plt.ylabel(&#x27;Measure Value&#x27;)
 plt.title(&#x27;Comparison of Entanglement Measures&#x27;)
 plt.legend()
 plt.grid(True)
-plt.show()</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-060-0.png" alt="Figure produced by the code above" loading="lazy"></figure></div>
+plt.show()</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-055-0.png" alt="Figure produced by the code above" loading="lazy"></figure></div>
 </section>

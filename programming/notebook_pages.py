@@ -163,7 +163,20 @@ def chapter(number, path):
             html = f'<pre><code class="language-python">{escape(cell["source"])}</code></pre>'
             note = next((NOT_RUN[t] for t in tags if t in NOT_RUN), None)
             html += f'<p class="nb-note">{note}</p>' if note else outputs_html(stem, index, cell)
-            blocks.append(('html', f'<div class="nb-cell">{html}</div>'))
+            cell_html = f'<div class="nb-cell">{html}</div>'
+            if 'site-collapsible' in tags:
+                summary = cell.get('metadata', {}).get('collapsible_summary') or 'Show runnable Qiskit code & outputs'
+                if blocks and blocks[-1][0] == 'collapsible':
+                    blocks[-1][1]['items'].append(cell_html)
+                else:
+                    blocks.append(('collapsible', {'summary': summary, 'items': [cell_html]}))
+            else:
+                blocks.append(('html', cell_html))
+    blocks = [
+        ('html', f'<details class="nb-collapsible"><summary>{escape(p["summary"])}</summary><div class="nb-collapsible-body">{"".join(p["items"])}</div></details>')
+        if k == 'collapsible' else (k, p)
+        for k, p in blocks
+    ]
     sections, opening, current = [], [], None
     for kind, payload in blocks:
         if kind == 'h' and payload[0] == 2:

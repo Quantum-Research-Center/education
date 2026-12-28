@@ -12,42 +12,37 @@
 #### 1.4.1 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)
 ### 1.5 A Physical Intuition: Quantum Dice
 #### 1.5.1 A Quantum Die
-#### 1.5.2 Two Independent Quantum Dice
-#### 1.5.3 Connected (Entangled) Dice {entanglement}
-#### 1.5.4 Practice: Model a System as Quantum
+#### 1.5.2 Two Dice: Independent vs. Connected (Entangled) {entanglement}
+#### 1.5.3 Practice: Model a System as Quantum
 ### 1.6 The Four Postulates of Quantum Mechanics {quantum-mechanics}
 ### 1.7 History, Applications, and Course Roadmap
 
 ## 2 Statevectors {entanglement-measures}
 ### 2.1 Qubit
-#### 2.1.1 Exercise
 ### 2.2 Measurement {measurement}
-### 2.3 Creating state vectors in qiskit {state-vectors}
-#### 2.3.1 Exercise:
-### 2.4 States with angles
-### 2.5 Normalizing states
-### 2.6 Special states
-### 2.7 Density operator of a qubit {density-operator}
+### 2.3 Creating statevectors in Qiskit {state-vectors}
+### 2.4 Special states
+### 2.5 Density operator of a qubit {density-operator}
+#### 2.5.1 Exercise
+### 2.6 Density operator from statevector {density-operator}
+### 2.7 Pauli matrices
 #### 2.7.1 Exercise
-### 2.8 Density operator from statevector {density-operator}
-### 2.9 Pauli matrices
-#### 2.9.1 Exercise
-### 2.10 Bloch sphere {bloch-sphere}
-### 2.11 Measurement {measurement}
-### 2.12 Two qubits
-#### 2.12.1 Random quantum state
-#### 2.12.2 Ordering in qiskit
-#### 2.12.3 Measurement {measurement}
-#### 2.12.4 Entanglement {entanglement}
-### 2.13 Density operators {density-operator}
-#### 2.13.1 Inner product {inner-product}
-#### 2.13.2 Outer product {outer-product}
-#### 2.13.3 Partial trace
-#### 2.13.4 Visualizing two qubit states
-#### 2.13.5 Qsphere
-#### 2.13.6 Other Visualization methods
-#### 2.13.7 Multi-qubit systems
-#### 2.13.8 Entanglement as a resource {entanglement}
+### 2.8 Bloch sphere {bloch-sphere}
+### 2.9 Projective measurement and bases {measurement}
+### 2.10 Two qubits
+#### 2.10.1 Random quantum state
+#### 2.10.2 Ordering in Qiskit
+#### 2.10.3 Measurement {measurement}
+#### 2.10.4 Entanglement {entanglement}
+### 2.11 Density operators {density-operator}
+#### 2.11.1 Inner product {inner-product}
+#### 2.11.2 Outer product {outer-product}
+#### 2.11.3 Partial trace
+#### 2.11.4 Visualizing two qubit states
+#### 2.11.5 Qsphere
+#### 2.11.6 Other Visualization methods
+#### 2.11.7 Multi-qubit systems
+#### 2.11.8 Entanglement as a resource {entanglement}
 
 ## 3 Gates {linear-operators, pauli-gates, hadamard-gate, controlled-unitaries, universal-gate-sets}
 ### 3.1 Linear transformations

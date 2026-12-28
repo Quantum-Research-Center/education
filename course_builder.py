@@ -13,6 +13,7 @@ from typing import Callable
 from bs4 import BeautifulSoup
 
 from asset_versions import version_pages
+import chapter_banners
 import chapter_exercises
 import chapter_summary
 from course_map import render_chapter_map, render_course_map
@@ -102,7 +103,7 @@ def build(course, *, prepare_manuscript=None):
   notice=course.lesson_note if status=='draft' else 'This chapter is an outline; its lesson remains to be developed.'
   toc=''.join(f'<li><a href="#{sec["id"]}"><span>{sec["number"]}</span> {esc(sec["title"])}</a></li>' for sec in c['sections'])
   guide=''.join(f'<p><strong>{label}:</strong> {esc(c[key])}</p>' for label,key in course.guide)
-  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(course.title)} · Chapter {i:02}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}'+(f'<p class="chapter-subtitle">{esc(c["question"])}</p>' if c.get("question") else '')+f'<details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections</summary><ol>{toc}</ol></details></header><details class="learning-guide"><summary>Reading guide · preparation and approach</summary>{guide}<p>{notice}</p></details>'+manuscript
+  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(course.title)} · Chapter {i:02}</p><h1>{esc(c["title"])}</h1>{chapter_banners.render(root,stem)}{render_chapter_map(c["title"],c)}'+(f'<p class="chapter-subtitle">{esc(c["question"])}</p>' if c.get("question") else '')+f'<details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections</summary><ol>{toc}</ol></details></header><details class="learning-guide"><summary>Reading guide · preparation and approach</summary>{guide}<p>{notice}</p></details>'+manuscript
   body+=chapter_summary.render(summaries.get(stem))+chapter_exercises.render(stem,c['title'],exercises.get(stem,[]),set(ids),search)
   prev=chapters[i-2] if i>1 else None;nxt=chapters[i] if i<len(chapters) else None
   links=(f'<a rel="prev" href="{prev["stem"]}.html"><small>Previous chapter</small>{esc(prev["title"])} ←</a>' if prev else '<a href="index.html"><small>Course overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt["stem"]}.html"><small>Next chapter</small>{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Course contents →</a>')
