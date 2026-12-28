@@ -146,7 +146,23 @@ def part(built):
             for i, c in enumerate(built['courses'])] + [['All courses', site('index.html'), '']]
     courses = [[c['title'], site(c['path']), c.get('level'),
                 [[n[0], n[1], site(n[2]), list(dict.fromkeys(places(n)))] for n in c.get('tree') or []]] for c in built['courses']]
-    return {'contract': 1, 'part': 'education', 'pages': pages, 'menu': menu, 'courses': courses}
+    return {'contract': 1, 'part': 'education', 'pages': pages, 'menu': menu, 'courses': courses, **prerequisite_map(built)}
+
+
+def prerequisite_map(built):
+    """The courses front page's map of learning paths (course_catalog.py), for the site's landing page: the drawing as the
+    front page has it, each course linked to its own page instead of its panel, and the stylesheet that draws it.
+
+        figure: the map's SVG        css: the stamped address of catalog.css
+    """
+    front = (ROOT / 'index.html').read_text()
+    drawn = re.search(r'<svg class="course-map-figure".*?</svg>', front, re.S)
+    css = re.search(r'href="(catalog\.css\?v=[^"]+)"', front)
+    if not drawn or not css:
+        return {}
+    paths = {c['id']: c['path'] for c in built['courses']}
+    figure = re.sub(r'href="#course-([^"]+)"', lambda m: f'href="{MOUNT}/{paths.get(m.group(1), "index.html")}"', drawn.group(0))
+    return {'figure': figure, 'css': f'{MOUNT}/{css.group(1)}'}
 
 
 def sitemap(built):
