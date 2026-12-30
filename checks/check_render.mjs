@@ -48,8 +48,8 @@ try {
  for(const [name,file,anchor,width] of [
   ['cryptography','education/cryptography/03-entanglement.html','rate-explorer',1440],
   ['cryptography-mobile','education/cryptography/02-bb84.html','section-2-1',390],
-  ['algorithms','education/algorithms/04-fourier-methods.html','section-4-1',1440],
-  ['programming','education/programming/06-sampling-and-estimation.html','section-6-3',1440],
+  ['algorithms','education/algorithms/03-fourier-methods.html','section-3-1',1440],
+  ['programming','education/programming/12-primitives.html','section-12-2',1440],
   ['information','education/information/08-state-discrimination.html','section-8-2',1440],
   ['mobile','education/information/10-entanglement-protocols.html','section-10-1',390],
   ['hardware','education/hardware/03-coherent-control.html','section-3-1',1440],
