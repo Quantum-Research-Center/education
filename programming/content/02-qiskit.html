@@ -1,0 +1,350 @@
+<div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 1 · Basics</span><span class="qp-ch-obj-pill">Build</span></div><p><strong>Chapter objective:</strong> Get a hands-on flavor of every major Qiskit building block before diving into the math.</p><ul><li><strong>Your first Bell circuit:</strong> Create a two-qubit QuantumCircuit with Hadamard, CNOT, and measurement gates and draw it. <em>(Try it: Draw a working Bell circuit in text and Matplotlib formats.)</em></li><li><strong>Previewing quantum_info &amp; visualizers:</strong> Peek at statevectors, histograms, Bloch spheres, and Q-spheres on a simple circuit. <em>(Try it: Print exact Bell probabilities with Statevector.probabilities_dict().)</em></li><li><strong>Previewing primitives, transpilation &amp; backends:</strong> Recognize how the same circuit flows through Sampler/Estimator, transpile(), Aer, and real hardware. <em>(Try it: Run the Bell circuit with StatevectorSampler and inspect transpiled ops.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/02-qiskit.ipynb">02-qiskit.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
+<section aria-labelledby="section-2-1-heading" class="book-section" id="section-2-1"><h2 id="section-2-1-heading">2.1 The Qiskit ecosystem at a glance</h2><p class="qp-intuition">Get a hands-on flavor of every major Qiskit building block before diving into the math.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Building &amp; inspecting</h4><ul><li><code>QuantumCircuit</code> defines qubits, gates, and measurements.</li><li><code>Statevector</code> &amp; <code>Operator</code> expose exact amplitudes and matrices.</li><li>Best for learning and verifying small ideal circuits.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Running &amp; optimizing</h4><ul><li><code>transpile()</code> adapts circuits to native gates and chip wiring.</li><li><code>Sampler</code> returns bitstring counts; <code>Estimator</code> returns \(\langle O \rangle\).</li><li>Runs the same code on Aer simulators or real IBM QPUs.</li></ul></div></div>
+<p>Before diving into the linear algebra of statevectors and gates in Chapter 3, this chapter gives you a friendly, hands-on tour of <strong>Qiskit</strong>—the Python SDK we use throughout the course. Every Qiskit program follows the same four-stage rhythm: <strong>build</strong> a circuit, <strong>inspect</strong> or <strong>transpile</strong> it for hardware, <strong>execute</strong> it with a primitive, and <strong>visualize</strong> the results.</p>
+<figure class="book-drawing" data-qp-anim="qiskit-ecosystem" id="fig-qiskit-ecosystem">
+<div aria-label="Four core pillars of the Qiskit SDK: Circuits, Quantum Info, Transpiler, and Primitives" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="Qiskit SDK four core pillars" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 166" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="150" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Circuits and Gates pillar" aria-pressed="true" class="qp-basis-card is-active" data-basis="circuits" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="126" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="150" x="22" y="20"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="97" y="40">1. CIRCUITS &amp; GATES</text>
+<line stroke="var(--accent, #225c66)" stroke-width="1.4" x1="42" x2="152" y1="68" y2="68"></line>
+<line stroke="var(--accent, #225c66)" stroke-width="1.4" x1="42" x2="152" y1="92" y2="92"></line>
+<rect fill="#e0eaec" height="22" rx="3" stroke="var(--accent, #225c66)" stroke-width="1.3" width="22" x="64" y="57"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="10" font-weight="700" text-anchor="middle" x="75" y="72">H</text>
+<circle cx="114" cy="68" fill="var(--accent, #225c66)" r="4"></circle>
+<line stroke="var(--accent, #225c66)" stroke-width="1.4" x1="114" x2="114" y1="68" y2="98"></line>
+<circle cx="114" cy="92" fill="#ffffff" r="7" stroke="var(--accent, #225c66)" stroke-width="1.3"></circle>
+<line stroke="var(--accent, #225c66)" stroke-width="1.3" x1="107" x2="121" y1="92" y2="92"></line>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="97" y="118">Build quantum programs</text>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="97" y="135">Deep dive: Ch. 5–6</text>
+</g>
+<g aria-label="Quantum Info pillar" aria-pressed="false" class="qp-basis-card" data-basis="qinfo" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="126" rx="6" stroke="#347449" stroke-width="1.3" width="150" x="184" y="20"></rect>
+<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="259" y="40">2. QUANTUM INFO</text>
+<rect fill="#eaf4ee" height="42" rx="5" stroke="#347449" stroke-width="1.2" width="90" x="214" y="56"></rect>
+<text data-qp-math="\(\ket{\psi},\,\rho,\,U\)" fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="259" y="74">|ψ⟩, ρ, U</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="259" y="90">SparsePauliOp</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="259" y="118">Inspect states &amp; matrices</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="259" y="135">Deep dive: Ch. 3–4</text>
+</g>
+<g aria-label="Transpiler pillar" aria-pressed="false" class="qp-basis-card" data-basis="transpiler" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="126" rx="6" stroke="#b27142" stroke-width="1.3" width="150" x="346" y="20"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="421" y="40">3. TRANSPILER</text>
+<rect fill="#fdf6f1" height="32" rx="4" stroke="#b27142" stroke-width="1.2" width="38" x="366" y="60"></rect>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="385" y="80">ideal</text>
+<text fill="#b27142" font-size="14" font-weight="700" text-anchor="middle" x="421" y="80">→</text>
+<rect fill="#f8ede6" height="32" rx="4" stroke="#b27142" stroke-width="1.4" width="38" x="438" y="60"></rect>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" font-weight="700" text-anchor="middle" x="457" y="80">chip</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="421" y="118">Adapt &amp; optimize circuits</text>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="421" y="135">Deep dive: Ch. 15–17</text>
+</g>
+<g aria-label="Primitives and Backends pillar" aria-pressed="false" class="qp-basis-card" data-basis="primitives" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="126" rx="6" stroke="#5b508d" stroke-width="1.3" width="150" x="508" y="20"></rect>
+<text fill="#4b4078" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="583" y="40">4. PRIMITIVES &amp; RUN</text>
+<rect fill="#5b508d" height="24" rx="2" width="18" x="536" y="72"></rect>
+<rect fill="#b9b2d8" height="10" rx="2" width="18" x="562" y="86"></rect>
+<rect fill="#b9b2d8" height="10" rx="2" width="18" x="588" y="86"></rect>
+<rect fill="#5b508d" height="26" rx="2" width="18" x="614" y="70"></rect>
+<line stroke="#5b508d" stroke-width="1.1" x1="528" x2="640" y1="96" y2="96"></line>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="583" y="118">Sample &amp; estimate results</text>
+<text fill="#4b4078" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="583" y="135">Deep dive: Ch. 12–14</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong>1. Circuits &amp; Gates</strong> — define qubits, gates, and measurements with <code>QuantumCircuit</code> (deep dive in Ch. 4–5). Click any pillar above for its starter snippet:<code class="qp-caption-code">from qiskit import QuantumCircuit
+qc = QuantumCircuit(2); qc.h(0); qc.cx(0, 1); qc.measure_all()</code></figcaption>
+</figure>
+<div class="nb-cell"><pre><code class="language-python">import qiskit
+print("Qiskit version:", qiskit.__version__)</code></pre><pre class="nb-output"><code>Qiskit version: 2.6.0</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Create a two-qubit QuantumCircuit with Hadamard, CNOT, and measurement gates and draw it.</p></section>
+<section aria-labelledby="section-2-2-heading" class="book-section" id="section-2-2"><h2 id="section-2-2-heading">2.2 Building your first quantum circuit</h2>
+<p>In Qiskit, a quantum program is a <code>QuantumCircuit</code>. Each horizontal wire represents a qubit (starting in \(\ket{0}\)), and each box applies an operation (a <strong>gate</strong>) from left to right. With just two gates—a Hadamard <code>h</code> for superposition and a CNOT <code>cx</code> for entanglement—you can build a <strong>Bell state</strong>, the "Hello World" of quantum computing.</p>
+<figure class="book-drawing" data-qp-anim="qiskit-first-circuit" id="fig-qiskit-first-circuit">
+<div aria-label="Three progressive steps to build your first Qiskit circuit: empty wires, superposition, and entanglement" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="Building a Bell circuit in three beginner steps" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 172" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="156" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Step 1: Create two qubits initialized to 0" aria-pressed="true" class="qp-basis-card is-active" data-basis="empty" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="128" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="198" x="24" y="22"></rect>
+<text data-qp-math="STEP 1 · START IN \(\ket{00}\)" fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="123" y="42">STEP 1 · START IN |00⟩</text>
+<text data-qp-math="\(q_0\)" fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" x="48" y="76">q₀</text>
+<line stroke="var(--accent, #225c66)" stroke-width="1.6" x1="68" x2="196" y1="72" y2="72"></line>
+<text data-qp-math="\(q_1\)" fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" x="48" y="106">q₁</text>
+<line stroke="var(--accent, #225c66)" stroke-width="1.6" x1="68" x2="196" y1="102" y2="102"></line>
+<text data-qp-math="Every qubit begins in \(\ket{0}\)" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="123" y="134">Every qubit begins in |0⟩</text>
+</g>
+<g aria-label="Step 2: Apply a Hadamard gate for superposition" aria-pressed="false" class="qp-basis-card" data-basis="superpos" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="128" rx="6" stroke="#347449" stroke-width="1.3" width="198" x="241" y="22"></rect>
+<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="340" y="42">STEP 2 · SUPERPOSITION (H)</text>
+<text data-qp-math="\(q_0\)" fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" x="265" y="76">q₀</text>
+<line stroke="#347449" stroke-width="1.6" x1="285" x2="413" y1="72" y2="72"></line>
+<rect fill="#eaf4ee" height="26" rx="4" stroke="#347449" stroke-width="1.5" width="26" x="328" y="59"></rect>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" font-weight="700" text-anchor="middle" x="341" y="76">H</text>
+<text data-qp-math="\(q_1\)" fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" x="265" y="106">q₁</text>
+<line stroke="#347449" stroke-width="1.6" x1="285" x2="413" y1="102" y2="102"></line>
+<text data-qp-math="\(q_0\) becomes 50/50 \(\ket{0}\) and \(\ket{1}\)" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="340" y="134">q₀ becomes 50/50 |0⟩ and |1⟩</text>
+</g>
+<g aria-label="Step 3: Apply a CNOT gate to entangle both qubits" aria-pressed="false" class="qp-basis-card" data-basis="entangle" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="128" rx="6" stroke="#b27142" stroke-width="1.3" width="198" x="458" y="22"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="557" y="42">STEP 3 · ENTANGLE (CX)</text>
+<text data-qp-math="\(q_0\)" fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" x="482" y="76">q₀</text>
+<line stroke="#b27142" stroke-width="1.6" x1="502" x2="630" y1="72" y2="72"></line>
+<rect fill="#fdf6f1" height="24" rx="4" stroke="#b27142" stroke-width="1.4" width="24" x="520" y="59"></rect>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="11" font-weight="700" text-anchor="middle" x="532" y="75">H</text>
+<text data-qp-math="\(q_1\)" fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" x="482" y="106">q₁</text>
+<line stroke="#b27142" stroke-width="1.6" x1="502" x2="630" y1="102" y2="102"></line>
+<circle cx="578" cy="72" fill="#b27142" r="4.5"></circle>
+<line stroke="#b27142" stroke-width="1.6" x1="578" x2="578" y1="72" y2="110"></line>
+<circle cx="578" cy="102" fill="#ffffff" r="8" stroke="#b27142" stroke-width="1.5"></circle>
+<line stroke="#b27142" stroke-width="1.5" x1="570" x2="586" y1="102" y2="102"></line>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="557" y="134">Outcomes match: 00 or 11</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong>Step 1 — Empty 2-qubit circuit</strong>: <code>QuantumCircuit(2)</code> creates two qubit wires starting in \(\ket{00}\). Click any step above to see its code:<code class="qp-caption-code">from qiskit import QuantumCircuit
+qc = QuantumCircuit(2)</code></figcaption>
+</figure>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(2)
+qc.h(0)          # put qubit 0 into superposition
+qc.cx(0, 1)      # entangle qubit 0 and qubit 1
+qc.measure_all() # measure both qubits
+print(qc.draw("text"))</code></pre><pre class="nb-output"><code>        ┌───┐      ░ ┌─┐   
+   q_0: ┤ H ├──■───░─┤M├───
+        └───┘┌─┴─┐ ░ └╥┘┌─┐
+   q_1: ─────┤ X ├─░──╫─┤M├
+             └───┘ ░  ║ └╥┘
+meas: 2/══════════════╩══╩═
+                      0  1 </code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Peek at statevectors, histograms, Bloch spheres, and Q-spheres on a simple circuit.</p></section>
+<section aria-labelledby="section-2-3-heading" class="book-section" id="section-2-3"><h2 id="section-2-3-heading">2.3 Inspecting states and operators (qiskit.quantum_info)</h2>
+<p>On real quantum hardware you only ever see measurement bitstrings. While learning and debugging small circuits, however, <code>qiskit.quantum_info</code> lets you peek <em>inside</em> the quantum state directly—inspecting exact probabilities with <code>Statevector</code>, full circuit matrices with <code>Operator</code>, and observables with <code>SparsePauliOp</code>. We will study these objects in full detail in Chapters 3 and 4.</p>
+<figure class="book-drawing" data-qp-anim="qiskit-qi-preview" id="fig-qiskit-qi-preview">
+<div aria-label="Three beginner tools in qiskit.quantum_info: Statevector, Operator, and SparsePauliOp" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="qiskit.quantum_info core classes" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 166" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="150" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Statevector: inspect exact amplitudes and probabilities" aria-pressed="true" class="qp-basis-card is-active" data-basis="sv" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="198" x="24" y="22"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="123" y="42">Statevector</text>
+<rect fill="#eef5f6" height="36" rx="4" stroke="var(--accent, #225c66)" stroke-width="1.2" width="154" x="46" y="54"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="123" y="76">[0.71, 0, 0, 0.71]</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="123" y="112">Exact amplitudes before measuring</text>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="123" y="130">probabilities_dict()</text>
+</g>
+<g aria-label="Operator: inspect a circuit as a unitary matrix" aria-pressed="false" class="qp-basis-card" data-basis="op" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="#347449" stroke-width="1.3" width="198" x="241" y="22"></rect>
+<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="340" y="42">Operator</text>
+<rect fill="#eaf4ee" height="40" rx="4" stroke="#347449" stroke-width="1.2" width="116" x="282" y="52"></rect>
+<text data-qp-math="\(2^n \times 2^n\) matrix" fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="10" font-weight="700" text-anchor="middle" x="340" y="69">2ⁿ × 2ⁿ matrix</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="340" y="85">U = Operator(qc)</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="340" y="112">See the exact unitary of a circuit</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="340" y="130">Deep dive: Ch. 5 (Gates)</text>
+</g>
+<g aria-label="SparsePauliOp: represent observables like ZZ" aria-pressed="false" class="qp-basis-card" data-basis="pauli" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="#b27142" stroke-width="1.3" width="198" x="458" y="22"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="557" y="42">SparsePauliOp</text>
+<rect fill="#fdf6f1" height="36" rx="4" stroke="#b27142" stroke-width="1.2" width="146" x="484" y="54"></rect>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="557" y="76">0.5·ZZ + 0.5·XX</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="557" y="112">Observables for Estimator</text>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="557" y="130">click any card for code</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong><code>Statevector</code></strong> — evolve a circuit analytically to inspect its exact amplitudes and measurement probabilities before running shots:<code class="qp-caption-code">from qiskit.quantum_info import Statevector
+sv = Statevector.from_instruction(qc)
+sv.probabilities_dict()  # {'00': 0.5, '11': 0.5}</code></figcaption>
+</figure>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+bell = QuantumCircuit(2)
+bell.h(0)
+bell.cx(0, 1)
+
+sv = Statevector.from_instruction(bell)
+print("Probabilities:", sv.probabilities_dict())</code></pre><pre class="nb-output"><code>Probabilities: {np.str_('00'): np.float64(0.5), np.str_('11'): np.float64(0.5)}</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Recognize how the same circuit flows through Sampler/Estimator, transpile(), Aer, and real hardware.</p></section>
+<section aria-labelledby="section-2-4-heading" class="book-section" id="section-2-4"><h2 id="section-2-4-heading">2.4 Running circuits with Primitives</h2>
+<p>Modern Qiskit (2.x) runs circuits through two unified interfaces called <strong>Primitives</strong>, so the same code works on local simulators and real IBM Quantum processors:</p>
+<ul><li><strong><code>Sampler</code></strong> runs a circuit for many shots and returns <strong>bitstring counts</strong> (e.g. <code>00</code> and <code>11</code>).</li><li><strong><code>Estimator</code></strong> computes the <strong>expectation value</strong> of an observable (e.g. \(\langle Z\otimes Z\rangle = +1.0\)).</li></ul>
+<figure class="book-drawing" data-qp-anim="qiskit-primitives-preview" id="fig-qiskit-primitives-preview">
+<div aria-label="Comparison of Qiskit's two Primitives: Sampler and Estimator" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="Sampler versus Estimator primitives" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 172" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="156" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Sampler primitive returns bitstring counts" aria-pressed="true" class="qp-basis-card is-active" data-basis="sampler" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="128" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="308" x="24" y="22"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" text-anchor="middle" x="178" y="42">SAMPLER — BITSTRING COUNTS</text>
+<rect fill="var(--accent, #225c66)" height="36" rx="3" width="36" x="74" y="64"></rect>
+<rect fill="#c9dadf" height="4" rx="1" width="36" x="128" y="96"></rect>
+<rect fill="#c9dadf" height="4" rx="1" width="36" x="182" y="96"></rect>
+<rect fill="var(--accent, #225c66)" height="38" rx="3" width="36" x="236" y="62"></rect>
+<line stroke="var(--accent, #225c66)" stroke-width="1.2" x1="60" x2="290" y1="100" y2="100"></line>
+<text fill="var(--muted, #535d61)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="92" y="114">00</text>
+<text fill="var(--muted, #535d61)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="146" y="114">01</text>
+<text fill="var(--muted, #535d61)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="200" y="114">10</text>
+<text fill="var(--muted, #535d61)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="254" y="114">11</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="178" y="136">"Which bitstrings did I measure across 1024 shots?"</text>
+</g>
+<g aria-label="Estimator primitive returns expectation values" aria-pressed="false" class="qp-basis-card" data-basis="estimator" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="128" rx="6" stroke="#b27142" stroke-width="1.3" width="308" x="348" y="22"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" text-anchor="middle" x="502" y="42">ESTIMATOR — EXPECTATION VALUE</text>
+<rect fill="#fdf6f1" height="44" rx="5" stroke="#b27142" stroke-width="1.3" width="240" x="382" y="58"></rect>
+<text data-qp-math="\(\langle\psi|Z\otimes Z|\psi\rangle = +1.0\)" fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="13" font-weight="700" text-anchor="middle" x="502" y="85">⟨ψ | Z⊗Z | ψ⟩ = +1.0</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="502" y="120">"What is the average value of an observable?"</text>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="502" y="138">click either card for Qiskit code</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong><code>StatevectorSampler</code></strong> — runs a measured circuit for many shots and returns bitstring counts (deep dive in Ch. 16):<code class="qp-caption-code">from qiskit.primitives import StatevectorSampler
+result = StatevectorSampler().run([qc], shots=1024).result()
+counts = result[0].data.meas.get_counts()</code></figcaption>
+</figure>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.primitives import StatevectorSampler
+
+sampler = StatevectorSampler()
+job = sampler.run([qc], shots=1024)
+counts = job.result()[0].data.meas.get_counts()
+print("Measurement counts:", counts)</code></pre><pre class="nb-output"><code>Measurement counts: {'00': 518, '11': 506}</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Running circuits with Primitives directly in Qiskit and compare against the expected state or measurement output.</p></section>
+<section aria-labelledby="section-2-5-heading" class="book-section" id="section-2-5"><h2 id="section-2-5-heading">2.5 Transpilation: adapting a circuit for hardware</h2>
+<p>A real quantum chip only supports a small native gate set (such as <code>rz</code>, <code>sx</code>, and <code>cx</code>) and only connects neighboring qubits. Qiskit's <strong>transpiler</strong> automatically translates your abstract circuit into one that matches the hardware's gates and wiring while shrinking circuit depth to reduce noise. Chapter 15 explores every transpiler pass in depth.</p>
+<figure class="book-drawing" data-qp-anim="qiskit-transpile-preview" id="fig-qiskit-transpile-preview">
+<div aria-label="Three stages of Qiskit transpilation: layout and routing, basis translation, and optimization" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="Qiskit transpilation stages" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 166" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="150" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Layout and routing maps virtual qubits to physical chip qubits" aria-pressed="true" class="qp-basis-card is-active" data-basis="layout" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="198" x="24" y="22"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="123" y="42">1. LAYOUT &amp; ROUTING</text>
+<circle cx="72" cy="78" fill="#e0eaec" r="12" stroke="var(--accent, #225c66)" stroke-width="1.4"></circle>
+<circle cx="123" cy="78" fill="#ffffff" r="12" stroke="var(--accent, #225c66)" stroke-width="1.4"></circle>
+<circle cx="174" cy="78" fill="#e0eaec" r="12" stroke="var(--accent, #225c66)" stroke-width="1.4"></circle>
+<line stroke="var(--accent, #225c66)" stroke-width="1.6" x1="84" x2="111" y1="78" y2="78"></line>
+<line stroke="var(--accent, #225c66)" stroke-width="1.6" x1="135" x2="162" y1="78" y2="78"></line>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="72" y="82">q0</text>
+<text fill="var(--muted, #535d61)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="123" y="82">q1</text>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="174" y="82">q2</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="123" y="114">Matches chip wiring (adds SWAPs)</text>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="123" y="131">coupling_map</text>
+</g>
+<g aria-label="Basis translation rewrites gates into hardware native gates" aria-pressed="false" class="qp-basis-card" data-basis="basis" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="#347449" stroke-width="1.3" width="198" x="241" y="22"></rect>
+<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="340" y="42">2. BASIS TRANSLATION</text>
+<rect fill="#eaf4ee" height="28" rx="4" stroke="#347449" stroke-width="1.3" width="32" x="260" y="62"></rect>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="11" font-weight="700" text-anchor="middle" x="276" y="80">H</text>
+<text fill="#347449" font-size="13" text-anchor="middle" x="307" y="80">→</text>
+<rect fill="#f3faf5" height="28" rx="4" stroke="#347449" stroke-width="1.3" width="102" x="322" y="62"></rect>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="10" font-weight="700" text-anchor="middle" x="373" y="80">RZ · SX · RZ</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="340" y="114">Rewrites into native chip gates</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="340" y="131">basis_gates=['rz','sx','cx']</text>
+</g>
+<g aria-label="Optimization levels 0 to 3 cancel redundant gates" aria-pressed="false" class="qp-basis-card" data-basis="opt" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="#b27142" stroke-width="1.3" width="198" x="458" y="22"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="557" y="42">3. OPTIMIZATION (0–3)</text>
+<rect fill="#fdf6f1" height="28" rx="4" stroke="#b27142" stroke-width="1.2" width="60" x="478" y="62"></rect>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="10" text-anchor="middle" x="508" y="80">X · X · H</text>
+<text fill="#b27142" font-size="13" text-anchor="middle" x="554" y="80">→</text>
+<rect fill="#f8ede6" height="28" rx="4" stroke="#b27142" stroke-width="1.4" width="64" x="570" y="62"></rect>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="602" y="80">H</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="557" y="114">Cancels gates &amp; shrinks depth</text>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="557" y="131">Deep dive: Ch. 15–17</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong>1. Layout &amp; Routing</strong> — maps your virtual qubits onto physical chip qubits and inserts SWAPs if two interacting qubits aren't directly wired:<code class="qp-caption-code">from qiskit import transpile
+qc_hw = transpile(qc, coupling_map=[[0, 1], [1, 2]], optimization_level=1)</code></figcaption>
+</figure>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import transpile
+
+qc_hw = transpile(qc, basis_gates=["rz", "sx", "cx"], optimization_level=1)
+print("Original gates:", dict(qc.count_ops()))
+print("Transpiled gates:", dict(qc_hw.count_ops()))
+print("Transpiled depth:", qc_hw.depth())</code></pre><pre class="nb-output"><code>Original gates: {'measure': 2, 'h': 1, 'cx': 1, 'barrier': 1}
+Transpiled gates: {'rz': 2, 'measure': 2, 'sx': 1, 'cx': 1, 'barrier': 1}
+Transpiled depth: 5</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Transpilation: adapting a circuit for hardware directly in Qiskit and compare against the expected state or measurement output.</p></section>
+<section aria-labelledby="section-2-6-heading" class="book-section" id="section-2-6"><h2 id="section-2-6-heading">2.6 Simulators, noise, and real quantum hardware</h2>
+<p>One of Qiskit's biggest strengths is that you write a circuit once and can run it in three progressively more realistic environments: the built-in <strong>ideal simulator</strong> (instant, zero noise), <strong>Qiskit Aer</strong> (local simulation with realistic gate and readout errors, Chapter 17), or <strong>IBM Quantum Runtime</strong> (real cloud quantum processors, Chapter 18).</p>
+<figure class="book-drawing" data-qp-anim="qiskit-backends-preview" id="fig-qiskit-backends-preview">
+<div aria-label="Three execution targets in Qiskit: ideal simulator, noisy Qiskit Aer simulator, and IBM Quantum hardware" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="Qiskit execution targets" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 166" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="150" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Built-in ideal simulator" aria-pressed="true" class="qp-basis-card is-active" data-basis="ideal" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="198" x="24" y="22"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="123" y="42">IDEAL SIMULATOR</text>
+<rect fill="#eef5f6" height="34" rx="5" stroke="var(--accent, #225c66)" stroke-width="1.2" width="142" x="52" y="56"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="123" y="77">Zero noise · Instant</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="123" y="112">Built into core Qiskit</text>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="123" y="130">Best for learning &amp; tests</text>
+</g>
+<g aria-label="Qiskit Aer noisy local simulator" aria-pressed="false" class="qp-basis-card" data-basis="aer" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="#347449" stroke-width="1.3" width="198" x="241" y="22"></rect>
+<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="340" y="42">QISKIT AER (NOISY)</text>
+<rect fill="#eaf4ee" height="34" rx="5" stroke="#347449" stroke-width="1.2" width="142" x="269" y="56"></rect>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="340" y="77">AerSimulator + Noise</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="340" y="112">Realistic errors on your laptop</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="340" y="130">Deep dive: Ch. 13</text>
+</g>
+<g aria-label="IBM Quantum Runtime real hardware" aria-pressed="false" class="qp-basis-card" data-basis="runtime" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="122" rx="6" stroke="#b27142" stroke-width="1.3" width="198" x="458" y="22"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="700" text-anchor="middle" x="557" y="42">IBM QUANTUM QPU</text>
+<rect fill="#fdf6f1" height="34" rx="5" stroke="#b27142" stroke-width="1.2" width="142" x="486" y="56"></rect>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="557" y="77">QiskitRuntimeService</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="10" text-anchor="middle" x="557" y="112">Real superconducting chips</text>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9.5" text-anchor="middle" x="557" y="130">Deep dive: Ch. 14</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong>Ideal built-in simulator</strong> — uses <code>StatevectorSampler</code> or <code>StatevectorEstimator</code> with zero extra packages or cloud accounts:<code class="qp-caption-code">from qiskit.primitives import StatevectorSampler
+counts = StatevectorSampler().run([qc]).result()[0].data.meas.get_counts()</code></figcaption>
+</figure>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Simulators, noise, and real quantum hardware directly in Qiskit and compare against the expected state or measurement output.</p></section>
+<section aria-labelledby="section-2-7-heading" class="book-section" id="section-2-7"><h2 id="section-2-7-heading">2.7 Visualizing circuits and results</h2>
+<p>Qiskit ships with dedicated visualizers for every stage of a workflow—circuit diagrams, shot histograms, Bloch spheres, and multi-qubit Q-spheres. Click any card below to see the one-line call you will use across the upcoming chapters.</p>
+<figure class="book-drawing" data-qp-anim="qiskit-visualizers-preview" id="fig-qiskit-visualizers-preview">
+<div aria-label="Four built-in Qiskit visualization tools: circuit diagram, histogram, Bloch sphere, and Q-sphere" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="Qiskit visualization gallery" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 164" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="148" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Circuit diagram visualization" aria-pressed="true" class="qp-basis-card is-active" data-basis="draw" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="150" x="22" y="20"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="97" y="40">CIRCUIT DIAGRAM</text>
+<line stroke="var(--accent, #225c66)" stroke-width="1.5" x1="42" x2="152" y1="74" y2="74"></line>
+<rect fill="#e0eaec" height="24" rx="3" stroke="var(--accent, #225c66)" stroke-width="1.3" width="24" x="78" y="62"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" font-weight="700" text-anchor="middle" x="90" y="78">H</text>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="97" y="114">Text, Matplotlib, or LaTeX</text>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="97" y="131">qc.draw("mpl")</text>
+</g>
+<g aria-label="Measurement histogram visualization" aria-pressed="false" class="qp-basis-card" data-basis="hist" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#347449" stroke-width="1.3" width="150" x="184" y="20"></rect>
+<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="259" y="40">HISTOGRAM</text>
+<rect fill="#347449" height="36" rx="2" width="26" x="218" y="58"></rect>
+<rect fill="#347449" height="34" rx="2" width="26" x="274" y="60"></rect>
+<line stroke="#347449" stroke-width="1.2" x1="206" x2="312" y1="94" y2="94"></line>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="259" y="114">Bitstring shot counts</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="259" y="131">plot_histogram(counts)</text>
+</g>
+<g aria-label="Bloch sphere visualization" aria-pressed="false" class="qp-basis-card" data-basis="bloch" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#b27142" stroke-width="1.3" width="150" x="346" y="20"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="421" y="40">BLOCH SPHERE</text>
+<circle cx="421" cy="76" fill="#fdf6f1" r="21" stroke="#b27142" stroke-width="1.3"></circle>
+<ellipse cx="421" cy="76" fill="none" rx="21" ry="7" stroke="#b27142" stroke-dasharray="3 2" stroke-width="0.9"></ellipse>
+<line stroke="#8a4a20" stroke-width="2" x1="421" x2="434" y1="76" y2="62"></line>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="421" y="114">Single-qubit geometry</text>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="421" y="131">plot_bloch_multivector</text>
+</g>
+<g aria-label="Q-sphere visualization" aria-pressed="false" class="qp-basis-card" data-basis="qsphere" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#5b508d" stroke-width="1.3" width="150" x="508" y="20"></rect>
+<text fill="#4b4078" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="583" y="40">Q-SPHERE</text>
+<circle cx="583" cy="76" fill="#efedf7" r="21" stroke="#5b508d" stroke-width="1.3"></circle>
+<circle cx="583" cy="55" fill="#5b508d" r="4"></circle>
+<circle cx="583" cy="97" fill="#5b508d" r="4"></circle>
+<text fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="583" y="114">Multi-qubit amplitudes &amp; phase</text>
+<text fill="#4b4078" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="583" y="131">plot_state_qsphere</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong>Circuit diagram</strong> — draw any circuit right in a terminal (<code>"text"</code>) or as a publication graphic (<code>"mpl"</code>):<code class="qp-caption-code">print(qc.draw("text"))
+qc.draw("mpl")</code></figcaption>
+</figure>
+<p>With this big-picture map of Qiskit in mind, you are ready for <strong>Chapter 3 (Statevectors)</strong>, where we unpack the math and Dirac notation behind quantum states.</p>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Visualizing circuits and results directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 2 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 2):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="03-statevector.html">Chapter 3: Single-Qubit States, Bloch Sphere &amp; Measurement</a>.</p><ul><li>Draw a working Bell circuit in text and Matplotlib formats.</li><li>Print exact Bell probabilities with Statevector.probabilities_dict().</li><li>Run the Bell circuit with StatevectorSampler and inspect transpiled ops.</li></ul></aside></section>

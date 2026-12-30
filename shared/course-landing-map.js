@@ -993,3 +993,257 @@
   readPalette();
   resize();
 })();
+
+// Interactive Learning Objectives matrix below #course-map.
+(() => {
+  const band = document.getElementById('learning-objectives');
+  if (!band) return;
+
+  const pillarBtns = [...band.querySelectorAll('[data-pillar-filter]')];
+  const viewBtns = [...band.querySelectorAll('[data-obj-view]')];
+  const chPanel = band.querySelector('[data-obj-panel="chapter"]');
+  const pilPanel = band.querySelector('[data-obj-panel="pillar"]');
+  const chDetails = [...band.querySelectorAll('.obj-chapter')];
+  const pilGroups = [...band.querySelectorAll('.obj-pillar-group')];
+  const clearBtn = band.querySelector('[data-obj-clear]');
+  const expandBtn = band.querySelector('[data-obj-expand]');
+  const collapseBtn = band.querySelector('[data-obj-collapse]');
+  const statusEl = band.querySelector('[data-obj-status]');
+
+  let activePillar = null;
+  let activeView = 'chapter';
+
+  function applyState() {
+    pillarBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.pillarFilter === activePillar));
+    });
+    if (clearBtn) clearBtn.hidden = !activePillar;
+
+    viewBtns.forEach((b) => {
+      const on = b.dataset.objView === activeView;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (chPanel) chPanel.hidden = activeView !== 'chapter';
+    if (pilPanel) pilPanel.hidden = activeView !== 'pillar';
+
+    let visibleChapters = 0;
+    let visibleSections = 0;
+
+    chDetails.forEach((det) => {
+      const rows = [...det.querySelectorAll('tbody tr[data-pillar]')];
+      let chMatches = 0;
+      rows.forEach((row) => {
+        const show = !activePillar || row.dataset.pillar === activePillar;
+        row.hidden = !show;
+        if (show) chMatches++;
+      });
+      const chPillars = (det.dataset.pillars || '').split(/\s+/).filter(Boolean);
+      const showCh = !activePillar || chMatches > 0 || chPillars.includes(activePillar);
+      det.hidden = !showCh;
+      if (showCh) {
+        visibleChapters++;
+        visibleSections += chMatches;
+        if (activePillar) det.open = true;
+      }
+    });
+
+    pilGroups.forEach((grp) => {
+      grp.hidden = Boolean(activePillar && grp.dataset.pillarGroup !== activePillar);
+    });
+
+    if (statusEl) {
+      statusEl.textContent = activePillar
+        ? `Showing ${visibleChapters} chapters · ${visibleSections} section objectives`
+        : `${visibleChapters} chapters · ${visibleSections} section objectives`;
+    }
+  }
+
+  pillarBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.pillarFilter;
+      activePillar = activePillar === id ? null : id;
+      applyState();
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      activePillar = null;
+      applyState();
+    });
+  }
+
+  viewBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      activeView = b.dataset.objView;
+      applyState();
+    });
+  });
+
+  if (expandBtn) {
+    expandBtn.addEventListener('click', () => {
+      chDetails.forEach((d) => { if (!d.hidden) d.open = true; });
+    });
+  }
+  if (collapseBtn) {
+    collapseBtn.addEventListener('click', () => {
+      chDetails.forEach((d) => { d.open = false; });
+    });
+  }
+
+  // Minimalistic Vertical Timeline + Right-Side Detail Panel controller (Parts + Chapters)
+  const dataEl = document.getElementById('obj-blueprint-data');
+  if (dataEl && band.classList.contains('obj-is-blueprint')) {
+    const payload = JSON.parse(dataEl.textContent || '{}');
+    const parts = Array.isArray(payload) ? [] : (payload.parts || []);
+    const chapters = Array.isArray(payload) ? payload : (payload.chapters || []);
+    const partById = new Map(parts.map((p) => [p.id, p]));
+    const chByIndex = new Map(chapters.map((it) => [it.index, it]));
+    const inspector = band.querySelector('[data-obj-inspector]');
+    const selectBtns = [...band.querySelectorAll('[data-obj-select]')];
+    const bpViewBtns = [...band.querySelectorAll('[data-bp-view]')];
+    const timelinePanel = band.querySelector('[data-bp-panel="timeline"]');
+    const listPanel = band.querySelector('[data-bp-panel="list"]');
+
+    let activeBpView = 'timeline';
+
+    const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+
+    function markSelected(key) {
+      selectBtns.forEach((btn) => {
+        const on = btn.dataset.objSelect === key;
+        btn.classList.toggle('is-selected', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    }
+
+    function renderPart(partId) {
+      const p = partById.get(partId);
+      if (!p || !inspector) return;
+      markSelected(`part:${partId}`);
+
+      const totalSec = p.chapters.reduce((acc, c) => acc + c.sectionCount, 0);
+      const rows = p.chapters.map((c) => (
+        `<tr>`
+        + `<td class="obj-sec-name">`
+        + `<button type="button" class="obj-part-row-btn" data-jump-ch="${c.index}">`
+        + `<span>${escHtml(c.code)}</span> ${escHtml(c.title)}</button>`
+        + `</td>`
+        + `<td class="obj-sec-text">${escHtml(c.objective)}`
+        + `<small class="obj-deliverable">${c.sectionCount} section objectives</small>`
+        + `</td>`
+        + `<td class="obj-sec-meta"><span class="obj-level is-${escHtml(c.levelSlug)}">${escHtml(c.level)}</span></td>`
+        + `</tr>`
+      )).join('');
+
+      inspector.innerHTML = (
+        `<div class="obj-insp-head" style="--swatch:var(${escHtml(p.colour)})">`
+        + `<div class="obj-insp-meta">`
+        + `<span class="obj-insp-code">Part ${p.num} of ${parts.length}</span>`
+        + `<span class="obj-part-tag" style="--swatch:var(${escHtml(p.colour)})">`
+        + `<i class="obj-dot" style="--swatch:var(${escHtml(p.colour)})"></i>${p.chapters.length} chapters · ${totalSec} objectives</span>`
+        + `</div>`
+        + `<div class="obj-insp-nav">`
+        + `<button type="button" class="obj-chip-btn" data-obj-prev${p.num <= 1 ? ' disabled' : ''}>← Prev part</button>`
+        + `<button type="button" class="obj-chip-btn" data-obj-next${p.num >= parts.length ? ' disabled' : ''}>Next part →</button>`
+        + `</div>`
+        + `</div>`
+        + `<h3 class="obj-insp-title">${escHtml(p.num + '. ' + p.title)}</h3>`
+        + `<p class="obj-insp-goal">${escHtml(p.outcome)}</p>`
+        + `<div class="obj-sec-wrap"><table class="obj-sec-table"><tbody>${rows}</tbody></table></div>`
+      );
+
+      inspector.querySelectorAll('[data-jump-ch]').forEach((btn) => {
+        btn.addEventListener('click', () => renderChapter(Number(btn.dataset.jumpCh)));
+      });
+      const prevBtn = inspector.querySelector('[data-obj-prev]');
+      const nextBtn = inspector.querySelector('[data-obj-next]');
+      if (prevBtn && p.num > 1) {
+        prevBtn.addEventListener('click', () => renderPart(parts[p.num - 2].id));
+      }
+      if (nextBtn && p.num < parts.length) {
+        nextBtn.addEventListener('click', () => renderPart(parts[p.num].id));
+      }
+    }
+
+    function renderChapter(idx) {
+      const ch = chByIndex.get(idx);
+      if (!ch || !inspector) return;
+      markSelected(`ch:${idx}`);
+
+      const rows = ch.sections.map((s) => (
+        `<tr>`
+        + `<td class="obj-sec-name"><span>${escHtml(s.code)}</span> ${escHtml(s.title)}</td>`
+        + `<td class="obj-sec-text">${escHtml(s.objective)}`
+        + (s.deliverable ? `<small class="obj-deliverable">Try it: ${escHtml(s.deliverable)}</small>` : '')
+        + `</td>`
+        + `<td class="obj-sec-meta"><span class="obj-level is-${escHtml(s.levelSlug)}">${escHtml(s.level)}</span></td>`
+        + `</tr>`
+      )).join('');
+
+      inspector.innerHTML = (
+        `<div class="obj-insp-head" style="--swatch:var(${escHtml(ch.colour)})">`
+        + `<div class="obj-insp-meta">`
+        + `<span class="obj-insp-code">Chapter ${escHtml(ch.code)} of ${chapters.length}</span>`
+        + `<button type="button" class="obj-part-tag" data-jump-part="${escHtml(ch.partId)}" style="--swatch:var(${escHtml(ch.colour)});cursor:pointer">`
+        + `<i class="obj-dot" style="--swatch:var(${escHtml(ch.colour)})"></i>${escHtml(ch.partLabel)}</button>`
+        + `<span class="obj-level is-${escHtml(ch.levelSlug)}">${escHtml(ch.level)}</span>`
+        + `</div>`
+        + `<div class="obj-insp-nav">`
+        + (ch.href ? `<a class="obj-chip-btn" href="${escHtml(ch.href)}" style="text-decoration:none">Open chapter →</a>` : '')
+        + `<button type="button" class="obj-chip-btn" data-obj-prev${idx <= 1 ? ' disabled' : ''}>← Previous</button>`
+        + `<button type="button" class="obj-chip-btn" data-obj-next${idx >= chapters.length ? ' disabled' : ''}>Next →</button>`
+        + `</div>`
+        + `</div>`
+        + `<h3 class="obj-insp-title">${escHtml(ch.title)}</h3>`
+        + `<p class="obj-insp-goal">${escHtml(ch.objective)}</p>`
+        + `<div class="obj-sec-wrap"><table class="obj-sec-table"><tbody>${rows}</tbody></table></div>`
+      );
+
+      const partBtn = inspector.querySelector('[data-jump-part]');
+      if (partBtn) partBtn.addEventListener('click', () => renderPart(partBtn.dataset.jumpPart));
+      const prevBtn = inspector.querySelector('[data-obj-prev]');
+      const nextBtn = inspector.querySelector('[data-obj-next]');
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (idx > 1) renderChapter(idx - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { if (idx < chapters.length) renderChapter(idx + 1); });
+    }
+
+    function applyBpView() {
+      bpViewBtns.forEach((b) => {
+        const on = b.dataset.bpView === activeBpView;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      if (timelinePanel) timelinePanel.hidden = activeBpView !== 'timeline';
+      if (listPanel) listPanel.hidden = activeBpView !== 'list';
+    }
+
+    selectBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.objSelect || '';
+        if (key.startsWith('part:')) {
+          renderPart(key.slice(5));
+        } else if (key.startsWith('ch:')) {
+          renderChapter(Number(key.slice(3)));
+        }
+      });
+    });
+
+    bpViewBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        activeBpView = b.dataset.bpView;
+        applyBpView();
+      });
+    });
+
+    if (parts.length) {
+      renderPart(parts[0].id);
+    } else if (chapters.length) {
+      renderChapter(chapters[0].index);
+    }
+    applyBpView();
+  }
+})();

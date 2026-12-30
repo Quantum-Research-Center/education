@@ -1,0 +1,157 @@
+<div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 3 · Execution</span><span class="qp-ch-obj-pill">Build</span></div><p><strong>Chapter objective:</strong> Configure fast, reproducible local simulations before spending hardware queue time.</p><ul><li><strong>AerSimulator methods &amp; scaling:</strong> Select statevector, density-matrix, or stabilizer methods suited to circuit size and structure. <em>(Try it: Benchmark simulation time for a Clifford vs. non-Clifford circuit.)</em></li><li><strong>Seeds, batching &amp; runtime benchmarking:</strong> Control random seeds, batch parameter sweeps, and compare runtime across shot counts. <em>(Try it: Reproduce identical shot counts across two seeded Aer runs.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/13-aer.ipynb">13-aer.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
+<section aria-labelledby="section-13-1-heading" class="book-section" id="section-13-1"><h2 id="section-13-1-heading">13.1 Qiskit Aer</h2><p class="qp-intuition">Configure fast, reproducible local simulations before spending hardware queue time.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Statevector / density-matrix</h4><ul><li>Tracks exact complex amplitudes or mixed-state \(ho\).</li><li>Memory doubles with every added qubit (\(2^n\) complex numbers).</li><li>Best for small, arbitrary, or noisy circuits.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Stabilizer / MPS methods</h4><ul><li>Exploits Clifford structure or low entanglement.</li><li>Scales to dozens or hundreds of qubits locally.</li><li>Essential for testing QEC circuits and shallow layouts.</li></ul></div></div>
+<p>Qiskit Aer is a simulator with noise handling capabilities.</p>
+<h3>Core functionalities</h3>
+<ul>
+<li>Ideal simulation</li>
+<li>Noise simulation</li>
+<li>Performance optimization upto 30 qubits</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">import numpy as np
+
+# Import Qiskit
+from qiskit import QuantumCircuit, transpile
+from qiskit_aer import AerSimulator
+from qiskit.visualization import plot_histogram, plot_state_city
+import qiskit.quantum_info as qi</code></pre></div>
+<h3>Simulating a Quantum Circuit</h3>
+<p>The basic operation runs a quantum circuit and returns a counts dictionary of measurement outcomes. Here we run a simple circuit that prepares a 2-qubit Bell-state \(\frac{\ket{00} + \ket{11}}{\sqrt{2}}\) and measures both qubits.</p>
+<div class="nb-cell"><pre><code class="language-python"># Create circuit
+circ = QuantumCircuit(2)
+circ.h(0)
+circ.cx(0, 1)
+circ.measure_all()
+
+# Transpile for simulator
+simulator = AerSimulator()
+circ = transpile(circ, simulator)
+
+# Run and get counts
+result = simulator.run(circ).result()
+counts = result.get_counts(circ)
+plot_histogram(counts, title='Bell-State counts')</code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/13-aer-005-0.png"/></figure></div>
+<h3>Simulation methods</h3>
+<ul>
+<li><code>automatic</code></li>
+<li><code>statevector</code></li>
+<li><code>density_matrix</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python"># Increase shots to reduce sampling variance
+shots = 10000
+
+
+
+# Statevector simulation method
+sim_statevector = AerSimulator(method='statevector')
+job_statevector = sim_statevector.run(circ, shots=shots)
+counts_statevector = job_statevector.result().get_counts(0)
+
+# Stabilizer simulation method
+sim_stabilizer = AerSimulator(method='stabilizer')
+job_stabilizer = sim_stabilizer.run(circ, shots=shots)
+counts_stabilizer = job_stabilizer.result().get_counts(0)
+
+
+# Extended Stabilizer method
+sim_extstabilizer = AerSimulator(method='extended_stabilizer')
+job_extstabilizer = sim_extstabilizer.run(circ, shots=shots)
+counts_extstabilizer = job_extstabilizer.result().get_counts(0)
+
+# Density Matrix simulation method
+sim_density = AerSimulator(method='density_matrix')
+job_density = sim_density.run(circ, shots=shots)
+counts_density = job_density.result().get_counts(0)
+
+# Matrix Product State simulation method
+sim_mps = AerSimulator(method='matrix_product_state')
+job_mps = sim_mps.run(circ, shots=shots)
+counts_mps = job_mps.result().get_counts(0)
+
+
+plot_histogram([ counts_statevector,counts_stabilizer ,counts_extstabilizer, counts_density, counts_mps],
+               title='Counts for different simulation methods',
+               legend=[ 'statevector',
+                       'stabilizer','extended_stabilizer', 'density_matrix', 'matrix_product_state'])</code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/13-aer-007-0.png"/></figure></div>
+<h3>Saving Simulator state</h3>
+<ul>
+<li><code>save_state</code></li>
+<li><code>save_statevector</code></li>
+<li><code>save_unitary</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector # quantum states
+# Construct quantum circuit without measure
+circ = QuantumCircuit(2)
+circ.h(0)
+circ.cx(0, 1)
+display(Statevector(circ).draw("latex"))
+circ.save_statevector()
+
+# Transpile for simulator
+simulator = AerSimulator(method='statevector')
+circ = transpile(circ, simulator)
+
+# Run and get statevector
+result = simulator.run(circ).result()
+statevector = result.get_statevector(circ)
+print(statevector)
+plot_state_city(statevector, title='Bell state')</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |00\rangle+\frac{\sqrt{2}}{2} |11\rangle\]</div><pre class="nb-output"><code>Statevector([0.70710678+0.j, 0.        +0.j, 0.        +0.j,
+             0.70710678+0.j],
+            dims=(2, 2))</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/13-aer-009-2.png"/></figure></div>
+<h3>Setting the simulator to a custom state</h3>
+<ul>
+<li><code>set_statevector</code></li>
+<li><code>set_unitary</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python"># Generate a random statevector
+num_qubits = 2
+psi = qi.random_statevector(2 ** num_qubits, seed=100)
+display(psi.draw("latex"))
+# Set initial state to generated statevector
+circ = QuantumCircuit(num_qubits)
+circ.set_statevector(psi)
+# circ.set_statevector(statevector) # --- previous saved statevector
+circ.save_state()
+
+# Transpile for simulator
+simulator = AerSimulator(method='statevector')
+circ = transpile(circ, simulator)
+
+# Run and get saved data
+result = simulator.run(circ).result()
+result.data(0)</code></pre><div class="nb-output nb-math">\[(-0.4985982301 - 0.4141020513 i) |00\rangle+(0.1248082366 + 0.4613219195 i) |01\rangle+(0.336341908 + 0.3021421599 i) |10\rangle+(0.2343089967 + 0.3036574007 i) |11\rangle\]</div><pre class="nb-output"><code>{'statevector': Statevector([-0.49859823-0.41410205j,  0.12480824+0.46132192j,
+               0.33634191+0.30214216j,  0.234309  +0.3036574j ],
+             dims=(2, 2))}</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Select statevector, density-matrix, or stabilizer methods suited to circuit size and structure.</p></section>
+<section aria-labelledby="section-13-2-heading" class="book-section" id="section-13-2"><h2 id="section-13-2-heading">13.2 Backend</h2>
+<div class="nb-cell"><pre><code class="language-python">from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+device_backend = FakeKolkataV2()</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python"># Construct quantum circuit
+circ = QuantumCircuit(3, 3)
+circ.h(0)
+circ.cx(0, 1)
+circ.cx(1, 2)
+circ.measure([0, 1, 2], [0, 1, 2])
+
+sim_ideal = AerSimulator()
+
+# Execute and get counts
+result = sim_ideal.run(transpile(circ, sim_ideal)).result()
+counts = result.get_counts(0)
+plot_histogram(counts, title='Ideal counts for 3-qubit GHZ state')</code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/13-aer-014-0.png"/></figure></div>
+<h3>Backend simulation</h3>
+<div class="nb-cell"><pre><code class="language-python">sim_kolkata = AerSimulator.from_backend(device_backend)</code></pre></div>
+<p>By storing the device properties in <code>sim_kolkata</code>, we ensure that the appropriate basis gates and coupling map are used when compiling circuits for simulation, thereby most closely mimicking the gates that will be executed on a real device. In addition <code>sim_kolkata</code> contains an approximate noise model consisting of:</p>
+<ul>
+<li>Single-qubit gate errors consisting of a single qubit depolarizing error followed by a single qubit thermal relaxation error.</li>
+<li>Two-qubit gate errors consisting of a two-qubit depolarizing error followed by single-qubit thermal relaxation errors on both qubits in the gate.</li>
+<li>Single-qubit readout errors on the classical bit value obtained from measurements on individual qubits.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python"># Transpile the circuit for the noisy basis gates
+tcirc = transpile(circ, sim_kolkata)
+
+# Execute noisy simulation and get counts
+result_noise = sim_kolkata.run(tcirc).result()
+counts_noise = result_noise.get_counts(0)
+plot_histogram(counts_noise,
+               title="Counts for 3-qubit GHZ state with device noise model")</code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/13-aer-018-0.png"/></figure></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Control random seeds, batch parameter sweeps, and compare runtime across shot counts.</p><aside aria-label="Chapter 13 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 13):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="14-runtime.html">Chapter 14: Executing on IBM Quantum Runtime</a>.</p><ul><li>Benchmark simulation time for a Clifford vs. non-Clifford circuit.</li><li>Reproduce identical shot counts across two seeded Aer runs.</li></ul></aside></section>

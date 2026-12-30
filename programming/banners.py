@@ -184,12 +184,72 @@ def statevector():
     return svg(''.join(out))
 
 
+def qiskit():
+    """Four-stage Qiskit workflow: QuantumCircuit -> Transpiler pass -> Primitives (Sampler/Estimator) -> Visualization bars."""
+    out = [grid()]
+
+    # Stage 1 (left): 2-qubit circuit block (H -> CX -> measure)
+    y0, y1 = 152, 248
+    out.append(rect(64, 96, 260, 208, 'cb-box', 12))
+    out.append(line(96, y0, 296, y0, 'cb-line'))
+    out.append(line(96, y1, 296, y1, 'cb-line'))
+    out.append(gate(148, y0, 44, 44, 'cb-w1s'))
+    out.append(path([(134, y0), (160, y0 - 10)], 'cb-1'))
+    out.append(path([(134, y0), (160, y0 + 10)], 'cb-1'))
+    out.append(line(214, y0, 214, y1, 'cb-1'))
+    out.append(circle(214, y0, 7, 'cb-f1'))
+    out.append(oplus(214, y1, 14, 'cb-1'))
+    out.append(meter(268, y0, 'cb-2'))
+
+    # Bridge 1 -> 2
+    out.append(curve(324, 200, 404, 200, 'cb-1d', 0.5))
+
+    # Stage 2 (center-left): Transpiler coupling graph + native gate blocks
+    out.append(rect(404, 96, 236, 208, 'cb-box', 12))
+    pts = [(460, 156), (522, 156), (584, 156), (491, 238), (553, 238)]
+    for a, b in [(0, 1), (1, 2), (0, 3), (1, 3), (1, 4), (2, 4), (3, 4)]:
+        out.append(line(pts[a][0], pts[a][1], pts[b][0], pts[b][1], 'cb-thin'))
+    for i, (px, py) in enumerate(pts):
+        out.append(circle(px, py, 12, 'cb-f1o' if i in (1, 3) else 'cb-node'))
+        out.append(circle(px, py, 4.5, 'cb-f2' if i in (1, 3) else 'cb-f1'))
+
+    # Bridge 2 -> 3
+    out.append(curve(640, 200, 720, 200, 'cb-2d', 0.5))
+
+    # Stage 3 (center-right): Primitives (Sampler histogram + Estimator gauge)
+    out.append(rect(720, 96, 200, 208, 'cb-box', 12))
+    bars = [(754, 154, 30, 114, 'cb-f1o'), (794, 250, 30, 18, 'cb-fm'),
+            (834, 250, 30, 18, 'cb-fm'), (874, 158, 30, 110, 'cb-f1o')]
+    for bx, by, bw, bh, cls in bars:
+        out.append(rect(bx, by, bw, bh, cls, 4))
+    out.append(line(744, 268, 912, 268, 'cb-line'))
+
+    # Bridge 3 -> 4
+    out.append(curve(920, 200, 984, 200, 'cb-thin', 0.5))
+
+    # Stage 4 (right): Compact Bloch / Q-sphere visualization orb
+    ox, oy, orad = 1068, 200, 84
+    out.append(circle(ox, oy, orad, 'cb-w2'))
+    out.append(circle(ox, oy, orad, 'cb-line'))
+    out.append(f'<ellipse cx="{ox}" cy="{oy}" rx="{orad}" ry="26" class="cb-thin"/>')
+    out.append(line(ox, oy - orad, ox, oy + orad, 'cb-thin'))
+    out.append(line(ox, oy, ox + 52, oy - 48, 'cb-2'))
+    out.append(circle(ox + 52, oy - 48, 8, 'cb-f2'))
+    out.append(circle(ox, oy, 5, 'cb-f1'))
+
+    return svg(''.join(out))
+
+
 BANNERS = {
     '01-introduction': (
         introduction,
         'Classical programming building blocks feeding into a two-qubit Bell circuit with Hadamard, CNOT, and measurement gates, connected to a Bloch sphere and a five-qubit processor coupling graph.',
     ),
-    '02-statevector': (
+    '02-qiskit': (
+        qiskit,
+        'A four-stage Qiskit workflow showing a two-qubit Bell circuit feeding into a five-qubit hardware coupling graph, a Sampler measurement histogram, and a Bloch sphere visualizer.',
+    ),
+    '03-statevector': (
         statevector,
         'A Bloch sphere with a qubit state vector and equatorial projection, a two-by-two density matrix showing populations and coherences, and a two-qubit Q-sphere highlighting entangled poles.',
     ),

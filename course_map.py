@@ -46,7 +46,7 @@ def render_chapter_map(title, chapter):
         )
         branches.append(
             f'<li class="topic-map-branch"><a class="topic-map-section" '
-            f'href="#{escape(section["id"])}"><span>{escape(section.get("number", ""))}</span>'
+            f'href="#{escape(section["id"])}"><span>{escape(section.get("number", ""))}</span> '
             f'{escape(section["title"])}</a>' + (f'<ul>{links}</ul>' if links else '') + '</li>'
         )
     return (

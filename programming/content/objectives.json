@@ -1,0 +1,553 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to write quantum programs from first principles, design and verify ideal quantum circuits and algorithms in Qiskit, run them through Primitives, Aer, and IBM Quantum Runtime, optimize them for real chip layouts, model and mitigate noise, and deliver an end-to-end quantum project.",
+    "note": "Six-part, 22-chapter progression: Basics → Ideal Circuits → Execution → Hardware Optimization → Errors → Projects & Next Steps.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "basics",
+      "title": "Basics",
+      "colour": "--blue",
+      "outcome": "Build intuition for quantum programming, tour the Qiskit SDK at a beginner level, and master pure single- and multi-qubit statevectors, entanglement, and measurement.",
+      "modules": [
+        {
+          "title": "Introduction & Quantum Programming Model",
+          "level": "Recognize",
+          "objective": "Contrast classical and quantum programming and understand the end-to-end lifecycle of a quantum program.",
+          "sections": [
+            {
+              "title": "Classical vs. quantum programming",
+              "objective": "Distinguish bits, deterministic logic, and probabilistic sampling from qubits, superposition, and interference.",
+              "level": "Recognize",
+              "deliverable": "Classify 3 example problems as classical, probabilistic, or quantum."
+            },
+            {
+              "title": "Postulates & program lifecycle",
+              "objective": "Connect state space, unitary evolution, measurement, and composition to the stages of a quantum program.",
+              "level": "Recognize",
+              "deliverable": "Map each of the four postulates to its corresponding Qiskit step."
+            },
+            {
+              "title": "Quantum SDK landscape",
+              "objective": "Compare major quantum programming frameworks and identify where Qiskit fits.",
+              "level": "Recognize",
+              "deliverable": "Run and verify your local Qiskit environment version."
+            }
+          ]
+        },
+        {
+          "title": "A Beginner Tour of Qiskit",
+          "level": "Build",
+          "objective": "Get a hands-on flavor of every major Qiskit building block before diving into the math.",
+          "sections": [
+            {
+              "title": "Your first Bell circuit",
+              "objective": "Create a two-qubit QuantumCircuit with Hadamard, CNOT, and measurement gates and draw it.",
+              "level": "Build",
+              "deliverable": "Draw a working Bell circuit in text and Matplotlib formats."
+            },
+            {
+              "title": "Previewing quantum_info & visualizers",
+              "objective": "Peek at statevectors, histograms, Bloch spheres, and Q-spheres on a simple circuit.",
+              "level": "Recognize",
+              "deliverable": "Print exact Bell probabilities with Statevector.probabilities_dict()."
+            },
+            {
+              "title": "Previewing primitives, transpilation & backends",
+              "objective": "Recognize how the same circuit flows through Sampler/Estimator, transpile(), Aer, and real hardware.",
+              "level": "Recognize",
+              "deliverable": "Run the Bell circuit with StatevectorSampler and inspect transpiled ops."
+            }
+          ]
+        },
+        {
+          "title": "Single-Qubit States, Bloch Sphere & Measurement",
+          "level": "Apply",
+          "objective": "Represent pure single-qubit states in Dirac notation, visualize them on the Bloch sphere, and compute measurement probabilities.",
+          "sections": [
+            {
+              "title": "Statevectors & canonical basis states",
+              "objective": "Construct normalized states in C² and create labeled states (0, 1, +, −, r, l) in Qiskit.",
+              "level": "Build",
+              "deliverable": "Create and display all six axis states using Statevector.from_label()."
+            },
+            {
+              "title": "Inner products, outer products & Bloch geometry",
+              "objective": "Compute overlaps, projectors, and map amplitudes to polar/azimuthal Bloch sphere coordinates.",
+              "level": "Apply",
+              "deliverable": "Compute an inner product and plot its corresponding Bloch vector."
+            },
+            {
+              "title": "Born rule & projective measurement",
+              "objective": "Predict measurement probabilities and post-measurement states in computational and rotated bases.",
+              "level": "Apply",
+              "deliverable": "Compute exact Z- and X-basis probabilities for a custom statevector."
+            }
+          ]
+        },
+        {
+          "title": "Multi-Qubit States, Ordering & Entanglement",
+          "level": "Analyze",
+          "objective": "Construct tensor-product states, respect Qiskit little-endian ordering, identify entanglement, and visualize multi-qubit states.",
+          "sections": [
+            {
+              "title": "Tensor products & little-endian ordering",
+              "objective": "Build multi-qubit statevectors, respect Qiskit bit ordering, and simulate partial qubit measurement.",
+              "level": "Build",
+              "deliverable": "Measure qubit 0 only of a 2-qubit state and verify probabilities."
+            },
+            {
+              "title": "Separable vs. entangled states",
+              "objective": "Test whether a two-qubit state factors into a product state and construct all four Bell states.",
+              "level": "Analyze",
+              "deliverable": "Verify separability on 4 candidate two-qubit states in Python."
+            },
+            {
+              "title": "Visualizing multi-qubit pure states",
+              "objective": "Inspect multi-qubit amplitudes and relative phases using Q-spheres, city/Hinton, and Bloch multivectors.",
+              "level": "Build",
+              "deliverable": "Plot a Bell state on both the Q-sphere and Bloch multivector."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ideal-circuits",
+      "title": "Ideal Circuits",
+      "colour": "--violet",
+      "outcome": "Design, verify, and reason about noiseless quantum gates, composite circuits, foundational protocols, and canonical quantum algorithms.",
+      "modules": [
+        {
+          "title": "Unitary Operators & Quantum Gates",
+          "level": "Apply",
+          "objective": "Formulate single- and multi-qubit gates as unitary linear operators and trace their action on states.",
+          "sections": [
+            {
+              "title": "Linear operators & adjoints",
+              "objective": "Express quantum gates in outer-product form and verify unitarity using U†U = I.",
+              "level": "Apply",
+              "deliverable": "Verify unitarity of Pauli and Hadamard matrices with NumPy/Operator."
+            },
+            {
+              "title": "Single-qubit gates & decompositions",
+              "objective": "Apply Pauli, Hadamard, phase, and rotation gates and inspect their matrix action in Qiskit.",
+              "level": "Build",
+              "deliverable": "Show H = R_y(π/2)Z (up to global phase) using Operator.equiv()."
+            },
+            {
+              "title": "Controlled gates, CNOT & universality",
+              "objective": "Apply CNOT, SWAP, and controlled-U gates and explain how a small universal set builds any unitary.",
+              "level": "Analyze",
+              "deliverable": "Construct a 4×4 CNOT matrix from outer products and check its action."
+            }
+          ]
+        },
+        {
+          "title": "Multi-Qubit Circuits & Composition",
+          "level": "Build",
+          "objective": "Assemble modular QuantumCircuit objects, prepare entangled states, and decompose multi-controlled gates.",
+          "sections": [
+            {
+              "title": "Building & composing circuits",
+              "objective": "Wire qubit and classical registers, append subcircuits, and inspect circuit Operator unitaries.",
+              "level": "Build",
+              "deliverable": "Wrap a reusable subcircuit with .to_gate() and compose it into a 3-qubit circuit."
+            },
+            {
+              "title": "Bell, GHZ & SWAP constructions",
+              "objective": "Create Bell and GHZ states and decompose SWAP and controlled gates using CNOTs and Hadamards.",
+              "level": "Build",
+              "deliverable": "Verify a 3-CNOT SWAP circuit equals the ideal SWAP Operator."
+            },
+            {
+              "title": "Toffoli & multi-controlled logic",
+              "objective": "Use Toffoli gates and ancillas to build multi-controlled operations and reversible state preparation.",
+              "level": "Build",
+              "deliverable": "Implement a 3-controlled X gate using Toffoli and one ancilla qubit."
+            }
+          ]
+        },
+        {
+          "title": "No-Cloning & Quantum Teleportation",
+          "level": "Analyze",
+          "objective": "Prove the fundamental limit on copying quantum states and implement state transfer via entanglement.",
+          "sections": [
+            {
+              "title": "No-cloning theorem & implications",
+              "objective": "Show from linearity why unknown quantum states cannot be cloned and explain optimal cloning bounds.",
+              "level": "Analyze",
+              "deliverable": "Demonstrate a CNOT copier fails on |+⟩ by comparing Statevector outputs."
+            },
+            {
+              "title": "Quantum teleportation protocol",
+              "objective": "Build and verify Alice’s Bell measurement and Bob’s conditional X/Z corrections in Qiskit.",
+              "level": "Build",
+              "deliverable": "Teleport an arbitrary state and verify state fidelity equals 1.0."
+            }
+          ]
+        },
+        {
+          "title": "Phase Kickback: Deutsch & Deutsch–Jozsa",
+          "level": "Apply",
+          "objective": "Use reversible oracles and phase kickback to separate constant from balanced Boolean functions.",
+          "sections": [
+            {
+              "title": "Reversible Boolean oracles",
+              "objective": "Encode classical Boolean functions into unitary bit-flip and phase oracles.",
+              "level": "Build",
+              "deliverable": "Build Qiskit oracle circuits for all four 1-bit Boolean functions."
+            },
+            {
+              "title": "Deutsch’s algorithm",
+              "objective": "Decide a 1-bit function in a single quantum query and verify all four cases in Qiskit.",
+              "level": "Apply",
+              "deliverable": "Classify all 4 Deutsch oracles with 100% accuracy in one query."
+            },
+            {
+              "title": "Deutsch–Jozsa generalization",
+              "objective": "Scale the circuit to n qubits and demonstrate exponential deterministic query advantage.",
+              "level": "Apply",
+              "deliverable": "Run 4-qubit constant and balanced oracles and inspect output bitstrings."
+            }
+          ]
+        },
+        {
+          "title": "Grover’s Search & Amplitude Amplification",
+          "level": "Apply",
+          "objective": "Amplify marked target states quadratically faster than unstructured classical search.",
+          "sections": [
+            {
+              "title": "Geometric view of Grover iterations",
+              "objective": "Explain how phase oracle and diffusion operator rotate the state toward the marked subspace.",
+              "level": "Analyze",
+              "deliverable": "Compute the optimal iteration count r ≈ (π/4)√(N/M) for a target set."
+            },
+            {
+              "title": "Implementing Grover search in Qiskit",
+              "objective": "Build multi-qubit oracles and diffusers and observe probability amplification across iterations.",
+              "level": "Build",
+              "deliverable": "Plot marked-state probability vs. iteration count for a 3-qubit search."
+            },
+            {
+              "title": "Amplitude amplification",
+              "objective": "Generalize Grover iterations to arbitrary state-preparation unitaries.",
+              "level": "Apply",
+              "deliverable": "Amplify a marked outcome from a non-uniform initial state preparation."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Fourier Transform & Phase Estimation",
+          "level": "Build",
+          "objective": "Construct the QFT circuit and use its inverse to estimate unitary eigenphases.",
+          "sections": [
+            {
+              "title": "QFT factorization & circuit",
+              "objective": "Derive the product-state form of QFT and implement QFT and inverse QFT in Qiskit.",
+              "level": "Build",
+              "deliverable": "Build a 3-qubit QFT circuit and verify QFT†·QFT = I."
+            },
+            {
+              "title": "Quantum Phase Estimation (QPE)",
+              "objective": "Combine phase kickback, controlled-U^(2^j) powers, and inverse QFT to extract eigenphases.",
+              "level": "Apply",
+              "deliverable": "Estimate the eigenphase of a T or Phase gate to 3+ binary bits."
+            }
+          ]
+        },
+        {
+          "title": "Order Finding & Factoring",
+          "level": "Apply",
+          "objective": "Reduce integer factoring to modular order finding and synthesize abelian algorithms under the Hidden Subgroup lens.",
+          "sections": [
+            {
+              "title": "Modular order finding & continued fractions",
+              "objective": "Estimate modular exponentiation orders via QPE and recover the period with continued fractions.",
+              "level": "Apply",
+              "deliverable": "Recover the period r of a^x mod 15 from QPE measurement bits."
+            },
+            {
+              "title": "Factoring reduction (Shor’s core)",
+              "objective": "Extract nontrivial factors of a composite integer from an even order using gcd.",
+              "level": "Apply",
+              "deliverable": "Factor N = 15 end-to-end from the recovered order r."
+            },
+            {
+              "title": "Synthesis: the Hidden Subgroup lens",
+              "objective": "Recognize Deutsch–Jozsa, Simon, and order finding as instances of finding a hidden abelian subgroup.",
+              "level": "Analyze",
+              "deliverable": "Complete a comparison table mapping group, function, and transform."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "title": "Execution",
+      "colour": "--topic-information",
+      "outcome": "Run ideal and parameterized circuits through Qiskit’s unified Primitives, local Aer simulators, and IBM Quantum Runtime hardware.",
+      "modules": [
+        {
+          "title": "Primitives: Sampler, Estimator & Variational Loops",
+          "level": "Build",
+          "objective": "Structure every quantum job around Sampler and Estimator PUBs and run a simple hybrid quantum-classical optimization loop.",
+          "sections": [
+            {
+              "title": "Sampling bitstrings with Sampler",
+              "objective": "Run fixed or parameterized circuits to collect shot counts and analyze sampling variance.",
+              "level": "Build",
+              "deliverable": "Compare shot-noise error across 100, 1,000, and 10,000 shots."
+            },
+            {
+              "title": "Expectation values with Estimator",
+              "objective": "Pair circuits with SparsePauliOp observables to evaluate energy and correlation expectations.",
+              "level": "Build",
+              "deliverable": "Compute ⟨Z⊗Z⟩ and ⟨X⊗X⟩ on a Bell state using StatevectorEstimator."
+            },
+            {
+              "title": "Parameterized circuits & variational loops",
+              "objective": "Sweep rotation angles and minimize an expectation value with a classical optimizer (VQE/QAOA flavor).",
+              "level": "Apply",
+              "deliverable": "Minimize ⟨ψ(θ)|H|ψ(θ)⟩ over a 1- or 2-parameter ansatz with SciPy."
+            }
+          ]
+        },
+        {
+          "title": "Local Simulation with Qiskit Aer",
+          "level": "Build",
+          "objective": "Configure fast, reproducible local simulations before spending hardware queue time.",
+          "sections": [
+            {
+              "title": "AerSimulator methods & scaling",
+              "objective": "Select statevector, density-matrix, or stabilizer methods suited to circuit size and structure.",
+              "level": "Apply",
+              "deliverable": "Benchmark simulation time for a Clifford vs. non-Clifford circuit."
+            },
+            {
+              "title": "Seeds, batching & runtime benchmarking",
+              "objective": "Control random seeds, batch parameter sweeps, and compare runtime across shot counts.",
+              "level": "Build",
+              "deliverable": "Reproduce identical shot counts across two seeded Aer runs."
+            }
+          ]
+        },
+        {
+          "title": "Executing on IBM Quantum Runtime",
+          "level": "Apply",
+          "objective": "Submit transpiled circuits to real quantum processors and interpret returned job results.",
+          "sections": [
+            {
+              "title": "Service setup & backend selection",
+              "objective": "Authenticate safely via QiskitRuntimeService and select backends by qubit count, error rates, and queue.",
+              "level": "Apply",
+              "deliverable": "Write a backend-selection helper using least_busy() filters."
+            },
+            {
+              "title": "Job submission, monitoring & archival",
+              "objective": "Submit Runtime Sampler/Estimator jobs, track status, and archive circuit metadata for reproducibility.",
+              "level": "Apply",
+              "deliverable": "Package a complete job script with metadata logging (mock/fake-tested)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hardware-optimization",
+      "title": "Hardware Optimization",
+      "colour": "--warm",
+      "outcome": "Compile abstract ideal circuits onto real chip constraints—mapping qubits, routing SWAPs, translating native gates, and minimizing depth.",
+      "modules": [
+        {
+          "title": "Target Backends & Chip Constraints",
+          "level": "Analyze",
+          "objective": "Read a real or fake processor’s architecture and identify the bottlenecks affecting a circuit.",
+          "sections": [
+            {
+              "title": "Coupling maps & connectivity graphs",
+              "objective": "Inspect fake and real backend topologies and spot non-adjacent two-qubit interactions.",
+              "level": "Analyze",
+              "deliverable": "Plot a fake backend coupling map and list its highest-degree qubits."
+            },
+            {
+              "title": "Native basis gates & calibration target",
+              "objective": "Query basis gates, gate durations, and error rates from backend target metadata.",
+              "level": "Analyze",
+              "deliverable": "Rank qubit pairs on a fake backend by two-qubit gate error."
+            }
+          ]
+        },
+        {
+          "title": "Transpilation: Layout, Routing & Basis Translation",
+          "level": "Apply",
+          "objective": "Transform ideal circuits into hardware-compliant circuits ready for a target processor.",
+          "sections": [
+            {
+              "title": "Initialization & basis translation",
+              "objective": "Unroll composite instructions and rewrite gates into the processor’s native basis.",
+              "level": "Apply",
+              "deliverable": "Compare gate counts before and after basis translation to [rz, sx, cx]."
+            },
+            {
+              "title": "Automatic & manual qubit layout",
+              "objective": "Assign virtual qubits to physical qubits using automatic strategies or explicit manual layouts.",
+              "level": "Apply",
+              "deliverable": "Inspect virtual-to-physical mapping with plot_circuit_layout()."
+            },
+            {
+              "title": "Routing & SWAP overhead",
+              "objective": "Insert SWAPs to satisfy connectivity and compare depth and two-qubit gate growth.",
+              "level": "Apply",
+              "deliverable": "Measure SWAP and CNOT overhead for a GHZ circuit on a linear vs. heavy-hex map."
+            }
+          ]
+        },
+        {
+          "title": "Optimization Levels, Custom Passes & Scheduling",
+          "level": "Build",
+          "objective": "Minimize circuit depth and extend Qiskit’s transpiler with custom DAG passes and timing alignment.",
+          "sections": [
+            {
+              "title": "Preset optimization levels (0–3)",
+              "objective": "Configure generate_preset_pass_manager and benchmark gate cancellation and depth reduction.",
+              "level": "Apply",
+              "deliverable": "Build a table comparing depth and 2-qubit gates across opt levels 0–3."
+            },
+            {
+              "title": "DAGCircuit & custom transpiler passes",
+              "objective": "Distinguish analysis vs. transformation passes and author custom passes inside a PassManager.",
+              "level": "Build",
+              "deliverable": "Write a custom analysis pass that reports two-qubit gate depth."
+            },
+            {
+              "title": "Scheduling & timing alignment",
+              "objective": "Insert delays and schedule gates respecting device timing constraints.",
+              "level": "Apply",
+              "deliverable": "Schedule a compiled circuit and inspect total duration in dt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "Errors",
+      "colour": "--section-heading",
+      "outcome": "Understand mixed states and physical error sources, build realistic noise models in Aer, quantify fidelity loss, and apply practical mitigation.",
+      "modules": [
+        {
+          "title": "Density Matrices, Mixed States & Physical Noise",
+          "level": "Build",
+          "objective": "Use density matrices and partial trace to model mixed states and translate physical hardware errors into Aer noise models.",
+          "sections": [
+            {
+              "title": "Density operators, partial trace & purity",
+              "objective": "Compute ρ = |ψ⟩⟨ψ|, reduced density matrices, trace, purity Tr(ρ²), and entanglement entropy.",
+              "level": "Analyze",
+              "deliverable": "Verify a maximally entangled Bell qubit has purity 0.5 and entropy 1 bit."
+            },
+            {
+              "title": "Coherent vs. incoherent noise channels",
+              "objective": "Distinguish gate over-rotation, depolarizing noise, amplitude damping (T₁), and dephasing (T₂).",
+              "level": "Analyze",
+              "deliverable": "Plot Bloch-vector shrinkage under T₁/T₂ relaxation."
+            },
+            {
+              "title": "Composing NoiseModel in Aer",
+              "objective": "Attach single-qubit, two-qubit, and thermal-relaxation errors to AerSimulator.",
+              "level": "Build",
+              "deliverable": "Run a GHZ circuit under a custom depolarizing + thermal NoiseModel."
+            }
+          ]
+        },
+        {
+          "title": "Readout Errors, Calibration & Fidelity Diagnostics",
+          "level": "Analyze",
+          "objective": "Model measurement errors and quantify how hardware noise degrades ideal circuit outputs.",
+          "sections": [
+            {
+              "title": "Readout error & confusion matrices",
+              "objective": "Model asymmetric bit-flip readout errors and predict how they skew raw bitstring counts.",
+              "level": "Build",
+              "deliverable": "Construct a 2-qubit readout confusion matrix and compare ideal vs. skewed counts."
+            },
+            {
+              "title": "Device-derived noise & fidelity comparison",
+              "objective": "Build noise models from backend calibration data and correlate two-qubit depth with fidelity loss.",
+              "level": "Analyze",
+              "deliverable": "Plot output fidelity vs. circuit depth using a fake backend noise model."
+            }
+          ]
+        },
+        {
+          "title": "Error Mitigation vs. Error Correction",
+          "level": "Apply",
+          "objective": "Apply lightweight near-term mitigation techniques and contrast them with fault-tolerant error correction.",
+          "sections": [
+            {
+              "title": "Readout mitigation & dynamical decoupling",
+              "objective": "Apply measurement error correction and idle-qubit decoupling sequences to reduce observable noise.",
+              "level": "Apply",
+              "deliverable": "Compare raw vs. readout-mitigated expectation values on a noisy Aer run."
+            },
+            {
+              "title": "Mitigation overhead vs. fault-tolerant codes",
+              "objective": "Compare the sampling cost of near-term mitigation with the qubit overhead of quantum error correction.",
+              "level": "Analyze",
+              "deliverable": "Summarize when to use readout mitigation, ZNE, vs. logical error correction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Projects & Next Steps",
+      "colour": "--blue",
+      "outcome": "Synthesize every stage—modeling, circuit design, execution, optimization, and error analysis—into concrete capstones and choose your next specialization.",
+      "modules": [
+        {
+          "title": "Algorithmic & Simulation Capstone",
+          "level": "Apply",
+          "objective": "Implement and evaluate a complete algorithmic or quantum-simulation workflow from formulation to noisy Aer run.",
+          "sections": [
+            {
+              "title": "Shor’s factoring or synthetic matter simulation",
+              "objective": "Build the circuit, verify ideal results with Statevector/Estimator, and test sensitivity under noise.",
+              "level": "Apply",
+              "deliverable": "Submit a reproducible notebook comparing ideal vs. noisy outcomes."
+            },
+            {
+              "title": "Quantum image encoding (FRQI)",
+              "objective": "Encode classical pixel values into qubit amplitudes and reconstruct the image from sampled counts.",
+              "level": "Build",
+              "deliverable": "Reconstruct a small test image from simulated shot counts."
+            }
+          ]
+        },
+        {
+          "title": "Hardware Optimization Capstone & Next Steps",
+          "level": "Apply",
+          "objective": "Complete a hardware-aware project with full transpilation and noise reporting, then chart your next learning path.",
+          "sections": [
+            {
+              "title": "Hardware fingerprinting, portfolio optimization, or Quantum Nim",
+              "objective": "Compile for a target fake backend, tune optimization level, analyze error impact, and interpret results.",
+              "level": "Apply",
+              "deliverable": "Produce a depth, error, and mitigation report on a chosen capstone."
+            },
+            {
+              "title": "Reproducible packaging & paths forward",
+              "objective": "Archive dependencies, Qiskit versions, and choose next courses (Quantum Algorithms, Error Correction, QML).",
+              "level": "Recognize",
+              "deliverable": "Checklist-verified notebook plus a personal next-steps reading plan."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

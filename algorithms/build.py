@@ -36,20 +36,66 @@ CHAPTERS=json.loads((ROOT/'chapters.json').read_text())
 SUMMARIES=chapter_summary.load(ROOT,{c['stem'] for c in CHAPTERS})
 LEARNING=json.loads((ROOT/'content/learning.json').read_text())
 GLOSSARY=json.loads((ROOT/'content/glossary.json').read_text())
+OBJECTIVES=json.loads((ROOT/'content/objectives.json').read_text()) if (ROOT/'content/objectives.json').is_file() else None
 COURSE='Quantum Algorithms'
 def esc(s):return escape(str(s),quote=True)
 def slug(term):return re.sub(r'[^a-z0-9]+','-',plain(term).lower()).strip('-')
 
+def build_blueprint_index():
+ """Map each chapter stem to its Part metadata and module objectives from objectives.json."""
+ by_stem={};parts_cfg=[]
+ if not OBJECTIVES or 'parts' not in OBJECTIVES:return by_stem,parts_cfg
+ idx=0
+ for p_num,p in enumerate(OBJECTIVES['parts'],1):
+  stems=[]
+  for mod in p.get('modules',[]):
+   if idx<len(CHAPTERS):
+    stem=CHAPTERS[idx]['stem']
+    stems.append(stem)
+    by_stem[stem]=dict(part_num=p_num,part_id=p['id'],part_title=p['title'],colour=p.get('colour','--blue'),module=mod)
+    idx+=1
+  parts_cfg.append(dict(id=p['id'],title=p['title'],colour=p.get('colour','--blue'),chapters=stems))
+ return by_stem,parts_cfg
+
+BLUEPRINT_BY_STEM,PARTS_CFG=build_blueprint_index()
+
+def chapter_objective_card(stem):
+ """Render the Quantum Programming-style hairline chapter objective card."""
+ info=BLUEPRINT_BY_STEM.get(stem)
+ if not info:return ''
+ mod=info['module']
+ items=''.join(
+  f'<li><strong>{esc(s["title"])}:</strong> {esc(s["objective"])}'
+  +(f' <em>(Try it: {esc(s["deliverable"])})</em>' if s.get('deliverable') else '')
+  +'</li>'
+  for s in mod.get('sections',[])
+ )
+ return (
+  f'<div class="qp-ch-obj" style="--swatch:var({esc(info["colour"])})">'
+  f'<div class="qp-ch-obj-meta">'
+  f'<span>Part {info["part_num"]} · {esc(info["part_title"])}</span>'
+  f'<span class="qp-ch-obj-pill">{esc(mod.get("level","Recognize"))}</span>'
+  f'</div>'
+  f'<p><strong>Chapter objective:</strong> {esc(mod.get("objective",""))}</p>'
+  f'<ul>{items}</ul>'
+  f'</div>'
+ )
+
 def navigation(current):
- out=['<a class="book-home" href="index.html">Quantum Algorithms<span>Techniques and constructions</span></a><a class="nav-introduction" href="index.html">About this course</a>']
- for i,c in enumerate(CHAPTERS,1):
-  stem=c['stem']
-  out.append(f'<details class="nav-chapter" {"open" if stem==current else ""}><summary><span>{i:02}</span> {esc(c["title"])}</summary><a class="chapter-start" href="{stem}.html">Chapter overview</a>')
+ out=['<a class="book-home" href="index.html">Quantum Algorithms<span>Five parts from foundations to adaptive circuits</span></a><a class="nav-introduction" href="index.html">About this course</a>']
+ last_part=None
+ for c in CHAPTERS:
+  stem=c['stem'];num=int(stem[:2])
+  info=BLUEPRINT_BY_STEM.get(stem)
+  if info and info['part_id']!=last_part:
+   last_part=info['part_id']
+   out.append(f'<p class="nav-part" style="--swatch:var({esc(info["colour"])})">Part {info["part_num"]} · {esc(info["part_title"])}</p>')
+  out.append(f'<details class="nav-chapter" {"open" if stem==current else ""}><summary><span>{num:02}</span> {esc(c["title"])}</summary><a class="chapter-start" href="{stem}.html">Chapter overview</a>')
   for sec in c['sections']:
    out.append(f'<a class="nav-group" href="{stem}.html#{sec["id"]}">{sec["number"]} · {esc(sec["title"])}</a>')
    for t in sec.get('topics',[]):out.append(f'<a href="{stem}.html#{t["id"]}" data-topic="{t["id"]}"><span>{t["number"]}</span> {esc(t["title"])}</a>')
   out.append('</details>')
- out.append('<nav class="book-resources" aria-label="Learning resources"><a href="study-guide.html">Study guide</a><a href="glossary.html">Glossary</a><a href="../computing/index.html">Quantum Computing (prerequisite)</a></nav>')
+ out.append('<nav class="book-resources" aria-label="Learning resources"><a href="study-guide.html">Study guide</a><a href="glossary.html">Glossary</a><a href="../programming/index.html">Quantum Programming</a><a href="../computing/index.html">Quantum Computing</a></nav>')
  return ''.join(out)
 
 def shell(stem,title,body):
@@ -177,9 +223,9 @@ def main():
  count=figures.build()
  index=[];glossary_urls={};problems=0
  import os;only=os.environ.get('ONLY','').split(',') if os.environ.get('ONLY') else None
- for i,c in enumerate(CHAPTERS,1):
+ for idx,c in enumerate(CHAPTERS):
   if only and c['stem'][:2] not in only:continue
-  stem=c['stem'];raw=(ROOT/'content'/f'{stem}.html').read_text()
+  stem=c['stem'];num=int(stem[:2]);raw=(ROOT/'content'/f'{stem}.html').read_text()
   bad=[m.group(0)[:60] for m in re.finditer(r'\\\((.*?)\\\)|\\\[(.*?)\\\]',raw,re.S) if '<' in m.group(0)]
   if bad:raise ValueError(f'Write &lt; inside TeX in {stem}: {bad}')
   soup=BeautifulSoup(raw,'html.parser')
@@ -207,31 +253,36 @@ def main():
   toc=''.join(f'<li class="contents-part"><a href="#{s["id"]}"><span>{s["number"]}</span> {esc(s["title"])}</a><details><summary>Topics in this section</summary><ol>'+''.join(f'<li><a href="#{t["id"]}"><span>{t["number"]}</span> {esc(t["title"])}</a></li>' for t in s['topics'])+'</ol></details></li>' for s in c['sections'])
   ntopics=sum(len(s['topics']) for s in c['sections'])
   opening=''.join(f'<p{" class=\"chapter-intro\"" if n==0 else ""}>{esc(p)}</p>' for n,p in enumerate(c['opening']))
-  header=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{COURSE} · Chapter {i:02}</p><h1>{esc(c["title"])}</h1>{chapter_banners.render(ROOT,c["stem"])}{render_chapter_map(c["title"],c)}{opening}<p class="chapter-subtitle">{esc(c["question"])}</p><p class="chapter-intro">{esc(c["intro"])}</p><details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections · {ntopics} topics</summary><ol>{toc}</ol></details></header>'
-  prev=CHAPTERS[i-2] if i>1 else None;nxt=CHAPTERS[i] if i<len(CHAPTERS) else None
+  part_info=BLUEPRINT_BY_STEM.get(stem)
+  kicker=f'{COURSE} · Part {part_info["part_num"]} · Chapter {num:02}' if part_info else f'{COURSE} · Chapter {num:02}'
+  header=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(kicker)}</p><h1>{esc(c["title"])}</h1>{chapter_banners.render(ROOT,c["stem"])}{render_chapter_map(c["title"],c)}{opening}<p class="chapter-intro">{esc(c["intro"])}</p>{chapter_objective_card(stem)}<details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections · {ntopics} topics</summary><ol>{toc}</ol></details></header>'
+  prev=CHAPTERS[idx-1] if idx>0 else None;nxt=CHAPTERS[idx+1] if idx+1<len(CHAPTERS) else None
   links=(f'<a rel="prev" href="{prev["stem"]}.html"><small>Previous chapter</small>{esc(prev["title"])} ←</a>' if prev else '<a href="index.html"><small>Course overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt["stem"]}.html"><small>Next chapter</small>{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Course contents →</a>')
   body='<nav class="chapter-pagination chapter-pagination-top" aria-label="Chapter navigation, top of page">'+links+'</nav>'+header+guide(stem)+str(soup)+chapter_summary.render(SUMMARIES.get(stem))+exercises(stem,c['title'],index)+'<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'
   (ROOT/f'{stem}.html').write_text(shell(stem,c['title'],body))
  landing_course=SimpleNamespace(
   root=ROOT,
   title=COURSE,
-  subtitle='From computational techniques to complete algorithms',
-  about='A quantum algorithm is not a superposition followed by hope. It is a construction: specify what the input gives you, encode the property you need into amplitudes or phases, arrange interference so that the property becomes a measurement outcome, and account for every resource. This course builds that craft one technique at a time.',
-  prerequisites='The course continues <a href="../computing/index.html">Quantum Computing</a>. It assumes amplitudes, unitary circuits, measurement, reversible oracles, phase kickback, and amplitude amplification as developed there, but no further mathematics or physics. Norms, spectra, Hamiltonians, singular values, and polynomial approximation are built from worked examples at the point where an algorithm needs them.',
-  extra='<p>The chapters are organized by technique rather than by famous algorithm. Named algorithms such as Bernstein–Vazirani, phase estimation, Shor’s factoring, amplitude estimation, element distinctness, quantum signal processing, Trotter simulation, the variational eigensolver, QAOA, and measurement-based computation appear as applications or compositions of those techniques.</p><p>Each subsection develops one step of an argument, lists the terms it defines, often includes a circuit or plot, and ends with three problems with worked solutions. The <a href="study-guide.html">study guide</a> suggests routes through the material and the <a href="glossary.html">glossary</a> collects definitions.</p>',
-  description='Quantum algorithms developed through coherent computation, phase encoding, Fourier methods, quantum walks, and operator transformations, by Mithilesh Kumar.',
+  subtitle='Five parts from foundations and interference to walks, operator transforms, and adaptive computation',
+  about='Eleven chapters organized into five parts: Foundations & Algorithmic Thinking, Phase & Fourier Interference, Geometry, Search & Walks, Operator & Simulation Methods, and Near-Term & Adaptive Computation. Every chapter pairs clear visual intuition and interactive MathJax diagrams with explicit derivations, concrete deliverables, and worked problems.',
+  prerequisites='Basic linear algebra and probability. Part 1 (Chapters 00–01) reviews Dirac notation, tensor products, quantum gates, roots of unity, and Big-O resource accounting before introducing the core algorithmic paradigms.',
+  extra='<p>The chapters are organized by computational paradigm rather than as isolated tricks. Named algorithms—Bernstein–Vazirani, Deutsch–Jozsa, Simon’s algorithm, phase estimation, Shor’s factoring, Grover search, amplitude estimation, element distinctness, QSP/QSVT, Trotter simulation, VQE, QAOA, and measurement-based computation—emerge naturally as compositions of these techniques.</p><p>Each subsection develops one step of an argument, lists the terms it defines, pairs explanations with interactive figures, and ends with three problems with worked solutions. Use the <a href="#learning-objectives">learning objectives blueprint</a> below, the <a href="study-guide.html">study guide</a>, and the <a href="glossary.html">glossary</a> to navigate.</p>',
+  description='Quantum Algorithms: a 5-part, 11-chapter course covering foundations, phase encoding, Fourier methods, amplitude amplification, quantum walks, block encodings, polynomial transformations, Hamiltonian simulation, variational circuits, and adaptive measurement, by Mithilesh Kumar.',
   credit='Mithilesh Kumar',
   book_key='qa',
   landing_map=dict(
    colour='--blue',
+   parts=PARTS_CFG,
    actions=[('Study guide', 'study-guide.html'), ('Glossary', 'glossary.html')],
    links=[
-    ('02-coherent-computation', '03-phase-encoding'),
-    ('03-phase-encoding', '04-fourier-phase'),
-    ('04-fourier-phase', '05-reflections-amplification'),
-    ('05-reflections-amplification', '06-quantum-walks'),
-    ('07-block-encoding', '08-polynomial-transformations'),
-    ('08-polynomial-transformations', '09-hamiltonian-simulation'),
+    ('00-foundations-and-prerequisites', '01-quantum-algorithmic-thinking'),
+    ('01-quantum-algorithmic-thinking', '02-phase-encoding'),
+    ('02-phase-encoding', '03-fourier-methods'),
+    ('03-fourier-methods', '04-amplitude-manipulation'),
+    ('04-amplitude-manipulation', '05-quantum-walks'),
+    ('06-operator-embedding', '07-polynomial-transformations'),
+    ('07-polynomial-transformations', '08-evolution-engineering'),
+    ('03-fourier-methods', '10-adaptive-measurement'),
    ],
   ),
  )
@@ -247,7 +298,7 @@ def main():
  glossary='<header class="chapter-header" id="chapter-top"><p class="book-kicker">Reference</p><h1>Glossary</h1><p>Short definitions with links to the full explanations. A definition depends on the assumptions stated in its subsection.</p></header><div class="glossary-filter" hidden><label for="glossary-query">Find a term or idea</label><input type="search" id="glossary-query" autocomplete="off"><p id="glossary-status" role="status"></p></div><dl class="glossary-list">'+entries+'</dl>'
  (ROOT/'glossary.html').write_text(shell('glossary','Glossary',glossary))
  route=''.join(f'<li><a href="{c["stem"]}.html">{esc(c["title"])}</a>: {esc(LEARNING.get(c["stem"],{}).get("purpose",""))}</li>' for c in CHAPTERS)
- study=f'''<header class="chapter-header" id="chapter-top"><p class="book-kicker">Reading and review</p><h1>Study guide</h1><p>Read Chapter 1 first: it sets out the design questions every later chapter answers. The technique chapters then build on one another, with the dependencies described below.</p></header><section class="book-about"><h2>A route through the course</h2><ol>{route}</ol><h2>Dependencies between techniques</h2><p>Coherent computation (Chapter 2) supplies the clean subroutines that every later oracle assumes. Phase encoding (Chapter 3) and the Fourier transform (Chapter 4) combine into phase estimation, which Chapter 5 reuses for amplitude estimation and Chapter 11 rebuilds with one control qubit and feedback. Reflections from Chapter 5 reappear as the steps of quantum walks in Chapter 6 and as the walk operators of qubitization in Chapter 8. Block encodings (Chapter 7) are the input to polynomial transformations (Chapter 8), which give one of the two simulation strategies compared in Chapter 9. Variational methods (Chapter 10) trade the guarantees of the earlier chapters for shallow circuits and classical optimization, and say so.</p><h2>Working through a subsection</h2><p>Read the explanation once, then redo its central calculation without looking. When a subsection asks you to predict, write the prediction and your reason before opening the answer. The three problems at the end of each subsection move from checking the idea, to applying it in a new instance, to exposing a limit or a common incorrect implementation. Attempt them in order. The chapter exercises at the end combine several subsections; open hints one at a time.</p><h2>Assumptions to keep visible</h2><p>A claimed advantage must state the input model, the output required, the allowed error, and the resources counted. Queries, gates, depth, qubits, precision, repetitions, postselection, and classical processing are different resources. Access to a unitary does not automatically include its inverse or a controlled version, and a quantum state encoding a vector is not a classical list of its entries. Small worked circuits check the mathematics of an example; they do not establish scaling.</p><h2>Checking the worked examples</h2><p>The repository includes numerical checks of the small instances used in the text (<code>education/algorithms/checks/worked_examples.py</code> and <code>education/checks/check_mathematics.py</code>). They confirm amplitudes, probabilities, and identities for the stated examples; they do not prove the general theorems the text cites.</p><h2>Reader controls</h2><p>Use Contents to move between topics, Search (or the / key) to find an idea, and A− or A+ to adjust the text. Print chapter expands hidden hints and solutions for a printed copy. Your text size and last reading position are kept only in this browser.</p></section>'''
+ study=f'''<header class="chapter-header" id="chapter-top"><p class="book-kicker">Reading and review</p><h1>Study guide</h1><p>Read Chapter 1 first: it sets out the design questions every later chapter answers. The technique chapters then build on one another, with the dependencies described below.</p></header><section class="book-about"><h2>A route through the course</h2><ol>{route}</ol><h2>Dependencies between techniques</h2><p>Phase encoding (Chapter 2) supplies clean phase oracles and Boolean interference, combining with the Fourier transform (Chapter 3) into phase estimation—which Chapter 4 reuses for amplitude estimation and Chapter 10 rebuilds with one control qubit and feedback. Reflections from Chapter 4 reappear as the steps of quantum walks in Chapter 5 and as the walk operators of qubitization in Chapter 7. Block encodings (Chapter 6) are the input to polynomial transformations (Chapter 7), which give one of the simulation strategies compared in Chapter 8. Variational methods (Chapter 9) trade the guarantees of the earlier chapters for shallow circuits and classical optimization, and say so.</p><h2>Working through a subsection</h2><p>Read the explanation once, then redo its central calculation without looking. When a subsection asks you to predict, write the prediction and your reason before opening the answer. The three problems at the end of each subsection move from checking the idea, to applying it in a new instance, to exposing a limit or a common incorrect implementation. Attempt them in order. The chapter exercises at the end combine several subsections; open hints one at a time.</p><h2>Assumptions to keep visible</h2><p>A claimed advantage must state the input model, the output required, the allowed error, and the resources counted. Queries, gates, depth, qubits, precision, repetitions, postselection, and classical processing are different resources. Access to a unitary does not automatically include its inverse or a controlled version, and a quantum state encoding a vector is not a classical list of its entries. Small worked circuits check the mathematics of an example; they do not establish scaling.</p><h2>Checking the worked examples</h2><p>The repository includes numerical checks of the small instances used in the text (<code>education/algorithms/checks/worked_examples.py</code> and <code>education/checks/check_mathematics.py</code>). They confirm amplitudes, probabilities, and identities for the stated examples; they do not prove the general theorems the text cites.</p><h2>Reader controls</h2><p>Use Contents to move between topics, Search (or the / key) to find an idea, and A− or A+ to adjust the text. Print chapter expands hidden hints and solutions for a printed copy. Your text size and last reading position are kept only in this browser.</p></section>'''
  (ROOT/'study-guide.html').write_text(shell('study-guide','Study guide',study))
  (ROOT/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+';\n')
  version_pages(ROOT)

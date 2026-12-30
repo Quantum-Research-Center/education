@@ -1,0 +1,110 @@
+<div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 3 · Execution</span><span class="qp-ch-obj-pill">Build</span></div><p><strong>Chapter objective:</strong> Structure every quantum job around Sampler and Estimator PUBs and run a simple hybrid quantum-classical optimization loop.</p><ul><li><strong>Sampling bitstrings with Sampler:</strong> Run fixed or parameterized circuits to collect shot counts and analyze sampling variance. <em>(Try it: Compare shot-noise error across 100, 1,000, and 10,000 shots.)</em></li><li><strong>Expectation values with Estimator:</strong> Pair circuits with SparsePauliOp observables to evaluate energy and correlation expectations. <em>(Try it: Compute \(\langle Z \otimes Z \rangle\) and \(\langle X \otimes X \rangle\) on a Bell state using StatevectorEstimator.)</em></li><li><strong>Parameterized circuits &amp; variational loops:</strong> Sweep rotation angles and minimize an expectation value with a classical optimizer (VQE/QAOA flavor). <em>(Try it: Minimize \(\langle\psi(\theta)|H|\psi(\theta)\rangle\) over a 1- or 2-parameter ansatz with SciPy.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/12-primitives.ipynb">12-primitives.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
+<section aria-labelledby="section-12-1-heading" class="book-section" id="section-12-1"><h2 id="section-12-1-heading">12.1 Primitive</h2><p class="qp-intuition">Structure every quantum job around Sampler and Estimator PUBs and run a simple hybrid quantum-classical optimization loop.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Sampler primitive</h4><ul><li>Returns raw bitstring counts across many shots.</li><li>Ideal for search, period finding, and distribution checks.</li><li>Output precision scales as \(1/\sqrt{\text{shots}}\).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Estimator primitive</h4><ul><li>Returns expectation values \(\langle\psi|O|\psi\rangle\) directly.</li><li>Pairs circuits with <code>SparsePauliOp</code> observables.</li><li>Backbone of VQE, QAOA, and hybrid optimization loops.</li></ul></div></div>
+<p>A primitive is a layer between ideal circuit and its execution. Its job covers four main areas:</p>
+<ul>
+<li>
+<p>It returns either probabilities (Sampler) or expectation values (Estimator).</p>
+</li>
+<li>
+<p>On IBM hardware, Runtime primitives can apply error-mitigation techniques like Readout Error Mitigation or Twirled Readout (T-REx).</p>
+</li>
+<li>
+<p>It optimizes how your circuits are bundled together. If you have 50 slightly different circuits, the primitive batches them efficiently to minimize "overhead" time on the fridge.</p>
+</li>
+<li>
+<p>On real IBM hardware, primitives allow you to open a Session. This keeps your "spot" on the quantum processor active, so you can run iterative loops (like training a Quantum Neural Network) without going back to the end of the public queue for every single iteration.</p>
+</li>
+</ul>
+<p class="qp-takeaway"><strong>Takeaway</strong> Run fixed or parameterized circuits to collect shot counts and analyze sampling variance.</p></section>
+<section aria-labelledby="section-12-2-heading" class="book-section" id="section-12-2"><h2 id="section-12-2-heading">12.2 Core Primitives</h2>
+<p>There are two main types of Primitives, designed for the two most common tasks in quantum computing:</p>
+<h3>Sampler (For bitstrings and distributions)</h3>
+<p>The Sampler is used when you want to know the probability of measuring each state (\(|00\rangle, |01\rangle\), etc.).</p>
+<ul>
+<li><strong>Input</strong>: A Quantum Circuit.</li>
+<li><strong>Output</strong>: Measured bitstrings, which can be tallied into counts.</li>
+<li><strong>Use Case</strong>: Grover’s algorithm, Shor’s algorithm, or simple random number generation.</li>
+</ul>
+<h3>Estimator (For physical properties/observables)</h3>
+<p>The Estimator is used when you want to calculate the "expectation value" of an operator (like energy or magnetism).</p>
+<ul>
+<li><strong>Input</strong>: A Quantum Circuit + an Observable (e.g., a Pauli string like \(ZZ\)).</li>
+<li><strong>Output</strong>: A single real number (the average value of that operator).</li>
+<li><strong>Use Case</strong>: VQE (Variational Quantum Eigensolver), chemistry simulations, and QAOA.</li>
+</ul>
+<h3>Implementation Tiers</h3>
+<p>You can run the same Primitive code on three different "engines":</p>
+<ul>
+<li>
+<p>Reference Implementation: (e.g., <code>Sampler</code> from <code>qiskit.primitives</code>). Runs locally on your CPU; perfect for testing.</p>
+</li>
+<li>
+<p>Aer Implementation: (e.g., <code>AerSampler</code>). High-performance local simulation with noise models.</p>
+</li>
+<li>
+<p>Runtime Implementation: (e.g., <code>Sampler</code> from <code>qiskit_ibm_runtime</code>). Runs on actual IBM Quantum hardware with full error mitigation.</p>
+</li>
+</ul>
+<h3>Local sampler</h3>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.primitives import StatevectorSampler as Sampler
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import real_amplitudes
+from qiskit.visualization import plot_histogram
+
+# create a Bell circuit
+bell = QuantumCircuit(2)
+bell.h(0)
+bell.cx(0, 1)
+bell.measure_all()
+
+display(bell.draw("mpl"))
+
+# initialization of the sampler
+sampler = Sampler()
+# collect 128 shots from the Bell circuit
+job = sampler.run([bell], shots=128)
+job_result = job.result()
+bell_data = job_result[0].data
+bell_counts = bell_data.meas.get_counts()
+display(plot_histogram(bell_counts, title="Bell Circuit Counts"))
+
+# =========================================================
+# create two parameterized circuits
+pqc = real_amplitudes(num_qubits=2, reps=2)
+pqc.measure_all()
+pqc2 = real_amplitudes(num_qubits=2, reps=3)
+pqc2.measure_all()
+display(pqc.draw("mpl"))
+display(pqc2.draw("mpl"))
+
+theta1 = [0, 1, 1, 2, 3, 5]
+theta2 = [0, 1, 2, 3, 4, 5, 6, 7]
+
+# run a sampler job on the parameterized circuits
+job2 = sampler.run([(pqc, theta1), (pqc2, theta2)])
+job_result = job2.result()
+pqc_data = job_result[0].data
+pqc_counts = pqc_data.meas.get_counts()
+pqc2_counts = job2.result()[1].data.meas.get_counts()
+display(plot_histogram([pqc_counts, pqc2_counts], title="PQC")) </code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/12-primitives-005-0.png"/></figure><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/12-primitives-005-1.png"/></figure><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/12-primitives-005-2.png"/></figure><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/12-primitives-005-3.png"/></figure><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/12-primitives-005-4.png"/></figure></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Pair circuits with SparsePauliOp observables to evaluate energy and correlation expectations.</p></section>
+<section aria-labelledby="section-12-3-heading" class="book-section" id="section-12-3"><h2 id="section-12-3-heading">12.3 Local estimator</h2>
+<ul>
+<li>Estimator computes the expectation value of an observable on the state or circuit.</li>
+<li><code>SparsePauliOp</code> : Operator \(H = II + 2 IZ + 3 XI\) will be passed as <code>[("II", 1), ("IZ", 2), ("XI", 3)]</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.primitives import StatevectorEstimator as Estimator
+from qiskit.quantum_info import SparsePauliOp
+
+pqc = real_amplitudes(num_qubits=2, reps=2)
+
+H1 = SparsePauliOp.from_list([("II", 1), ("IZ", 2), ("XI", 3)])
+H2 = SparsePauliOp.from_list([("IZ", 1)])
+H3 = SparsePauliOp.from_list([("ZI", 1), ("ZZ", 1)])
+
+estimator = Estimator()
+# calculate [ &lt;pqc(theta1)|H1|pqc(theta1)&gt; ]
+job = estimator.run([(pqc, H1, [theta1])])
+job_result = job.result() # It will block until the job finishes.
+print(f"The primitive-job finished with result {job_result[0].data.evs[0]}")</code></pre><pre class="nb-output"><code>The primitive-job finished with result 1.5555572817900958</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Sweep rotation angles and minimize an expectation value with a classical optimizer (VQE/QAOA flavor).</p><aside aria-label="Chapter 12 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 12):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="13-aer.html">Chapter 13: Local Simulation with Qiskit Aer</a>.</p><ul><li>Compare shot-noise error across 100, 1,000, and 10,000 shots.</li><li>Compute \(\langle Z \otimes Z \rangle\) and \(\langle X \otimes X \rangle\) on a Bell state using StatevectorEstimator.</li><li>Minimize \(\langle\psi(\theta)|H|\psi(\theta)\rangle\) over a 1- or 2-parameter ansatz with SciPy.</li></ul></aside></section>

@@ -1,0 +1,148 @@
+<div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 2 · Ideal Circuits</span><span class="qp-ch-obj-pill">Analyze</span></div><p><strong>Chapter objective:</strong> Prove the fundamental limit on copying quantum states and implement state transfer via entanglement.</p><ul><li><strong>No-cloning theorem &amp; implications:</strong> Show from linearity why unknown quantum states cannot be cloned and explain optimal cloning bounds. <em>(Try it: Demonstrate a CNOT copier fails on \(\ket{+}\) by comparing Statevector outputs.)</em></li><li><strong>Quantum teleportation protocol:</strong> Build and verify Alice’s Bell measurement and Bob’s conditional X/Z corrections in Qiskit. <em>(Try it: Teleport an arbitrary state and verify state fidelity equals 1.0.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/07-no-cloning-teleportation.ipynb">07-no-cloning-teleportation.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
+<section aria-labelledby="section-7-1-heading" class="book-section" id="section-7-1"><h2 id="section-7-1-heading">7.1 Qubit copying gate</h2><p class="qp-intuition">Prove the fundamental limit on copying quantum states and implement state transfer via entanglement.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>No-cloning limit</h4><ul><li>No unitary satisfies \(U\ket{\psi}\ket{0} = \ket{\psi}\ket{\psi}\) for all \(\ket{\psi}\).</li><li>Basis states can be copied, but arbitrary superpositions cannot.</li><li>Prevents naive mid-circuit debugging by duplication.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Quantum teleportation</h4><ul><li>Moves an unknown state without physically sending the qubit.</li><li>Consumes 1 shared Bell pair and 2 classical bits.</li><li>Destroys Alice’s original copy—fully consistent with no-cloning.</li></ul></div></div>
+<ul>
+<li>Does there exist a unitary transformation such that \(|a\rangle|0\rangle\to|a\rangle|a\rangle\)?</li>
+<li>A first attempt: Use \(|a\rangle\) as control, i.e. use CNOT gate \[\begin{align*}|0\rangle|0\rangle&amp;\xrightarrow{CNOT}|0\rangle|0\rangle\\ |1\rangle|0\rangle&amp;\xrightarrow{CNOT}|1\rangle|1\rangle\end{align*}\]<ul>
+<li>This seems to work. Lets apply it to a general state \(|\psi\rangle = \alpha |0\rangle + \beta |1\rangle\), \[|\psi\rangle|0\rangle = (\alpha|0\rangle + \beta|1\rangle)|0\rangle = \alpha|0\rangle|0\rangle + \beta|1\rangle|0\rangle \xrightarrow{CNOT}\alpha |0\rangle|0\rangle + \beta |1\rangle|1\rangle\neq |\psi\rangle|\psi\rangle\]</li>
+</ul>
+</li>
+<li>May be using only CNOT is not a good idea.</li>
+<li>Can some other unitary transform work?<ul>
+<li>No-cloning theorem says no, its impossible.</li>
+</ul>
+</li>
+</ul>
+<p class="qp-takeaway"><strong>Takeaway</strong> Show from linearity why unknown quantum states cannot be cloned and explain optimal cloning bounds.</p></section>
+<section aria-labelledby="section-7-2-heading" class="book-section" id="section-7-2"><h2 id="section-7-2-heading">7.2 No-cloning theorem</h2>
+<ul>
+<li><strong>Input</strong> : Unknown single qubit state \(|\psi\rangle\) and known ancilla qubits</li>
+<li><strong>Cloning Objective</strong> : Find a unitary transformation \(U\) such that \[|\psi\rangle\otimes |u\rangle\xrightarrow{U}|\psi\rangle\otimes|\psi\rangle\]</li>
+<li><strong>Theorem</strong> : \(U\) does not exist.</li>
+<li><strong><em>Proof</em></strong> :<ul>
+<li>Start with two states \(|a\rangle\) and \(|b\rangle\) that are neither parallel nor orthogonal and need to be cloned.
+                    \[\begin{align*}
+                        U(|a\rangle|u\rangle) &amp;= |a\rangle|a\rangle\\
+                        U(|b\rangle|u\rangle) &amp;= |b\rangle|b\rangle
+                        \end{align*}\]</li>
+<li>Consider their inner product 
+                    \[\begin{align*}
+                        \langle au|U^\dagger U|bu\rangle &amp;= \langle aa|bb\rangle\\
+                        \langle a|b\rangle &amp;= \langle a|b\rangle^2\\
+                        \implies \langle a|b\rangle &amp;= 0\text{ or } 1
+                        \end{align*}\]</li>
+<li>This implies that either \(|a\rangle\) and \(|b\rangle\) are parallel or orthogonal to each other.</li>
+<li>Hence, a universal cloning unitary operator \(U\) does not exist.</li>
+</ul>
+</li>
+</ul>
+<h3>How close can we come to cloning?</h3>
+<ul>
+<li>So \(\psi \to \psi\) cloning is not possible, try approximate cloning, i.e. \(\rho\to \sigma\) cloning where \(\sigma\) is as close to \(\rho\) as possible.</li>
+<li>Consider cloning unitary as follows: \[\begin{aligned}
+    \ket{0_{in}}\ket{0_{target}}\ket{0_{work}} &amp;\to a \ket{00}\ket{0} + b \ket{\beta_{01}}\ket{1}\\
+    \ket{1_{in}}\ket{0_{target}}\ket{0_{work}} &amp;\to a \ket{11}\ket{1} + b \ket{\beta_{01}}\ket{0}
+\end{aligned}\]</li>
+<li>Trace out work and input qubits and compare the reduced density matrix to \(\rho = \vert \psi\rangle\langle \psi\vert\)</li>
+<li>Best cloning achievable applies the following transformation \[|\psi\rangle\langle\psi|\xrightarrow{U_c}\frac{2}{3}|\psi\rangle\langle\psi|+\frac{1}{3}\frac{I}{2}\]</li>
+<li>The fidelity of this state is \[F = \langle \psi\vert \rho\vert \psi\rangle =\frac{5}{6}\]</li>
+<li><strong>Project</strong>: implement <a href="http://www.quantum.physics.sk/rcqi/mypapers/98fp521.pdf">Cloning circuit</a> in qiskit</li>
+</ul>
+<h3>Implication</h3>
+<ul>
+<li>Any algorithm that requires cloning or copying an intermediate state will not work in quantum computing.</li>
+</ul>
+<h4>Are there other such impossible operations we need to be aware of?</h4>
+<ul>
+<li>Recall that classical circuits used swapping as well.<ul>
+<li>We have already lost universal cloning.</li>
+<li>Do we lose universal swap as well?</li>
+</ul>
+</li>
+<li>It turns out universal swap works.</li>
+</ul>
+<p class="qp-takeaway"><strong>Takeaway</strong> Build and verify Alice’s Bell measurement and Bob’s conditional X/Z corrections in Qiskit.</p></section>
+<section aria-labelledby="section-7-3-heading" class="book-section" id="section-7-3"><h2 id="section-7-3-heading">7.3 Quantum teleportation</h2>
+<ul>
+<li><strong>Input</strong> : An unknown qubit state \(|\psi\rangle = a|0\rangle + b|1\rangle\) with Alice + Alice and Bob share entangled pair in state \(|\beta_{00}\rangle\)</li>
+<li><strong>Task</strong>  : Teleport the state \(|\psi\rangle\) to Bob</li>
+<li><strong>Pseudocode</strong>
+\[\begin{align*}
+|\psi\rangle|\beta_{0}\rangle = &amp;\frac{1}{\sqrt{2}}\left[a|0\rangle(|00\rangle + |11\rangle) + b|1\rangle(|00\rangle + |11\rangle)\right]\\
+\xrightarrow{\text{Alice }CNOT(0,1)} &amp;\frac{1}{\sqrt{2}}\left[a|0\rangle(|00\rangle + |11\rangle) + b|1\rangle(|10\rangle + |01\rangle)\right]\\
+\xrightarrow{\text{Alice }H(0)} &amp;\frac{1}{2}\left[a(|0\rangle + |1\rangle)(|00\rangle + |11\rangle) + b(|0\rangle - |1\rangle)(|10\rangle + |01\rangle)\right]\\
+= &amp;\frac{1}{2}\left[|00\rangle (a|0\rangle + b|1\rangle) + |01\rangle (a|1\rangle + b|0\rangle) + |10\rangle (a|0\rangle - b|1\rangle) + |11\rangle (a|1\rangle - b|0\rangle)\right]\\
+= &amp;\frac{1}{2}\left[|00\rangle I|\psi\rangle + |01\rangle X|\psi\rangle + |10\rangle Z|\psi\rangle + |11\rangle XZ|\psi\rangle\right]\\
+=&amp;\frac{1}{2}\sum_{i,j\in\{0,1\}}|ij\rangle X^iZ^j|\psi\rangle\\
+\xrightarrow[i,j\text{ to Bob}]{\text{Alice } measure(0,1)}&amp;|ij\rangle  X^iZ^j|\psi\rangle\\
+\xrightarrow{\text{Bob }Z^jX^i}&amp;|ij\rangle|\psi\rangle
+\end{align*}\]</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit, ClassicalRegister, QuantumRegister
+from qiskit.quantum_info import Statevector
+from qiskit.circuit.library import CXGate, CZGate
+
+# 3 qubits: 0 = state to send (Alice's original), 1 = Alice's half of entanglement, 2 = Bob's qubit
+# 2 classical bits for Alice's measurements
+q = QuantumRegister(3, 'q')
+c0 = ClassicalRegister(1, 'c0')  # For Alice's first measurement
+c1 = ClassicalRegister(1, 'c1')  # For Alice's second measurement
+qc = QuantumCircuit(q, c0, c1)
+
+ket_0 = Statevector(qc)
+lab_ket_0 = r"$|\psi_0\rangle$"
+qc.barrier(label=lab_ket_0)
+
+# Step 1: Prepare the state to teleport on qubit 0 (Alice)
+qc.ry(1.0, q[0])  # Replace 1.0 with any angle/state you want to teleport
+ket_1 = Statevector(qc)
+lab_ket_1 = r"$|\psi_1\rangle$"
+qc.barrier(label=lab_ket_1)
+
+# Step 2: Create Bell pair between qubit 1 (Alice) and qubit 2 (Bob)
+qc.h(q[1])
+qc.cx(q[1], q[2])
+ket_2 = Statevector(qc)
+lab_ket_2 = r"$|\psi_2\rangle$"
+qc.barrier(label=lab_ket_2)
+
+# Step 3: Entangle Alice's qubit with her half of the Bell pair
+qc.cx(q[0], q[1])
+qc.h(q[0])
+ket_3 = Statevector(qc)
+lab_ket_3 = r"$|\psi_3\rangle$"
+qc.barrier(label=lab_ket_3)
+
+# Step 4: Measure Alice's qubits (0 and 1) and send results to Bob (classical comm)
+qc.measure([q[0], q[1]], [c0[0], c1[0]]) # clbits are sent to Bob
+outcomes, ket_4 = ket_3.measure([0, 1]) # consider ideal measurement of statevector separately
+lab_ket_4 = r"$|\psi_4\rangle$"
+qc.barrier(label=lab_ket_4)
+# Step 5: Bob applies corrections based on Alice's results
+# qc.cx(1, 2) 
+# qc.cz(0, 2)
+with qc.if_test((c1, 1)) as else_:
+    qc.x(q[2])
+with else_:
+    qc.id(q[2])
+with qc.if_test((c0, 1)) as else_:
+    qc.z(q[2])
+with else_:
+    qc.id(q[2])
+ket_5 = ket_4.evolve(CXGate(), [1, 2]).evolve(CZGate(), [0, 2]) # because statevector does not work on circuit with measure
+lab_ket_5 = r"$|\psi_5\rangle$"
+qc.barrier(label=lab_ket_5)
+
+
+display(qc.draw('mpl'))
+
+print('Circuit states:')
+showState(lab_ket_0, ket_0)
+showState(lab_ket_1, ket_1)
+showState(lab_ket_2, ket_2)
+showState(lab_ket_3, ket_3)
+
+showState(lab_ket_4, ket_4)
+showState(lab_ket_5, ket_5)
+
+</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/07-no-cloning-teleportation-009-0.png"/></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(=  |000\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= 0.8775825619 |000\rangle+0.4794255386 |001\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(= 0.6205445806 |000\rangle+0.3390050494 |001\rangle+0.6205445806 |110\rangle+0.3390050494 |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_3\rangle\) \(= 0.4387912809 |000\rangle+0.4387912809 |001\rangle+0.2397127693 |010\rangle-0.2397127693 |011\rangle+0.2397127693 |100\rangle-0.2397127693 |101\rangle+0.4387912809 |110\rangle+0.4387912809 |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= 0.8775825619 |001\rangle-0.4794255386 |101\rangle\)</div><div class="nb-output nb-math">\(|\psi_5\rangle\) \(= 0.8775825619 |001\rangle+0.4794255386 |101\rangle\)</div></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Quantum teleportation directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 7 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 7):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="08-deutsch-jozsa.html">Chapter 8: Phase Kickback: Deutsch &amp; Deutsch–Jozsa</a>.</p><ul><li>Demonstrate a CNOT copier fails on \(\ket{+}\) by comparing Statevector outputs.</li><li>Teleport an arbitrary state and verify state fidelity equals 1.0.</li></ul></aside></section>

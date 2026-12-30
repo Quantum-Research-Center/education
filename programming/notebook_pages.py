@@ -20,12 +20,28 @@ ROOT = Path(__file__).resolve().parent
 NOTEBOOKS = ROOT / 'notebooks'
 IMAGES = ROOT / 'assets' / 'notebooks'
 TITLES = {
-    '01-introduction': 'Introduction', '02-statevector': 'Statevectors', '03-gates': 'Gates',
-    '04-circuits': 'Circuits', '05-no-cloning': 'No-Cloning', '06-quantum-teleportation': 'Quantum Teleportation',
-    '07-deutsch': "Deutsch's Algorithm", '08-deutsch-jozsa': 'The Deutsch–Jozsa Algorithm', '09-grover': "Grover's Search",
-    '10-qft': 'Quantum Fourier Transform', '11-phase-estimation': 'Phase Estimation', '12-order-finding': 'Order Finding',
-    '13-hidden-subgroup': 'Hidden Subgroup Problem', '14-transpilation': 'Transpilation', '15-primitives': 'Primitives',
-    '16-aer': 'Qiskit Aer', '17-runtime': 'IBM Runtime', '18-end-term-projects': 'End-Term Projects',
+    '01-introduction': 'Introduction & Quantum Programming Model',
+    '02-qiskit': 'A Beginner Tour of Qiskit',
+    '03-statevector': 'Single-Qubit States, Bloch Sphere & Measurement',
+    '04-multi-qubit-states': 'Multi-Qubit States, Ordering & Entanglement',
+    '05-gates': 'Unitary Operators & Quantum Gates',
+    '06-circuits': 'Multi-Qubit Circuits & Composition',
+    '07-no-cloning-teleportation': 'No-Cloning & Quantum Teleportation',
+    '08-deutsch-jozsa': 'Phase Kickback: Deutsch & Deutsch–Jozsa',
+    '09-grover': 'Grover’s Search & Amplitude Amplification',
+    '10-qft-phase-estimation': 'Quantum Fourier Transform & Phase Estimation',
+    '11-order-finding': 'Order Finding & Factoring',
+    '12-primitives': 'Primitives: Sampler, Estimator & Variational Loops',
+    '13-aer': 'Local Simulation with Qiskit Aer',
+    '14-runtime': 'Executing on IBM Quantum Runtime',
+    '15-target-backends': 'Target Backends & Chip Constraints',
+    '16-transpilation': 'Transpilation: Layout, Routing & Basis Translation',
+    '17-optimization-passes': 'Optimization Levels, Custom Passes & Scheduling',
+    '18-density-matrices-noise': 'Density Matrices, Mixed States & Physical Noise',
+    '19-readout-calibration': 'Readout Errors, Calibration & Fidelity Diagnostics',
+    '20-error-mitigation': 'Error Mitigation vs. Error Correction',
+    '21-algorithmic-capstone': 'Algorithmic & Simulation Capstone',
+    '22-hardware-capstone': 'Hardware Optimization Capstone & Next Steps',
 }
 NOT_RUN = {
     'site-animation': 'Not run on this page: in Jupyter this cell shows an animation of the state on the Bloch sphere.',
@@ -205,7 +221,7 @@ def chapter(number, path):
                 level, title = item[1], item[2]
                 if level == 3:
                     k += 1
-                    out.append(f'<h3>{number}.{m}.{k} {escape(title)}</h3>')
+                    out.append(f'<h3>{escape(title)}</h3>')
                 else:
                     out.append(f'<h{level}>{escape(title)}</h{level}>')
             else:

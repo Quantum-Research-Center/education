@@ -8,6 +8,7 @@ from html import escape as esc
 import json
 import re
 
+from course_objectives import render_course_objectives
 from site_navigation import COURSE_NAV, course_bits
 
 PLACE_RE = re.compile(r'\{([^}]+)\}')
@@ -148,11 +149,12 @@ def render_course_landing_map(course, chapters, drafts=None):
     chapter_data = []
     for i, c in enumerate(chapters, 1):
         stem = c['stem']
-        badge = 'A–E' if stem == 'appendices' else ('HW' if stem == 'assignments' else ('EX' if stem == 'exams' else f'{i:02}'))
+        disp_num = int(stem[:2]) if stem[:2].isdigit() else i
+        badge = 'A–E' if stem == 'appendices' else ('HW' if stem == 'assignments' else ('EX' if stem == 'exams' else f'{disp_num:02}'))
         guide = [(label, c[key]) for label, key in guide_spec if c.get(key)]
         sec_list = _normalize_sections(c, sec_places)
         chapter_data.append({
-            'number': i,
+            'number': disp_num,
             'badge': badge,
             'stem': stem,
             'title': c['title'],
@@ -161,7 +163,7 @@ def render_course_landing_map(course, chapters, drafts=None):
             'exercise_count': c.get('exercise_count', 0),
             'guide': guide,
             'sections': sec_list,
-            'places': ch_places.get(i, []),
+            'places': ch_places.get(disp_num, []),
         })
 
     map_payload = {
@@ -222,6 +224,9 @@ def render_course_landing_map(course, chapters, drafts=None):
         for label, href in extra_actions
     )
     extra_styles = ''.join(f'<link rel="stylesheet" href="{esc(s)}">' for s in getattr(course, 'landing_styles', ()))
+    objectives_html = render_course_objectives(course, chapters)
+    body_cls = 'cmap-page has-objectives' if objectives_html else 'cmap-page'
+    obj_btn = '<a class="cmap-btn" href="#learning-objectives">Learning objectives ↓</a>' if objectives_html else ''
 
     return (
         '<!doctype html>\n'
@@ -239,7 +244,7 @@ def render_course_landing_map(course, chapters, drafts=None):
         '<script defer src="../../assets/vendor/mathjax/tex-svg.js"></script>'
         '<script defer src="../shared/course-landing-map.js"></script>'
         '</head>\n'
-        f'<body class="cmap-page" data-course="{esc(slug)}">'
+        f'<body class="{body_cls}" data-course="{esc(slug)}">'
         '<a class="skip-link" href="#main">Skip to content</a>'
         f'<header class="site-bar">{logo}{COURSE_NAV}</header>'
         '<main id="main" tabindex="-1">'
@@ -263,6 +268,7 @@ def render_course_landing_map(course, chapters, drafts=None):
         f'<a class="cmap-btn-primary" href="{esc(first_stem)}.html">Begin reading →</a>'
         '<a id="resume-reading" class="cmap-btn" hidden>Continue where you left off →</a>'
         f'{extra_btns}'
+        f'{obj_btn}'
         f'<a class="cmap-btn" href="../../map/index.html#layers=courses&amp;course={esc(slug)}">On the Quantum Map</a>'
         '</div>'
         '<details><summary>Prerequisites and approach</summary>'
@@ -285,7 +291,9 @@ def render_course_landing_map(course, chapters, drafts=None):
         '<button type="button" data-action="fit" aria-label="Fit entire mind map">Fit</button>'
         '</div>'
         '<p id="cmap-level" class="cmap-level" aria-live="polite">Mind map · Course overview</p>'
-        '</div></main>'
+        '</div>'
+        f'{objectives_html}'
+        '</main>'
         f'<script type="application/json" id="course-map-data">{json_blob}</script>'
         '</body></html>\n'
     )

@@ -102,21 +102,21 @@
   {
     "title": "Quantum Algorithms",
     "path": "education/algorithms/index.html",
-    "format": "Self-paced course · Draft textbook",
-    "description": "Develop quantum algorithms through coherent computation, phase encoding, Fourier methods, amplitude manipulation, walks, and operator transformations.",
-    "details": "11 developed chapters · Worked examples and solved problems · By Mithilesh Kumar",
-    "prerequisite": "Quantum Computing course or equivalent knowledge.",
-    "summary": "Explore the techniques behind interference, quantum search, and simulation.",
+    "format": "Self-paced course · Interactive textbook",
+    "description": "An 11-chapter, five-part course on quantum algorithms: foundations and algorithmic thinking, phase and Fourier interference, geometry, search and walks, operator embedding and simulation, and near-term and adaptive computation.",
+    "details": "11 chapters · 5 parts · 39 section objectives · Interactive MathJax diagrams & worked problems · By Mithilesh Kumar",
+    "prerequisite": "Basic linear algebra and probability. Part 1 (Chapters 00–01) reviews Dirac notation, tensor products, quantum gates, roots of unity, and Big-O resource analysis.",
+    "summary": "Five parts from foundations and interference to walks, operator transforms, simulation, and adaptive computation.",
     "level": "basics"
   },
   {
-    "title": "Quantum Programming",
+    "title": "Quantum Programming with Qiskit",
     "path": "education/programming/index.html",
-    "format": "Self-paced course · Draft textbook",
-    "description": "Lecture notebooks on quantum programming with Qiskit: state vectors, gates and circuits, teleportation, the Deutsch, Grover, Fourier and phase-estimation algorithms, order finding, transpilation, primitives, Aer, and IBM Runtime.",
-    "details": "18 chapters, one per notebook · Every code cell run, notebooks downloadable · By Mithilesh Kumar",
-    "prerequisite": "Qubit Mechanics, or basic linear algebra, and Python. The postulates of quantum mechanics and Dirac notation are reviewed in Chapters 1 and 2.",
-    "summary": "Quantum programming with Qiskit, from state vectors to IBM hardware, as lecture notebooks.",
+    "format": "Self-paced course · Interactive textbook",
+    "description": "A 22-chapter, six-part course on quantum programming with Qiskit: basics and statevectors, ideal circuits and algorithms, execution with Primitives/Aer/Runtime, hardware optimization and transpilation, noise and error mitigation, and capstone projects.",
+    "details": "22 chapters · 6 parts · 57 hands-on objectives · Runnable Qiskit notebooks · By Mithilesh Kumar",
+    "prerequisite": "Basic linear algebra and Python. Part 1 (Chapters 1–4) covers the quantum programming model, a beginner tour of Qiskit, and pure-state Dirac notation.",
+    "summary": "From first principles to real hardware: basics, ideal circuits, execution, hardware optimization, errors, and capstone projects in Qiskit.",
     "level": "basics"
   },
   {

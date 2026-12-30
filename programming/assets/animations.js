@@ -959,15 +959,20 @@
     if (!rootEl || !branchEls.length) return;
 
     const truncate = (s, max) => (s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s);
-    const hasTopics = branchEls.some((b) => b.querySelectorAll('ul li a').length > 0);
+    const hasTopics = branchEls.some((b) => b.querySelectorAll(':scope > ul > li > a').length > 0);
 
     const rootTitle = rootEl.textContent.trim();
     const sections = branchEls.map((branch, i) => {
       const secLink = branch.querySelector(':scope > a.topic-map-section');
       const numEl = secLink?.querySelector('span');
       const num = numEl ? numEl.textContent.trim() : '';
-      const rawTitle = secLink ? secLink.textContent.replace(num, '').trim() : '';
-      const topics = [...branch.querySelectorAll('ul li a')].map((tLink, j) => ({
+      const rawTitle = (() => {
+        if (!secLink) return '';
+        const cl = secLink.cloneNode(true);
+        cl.querySelectorAll('span').forEach((sp) => sp.remove());
+        return cl.textContent.replace(/^\d+(?:\.\d+)*\s*/, '').trim();
+      })();
+      const topics = [...branch.querySelectorAll(':scope > ul > li > a')].map((tLink, j) => ({
         id: `top-${i}-${j}`,
         kind: 'topic',
         title: tLink.textContent.trim(),
@@ -979,7 +984,7 @@
         kind: 'section',
         num,
         title: rawTitle,
-        label: truncate(rawTitle, hasTopics ? 32 : 46),
+        label: truncate(rawTitle, hasTopics ? 38 : 52),
         href: secLink ? secLink.getAttribute('href') || '' : '',
         topics,
       };
@@ -987,9 +992,9 @@
 
     const padX = 6;
     const padY = 12;
-    const rootW = 122;
+    const rootW = 160;
     const rootH = 34;
-    const secW = hasTopics ? 268 : 380;
+    const secW = hasTopics ? 290 : 390;
     const secH = 26;
     const topW = 240;
     const topH = 22;
@@ -1025,7 +1030,7 @@
     const rootNode = {
       id: 'root',
       kind: 'root',
-      label: truncate(rootTitle, 16),
+      label: truncate(rootTitle, 22),
       fullLabel: rootTitle,
       href: '#chapter-top',
       x: xRoot,
@@ -1158,19 +1163,9 @@
         dot.setAttribute('r', n.kind === 'section' ? '3.4' : '2.4');
         g.append(hit, dot);
 
-        let textX = 16;
-        if (n.kind === 'section' && n.num) {
-          const num = document.createElementNS(SVG_NS, 'text');
-          num.setAttribute('class', 'qp-graph-num');
-          num.setAttribute('x', '16');
-          num.setAttribute('y', String(n.h / 2 + 3.8));
-          num.textContent = n.num;
-          g.appendChild(num);
-          textX = 42;
-        }
         const text = document.createElementNS(SVG_NS, 'text');
         text.setAttribute('class', 'qp-graph-label');
-        text.setAttribute('x', String(textX));
+        text.setAttribute('x', '16');
         text.setAttribute('y', String(n.h / 2 + 4));
         text.textContent = n.label;
         g.appendChild(text);
@@ -1211,7 +1206,7 @@
       g.addEventListener('pointerleave', () => setHighlight(null));
       g.addEventListener('focus', () => setHighlight(n));
       g.addEventListener('blur', () => setHighlight(null));
-      g.addEventListener('click', () => jumpTo(n.href));
+      g.addEventListener('click', () => { g.blur(); jumpTo(n.href); });
       g.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -2157,5 +2152,203 @@
       });
     }
     loadProblem();
+  });
+
+  // Interactive clickable-card figures across Chapter 2: clicking any card
+  // highlights it and updates the caption with the matching explanation & Qiskit code.
+  const CARD_PICKERS = {
+    'qiskit-ecosystem': {
+      initial: 'circuits',
+      captions: {
+        circuits: '<strong>1. Circuits &amp; Gates</strong> — define qubits, gates, and measurements with <code>QuantumCircuit</code> (deep dive in Ch. 5–6). Click any pillar above for its starter snippet:' +
+          '<code class="qp-caption-code">from qiskit import QuantumCircuit\nqc = QuantumCircuit(2); qc.h(0); qc.cx(0, 1); qc.measure_all()</code>',
+        qinfo: '<strong>2. Quantum Info</strong> — inspect exact statevectors, density matrices, unitary operators, and Pauli observables (deep dive in Ch. 3–5):' +
+          '<code class="qp-caption-code">from qiskit.quantum_info import Statevector, Operator\nsv = Statevector.from_instruction(bell)</code>',
+        transpiler: '<strong>3. Transpiler</strong> — rewrite an ideal circuit into a chip\'s native gate set and qubit wiring while shrinking depth (deep dive in Ch. 15–17):' +
+          '<code class="qp-caption-code">from qiskit import transpile\nqc_hw = transpile(qc, basis_gates=["rz", "sx", "cx"], optimization_level=1)</code>',
+        primitives: '<strong>4. Primitives &amp; Backends</strong> — execute circuits for bitstring counts (<code>Sampler</code>) or expectation values (<code>Estimator</code>) locally or on IBM hardware (deep dive in Ch. 12–14):' +
+          '<code class="qp-caption-code">from qiskit.primitives import StatevectorSampler\ncounts = StatevectorSampler().run([qc], shots=1024).result()[0].data.meas.get_counts()</code>',
+      },
+    },
+    'qiskit-first-circuit': {
+      initial: 'empty',
+      captions: {
+        empty: '<strong>Step 1 — Empty 2-qubit circuit</strong>: <code>QuantumCircuit(2)</code> creates two qubit wires starting in \\(\\ket{00}\\). Click any step above to see its code:' +
+          '<code class="qp-caption-code">from qiskit import QuantumCircuit\nqc = QuantumCircuit(2)</code>',
+        superpos: '<strong>Step 2 — Superposition</strong>: <code>qc.h(0)</code> applies a Hadamard gate to qubit 0, putting it into an equal 50/50 superposition of \\(\\ket{0}\\) and \\(\\ket{1}\\):' +
+          '<code class="qp-caption-code">qc = QuantumCircuit(2)\nqc.h(0)</code>',
+        entangle: '<strong>Step 3 — Entanglement &amp; measurement</strong>: <code>qc.cx(0, 1)</code> links qubit 1 to qubit 0 so measuring both always gives matching bits (<code>00</code> or <code>11</code>):' +
+          '<code class="qp-caption-code">qc = QuantumCircuit(2)\nqc.h(0); qc.cx(0, 1); qc.measure_all()</code>',
+      },
+    },
+    'qiskit-qi-preview': {
+      initial: 'sv',
+      captions: {
+        sv: '<strong><code>Statevector</code></strong> — evolve a circuit analytically to inspect its exact amplitudes and measurement probabilities before running shots:' +
+          '<code class="qp-caption-code">from qiskit.quantum_info import Statevector\nsv = Statevector.from_instruction(bell)\nsv.probabilities_dict()  # {\'00\': 0.5, \'11\': 0.5}</code>',
+        op: '<strong><code>Operator</code></strong> — inspect the full \\(2^n \\times 2^n\\) unitary matrix of a gate or circuit (deep dive in Ch. 5):' +
+          '<code class="qp-caption-code">from qiskit.quantum_info import Operator\nU = Operator(bell)\nU.draw("latex")</code>',
+        pauli: '<strong><code>SparsePauliOp</code></strong> — write multi-qubit observables as weighted sums of Pauli strings for <code>Estimator</code>:' +
+          '<code class="qp-caption-code">from qiskit.quantum_info import SparsePauliOp\nobs = SparsePauliOp.from_list([("ZZ", 0.5), ("XX", 0.5)])</code>',
+      },
+    },
+    'qiskit-primitives-preview': {
+      initial: 'sampler',
+      captions: {
+        sampler: '<strong><code>StatevectorSampler</code></strong> — runs a measured circuit for many shots and returns bitstring counts (deep dive in Ch. 12):' +
+          '<code class="qp-caption-code">from qiskit.primitives import StatevectorSampler\nresult = StatevectorSampler().run([qc], shots=1024).result()\ncounts = result[0].data.meas.get_counts()</code>',
+        estimator: '<strong><code>StatevectorEstimator</code></strong> — estimates the expectation value \\(\\langle\\psi|O|\\psi\\rangle\\) of an observable without manual bitstring post-processing:' +
+          '<code class="qp-caption-code">from qiskit.primitives import StatevectorEstimator\nfrom qiskit.quantum_info import SparsePauliOp\nval = StatevectorEstimator().run([(bell, SparsePauliOp("ZZ"))]).result()[0].data.evs</code>',
+      },
+    },
+    'qiskit-transpile-preview': {
+      initial: 'layout',
+      captions: {
+        layout: '<strong>1. Layout &amp; Routing</strong> — maps your virtual qubits onto physical chip qubits and inserts SWAPs if two interacting qubits aren\'t directly wired:' +
+          '<code class="qp-caption-code">from qiskit import transpile\nqc_hw = transpile(qc, coupling_map=[[0, 1], [1, 2]], optimization_level=1)</code>',
+        basis: '<strong>2. Basis Translation</strong> — rewrites high-level gates like <code>H</code> into the processor\'s native gate set (e.g. <code>rz</code>, <code>sx</code>, <code>cx</code>):' +
+          '<code class="qp-caption-code">qc_hw = transpile(qc, basis_gates=["rz", "sx", "cx"])\nprint(qc_hw.count_ops())</code>',
+        opt: '<strong>3. Optimization (levels 0–3)</strong> — cancels inverse gates (like <code>X·X = I</code>) and fuses single-qubit rotations to minimize depth and noise:' +
+          '<code class="qp-caption-code">from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager\npm = generate_preset_pass_manager(optimization_level=3, basis_gates=["rz", "sx", "cx"])</code>',
+      },
+    },
+    'qiskit-backends-preview': {
+      initial: 'ideal',
+      captions: {
+        ideal: '<strong>Ideal built-in simulator</strong> — uses <code>StatevectorSampler</code> or <code>StatevectorEstimator</code> with zero extra packages or cloud accounts:' +
+          '<code class="qp-caption-code">from qiskit.primitives import StatevectorSampler\ncounts = StatevectorSampler().run([qc]).result()[0].data.meas.get_counts()</code>',
+        aer: '<strong>Qiskit Aer (noisy local simulator)</strong> — simulates gate errors, readout errors, and decoherence on your own machine (deep dive in Ch. 17):' +
+          '<code class="qp-caption-code">from qiskit_aer import AerSimulator\nfrom qiskit_aer.primitives import SamplerV2 as AerSampler\ncounts = AerSampler().run([qc]).result()[0].data.meas.get_counts()</code>',
+        runtime: '<strong>IBM Quantum Runtime (real QPU)</strong> — submits transpiled circuits to real superconducting quantum processors in the cloud (deep dive in Ch. 18):' +
+          '<code class="qp-caption-code">from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2\nbackend = QiskitRuntimeService().least_busy(simulator=False)</code>',
+      },
+    },
+    'qiskit-visualizers-preview': {
+      initial: 'draw',
+      captions: {
+        draw: '<strong>Circuit diagram</strong> — draw any circuit right in a terminal (<code>"text"</code>) or as a publication graphic (<code>"mpl"</code>):' +
+          '<code class="qp-caption-code">print(qc.draw("text"))\nqc.draw("mpl")</code>',
+        hist: '<strong>Measurement histogram</strong> — compare shot counts or probabilities across bitstrings:' +
+          '<code class="qp-caption-code">from qiskit.visualization import plot_histogram\nplot_histogram(counts)</code>',
+        bloch: '<strong>Bloch sphere</strong> — visualize single-qubit (or reduced multi-qubit) state orientation in 3D:' +
+          '<code class="qp-caption-code">from qiskit.visualization import plot_bloch_multivector\nplot_bloch_multivector(sv)</code>',
+        qsphere: '<strong>Q-sphere</strong> — visualize multi-qubit amplitudes (dot size) and relative phases (color) on one sphere:' +
+          '<code class="qp-caption-code">from qiskit.visualization import plot_state_qsphere\nplot_state_qsphere(sv, show_state_phases=True)</code>',
+      },
+    },
+    'special-states': {
+      initial: 'z',
+      captions: {
+        z: '<strong>Z-axis (computational basis, \\(\\ket{0}, \\ket{1}\\))</strong> — click any basis card to switch code:' +
+          '<code class="qp-caption-code">display(Statevector.from_label(\'0\').draw("latex"))\ndisplay(Statevector.from_label(\'1\').draw("latex"))</code>',
+        x: '<strong>X-axis (Hadamard basis, \\(\\ket{+}, \\ket{-}\\))</strong> — click any basis card to switch code:' +
+          '<code class="qp-caption-code">display(Statevector.from_label(\'+\').draw("latex"))\ndisplay(Statevector.from_label(\'-\').draw("latex"))</code>',
+        y: '<strong>Y-axis (circular basis, \\(\\ket{r}, \\ket{l}\\))</strong> — click any basis card to switch code:' +
+          '<code class="qp-caption-code">display(Statevector.from_label(\'r\').draw("latex"))\ndisplay(Statevector.from_label(\'l\').draw("latex"))</code>',
+      },
+    },
+    'inner-outer-products': {
+      initial: 'inner',
+      captions: {
+        inner: '<strong>Inner product \\(\\langle\\phi|\\psi\\rangle\\)</strong> — row bra times column ket yields a complex scalar (0 when orthogonal, 1 for a normalized state with itself):' +
+          '<code class="qp-caption-code">psi = Statevector.from_label(\'0\'); phi = Statevector.from_label(\'+\')\nphi.inner(psi)  # 1/sqrt(2)</code>',
+        outer: '<strong>Outer product \\(|\\phi\\rangle\\langle\\psi|\\)</strong> — column ket times row bra yields a linear operator (matrix), the building block of projectors and density operators:' +
+          '<code class="qp-caption-code">outer_matrix = np.outer(psi.data, np.conj(phi.data))\nop = Operator(outer_matrix)</code>',
+        action: '<strong>Action on kets &amp; bras</strong> — \\((|\\phi\\rangle\\langle\\psi|)|k\\rangle = \\langle\\psi|k\\rangle|\\phi\\rangle\\) scales \\(|\\phi\\rangle\\) by the overlap \\(\\langle\\psi|k\\rangle\\); sandwiching \\(\\langle b|\\phi\\rangle\\langle\\psi|k\\rangle\\) yields a scalar.' +
+          '<code class="qp-caption-code">k = Statevector.from_label(\'0\')\nk.evolve(op)  # equals phi.inner(k) * psi</code>',
+      },
+    },
+    'tensor-product-scaling': {
+      initial: 'tensor',
+      captions: {
+        tensor: '<strong>Two-qubit tensor product \\(\\mathbb{C}^2 \\otimes \\mathbb{C}^2 = \\mathbb{C}^4\\)</strong> — four computational basis states \\(\\ket{00}, \\ket{01}, \\ket{10}, \\ket{11}\\) with normalized amplitudes \\(|a|^2+|b|^2+|c|^2+|d|^2=1\\):' +
+          '<code class="qp-caption-code">ket = Statevector([1/2, 1/2, 1/2, 1/2])\nket.draw("latex")</code>',
+        random: '<strong>Random multi-qubit state</strong> — sample a Haar-random normalized state of dimension \\(2^n\\) (here \\(n=2\\), dimension 4):' +
+          '<code class="qp-caption-code">from qiskit.quantum_info import random_statevector\npsi_2 = random_statevector(4)</code>',
+        scaling: '<strong>Exponential state-space growth (\\(2^n\\))</strong> — each added qubit doubles the number of amplitudes: 2 qubits → 4, 3 qubits → 8, 10 qubits → 1,024, 50 qubits → \\(>10^{15}\\):' +
+          '<code class="qp-caption-code">n = 3\npsi_n = random_statevector(2**n)  # 8 complex amplitudes</code>',
+      },
+    },
+    'two-qubit-measurement': {
+      initial: 'full',
+      captions: {
+        full: '<strong>Full measurement (both qubits)</strong> — collapses \\(\\ket{\\psi}\\) to one of \\(\\ket{00}, \\ket{01}, \\ket{10}, \\ket{11}\\) with probabilities \\(|a|^2, |b|^2, |c|^2, |d|^2\\):' +
+          '<code class="qp-caption-code">outcome, collapsed_ket = ket.measure()</code>',
+        partial: '<strong>Partial measurement (qubit 0 only)</strong> — groups amplitudes by the rightmost bit (\\(P(0)=|a|^2+|c|^2\\), \\(P(1)=|b|^2+|d|^2\\)) and renormalizes the surviving two-qubit state:' +
+          '<code class="qp-caption-code">outcome, measured_ket0 = ket.measure([0])\nprob_q0 = ket.probabilities([0])</code>',
+      },
+    },
+    'trace-visual': {
+      initial: 'diag',
+      captions: {
+        diag: '<strong>Trace as sum of diagonals</strong> — \\(\\mathrm{Tr}(\\rho) = \\langle 0|\\rho|0\\rangle + \\langle 1|\\rho|1\\rangle = a + d\\). Every valid density operator satisfies \\(\\mathrm{Tr}(\\rho) = 1\\):' +
+          '<code class="qp-caption-code">np.trace(rho.data)  # 1.0 + 0j</code>',
+        pauli: '<strong>Pauli matrices are traceless</strong> — \\(\\mathrm{Tr}(\\sigma_x) = \\mathrm{Tr}(\\sigma_y) = \\mathrm{Tr}(\\sigma_z) = 0\\), while \\(\\mathrm{Tr}(I) = 2\\), so \\(\\mathrm{Tr}(\\tfrac{1}{2}(I + \\vec{r}\\cdot\\vec{\\sigma})) = 1\\):' +
+          '<code class="qp-caption-code">from qiskit.quantum_info import Pauli\n[np.trace(Pauli(p).to_matrix()) for p in ("X", "Y", "Z")]  # [0, 0, 0]</code>',
+        cyclic: '<strong>Cyclic property</strong> — \\(\\mathrm{Tr}(AB) = \\mathrm{Tr}(BA)\\) (and \\(\\mathrm{Tr}(ABC) = \\mathrm{Tr}(CAB)\\)), used constantly to compute expectation values \\(\\langle A\\rangle = \\mathrm{Tr}(\\rho A)\\):' +
+          '<code class="qp-caption-code">np.isclose(np.trace(A @ B), np.trace(B @ A))  # True</code>',
+      },
+    },
+    'qiskit-vis-guide': {
+      initial: 'bloch',
+      captions: {
+        bloch: '<strong>Bloch multivector</strong> — plots one Bloch sphere per qubit from its reduced density matrix \\(\\rho_k\\); entangled qubits shrink toward the sphere center:' +
+          '<code class="qp-caption-code">from qiskit.visualization import plot_bloch_multivector\nplot_bloch_multivector(psi)</code>',
+        qsphere: '<strong>Q-sphere</strong> — places all \\(2^n\\) basis states on latitude rings by Hamming weight; dot size encodes probability \\(|c_k|^2\\) and color encodes phase \\(\\arg(c_k)\\):' +
+          '<code class="qp-caption-code">from qiskit.visualization import plot_state_qsphere\nplot_state_qsphere(psi, show_state_phases=True, use_degrees=True)</code>',
+        city: '<strong>City &amp; Hinton plots</strong> — visualize the full \\(2^n \\times 2^n\\) density matrix \\(\\rho\\) as 3D bars (City) or scaled 2D squares (Hinton) for real and imaginary parts:' +
+          '<code class="qp-caption-code">from qiskit.visualization import plot_state_city, plot_state_hinton\nplot_state_city(psi); plot_state_hinton(psi)</code>',
+        pauli: '<strong>Pauli vector plot</strong> — shows expectation values \\(\\langle P\\rangle = \\mathrm{Tr}(\\rho P)\\) across all multi-qubit Pauli operators \\(I, X, Y, Z\\):' +
+          '<code class="qp-caption-code">from qiskit.visualization import plot_state_paulivec\nplot_state_paulivec(psi)</code>',
+      },
+    },
+    'bell-entanglement': {
+      initial: 'phi_p',
+      captions: {
+        phi_p: '<strong>Bell state \\(|\\Phi^+\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)\\)</strong> — correlated outcomes (00 or 11), maximally entangled with Concurrence \\(C = 1\\) and \\(S(\\rho_0) = 1\\) bit:' +
+          '<code class="qp-caption-code">psi = Statevector([1/np.sqrt(2), 0, 0, 1/np.sqrt(2)])\nconcurrence(psi), entropy(partial_trace(psi, [1]), base=2)  # (1.0, 1.0)</code>',
+        phi_m: '<strong>Bell state \\(|\\Phi^-\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle - |11\\rangle)\\)</strong> — correlated outcomes with a relative \\(\\pi\\) phase; maximally entangled (\\(C = 1, S(\\rho_0) = 1\\) bit):' +
+          '<code class="qp-caption-code">psi = Statevector([1/np.sqrt(2), 0, 0, -1/np.sqrt(2)])\nconcurrence(psi), entropy(partial_trace(psi, [1]), base=2)  # (1.0, 1.0)</code>',
+        psi_p: '<strong>Bell state \\(|\\Psi^+\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle + |10\\rangle)\\)</strong> — anti-correlated outcomes (01 or 10); maximally entangled (\\(C = 1, S(\\rho_0) = 1\\) bit):' +
+          '<code class="qp-caption-code">psi = Statevector([0, 1/np.sqrt(2), 1/np.sqrt(2), 0])\nconcurrence(psi), entropy(partial_trace(psi, [1]), base=2)  # (1.0, 1.0)</code>',
+        psi_m: '<strong>Bell state \\(|\\Psi^-\\rangle = \\frac{1}{\\sqrt{2}}(|01\\rangle - |10\\rangle)\\)</strong> — the singlet state, anti-correlated in every basis; maximally entangled (\\(C = 1, S(\\rho_0) = 1\\) bit):' +
+          '<code class="qp-caption-code">psi = Statevector([0, 1/np.sqrt(2), -1/np.sqrt(2), 0])\nconcurrence(psi), entropy(partial_trace(psi, [1]), base=2)  # (1.0, 1.0)</code>',
+      },
+    },
+  };
+
+  Object.entries(CARD_PICKERS).forEach(([animName, cfg]) => {
+    document.querySelectorAll(`[data-qp-anim="${animName}"]`).forEach((fig) => {
+      const cards = [...fig.querySelectorAll('.qp-basis-card[data-basis]')];
+      const statusEl = fig.querySelector('[data-qp-status]');
+      if (!cards.length || !statusEl) return;
+
+      function selectCard(key) {
+        cards.forEach((card) => {
+          const on = card.dataset.basis === key;
+          card.classList.toggle('is-active', on);
+          card.setAttribute('aria-pressed', String(on));
+        });
+        if (cfg.captions[key]) typesetStatusHtml(statusEl, cfg.captions[key]);
+      }
+
+      fig.classList.add('is-interactive');
+      typesetVisibleSvgMath(fig);
+      cards.forEach((card) => {
+        card.addEventListener('click', () => selectCard(card.dataset.basis));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCard(card.dataset.basis);
+          }
+        });
+      });
+      selectCard(cfg.initial);
+    });
+  });
+
+  // Typeset any static SVG math labels (e.g. Chapter 19 confusion matrix).
+  document.querySelectorAll('figure.book-drawing').forEach((fig) => {
+    if (!fig.hasAttribute('data-qp-anim')) typesetVisibleSvgMath(fig);
   });
 })();

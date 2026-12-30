@@ -274,17 +274,17 @@ def adaptive_measurement():
 
 
 BANNERS = {
+    '00-foundations-and-prerequisites': (coherent_computation, 'Illustration: quantum state vectors, unitary gates, and roots of unity forming the mathematical foundation for quantum algorithms.'),
     '01-quantum-algorithmic-thinking': (algorithmic_thinking, "Illustration: Deutsch's problem as a design: two prepared wires pass a query box holding the hidden function, their branches recombine, and a measurement gives one certain answer."),
-    '02-coherent-computation': (coherent_computation, 'Illustration: compute, copy and uncompute on three wires; the workspace wire is in use between the two mirrored blocks and returns clean at the end.'),
-    '03-phase-encoding': (phase_encoding, 'Illustration: eight amplitudes whose signs follow a hidden bit pattern, then a Hadamard readout that sends all the weight to the label naming that pattern.'),
-    '04-fourier-methods': (fourier_methods, 'Illustration: a periodic amplitude pattern on eight labels, the eight phases on a circle, and the frequency peaks the Fourier transform produces.'),
-    '05-amplitude-manipulation': (amplitude_manipulation, 'Illustration: a nonuniform preparation with a small good outcome, two reflections rotating the state toward it, and the amplified result.'),
-    '06-quantum-walks': (quantum_walks, 'Illustration: a walk on an eight-vertex cycle with one marked vertex, beside the spread after many steps: a single classical bell against two fast quantum peaks.'),
-    '07-operator-embedding': (operator_embedding, 'Illustration: a four-by-four unitary whose top-left two-by-two block holds the scaled matrix, and the circuit that selects it with an auxiliary qubit returned to zero.'),
-    '08-polynomial-transformations': (polynomial_transformations, 'Illustration: alternating signal and phase steps on one wire, and the smooth low-degree filter they apply to every eigenvalue of an encoded operator.'),
-    '09-evolution-engineering': (evolution_engineering, 'Illustration: alternating evolution blocks on a wire, and a target trajectory approximated by coarse and fine staircases of alternating steps.'),
-    '10-variational-methods': (variational_methods, 'Illustration: a parameterized two-qubit circuit with rotation dials and a measurement loop back to its parameters, beside an energy curve the optimizer descends.'),
-    '11-adaptive-measurement': (adaptive_measurement, 'Illustration: one reused auxiliary qubit measured in three rounds, each controlling a growing power of the evolution and corrected by the bits already read.'),
+    '02-phase-encoding': (phase_encoding, 'Illustration: eight amplitudes whose signs follow a hidden bit pattern, then a Hadamard readout that sends all the weight to the label naming that pattern.'),
+    '03-fourier-methods': (fourier_methods, 'Illustration: a periodic amplitude pattern on eight labels, the eight phases on a circle, and the frequency peaks the Fourier transform produces.'),
+    '04-amplitude-manipulation': (amplitude_manipulation, 'Illustration: a nonuniform preparation with a small good outcome, two reflections rotating the state toward it, and the amplified result.'),
+    '05-quantum-walks': (quantum_walks, 'Illustration: a walk on an eight-vertex cycle with one marked vertex, beside the spread after many steps: a single classical bell against two fast quantum peaks.'),
+    '06-operator-embedding': (operator_embedding, 'Illustration: a four-by-four unitary whose top-left two-by-two block holds the scaled matrix, and the circuit that selects it with an auxiliary qubit returned to zero.'),
+    '07-polynomial-transformations': (polynomial_transformations, 'Illustration: alternating signal and phase steps on one wire, and the smooth low-degree filter they apply to every eigenvalue of an encoded operator.'),
+    '08-evolution-engineering': (evolution_engineering, 'Illustration: alternating evolution blocks on a wire, and a target trajectory approximated by coarse and fine staircases of alternating steps.'),
+    '09-variational-methods': (variational_methods, 'Illustration: a parameterized two-qubit circuit with rotation dials and a measurement loop back to its parameters, beside an energy curve the optimizer descends.'),
+    '10-adaptive-measurement': (adaptive_measurement, 'Illustration: one reused auxiliary qubit measured in three rounds, each controlling a growing power of the evolution and corrected by the bits already read.'),
 }
 
 if __name__ == '__main__':

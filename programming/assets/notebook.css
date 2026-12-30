@@ -1,4 +1,10 @@
-/* Code outputs from the lecture notebooks. */
+/* Blueprint objective card at the top of each chapter. */
+.qp-ch-obj{margin:12px 0 18px;padding:12px 16px;border-radius:8px;background:var(--surface,#f7f9fa);border:1px solid var(--line,#dce3ea);border-left:3px solid var(--accent,#225c66);font:13.5px/1.55 var(--sans);color:var(--ink,#272c30)}
+.qp-ch-obj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;font:600 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5b6569)}
+.qp-ch-obj-pill{padding:2px 7px;border-radius:999px;background:rgba(34,92,102,.1);color:var(--accent,#225c66);letter-spacing:.04em}
+.qp-ch-obj p{margin:0 0 8px}
+.qp-ch-obj ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft,var(--muted,#4b5559))}
+.qp-ch-obj li{margin:2px 0}
 .ebook .book-section .nb-cell{margin:14px 0 20px}
 .ebook .book-section .nb-cell pre{margin:0 0 6px}
 .ebook .book-section pre.nb-output{background:var(--surface);border-left:3px solid var(--line-strong);font-size:13px}
@@ -66,6 +72,15 @@
 .qp-roadmap-card rect.qp-card-bg{transition:stroke-width .15s ease,filter .15s ease}
 .qp-roadmap-card:hover rect.qp-card-bg,.qp-roadmap-card:focus-visible rect.qp-card-bg{stroke-width:2.2;filter:drop-shadow(0 2px 6px rgba(34,92,102,.12))}
 
+/* Interactive clickable card figures in Chapter 2. */
+.qp-basis-card{cursor:pointer;outline:none;transition:opacity .15s ease}
+.is-interactive .qp-basis-card:not(.is-active){opacity:.72}
+.is-interactive .qp-basis-card:hover,.is-interactive .qp-basis-card:focus-visible,.is-interactive .qp-basis-card.is-active{opacity:1}
+.qp-basis-card rect.qp-basis-bg{transition:stroke-width .15s ease,filter .15s ease}
+.qp-basis-card:hover rect.qp-basis-bg,.qp-basis-card:focus-visible rect.qp-basis-bg{stroke-width:2.2;filter:drop-shadow(0 2px 6px rgba(34,92,102,.14))}
+.qp-basis-card.is-active rect.qp-basis-bg{stroke-width:2.6;filter:drop-shadow(0 2px 8px rgba(34,92,102,.18))}
+.qp-caption-code{display:block;margin-top:6px;padding:6px 10px;border-radius:4px;background:var(--surface,#f4f7f7);border:1px solid var(--line,#dce3ea);font:12.5px/1.5 var(--mono,ui-monospace,monospace);white-space:pre;overflow-x:auto;color:var(--ink,#272c30)}
+
 /* Minimalist interactive flowchart tree chapter mind map. */
 .ebook .chapter-topic-map.is-obsidian{position:relative;padding:6px 0 4px;border:0;margin:1em 0 1.6em}
 .ebook .chapter-topic-map.is-obsidian .topic-map-root,
@@ -74,7 +89,8 @@
 .qp-graph-edge{fill:none;stroke:var(--line-strong,#c5cfd2);stroke-width:1.25;transition:opacity .18s ease,stroke .18s ease,stroke-width .18s ease}
 .qp-graph-edge.is-dim{opacity:.2}
 .qp-graph-edge.is-lit{stroke:var(--accent,#225c66);stroke-width:1.8;opacity:1}
-.qp-graph-node{cursor:pointer;transition:opacity .18s ease}
+.qp-graph-node{cursor:pointer;outline:none;transition:opacity .18s ease}
+.qp-graph-node:focus,.qp-graph-node:focus-visible{outline:none}
 .qp-graph-node.is-dim{opacity:.28}
 .qp-graph-node .qp-node-hit{fill:transparent;transition:fill .15s ease}
 .qp-graph-node:hover .qp-node-hit,.qp-graph-node:focus-visible .qp-node-hit{fill:rgba(34,92,102,.07)}
@@ -133,3 +149,165 @@ html[data-theme=dark] .ebook .exercise-box>h4{color:#63c7c4}
 .ebook .exercise-box details{margin:10px 0 0}
 .ebook .exercise-box details summary{cursor:pointer;font:600 13px/1.4 var(--sans);color:var(--accent,#225c66)}
 .ebook .exercise-box details p{margin:8px 0 0}
+
+/* Minimalist, relaxing reading experience across Quantum Programming chapters. */
+.ebook .chapter-header{margin-bottom:2.2rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line,#e3e8eb)}
+.ebook .chapter-opening{margin-bottom:2rem}
+.ebook .chapter-opening .source-note{margin:0;font:400 13px/1.55 var(--sans);color:var(--muted,#6b7175)}
+
+/* Calm, hairline-style objective & artifact notes instead of heavy boxed cards. */
+.ebook .qp-ch-obj{
+  margin:1.2rem 0 1.4rem;padding:12px 18px;border:0;
+  border-left:2px solid color-mix(in srgb,var(--accent,#225c66) 55%,transparent);
+  border-radius:0 6px 6px 0;
+  background:color-mix(in srgb,var(--surface,#f7f9fa) 65%,transparent);
+  font:400 14px/1.62 var(--sans);color:var(--ink-soft,var(--ink,#374147));
+}
+.ebook .qp-ch-obj p{margin:0 0 6px;max-width:68ch}
+.ebook .qp-ch-obj ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted,#5b6569)}
+.ebook .qp-ch-obj li{margin:4px 0;max-width:66ch}
+.ebook aside.qp-ch-obj{margin:1.6rem 0 1.8rem}
+
+/* Generous vertical rhythm and comfortable reading measure. */
+.ebook .book-section{
+  margin-top:2.8rem;padding-top:1.8rem;
+  border-top:1px solid color-mix(in srgb,var(--line,#dce3ea) 75%,transparent);
+}
+.ebook .book-section:first-of-type{margin-top:1rem;padding-top:0;border-top:0}
+.ebook .book-section>h2{margin:0 0 1rem;letter-spacing:-.01em}
+.ebook .book-section>h3{margin:2rem 0 .7rem;font-weight:600;color:var(--heading,#1f282c)}
+.ebook .book-section>p,
+.ebook .book-section>ul,
+.ebook .book-section>ol{
+  max-width:68ch;line-height:1.74;margin-bottom:1.05rem;
+}
+.ebook .book-section>ul li,
+.ebook .book-section>ol li{margin:.42rem 0}
+.ebook .book-section blockquote{
+  margin:1.4rem 0;padding:2px 0 2px 18px;max-width:64ch;
+  border-left:2px solid var(--line-strong,#c5cfd2);color:var(--muted,#5b6569);
+}
+
+/* Soft, airy figure framing & quieter captions. */
+.ebook figure.book-drawing{
+  margin:2rem 0 2.2rem;padding:18px 18px 14px;
+  border:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  border-radius:10px;background:color-mix(in srgb,var(--card,#ffffff) 92%,var(--paper,#fafbfb));
+}
+.ebook figure.book-drawing>figcaption,
+.ebook figure.book-drawing>figcaption.qp-anim-status{
+  margin:12px 0 0;padding:8px 2px 0;border:0;border-radius:0;background:transparent;
+  border-top:1px solid color-mix(in srgb,var(--line,#dce3ea) 65%,transparent);
+  font:400 13px/1.6 var(--sans);color:var(--muted,#5b6569);
+}
+.ebook .qp-anim-bar{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--line,#dce3ea) 60%,transparent)}
+
+/* Relaxed, whisper-soft code cells & outputs. */
+.ebook .book-section .nb-cell{margin:1.5rem 0 2rem}
+.ebook .book-section .nb-cell pre{
+  margin:0;padding:14px 16px;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  font-size:13px;line-height:1.6;
+}
+.ebook .book-section pre.nb-output{
+  margin-top:6px;padding:10px 14px;border-radius:6px;
+  border:0;border-left:2px solid color-mix(in srgb,var(--line-strong,#cbd5d1) 85%,transparent);
+  background:color-mix(in srgb,var(--surface,#f5f8f8) 70%,transparent);
+  font-size:12.5px;line-height:1.55;
+}
+.ebook .book-section details.nb-collapsible{
+  margin:1.4rem 0 1.8rem;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  background:color-mix(in srgb,var(--surface,#f8fafa) 55%,transparent);
+}
+.ebook .book-section details.nb-collapsible>summary{padding:11px 16px;font-weight:500}
+
+/* Calm inline exercise callout. */
+.ebook .exercise-box{
+  margin:1.8rem 0 2.2rem;padding:14px 18px;border:0;
+  border-left:2px solid var(--accent,#225c66);border-radius:0 8px 8px 0;
+  background:color-mix(in srgb,var(--surface,#f7f9fa) 65%,transparent);
+}
+html[data-theme=dark] .ebook .exercise-box{
+  background:color-mix(in srgb,var(--surface,#182026) 80%,transparent);
+  border-left-color:#63c7c4;
+}
+html[data-theme=dark] .ebook figure.book-drawing{
+  background:color-mix(in srgb,var(--surface,#161d22) 85%,transparent);
+  border-color:rgba(255,255,255,.1);
+}
+html[data-theme=dark] .ebook .qp-ch-obj{
+  background:color-mix(in srgb,var(--surface,#182026) 75%,transparent);
+  border-left-color:#63c7c4;
+}
+html[data-theme=dark] .ebook .qp-ch-obj-pill{
+  background:rgba(99,199,196,.14);color:#7fd3d0;
+}
+
+@media (max-width:720px){
+  .ebook .book-section{margin-top:2.2rem;padding-top:1.4rem}
+  .ebook figure.book-drawing{padding:12px 12px 10px;margin:1.5rem 0 1.8rem}
+  .ebook .book-section .nb-cell pre{padding:12px 13px;font-size:12.5px}
+}
+
+/* Reusable 4-beat concept presentation patterns (intuition, contrast, deep-dive, takeaway). */
+.ebook .qp-intuition{
+  margin:.2rem 0 1.4rem;max-width:64ch;
+  font:400 1.08rem/1.62 Georgia,'Times New Roman',serif;
+  color:var(--heading,#1e2a30);
+}
+.ebook .qp-contrast{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  margin:1.4rem 0 1.8rem;
+}
+.ebook .qp-contrast-card{
+  padding:14px 16px;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--line,#dce3ea) 85%,transparent);
+  background:color-mix(in srgb,var(--surface,#f8fafa) 60%,transparent);
+  font:400 13.5px/1.58 var(--sans);
+}
+.ebook .qp-contrast-card h4{
+  margin:0 0 8px;font:600 11px/1.2 var(--sans);letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted,#5b6569);
+}
+.ebook .qp-contrast-card.is-accent{
+  border-color:color-mix(in srgb,var(--accent,#225c66) 35%,var(--line,#dce3ea));
+  background:color-mix(in srgb,var(--accent,#225c66) 5%,var(--card,#ffffff));
+}
+.ebook .qp-contrast-card.is-accent h4{color:var(--accent,#225c66)}
+.ebook .qp-contrast-card ul{margin:0;padding-left:16px}
+.ebook .qp-contrast-card li{margin:4px 0}
+.ebook details.qp-deep{
+  margin:1.2rem 0 1.6rem;padding:0;
+  border:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  border-radius:8px;background:transparent;
+}
+.ebook details.qp-deep>summary{
+  padding:10px 14px;cursor:pointer;list-style-position:inside;
+  font:500 13px/1.4 var(--sans);color:var(--muted,#535d61);
+}
+.ebook details.qp-deep>summary:hover{color:var(--accent,#225c66)}
+.ebook details.qp-deep[open]>summary{
+  border-bottom:1px solid color-mix(in srgb,var(--line,#dce3ea) 65%,transparent);
+  color:var(--heading,#1e2a30);
+}
+.ebook .qp-deep-body{padding:12px 16px 6px}
+.ebook .qp-takeaway{
+  margin:1.8rem 0 1rem;padding:10px 16px;max-width:68ch;
+  border-top:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  font:400 14px/1.6 var(--sans);color:var(--heading,#1f282c);
+}
+.ebook .qp-takeaway strong{
+  font:600 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent,#225c66);margin-right:6px;
+}
+html[data-theme=dark] .ebook .qp-intuition{color:#e6eef2}
+html[data-theme=dark] .ebook .qp-contrast-card.is-accent{
+  background:rgba(99,199,196,.08);border-color:rgba(99,199,196,.3);
+}
+html[data-theme=dark] .ebook .qp-contrast-card.is-accent h4,
+html[data-theme=dark] .ebook .qp-takeaway strong{color:#63c7c4}
+@media (max-width:720px){
+  .ebook .qp-contrast{grid-template-columns:1fr}
+}

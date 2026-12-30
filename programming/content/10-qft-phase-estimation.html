@@ -1,0 +1,281 @@
+<div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 2 · Ideal Circuits</span><span class="qp-ch-obj-pill">Build</span></div><p><strong>Chapter objective:</strong> Construct the QFT circuit and use its inverse to estimate unitary eigenphases.</p><ul><li><strong>QFT factorization &amp; circuit:</strong> Derive the product-state form of QFT and implement QFT and inverse QFT in Qiskit. <em>(Try it: Build a 3-qubit QFT circuit and verify \(\mathrm{QFT}^\dagger \cdot \mathrm{QFT} = I\).)</em></li><li><strong>Quantum Phase Estimation (QPE):</strong> Combine phase kickback, controlled-U^(2^j) powers, and inverse QFT to extract eigenphases. <em>(Try it: Estimate the eigenphase of a T or Phase gate to 3+ binary bits.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/10-qft-phase-estimation.ipynb">10-qft-phase-estimation.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
+<section aria-labelledby="section-10-1-heading" class="book-section" id="section-10-1"><h2 id="section-10-1-heading">10.1 Quantum Fourier Transform</h2><p class="qp-intuition">Construct the QFT circuit and use its inverse to estimate unitary eigenphases.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Classical FFT / time domain</h4><ul><li>Operates on an explicit array of \(N = 2^n\) classical numbers.</li><li>Runtime \(O(N \log N)\) scales exponentially in qubit count \(n\).</li><li>Outputs every frequency bin simultaneously.</li></ul></div><div class="qp-contrast-card is-accent"><h4>QFT &amp; phase estimation</h4><ul><li>Acts on amplitudes using only \(O(n^2)\) gates.</li><li>Inverse QFT reads out eigenphase \(\varphi\) from controlled-\(U^{2^j}\).</li><li>Measurement yields a single binary approximation of \(\varphi\).</li></ul></div></div>
+<ul>
+<li>QFT is a unitary transform. </li>
+<li>Let \(N = 2^n\) and \(\omega = e^{\frac{2\pi i}{N}}\)</li>
+<li>
+<p>For \(n = 2\), \(\omega = i\)
+\[QFT_N = \frac{1}{\sqrt{2^n}}\sum_{x = 0}^{2^n-1}\sum_{y = 0}^{2^n-1}\omega^{xy}|x\rangle\langle y|\]
+\[QFT_N|y\rangle = \frac{1}{\sqrt{2^n}}\sum_{x = 0}^{2^n-1}\omega^{xy}|x\rangle\]</p>
+</li>
+<li>
+<p>For \(N = 2\), \(n = 1, \omega = e^{\frac{2\pi i}{2}} = -1\)
+\[QFT_2 = \frac{1}{\sqrt{2}}\sum_{x = 0}^{1}\sum_{y = 0}^{1}\omega^{xy}|x\rangle\langle y|=\frac{1}{\sqrt{2}}(|0\rangle\langle 0| + |0\rangle\langle 1| + |1\rangle\langle 0| - |1\rangle\langle 1|)=H\]</p>
+</li>
+</ul>
+<h3>Fast Fourier trick</h3>
+<ul>
+<li>Consider \(x\) and \(y\) to be bit strings representing states. \[\begin{align}|x\rangle|a\rangle &amp;= |2x + a\rangle\\|b\rangle|y\rangle &amp;= |2^{n-1}b + y\rangle\end{align}\]</li>
+<li>Recursive backtracking (\(n\geq 2\)) \[\begin{align*}
+QFT_n |2x + a\rangle = QFT_n|x\rangle|a\rangle &amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1\omega^{(2x+a)(2^{n-1}b + y)}|b2^{n-1} + y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1\omega^{(2^n xb+2xy+2^{n-1}ab + ay)}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1\omega^{2^n xb}\omega^{2xy}\omega^{2^{n-1}ab}\omega^{ay}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1(-1)^{ab}\omega^{2xy}\omega^{ay}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1(-1)^{ab}\omega^{2xy}\omega^{ay}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1(-1)^{ab}\omega^{2xy}\omega^{ay}SWAP_{n-1,1}|y\rangle|b\rangle\\
+&amp;= SWAP_{n-1,1}\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}\omega^{ay}|y\rangle\frac{1}{\sqrt{2}}\sum_{b=0}^1(-1)^{ab}|b\rangle\\
+&amp;= SWAP_{n-1,1}\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}\omega^{ay}|y\rangle H|a\rangle\\
+&amp;= SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}\omega^{ay}|y\rangle |a\rangle\\
+&amp;= SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}CR_n|y\rangle |a\rangle\\
+&amp;= SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\cdot CR_{n}\cdot (QFT_{n-1}|x\rangle) |a\rangle\\
+\end{align*}\]</li>
+<li>\(QFT_n = SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\cdot CR_{n}\cdot (QFT_{n-1}\otimes I)\)</li>
+</ul>
+<h3>Phase gates</h3>
+<ul>
+<li>
+<p>The gates \(CR_n\) act as follows: \[|y\rangle|a\rangle\to \omega^{ay}|y\rangle|a\rangle\]
+\[\begin{align*}
+|y\rangle|a\rangle&amp;\to \omega^{ay}|y\rangle|a\rangle\\
+                  &amp;= \omega^{a(\sum_{k=0}^{n-2}y_k2^k)}|y_{n-2}2^{n-2}+\cdots+y_0\rangle|a\rangle\\
+                  &amp;= \otimes_{k=0}^{n-2}(\omega^{a\cdot 2^ky_k}|y_k\rangle)|a\rangle
+\end{align*}\]</p>
+</li>
+<li>
+<p>With \(n\geq 2, 0\leq k\leq n-2\), we can interpret that \(R_k\) acts on \(|a\rangle\) controlled by \(|y_k\rangle\). \[R_k = \begin{bmatrix}1 &amp; 0\\ 0 &amp; \omega^{2^k}\end{bmatrix}\]</p>
+</li>
+<li>In terms of \(R_k\) gates, we can obtain \(CR_n\) gate as \(R_k\) gates controlled by \(kth\) bit in \(y\) for every \(k\).</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python"># Create R gates
+from qiskit.circuit.library import UnitaryGate
+from qiskit.visualization import array_to_latex
+import numpy as np
+def Rk(k, n):
+    phase = 1j * 2 * np.pi / (2 ** (n - k))
+    if (n &lt; 2) or (k &lt; 0 ) or (k &gt; n - 2):
+        phase = 0
+    matrix = [[1, 0], [0, np.exp(phase)]]
+    # print(matrix)
+    lab = f"$R_{n:d}^{k:d}$"
+    gate = UnitaryGate(matrix, label=lab)
+    gate.name = f"R{k:d}"
+    display(array_to_latex(gate.to_matrix()))
+    return gate</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">Rk(3,5)
+Rk(0,2)</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>Instruction(name='R0', num_qubits=1, num_clbits=0, params=[array([[1.000000e+00+0.j, 0.000000e+00+0.j],
+       [0.000000e+00+0.j, 6.123234e-17+1.j]])])</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+qc = QuantumCircuit(1)
+qc.x(0)
+newQc = qc.compose(Rk(2,5))
+display(newQc.draw("mpl"))
+display(Statevector(newQc).draw("latex"))
+</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; \frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-005-1.png"/></figure><div class="nb-output nb-math">\[(\frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}) |1\rangle\]</div></div>
+<div class="nb-cell"><pre><code class="language-python"># Controlled Rk gates
+qcc = QuantumCircuit(2)
+qcc.h(0)
+qcc.x(1)
+cRk = Rk(2,5).control()
+newQcc = qcc.compose(cRk)
+display(newQcc.draw("mpl"))
+display(Statevector(newQcc).draw("latex"))</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; \frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-006-1.png"/></figure><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |10\rangle+(\frac{1}{2} + \frac{i}{2}) |11\rangle\]</div></div>
+<div class="nb-cell"><pre><code class="language-python"># Construct CR_n gate: n control qubits and one target qubit |x&gt;|a&gt; here x is control and a is target
+def CRn(num_qubits):
+    if num_qubits &lt; 2:
+        qc0 = QuantumCircuit(num_qubits)
+        return qc0
+    # n = num_qubits - 2
+    qc = QuantumCircuit(num_qubits)
+    for k in range(num_qubits - 1):
+        print(k)
+        rk = Rk(k, num_qubits - 1)
+        crk = rk.control()
+        qc.compose(crk, [0, k + 1], inplace=True)
+        # display(qc.draw("mpl"))
+    display(qc.draw("mpl"))
+    crn = qc.to_gate(label=f"$CR_{num_qubits:d}$")
+    crn.name = f"CR{num_qubits:d}"
+    return crn
+
+CRn(2)
+</code></pre><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-007-2.png"/></figure><pre class="nb-output"><code>Instruction(name='CR2', num_qubits=2, num_clbits=0, params=[])</code></pre></div>
+<h3>Swap gate</h3>
+<ul>
+<li>We need \(|y\rangle|b\rangle\to |b\rangle|y\rangle\)</li>
+<li>We can think of it as cyclic shift.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import SwapGate
+def swapn(num_qubits):
+    print(num_qubits)
+    if num_qubits == 2:
+        qc2 = QuantumCircuit(num_qubits)
+        qc2.swap(0, 1)
+        return qc2
+    n = num_qubits - 1
+    qc = QuantumCircuit(num_qubits)
+    for k in range(n):
+        qc.swap(k, k + 1)
+    display(qc.draw("mpl"))
+    lab = f"$Swap_1^{num_qubits:d}$"
+    gate = qc.to_gate(label=lab)
+    gate.name = "Swapn"
+    return gate
+
+swapn(4)</code></pre><pre class="nb-output"><code>4</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-009-1.png"/></figure><pre class="nb-output"><code>Instruction(name='Swapn', num_qubits=4, num_clbits=0, params=[])</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">qc1 = QuantumCircuit(4)
+qc1.x(0)
+qc1.x(1)
+sn = swapn(4)
+display(Statevector(qc1).draw("latex"))
+qc2 = qc1.compose(sn)
+display(Statevector(qc2).draw("latex"))
+display(qc2.draw("mpl"))
+</code></pre><pre class="nb-output"><code>4</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-010-1.png"/></figure><div class="nb-output nb-math">\[|0011\rangle\]</div><div class="nb-output nb-math">\[|1001\rangle\]</div><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-010-4.png"/></figure></div>
+<ul>
+<li>Now we have all the ingredients for recursive QFT.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import HGate
+def QFT(num_qubits):
+    if num_qubits == 1:
+        qc1 = QuantumCircuit(1)
+        qc1.h(0)
+        return qc1
+    else:
+        qc = QuantumCircuit(num_qubits)
+        qft = QFT(num_qubits - 1)
+        qc.compose(qft, list(range(1,num_qubits)), inplace=True)
+        crn = CRn(num_qubits)
+        swn = swapn(num_qubits)
+        qc.compose(crn, inplace=True)
+        qc.h(0)
+        qc.compose(swn, inplace=True)
+        display(qc.draw("mpl"))
+        return qc</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">QFT(4)</code></pre><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-2.png"/></figure><pre class="nb-output"><code>2</code></pre><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-4.png"/></figure><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>1</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-9.png"/></figure><pre class="nb-output"><code>3</code></pre><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-11.png"/></figure><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-12.png"/></figure><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; \frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>1</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>2</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-19.png"/></figure><pre class="nb-output"><code>4</code></pre><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-21.png"/></figure><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-013-22.png"/></figure><pre class="nb-output"><code>&lt;qiskit.circuit.quantumcircuit.QuantumCircuit at 0x793eb7e79b50&gt;</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Derive the product-state form of QFT and implement QFT and inverse QFT in Qiskit.</p></section>
+<section aria-labelledby="section-10-2-heading" class="book-section" id="section-10-2"><h2 id="section-10-2-heading">10.2 Phase Estimation</h2>
+<ul>
+<li>The eigen values of a unitary matrix \(U\) are of the form \(e^{2\pi i\varphi}\), naturally \(0\leq \varphi &lt; 1\)</li>
+<li>Many key algorithms reduce to finding \(\varphi\).</li>
+<li>Given an eigenvector \(|u\rangle\), a key step is implementing controlled \(U^j\) gates, controlled by \(|j\rangle\).</li>
+<li>Idea is to apply \(U^{2^k}\) gate controlled by the \(kth\) bit of \(j\).</li>
+</ul>
+<p class="qp-takeaway"><strong>Takeaway</strong> Combine phase kickback, controlled-U^(2^j) powers, and inverse QFT to extract eigenphases.</p></section>
+<section aria-labelledby="section-10-3-heading" class="book-section" id="section-10-3"><h2 id="section-10-3-heading">10.3 Pseudocode</h2>
+<p>\[\begin{align}
+|u\rangle|0\rangle \xrightarrow{H^{\otimes t}}&amp; \frac{1}{\sqrt{2^t}}{\sum_{j=0}^{2^t -1}}|u\rangle|j\rangle\\
+\xrightarrow{controlled-U^j}&amp;\frac{1}{\sqrt{2^t}}{\sum_{j=0}^{2^t -1}}U^j|u\rangle|j\rangle\\
+&amp;=|u\rangle\frac{1}{\sqrt{2^t}}{\sum_{j=0}^{2^t -1}}e^{2\pi ij\varphi}|j\rangle\\
+\xrightarrow{QFT^{\dagger}}&amp;|u\rangle|\varphi_t\rangle\\
+\xrightarrow{measure~|\varphi_t\rangle}&amp; \varphi_t
+\end{align}\]</p>
+<ul>
+<li>Here \(\varphi_t\) is \(t\)-bit approximation of \(\varphi\).</li>
+</ul>
+<h3>Qiskit implimentation</h3>
+<ul>
+<li>\(U\) is usually treated as a block box.</li>
+<li>We need to sample a random unitary gate \(U\) and need to know it's eigen vector \(|u\rangle\).</li>
+<li>We can escape needing to know \(|u\rangle\), by starting with \[|0\rangle = \sum_u \alpha_u|u\rangle\] where the sum is over all eigen vectors of \(U\).</li>
+<li>That is, we start with \(|0\rangle\) instead of \(|u\rangle\).</li>
+<li>In this case we obtain \(t\) bit approximation of eigenvalue of an arbitrary eigenvector of \(U\).</li>
+</ul>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Pseudocode directly in Qiskit and compare against the expected state or measurement output.</p></section>
+<section aria-labelledby="section-10-4-heading" class="book-section" id="section-10-4"><h2 id="section-10-4-heading">10.4 Controlled \(U^j\) gates</h2>
+<ul>
+<li>Controlled gates can be written as \[C^tU = \sum_{j=0}^{2^t-1}|j\rangle\langle j|\otimes U_j\]</li>
+<li>In qiskit it would be \[C^tU = \sum_{j=0}^{2^t-1}U_j\otimes |j\rangle\langle j|\]</li>
+<li>In qiskit, these are called Uniformly controlled gates defined by gate <code>UCGate</code> in <code>qiskit.circuit.library</code> </li>
+<li>In the phase estimation case, we have \[U_j = U^j\]</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+from qiskit.circuit.library import QFTGate, UCRXGate</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python"># --- Parameters ---
+N_COUNT = 4              # Number of counting qubits (precision)
+THETA = np.pi / 3        # Angle for Rx gate (e.g., 60 degrees)
+PHI = 1 - THETA / (4 * np.pi) # Theoretical phase: RX(theta)|+&gt; = exp(-i theta/2)|+&gt;, so phi = 1 - theta/(4 pi)
+
+# --- Define the Sequence of Controlled Angles ---
+# We need the list of angles for UCRXGate: [R_x(0*theta), R_x(1*theta), ..., R_x((2^N - 1)*theta)]
+angles_list = [k * THETA for k in range(2**N_COUNT)]</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">
+
+# --- Circuit Setup ---
+qc = QuantumCircuit(N_COUNT + 1, N_COUNT)
+c_qubits = list(range(N_COUNT)) # Counting register (Controls)
+t_qubit = N_COUNT               # Target qubit
+
+# 1. State Preparation
+# Initialize target qubit to the eigenvector |+&gt; = H|0&gt;
+qc.h(t_qubit)
+
+# Apply Hadamard gates to the counting qubits to create superposition
+qc.h(c_qubits)
+
+qc.barrier()</code></pre><pre class="nb-output"><code>CircuitInstruction(operation=Instruction(name='barrier', num_qubits=5, num_clbits=0, params=[]), qubits=(&lt;Qubit register=(5, "q"), index=0&gt;, &lt;Qubit register=(5, "q"), index=1&gt;, &lt;Qubit register=(5, "q"), index=2&gt;, &lt;Qubit register=(5, "q"), index=3&gt;, &lt;Qubit register=(5, "q"), index=4&gt;), clbits=())</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">
+
+# 2. Uniformly Controlled Operation (The UC Gate)
+# The UCRXGate applies R_x(k*theta) to the target qubit when controls are in state |k&gt;
+# Note: UCRXGate takes the angles in reverse order for Qiskit's little-endian convention.
+# However, for a simple rotation angle list, we can keep the order and rely on Qiskit's mapping.
+# The gate definition is: UCRXGate(angle_list, control_qubits_list)
+uc_gate = UCRXGate(angles_list)
+uc_gate.definition = None
+uc_gate.name = "CU"
+uc_gate.label = "C-Uj"
+# uc_gate = uc_gate0.to_instruction(label="$C_j-U^j$")
+</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">
+
+# We append the UC gate, mapping the control qubits (c_qubits) and the target qubit (t_qubit)
+# The UC gate acts on all N_COUNT + 1 qubits; its first qubit is the target.
+
+qc.append(uc_gate, [t_qubit] + c_qubits)
+
+qc.barrier()</code></pre><pre class="nb-output"><code>CircuitInstruction(operation=Instruction(name='barrier', num_qubits=5, num_clbits=0, params=[]), qubits=(&lt;Qubit register=(5, "q"), index=0&gt;, &lt;Qubit register=(5, "q"), index=1&gt;, &lt;Qubit register=(5, "q"), index=2&gt;, &lt;Qubit register=(5, "q"), index=3&gt;, &lt;Qubit register=(5, "q"), index=4&gt;), clbits=())</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python"># 3. Inverse Quantum Fourier Transform (IQFT)
+qc.append(QFTGate(N_COUNT).inverse(), c_qubits)
+</code></pre><pre class="nb-output"><code>&lt;qiskit.circuit.instructionset.InstructionSet at 0x7ed9a0b26530&gt;</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">display(Statevector(qc).draw('latex'))
+# 4. Measurement
+qc.measure(c_qubits, range(N_COUNT))
+display(qc.draw("mpl"))
+</code></pre><div class="nb-output nb-math">\[(0.104564538 - 0.104564538 i) |00000\rangle+(0.0719508947 - 0.0480760508 i) |00001\rangle+(0.0580849834 - 0.0240595879 i) |00010\rangle+(0.049928012 - 0.0099312991 i) |00011\rangle+0.0441941738 |00100\rangle+(0.0396416438 + 0.0078852132 i) |00101\rangle + \ldots +(0.0113244762 + 0.0569319863 i) |11011\rangle+0.0765465545 i |11100\rangle+(-0.0232290891 + 0.116780517 i) |11101\rangle+(-0.1122115711 + 0.2709026968 i) |11110\rangle+(0.3251143149 - 0.4865679572 i) |11111\rangle\]</div><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-026-1.png"/></figure></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Controlled \(U^j\) gates directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 10 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 10):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="11-order-finding.html">Chapter 11: Order Finding &amp; Factoring</a>.</p><ul><li>Build a 3-qubit QFT circuit and verify \(\mathrm{QFT}^\dagger \cdot \mathrm{QFT} = I\).</li><li>Estimate the eigenphase of a T or Phase gate to 3+ binary bits.</li></ul></aside></section>

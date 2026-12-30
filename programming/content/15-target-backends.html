@@ -1,0 +1,74 @@
+<div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 4 · Hardware Optimization</span><span class="qp-ch-obj-pill">Analyze</span></div><p><strong>Chapter objective:</strong> Read a real or fake processor’s architecture and identify the bottlenecks affecting a circuit.</p><ul><li><strong>Coupling maps &amp; connectivity graphs:</strong> Inspect fake and real backend topologies and spot non-adjacent two-qubit interactions. <em>(Try it: Plot a fake backend coupling map and list its highest-degree qubits.)</em></li><li><strong>Native basis gates &amp; calibration target:</strong> Query basis gates, gate durations, and error rates from backend target metadata. <em>(Try it: Rank qubit pairs on a fake backend by two-qubit gate error.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/15-target-backends.ipynb">15-target-backends.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
+<section aria-labelledby="section-15-1-heading" class="book-section" id="section-15-1"><h2 id="section-15-1-heading">15.1 Backends (Fake providers)</h2><p class="qp-intuition">Read a real or fake processor’s architecture and identify the bottlenecks affecting a circuit.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Abstract (ideal) circuit</h4><ul><li>Assumes all-to-all qubit connectivity.</li><li>Uses convenient high-level gates (<code>H</code>, <code>CCX</code>, <code>SWAP</code>).</li><li>Ignores gate durations, readout error, and \(T_1/T_2\).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Physical processor target</h4><ul><li>Restricted coupling map (e.g. heavy-hex graph).</li><li>Small native basis set (e.g. <code>rz</code>, <code>sx</code>, <code>cx</code>/<code>ecr</code>).</li><li>Carries per-qubit calibration errors and timing limits.</li></ul></div></div>
+<ul>
+<li>The fake provider module contains fake providers and fake backends classes. The fake backends are built to mimic the behaviors of IBM Quantum systems using system snapshots. The system snapshots contain important information about the quantum system such as coupling map, basis gates, qubit properties (T1, T2, error rate, etc.) which are useful for testing the transpiler and performing noisy simulations of the system.</li>
+<li><code>qiskit.providers.fake_provider</code></li>
+<li>List of fake providers at <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider">Fake Providers</a><ul>
+<li><code>FakeBrisbane</code>    A fake 127 qubit backend.</li>
+<li><code>FakeBrooklynV2</code>  A fake Brooklyn V2 backend.</li>
+<li><code>FakeCambridgeV2</code> A fake Cambridge backend.</li>
+<li><code>FakeFez</code> A fake 156 qubit backend.</li>
+<li><code>FakeJohannesburgV2</code>  A fake Johannesburg V2 backend.</li>
+<li><code>FakeKawasaki</code>    A fake 127 qubit backend.</li>
+<li><code>FakeKolkataV2</code>   A fake 27 qubit backend.</li>
+<li><code>FakeManilaV2</code>    A fake 5 qubit backend.</li>
+</ul>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit import transpile
+from qiskit.visualization import plot_histogram
+from qiskit_ibm_runtime.executor_sampler import Sampler
+from qiskit_ibm_runtime.fake_provider import FakeManilaV2
+ 
+# Get a fake backend from the fake provider
+backend = FakeManilaV2()
+ 
+# Create a simple circuit
+circuit = QuantumCircuit(3)
+circuit.h(0)
+circuit.cx(0,1)
+circuit.cx(0,2)
+circuit.measure_all()
+circuit.draw('mpl', style="iqp")</code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/15-target-backends-003-0.png"/></figure></div>
+<div class="nb-cell"><pre><code class="language-python"># Transpile the ideal circuit to a circuit that can be
+# directly executed by the backend
+transpiled_circuit = transpile(circuit, backend)
+transpiled_circuit.draw('mpl', style="iqp")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/15-target-backends-004-0.png"/></figure></div>
+<div class="nb-cell"><pre><code class="language-python"># Run the transpiled circuit using the simulated fake backend
+sampler = Sampler(mode=backend)
+job = sampler.run([transpiled_circuit])
+pub_result = job.result()[0]
+counts = pub_result.data.meas.get_counts()
+plot_histogram(counts)</code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/15-target-backends-005-0.png"/></figure></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Inspect fake and real backend topologies and spot non-adjacent two-qubit interactions.</p></section>
+<section aria-labelledby="section-15-2-heading" class="book-section" id="section-15-2"><h2 id="section-15-2-heading">15.2 Backend</h2>
+<p><img alt="Circuit to physical qubits" src="assets/notebooks/mapping.avif" width="50%"/></p>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_gate_map
+
+# qubit layout on system
+plot_gate_map(backend)</code></pre><figure class="nb-figure"><img alt="Device map drawn by the code above" loading="lazy" src="assets/notebooks/15-target-backends-007-0.png"/></figure></div>
+<div class="nb-cell"><pre><code class="language-python">backend_name = backend.backend_name
+print(backend_name)
+description = backend.description
+print(description)
+num_qubits = backend.num_qubits
+print(num_qubits)
+operations = backend.operation_names
+print(operations)
+instructions = backend.instructions
+print(instructions)
+coupling_map = backend.coupling_map
+print(coupling_map)
+
+
+options = backend.options
+print(options)
+</code></pre><pre class="nb-output"><code>fake_manila
+5 qubit device
+5
+['if_else', 'measure', 'sx', 'delay', 'x', 'id', 'for_loop', 'rz', 'reset', 'cx', 'switch_case']
+[(&lt;class 'qiskit.circuit.controlflow.if_else.IfElseOp'&gt;, None), (Instruction(name='measure', num_qubits=1, num_clbits=1, params=[]), (0,)), (Instruction(name='measure', num_qubits=1, num_clbits=1, params=[]), (1,)), (Instruction(name='measure', num_qubits=1, num_clbits=1, params=[]), (2,)), (Instruction(name='measure', num_qubits=1, num_clbits=1, params=[]), (3,)), (Instruction(name='measure', num_qubits=1, num_clbits=1, params=[]), (4,)), (Instruction(name='sx', num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name='sx', num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name='sx', num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name='sx', num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name='sx', num_qubits=1, num_clbits=0, params=[]), (4,)), (Delay(duration=t[unit=dt]), (0,)), (Delay(duration=t[unit=dt]), (1,)), (Delay(duration=t[unit=dt]), (2,)), (Delay(duration=t[unit=dt]), (3,)), (Delay(duration=t[unit=dt]), (4,)), (Instruction(name='x', num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name='x', num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name='x', num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name='x', num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name='x', num_qubits=1, num_clbits=0, params=[]), (4,)), (Instruction(name='id', num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name='id', num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name='id', num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name='id', num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name='id', num_qubits=1, num_clbits=0, params=[]), (4,)), (&lt;class 'qiskit.circuit.controlflow.for_loop.ForLoopOp'&gt;, None), (Instruction(name='rz', num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (0,)), (Instruction(name='rz', num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (1,)), (Instruction(name='rz', num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (2,)), (Instruction(name='rz', num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (3,)), (Instruction(name='rz', num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (4,)), (Instruction(name='reset', num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name='reset', num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name='reset', num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name='reset', num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name='reset', num_qubits=1, num_clbits=0, params=[]), (4,)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (0, 1)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (1, 0)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (1, 2)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (2, 1)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (2, 3)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (3, 2)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (3, 4)), (Instruction(name='cx', num_qubits=2, num_clbits=0, params=[]), (4, 3)), (&lt;class 'qiskit.circuit.controlflow.switch_case.SwitchCaseOp'&gt;, None)]
+[(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)]
+Options(shots=1024, method='automatic', device='CPU', precision='double', executor=None, max_job_size=None, max_shot_size=None, enable_truncation=True, zero_threshold=1e-10, validation_threshold=None, max_parallel_threads=None, max_parallel_experiments=None, max_parallel_shots=None, max_memory_mb=None, fusion_enable=True, fusion_verbose=False, fusion_max_qubit=None, fusion_threshold=None, accept_distributed_results=None, memory=None, noise_model=None, seed_simulator=None, cuStateVec_enable=False, blocking_qubits=None, blocking_enable=False, chunk_swap_buffer_qubits=None, batched_shots_gpu=False, batched_shots_gpu_max_qubits=16, num_threads_per_device=1, shot_branching_enable=False, shot_branching_sampling_enable=False, statevector_parallel_threshold=14, statevector_sample_measure_opt=10, stabilizer_max_snapshot_probabilities=32, extended_stabilizer_sampling_method='resampled_metropolis', extended_stabilizer_metropolis_mixing_time=5000, extended_stabilizer_approximation_error=0.05, extended_stabilizer_norm_estimation_samples=100, extended_stabilizer_norm_estimation_repetitions=3, extended_stabilizer_parallel_threshold=100, extended_stabilizer_probabilities_snapshot_samples=3000, matrix_product_state_truncation_threshold=1e-16, matrix_product_state_max_bond_dimension=None, mps_sample_measure_algorithm='mps_heuristic', mps_log_data=False, mps_swap_direction='mps_swap_left', chop_threshold=1e-08, mps_parallel_threshold=14, mps_omp_threads=1, mps_lapack=False, tensor_network_num_sampling_qubits=10, use_cuTensorNet_autotuning=False, runtime_parameter_bind_enable=False)</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Query basis gates, gate durations, and error rates from backend target metadata.</p><aside aria-label="Chapter 15 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 15):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="16-transpilation.html">Chapter 16: Transpilation: Layout, Routing &amp; Basis Translation</a>.</p><ul><li>Plot a fake backend coupling map and list its highest-degree qubits.</li><li>Rank qubit pairs on a fake backend by two-qubit gate error.</li></ul></aside></section>

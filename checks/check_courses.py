@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Validate the developed course readers without regenerating other pages."""
 from pathlib import Path
@@ -63,7 +64,7 @@ def main(courses=None):
                         assert ''.join(cell['source']) in codes,(path,''.join(cell['source'])[:60])
                 for sec in c['sections']:
                     el=by_id(folder/'content'/path.name,sec['id']);assert el and el.h2.get_text()==sec['number']+' '+sec['title'],(path,sec['id'])
-                    assert [h.get_text().split(' ',1)[1] for h in el.find_all('h3')]==sec['subsections'],(path,sec['id'])
+                    assert [re.sub(r'^\d+\.\d+\.\d+\s+','',h.get_text()) for h in el.find_all('h3')]==sec['subsections'],(path,sec['id'])
             for sec in ([] if course=='programming' else c['sections']):
                 el=by_id(folder/'content'/path.name,sec['id']);assert el,(path,sec)
                 assert el.h2.get_text()==sec['number']+' '+sec['title']

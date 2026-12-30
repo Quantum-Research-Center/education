@@ -1,0 +1,366 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to design, analyze, and compose quantum algorithms from first principles—using phase encoding, Fourier methods, amplitude amplification, quantum walks, block encodings, polynomial transformations, Hamiltonian simulation, variational circuits, and adaptive measurement—while accounting for every query, gate, qubit, and classical post-processing resource.",
+    "note": "Five-part, 11-chapter progression: Foundations & Algorithmic Thinking → Phase & Fourier Interference → Geometry, Search & Walks → Operator & Simulation Methods → Near-Term & Adaptive Computation.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "foundations",
+      "title": "Foundations & Algorithmic Thinking",
+      "colour": "--blue",
+      "outcome": "Master the linear-algebraic, circuit, and mathematical prerequisites, then adopt the algorithmic workflow, core speedup paradigms, and asymptotic resource accounting.",
+      "modules": [
+        {
+          "title": "Foundations and Prerequisites",
+          "level": "Recognize",
+          "objective": "Fluently manipulate Dirac notation, multi-qubit tensor products, standard quantum gates, roots of unity, and elementary probability before designing algorithms.",
+          "sections": [
+            {
+              "title": "Linear Algebra and Dirac Notation",
+              "objective": "Compute inner products, verify normalization and unitarity, and connect Hermitian spectra to unitary exponentials.",
+              "level": "Recognize",
+              "deliverable": "Check normalization and inner-product invariance under a 2×2 unitary matrix."
+            },
+            {
+              "title": "Multi-Qubit States and Entanglement",
+              "objective": "Form tensor products in exponential state spaces, test separability versus entanglement, and compute partial-measurement outcomes.",
+              "level": "Apply",
+              "deliverable": "Test whether three candidate two-qubit amplitude vectors factor into product states."
+            },
+            {
+              "title": "Quantum Circuits and Standard Gates",
+              "objective": "Trace single-qubit rotations, controlled gates (CNOT, CZ, Toffoli), and reversible function embeddings.",
+              "level": "Apply",
+              "deliverable": "Write the 4×4 matrix of CNOT and verify its action on a superposition input."
+            },
+            {
+              "title": "Mathematical Toolkit for Algorithms",
+              "objective": "Apply roots-of-unity geometric cancellation, modular arithmetic, bitstring inner products, and concentration bounds.",
+              "level": "Apply",
+              "deliverable": "Evaluate the geometric sum of N-th roots of unity for zero and non-zero frequencies."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Algorithmic Thinking",
+          "level": "Analyze",
+          "objective": "Frame problems through the quantum algorithm workflow, distinguish the major algorithmic paradigms, and compare classical versus quantum resource scaling.",
+          "sections": [
+            {
+              "title": "How a Quantum Algorithm Works",
+              "objective": "Trace the prepare–transform–interfere–measure workflow and explain how finite universal gate sets approximate any unitary.",
+              "level": "Recognize",
+              "deliverable": "Map each stage of an example algorithm onto the quantum algorithm workflow."
+            },
+            {
+              "title": "Core Quantum Algorithmic Paradigms",
+              "objective": "Match problem structures to phase/Fourier interference, geometric amplification/walks, and linear-algebraic operator transforms.",
+              "level": "Analyze",
+              "deliverable": "Classify three problem types by which quantum algorithmic paradigm exploits their structure."
+            },
+            {
+              "title": "Classical Feedback and Algorithm Composition",
+              "objective": "Explain how classical feedback loops and subroutine composition assemble complete end-to-end algorithms.",
+              "level": "Analyze",
+              "deliverable": "Trace how phase estimation composes clean oracles with the inverse Fourier transform."
+            },
+            {
+              "title": "Algorithm Resource Analysis",
+              "objective": "Compare asymptotic growth with Big-O notation and account for queries, gate depth, ancillas, precision, and classical post-processing.",
+              "level": "Apply",
+              "deliverable": "Rank pairs of runtime functions asymptotically and audit an end-to-end resource ledger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-fourier",
+      "title": "Phase & Fourier Interference",
+      "colour": "--violet",
+      "outcome": "Convert reversible classical logic into clean phase shifts and use Hadamard and Quantum Fourier interference to extract hidden linear, periodic, and spectral structure.",
+      "modules": [
+        {
+          "title": "Phase Encoding",
+          "level": "Apply",
+          "objective": "Build clean uncomputed phase oracles, harness phase kickback, and extract hidden Boolean structure via Hadamard interference.",
+          "sections": [
+            {
+              "title": "Clean Oracles and Controlled Phases",
+              "objective": "Eliminate entangled ancilla garbage via compute–copy–uncompute and convert bit oracles into phase oracles and Hadamard tests.",
+              "level": "Build",
+              "deliverable": "Derive the compute–copy–uncompute circuit identity and verify zero residual entanglement."
+            },
+            {
+              "title": "Boolean Interference",
+              "objective": "Use the n-qubit Hadamard orthogonality identity to solve Bernstein–Vazirani and Deutsch–Jozsa in a single query.",
+              "level": "Apply",
+              "deliverable": "Compute the exact output amplitude of the all-zeros string in Deutsch–Jozsa."
+            },
+            {
+              "title": "Hidden Periodicity Over Bits: Simon’s Algorithm",
+              "objective": "Sample bitstrings orthogonal to a hidden XOR period and recover the secret via Gaussian elimination over GF(2).",
+              "level": "Analyze",
+              "deliverable": "Recover a 3-bit hidden period from linearly independent orthogonal samples."
+            },
+            {
+              "title": "Continuous Phase Encoding",
+              "objective": "Encode continuous values into binary phase fractions and understand phase-gradient precision limits.",
+              "level": "Apply",
+              "deliverable": "Represent a dyadic phase fraction with m precision qubits and bound its rounding error."
+            }
+          ]
+        },
+        {
+          "title": "Fourier Methods",
+          "level": "Build",
+          "objective": "Construct the Quantum Fourier Transform, estimate unitary eigenphases, and solve order finding and integer factoring.",
+          "sections": [
+            {
+              "title": "The Fourier Transform",
+              "objective": "Derive the QFT product factorization, build its O(n²) circuit, and analyze frequency peaks of periodic states.",
+              "level": "Build",
+              "deliverable": "Trace the 3-qubit QFT circuit and compute its gate count with and without truncation."
+            },
+            {
+              "title": "Phase Estimation",
+              "objective": "Combine controlled powers U^(2^k) with the inverse QFT to estimate eigenphases and bound resolution and success probability.",
+              "level": "Build",
+              "deliverable": "Calculate the precision qubits required for phase estimation to error ε with probability ≥ 3/4."
+            },
+            {
+              "title": "Order Finding",
+              "objective": "Construct reversible modular multiplication unitaries, sample s/r via phase estimation, and extract r using continued fractions.",
+              "level": "Apply",
+              "deliverable": "Use continued-fraction convergents to recover a period r from a measured binary fraction."
+            },
+            {
+              "title": "Factoring and Hidden Structure",
+              "objective": "Reduce integer factoring to order finding, tally Shor’s resources, and situate factoring within the Hidden Subgroup Problem.",
+              "level": "Analyze",
+              "deliverable": "Factor N = 15 from a non-trivial order r of a coprime base a."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometry-walks",
+      "title": "Geometry, Search & Walks",
+      "colour": "--topic-information",
+      "outcome": "Visualize algorithms as two-dimensional rotations generated by reflections, amplify and estimate amplitudes, and accelerate graph search with quantum walks.",
+      "modules": [
+        {
+          "title": "Amplitude Manipulation",
+          "level": "Apply",
+          "objective": "Analyze reflection-based rotations in the good–bad subspace to perform search, fixed-point amplification, and quadratic-speedup estimation.",
+          "sections": [
+            {
+              "title": "Reflections",
+              "objective": "Prove that two reflections generate a rotation in the good–bad plane and compute the optimal iteration count.",
+              "level": "Apply",
+              "deliverable": "Compute the rotation angle θ and optimal Grover step count for a marked fraction of 1/16."
+            },
+            {
+              "title": "Phase Sequences",
+              "objective": "Prevent overshooting using exact-phase tuning and fixed-point amplitude amplification schedules.",
+              "level": "Analyze",
+              "deliverable": "Compare standard Grover oscillation against fixed-point amplification when the marked fraction is unknown."
+            },
+            {
+              "title": "Amplitude Estimation",
+              "objective": "Extract the rotation angle via phase estimation on the Grover iterate to achieve O(1/ε) mean estimation.",
+              "level": "Build",
+              "deliverable": "Relate the eigenvalues e^(±2iθ) of the Grover operator to the estimated success probability sin²(θ)."
+            },
+            {
+              "title": "Search Applications",
+              "objective": "Apply amplitude amplification to minimum finding and state the Ω(√N) query lower bound.",
+              "level": "Analyze",
+              "deliverable": "Trace one adaptive threshold update in Dürr–Høyer minimum finding."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Walks",
+          "level": "Analyze",
+          "objective": "Construct discrete, continuous, and Szegedy reflection walks on graphs and analyze their quadratic and exponential hitting speedups.",
+          "sections": [
+            {
+              "title": "Discrete Walks",
+              "objective": "Contrast diffusive classical random walks with ballistic coin-and-shift quantum walks.",
+              "level": "Apply",
+              "deliverable": "Compute the first three steps of a Hadamard walk on the line and compare variance scaling."
+            },
+            {
+              "title": "Continuous Walks",
+              "objective": "Evolve states under graph adjacency or Laplacian Hamiltonians via spectral decomposition.",
+              "level": "Apply",
+              "deliverable": "Diagonalize a continuous-time walk on a cycle graph using Fourier modes."
+            },
+            {
+              "title": "Walks from Reflections",
+              "objective": "Build Szegedy’s bipartite walk operator from Markov transitions and connect the quantum phase gap to √δ.",
+              "level": "Analyze",
+              "deliverable": "Derive the quadratic relationship between a Markov chain’s spectral gap δ and Szegedy’s phase gap."
+            },
+            {
+              "title": "Walk Algorithms",
+              "objective": "Apply quantum walks to spatial search and element distinctness, and identify where exponential speedups break down.",
+              "level": "Analyze",
+              "deliverable": "Balance setup, update, and checking costs to obtain the O(N^(2/3)) element distinctness bound."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operators-simulation",
+      "title": "Operator & Simulation Methods",
+      "colour": "--section-heading",
+      "outcome": "Embed non-unitary matrices into unitary circuits, apply polynomial transformations to their spectra via QSP/QSVT, and engineer accurate Hamiltonian time evolution.",
+      "modules": [
+        {
+          "title": "Operator Embedding",
+          "level": "Build",
+          "objective": "Embed non-unitary operators into larger unitaries via block encodings and LCU, compose them cleanly, and evaluate data-access assumptions.",
+          "sections": [
+            {
+              "title": "Unitary Embeddings",
+              "objective": "Define (α, a, ε)-block encodings and relate the normalization factor α to postselection success probability.",
+              "level": "Build",
+              "deliverable": "Construct a 1-ancilla block encoding of a scaled Hermitian matrix and compute its success probability."
+            },
+            {
+              "title": "Linear Combinations of Unitaries",
+              "objective": "Implement weighted sums of unitaries using PREPARE and SELECT circuits, including Pauli-string Hamiltonians.",
+              "level": "Build",
+              "deliverable": "Write the PREPARE and SELECT actions for a two-term Pauli sum H = c₀X + c₁Z."
+            },
+            {
+              "title": "Composing Encodings",
+              "objective": "Multiply block encodings, bound error propagation, and boost success probability with oblivious amplitude amplification.",
+              "level": "Analyze",
+              "deliverable": "Track the normalization factor α and ancilla count when multiplying two block encodings."
+            },
+            {
+              "title": "Access Models",
+              "objective": "Compare sparse oracle access against classical sampling assumptions and identify when dequantization removes exponential speedup.",
+              "level": "Analyze",
+              "deliverable": "Check which access assumptions distinguish a genuine quantum linear-algebra speedup from a dequantized one."
+            }
+          ]
+        },
+        {
+          "title": "Polynomial Transformations",
+          "level": "Build",
+          "objective": "Design quantum signal processing phase sequences and lift them via qubitization and QSVT to filter spectra, invert matrices, and simulate dynamics.",
+          "sections": [
+            {
+              "title": "Signal Processing",
+              "objective": "Interleave signal rotations with tunable Z-phases to synthesize bounded polynomials of definite parity.",
+              "level": "Build",
+              "deliverable": "Verify the parity and |P(x)| ≤ 1 constraints for a degree-3 QSP polynomial."
+            },
+            {
+              "title": "Spectral Transformations",
+              "objective": "Lift single-qubit QSP to matrix eigenvalues via qubitization and to singular values via QSVT.",
+              "level": "Analyze",
+              "deliverable": "Explain how alternating projector-controlled phase shifts transform each singular value independently."
+            },
+            {
+              "title": "Algorithm Construction",
+              "objective": "Build eigenstate filters, matrix inversion (HHL/QSVT), and optimal Hamiltonian simulation from polynomial approximations.",
+              "level": "Build",
+              "deliverable": "Match target functions (sign, 1/x, e^(-itx)) to the polynomial degree needed for precision ε."
+            }
+          ]
+        },
+        {
+          "title": "Evolution Engineering",
+          "level": "Analyze",
+          "objective": "Engineer time evolution with Trotter–Suzuki product formulas, compare simulation paradigms, and analyze adiabatic evolution runtimes.",
+          "sections": [
+            {
+              "title": "Product Formulas",
+              "objective": "Bound first- and higher-order Trotter errors using commutators and select step counts for target accuracy.",
+              "level": "Apply",
+              "deliverable": "Compute the first-order Trotter step count needed to bound simulation error below ε."
+            },
+            {
+              "title": "Simulation Strategies",
+              "objective": "Compile Pauli exponentials into CNOT–R_z gadgets and compare product formulas against LCU/QSVT across regimes.",
+              "level": "Analyze",
+              "deliverable": "Draw the CNOT-ladder circuit implementing exp(-iθ Z⊗Z⊗Z)."
+            },
+            {
+              "title": "Adiabatic Evolution",
+              "objective": "Follow instantaneous ground states along an interpolation path and relate runtime to the minimum spectral gap.",
+              "level": "Analyze",
+              "deliverable": "Identify how an exponentially closing spectral gap limits adiabatic optimization."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "near-term-adaptive",
+      "title": "Near-Term & Adaptive Computation",
+      "colour": "--warm",
+      "outcome": "Evaluate parameterized variational algorithms honestly against trainability and shot-noise limits, and harness mid-circuit measurement and classical feedback.",
+      "modules": [
+        {
+          "title": "Variational Methods",
+          "level": "Analyze",
+          "objective": "Construct parameterized ansatzes, compute parameter-shift gradients, diagnose barren plateaus, and benchmark VQE and QAOA.",
+          "sections": [
+            {
+              "title": "Parameterized Circuits",
+              "objective": "Express objectives as Pauli expectation values, design hardware-efficient or problem-inspired ansatzes, and budget measurement shots.",
+              "level": "Build",
+              "deliverable": "Estimate the shot budget required to measure a Pauli expectation value to standard error ε."
+            },
+            {
+              "title": "Optimization",
+              "objective": "Derive the parameter-shift gradient rule and evaluate the impact of shot noise, hardware noise, and barren plateaus.",
+              "level": "Analyze",
+              "deliverable": "Apply the parameter-shift rule to a single-qubit R_y(θ) expectation value."
+            },
+            {
+              "title": "Variational Algorithms",
+              "objective": "Formulate VQE for ground-state chemistry and QAOA for combinatorial optimization, and critique empirical benchmarks.",
+              "level": "Analyze",
+              "deliverable": "Write the cost and mixer Hamiltonians for a 1-layer QAOA Max-Cut circuit on a 3-node graph."
+            }
+          ]
+        },
+        {
+          "title": "Adaptive Measurement",
+          "level": "Build",
+          "objective": "Use mid-circuit measurement and classical feed-forward to compress phase estimation, teleport gates, and perform measurement-based computation.",
+          "sections": [
+            {
+              "title": "Conditional Computation",
+              "objective": "Apply the principle of deferred measurement and trade quantum coherence for mid-circuit classical control.",
+              "level": "Apply",
+              "deliverable": "Convert a classically controlled Z correction into an equivalent coherent CZ gate."
+            },
+            {
+              "title": "Adaptive Estimation",
+              "objective": "Implement single-ancilla iterative phase estimation with adaptive phase feedback and analyze Heisenberg-limited precision.",
+              "level": "Build",
+              "deliverable": "Trace two feedback bits of iterative phase estimation on a dyadic eigenphase."
+            },
+            {
+              "title": "Measurement-Based Methods",
+              "objective": "Teleport non-Clifford gates, compute by adaptive single-qubit measurements on cluster states, and inject magic states.",
+              "level": "Analyze",
+              "deliverable": "Verify the Pauli frame correction required after teleporting a T gate via a magic state."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

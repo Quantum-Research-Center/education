@@ -1,236 +1,253 @@
-# Quantum Programming
+# Quantum Programming with Qiskit
 
-<!-- Drafted by scripts/course_outline.py from the chapter headings. A {place-id} on a section was matched
-     by name; ids on a chapter heading are the places the crosswalk gave the chapter that no heading names yet.
-     Check each, move chapter ids onto the sections that teach them, and remove ids from narrative steps. -->
+## 1 Introduction & Quantum Programming Model
+### 1.1 Classical vs. quantum programming
+#### Quantum dice analogy
+#### Superposition & interference
+### 1.2 Postulates & program lifecycle
+#### State, evolution, measurement & composition
+#### End-to-end Qiskit workflow & NISQ
+### 1.3 Quantum SDK landscape
+#### Qiskit, Cirq & PennyLane
+#### History & 6-part roadmap
 
-## 1 Introduction {quantum-software-development-kits}
-### 1.1 Core Elements of a Programming Language
-### 1.2 Contrasting Classical and Quantum Programming {quantum-programming-languages}
-### 1.3 Quantum Languages and SDKs {quantum-programming-languages}
-### 1.4 A Complete Quantum Program (Hello World) {qiskit, qubit-routing}
-#### 1.4.1 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)
-### 1.5 A Physical Intuition: Quantum Dice
-#### 1.5.1 A Quantum Die
-#### 1.5.2 Two Dice: Independent vs. Connected (Entangled) {entanglement}
-#### 1.5.3 Practice: Model a System as Quantum
-### 1.6 The Four Postulates of Quantum Mechanics {quantum-mechanics}
-### 1.7 History, Applications, and Course Roadmap
+## 2 A Beginner Tour of Qiskit
+### 2.1 The Qiskit ecosystem at a glance
+### 2.2 Building your first quantum circuit
+### 2.3 Inspecting states and operators (qiskit.quantum_info)
+### 2.4 Running circuits with Primitives
+### 2.5 Transpilation: adapting a circuit for hardware
+### 2.6 Simulators, noise, and real quantum hardware
+### 2.7 Visualizing circuits and results
 
-## 2 Statevectors {entanglement-measures}
-### 2.1 Qubit
-### 2.2 Measurement {measurement}
-### 2.3 Creating statevectors in Qiskit {state-vectors}
-### 2.4 Special states
-### 2.5 Density operator of a qubit {density-operator}
-#### 2.5.1 Exercise
-### 2.6 Density operator from statevector {density-operator}
-### 2.7 Pauli matrices
-#### 2.7.1 Exercise
-### 2.8 Bloch sphere {bloch-sphere}
-### 2.9 Projective measurement and bases {measurement}
-### 2.10 Two qubits
-#### 2.10.1 Random quantum state
-#### 2.10.2 Ordering in Qiskit
-#### 2.10.3 Measurement {measurement}
-#### 2.10.4 Entanglement {entanglement}
-### 2.11 Density operators {density-operator}
-#### 2.11.1 Inner product {inner-product}
-#### 2.11.2 Outer product {outer-product}
-#### 2.11.3 Partial trace
-#### 2.11.4 Visualizing two qubit states
-#### 2.11.5 Qsphere
-#### 2.11.6 Other Visualization methods
-#### 2.11.7 Multi-qubit systems
-#### 2.11.8 Entanglement as a resource {entanglement}
+## 3 Single-Qubit States, Bloch Sphere & Measurement
+### 3.1 Statevectors & canonical basis states
+#### Qubit representation & normalization
+#### Creating statevectors in Qiskit
+#### Canonical axis states (labels)
+### 3.2 Inner products, outer products & Bloch geometry
+#### Inner & outer products
+#### The Bloch sphere
+### 3.3 Born rule & projective measurement
+#### Computational-basis & projective measurement
 
-## 3 Gates {linear-operators, pauli-gates, hadamard-gate, controlled-unitaries, universal-gate-sets}
-### 3.1 Linear transformations
-#### 3.1.1 Writing an operator in outer product notation
-#### 3.1.2 Adjoint of an operator \(T^\dagger\)
-#### 3.1.3 \(TT^\dagger \neq T^\dagger T\)
-### 3.2 State evolution
-#### 3.2.1 Single qubit Unitary operators {unitary-operators}
-#### 3.2.2 Unitary gate decompositions
-### 3.3 Multiple qubit gates
-#### 3.3.1 CNOT gate {controlled-not-gate}
-#### 3.3.2 Controlled Gate
-#### 3.3.3 SWAP gate {swap-gate}
-### 3.4 Universality {universal-gate-sets}
-### 3.5 Mapping input to states
-### 3.6 Utilizing superposition
+## 4 Multi-Qubit States, Ordering & Entanglement
+### 4.1 Multi-qubit statevectors
+#### Random quantum state
+#### Ordering in Qiskit
+#### Two-qubit measurement
+#### Entanglement
+#### Multi-qubit systems
+### 4.2 Visualizing multi-qubit states
+#### Multivector on Bloch sphere
+#### Qsphere
+#### Other visualization methods
+### 4.3 Entanglement as a resource
 
-## 4 Circuits {bell-states, ghz-states, gate-decomposition}
-### 4.1 Quantum Circuits {quantum-circuits}
-#### 4.1.1 Creating Quantum circuits in qiskit {quantum-circuits}
-### 4.2 Hadamard gate {hadamard-gate}
-#### 4.2.1 Exercise
-#### 4.2.2 Creating entangled states
-#### 4.2.3 Exercise
-#### 4.2.4 Creating a swap operation using CNOT gates
-#### 4.2.5 Exercise
-#### 4.2.6 Constructing single qubit controlled gates
-#### 4.2.7 Toffoli gate {toffoli-gate}
-#### 4.2.8 Using Toffoli gate for multi-controlled gates {toffoli-gate}
+## 5 Unitary Operators & Quantum Gates
+### 5.1 Linear transformations
+#### Writing an operator in outer product notation
+#### Adjoint of an operator \(T^\dagger\)
+#### \(TT^\dagger \neq T^\dagger T\)
+### 5.2 State evolution
+#### Single qubit Unitary operators
+#### Unitary gate decompositions
+### 5.3 Multiple qubit gates
+#### CNOT gate
+#### Controlled Gate
+#### SWAP gate
+### 5.4 Universality
+### 5.5 Mapping input to states
+### 5.6 Utilizing superposition
 
-## 5 No-Cloning
-### 5.1 Qubit copying gate
-### 5.2 No-cloning theorem {no-cloning-theorem}
-#### 5.2.1 How close can we come to cloning?
-#### 5.2.2 Implication
+## 6 Multi-Qubit Circuits & Composition
+### 6.1 Quantum Circuits
+#### Creating Quantum circuits in qiskit
+### 6.2 Hadamard gate
+#### Exercise
+#### Creating entangled states
+#### Exercise
+#### Creating a swap operation using CNOT gates
+#### Exercise
+#### Constructing single qubit controlled gates
+#### Toffoli gate
+#### Using Toffoli gate for multi-controlled gates
 
-## 6 Quantum Teleportation {dynamic-circuits}
-### 6.1 Quantum teleportation {quantum-teleportation}
+## 7 No-Cloning & Quantum Teleportation
+### 7.1 Qubit copying gate
+### 7.2 No-cloning theorem
+#### How close can we come to cloning?
+#### Implication
+### 7.3 Quantum teleportation
 
-## 7 Deutsch's Algorithm
-### 7.1 Boolean function \(f:\{0,1\}\to\{0,1\}\)
-### 7.2 Deutsch Problem
-#### 7.2.1 Classical solution
-### 7.3 Oracles for functions
-#### 7.3.1 Quantum Parallelism
-### 7.4 Deutsch's algorithm {deutschjozsa-algorithm}
+## 8 Phase Kickback: Deutsch & Deutsch–Jozsa
+### 8.1 Boolean function \(f:\{0,1\}\to\{0,1\}\)
+### 8.2 Deutsch Problem
+#### Classical solution
+### 8.3 Oracles for functions
+#### Quantum Parallelism
+### 8.4 Deutsch's algorithm
+### 8.5 Deutsch-Jozsa algorithm
+#### Task:
+#### Classical algorithms:
+#### Quantum algorithm:
+#### Quantum strategy
+#### Constructing the Oracle \(U_f\) for constant function
+#### Constructing the Oracle \(U_f\) for balanced function
+#### Deutsch Oracle
+#### Circuit
 
-## 8 The Deutsch–Jozsa Algorithm {deutsch-jozsa-separation}
-### 8.1 Deutsch-Jozsa algorithm {deutschjozsa-algorithm}
-#### 8.1.1 Task:
-#### 8.1.2 Classical algorithms:
-#### 8.1.3 Quantum algorithm:
-#### 8.1.4 Quantum strategy
-#### 8.1.5 Constructing the Oracle \(U_f\) for constant function
-#### 8.1.6 Constructing the Oracle \(U_f\) for balanced function
-#### 8.1.7 Deutsch Oracle
-#### 8.1.8 Circuit
-
-## 9 Grover's Search {grovers-algorithm}
+## 9 Grover’s Search & Amplitude Amplification
 ### 9.1 Grover's Search algorithm
-#### 9.1.1 Oracle
-#### 9.1.2 Reflection
-#### 9.1.3 Initial State
-#### 9.1.4 Operations in new 2-dimensional basis
-#### 9.1.5 Grover's operator
+#### Oracle
+#### Reflection
+#### Initial State
+#### Operations in new 2-dimensional basis
+#### Grover's operator
 ### 9.2 Grover search in qiskit
-### 9.3 Amplitude Amplification {amplitude-amplification}
-#### 9.3.1 State preparation {state-preparation}
+### 9.3 Amplitude Amplification
+#### State preparation
 
-## 10 Quantum Fourier Transform
-### 10.1 Quantum Fourier Transform {quantum-fourier-transform}
-#### 10.1.1 Fast Fourier trick
-#### 10.1.2 Phase gates
-#### 10.1.3 Swap gate {swap-gate}
+## 10 Quantum Fourier Transform & Phase Estimation
+### 10.1 Quantum Fourier Transform
+#### Fast Fourier trick
+#### Phase gates
+#### Swap gate
+### 10.2 Phase Estimation
+### 10.3 Pseudocode
+#### Qiskit implimentation
+### 10.4 Controlled \(U^j\) gates
 
-## 11 Phase Estimation
-### 11.1 Phase Estimation {phase-estimation}
-### 11.2 Pseudocode
-#### 11.2.1 Qiskit implimentation
-### 11.3 Controlled \(U^j\) gates
+## 11 Order Finding & Factoring
+### 11.1 Order-finding algorithm
+#### Oracle
+### 11.2 Algorithm
+### 11.3 Continued fractions
+### 11.4 Factoring
+### 11.5 Hidden subgroup problem
+#### Deutsch Problem
+#### Deutsch-Jozsa Problem
+#### Simon's algorithm
+#### Period-finding
+#### Order-finding
 
-## 12 Order Finding
-### 12.1 Order-finding algorithm
-#### 12.1.1 Oracle
-### 12.2 Algorithm {shors-algorithm}
-### 12.3 Continued fractions
-### 12.4 Factoring
+## 12 Primitives: Sampler, Estimator & Variational Loops
+### 12.1 Primitive
+### 12.2 Core Primitives
+#### Sampler (For bitstrings and distributions)
+#### Estimator (For physical properties/observables)
+#### Implementation Tiers
+#### Local sampler
+### 12.3 Local estimator
 
-## 13 Hidden Subgroup Problem
-### 13.1 Hidden subgroup problem {hidden-subgroup-problem}
-#### 13.1.1 Deutsch Problem
-#### 13.1.2 Deutsch-Jozsa Problem
-#### 13.1.3 Simon's algorithm {simons-algorithm}
-#### 13.1.4 Period-finding {shors-algorithm}
-#### 13.1.5 Order-finding {shors-algorithm}
+## 13 Local Simulation with Qiskit Aer
+### 13.1 Qiskit Aer
+#### Core functionalities
+#### Simulating a Quantum Circuit
+#### Simulation methods
+#### Saving Simulator state
+#### Setting the simulator to a custom state
+### 13.2 Backend
+#### Backend simulation
 
-## 14 Transpilation {qubit-routing, circuit-optimization, circuit-synthesis}
-### 14.1 Backends (Fake providers)
-### 14.2 Backend
-### 14.3 Transpilation {gate-decomposition}
-#### 14.3.1 Default transpilation
-#### 14.3.2 Transpiler stages
-### 14.4 Pass Managers
-### 14.5 Passes
-#### 14.5.1 1. Layout Selection (Placement)
-#### 14.5.2 2. Routing
-#### 14.5.3 3. Basis Change
-#### 14.5.4 4. Optimizations
-#### 14.5.5 5. Scheduling & Noise Mitigation
-#### 14.5.6 6. Circuit Analysis
-### 14.6 generate_preset_pass_manager
-#### 14.6.1 Parameters
-### 14.7 Custom Pass Managers
-### 14.8 Low level details
-#### 14.8.1 Target
-#### 14.8.2 CouplingMap
-### 14.9 Custom passes
-### 14.10 Initialization stage
-### 14.11 Layout stage
-#### 14.11.1 Built-in pluggins for layout
-### 14.12 Routing stage
-### 14.13 Translation stage
-#### 14.13.1 Built-in pluggins for translation
-### 14.14 Optimization stage
-### 14.15 Scheduling stage
-#### 14.15.1 Built-in pluggins for scheduling
-### 14.16 Manual Layout
+## 14 Executing on IBM Quantum Runtime
+### 14.1 IBM Runtime Service
+#### Credentials
+#### Service
+#### Ideal circuit
+#### Configuration
+#### Live properties (update every 24 hours)
 
-## 15 Primitives {qiskit, variational-quantum-circuits}
-### 15.1 Primitive
-### 15.2 Core Primitives
-#### 15.2.1 Sampler (For bitstrings and distributions)
-#### 15.2.2 Estimator (For physical properties/observables)
-#### 15.2.3 Implementation Tiers
-#### 15.2.4 Local sampler
-### 15.3 Local estimator
+## 15 Target Backends & Chip Constraints
+### 15.1 Backends (Fake providers)
+### 15.2 Backend
 
-## 16 Qiskit Aer {decoherence, noise-models-for-error-correction}
-### 16.1 Qiskit Aer
-#### 16.1.1 Core functionalities
-#### 16.1.2 Simulating a Quantum Circuit
-#### 16.1.3 Simulation methods
-#### 16.1.4 Saving Simulator state
-#### 16.1.5 Setting the simulator to a custom state
-### 16.2 Backend
-#### 16.2.1 Backend simulation
-### 16.3 Building noise models
-#### 16.3.1 Qiskit Aer Noise module
-#### 16.3.2 Quantum errors
-#### 16.3.3 Add errors to a noise model
+## 16 Transpilation: Layout, Routing & Basis Translation
+### 16.1 Transpilation
+#### Default transpilation
+#### Transpiler stages
+### 16.2 Initialization stage
+### 16.3 Layout stage
+#### Built-in pluggins for layout
+### 16.4 Routing stage
+### 16.5 Manual Layout
 
-## 17 IBM Runtime {superconducting-qubits, quantum-error-mitigation}
-### 17.1 IBM Runtime Service
-#### 17.1.1 Credentials
-#### 17.1.2 Service
-#### 17.1.3 Ideal circuit
-#### 17.1.4 Configuration
-#### 17.1.5 Live properties (update every 24 hours)
+## 17 Optimization Levels, Custom Passes & Scheduling
+### 17.1 Pass Managers
+### 17.2 Passes
+#### 1. Layout Selection (Placement)
+#### 2. Routing
+#### 3. Basis Change
+#### 4. Optimizations
+#### 5. Scheduling & Noise Mitigation
+#### 6. Circuit Analysis
+### 17.3 generate_preset_pass_manager
+#### Parameters
+### 17.4 Custom Pass Managers
+### 17.5 Low level details
+#### Target
+#### CouplingMap
+### 17.6 Custom passes
+### 17.7 Translation stage
+#### Built-in pluggins for translation
+### 17.8 Optimization stage
+### 17.9 Scheduling stage
+#### Built-in pluggins for scheduling
 
-## 18 End-Term Projects {variational-quantum-eigensolver, quantum-approximate-optimization-algorithm}
-### 18.1 Problem 1: Simulating Synthetic "Fractional" Matter
-#### 18.1.1 1. Context: The Rules of the Universe
-#### 18.1.2 2. The Objective
-#### 18.1.3 3. Your Tasks
-#### 18.1.4 4. Technical Constraints
-#### 18.1.5 5. Deliverables
-### 18.2 Problem 2: Forensic Fingerprinting of Quantum Hardware
-#### 18.2.1 1. Context: The Digital Fingerprint
-#### 18.2.2 2. The Objective
-#### 18.2.3 3. Your Tasks
-#### 18.2.4 4. Technical Constraints
-#### 18.2.5 5. Deliverables
-### 18.3 Problem 3: Flexible Representation of Quantum Images (FRQI)
-#### 18.3.1 1. Context: Pixels vs. Amplitudes
-#### 18.3.2 2. The Objective
-#### 18.3.3 3. Your Tasks
-#### 18.3.4 4. Technical Constraints
-#### 18.3.5 5. Deliverables
-### 18.4 Problem 4: Portfolio Optimization with Real Market Data
-#### 18.4.1 1. Context: The Risk-Reward Balance
-#### 18.4.2 2. The Objective
-#### 18.4.3 3. Your Tasks
-#### 18.4.4 4. Technical Constraints
-#### 18.4.5 5. Deliverables
-### 18.5 Problem 5: Quantum Nim (The State-Eater Game)
-#### 18.5.1 1. Context: The Game of Nim
-#### 18.5.2 2. The Objective
-#### 18.5.3 3. Your Tasks
-#### 18.5.4 4. Technical Constraints
-#### 18.5.5 5. Deliverables
-### 18.6 Problem 6: Shor's factoring
+## 18 Density Matrices, Mixed States & Physical Noise
+### 18.1 Density operators and subsystems
+#### Density operator of a qubit
+#### Density operator from statevector
+#### Pauli matrices
+#### Trace
+#### Partial trace
+### 18.2 Building noise models
+#### Qiskit Aer Noise module
+#### Quantum errors
+#### Add errors to a noise model
+
+## 19 Readout Errors, Calibration & Fidelity Diagnostics
+### 19.1 Readout error and confusion matrices
+### 19.2 Device-derived noise and fidelity comparison
+
+## 20 Error Mitigation vs. Error Correction
+### 20.1 Readout mitigation and dynamical decoupling
+### 20.2 Mitigation overhead vs. fault-tolerant codes
+
+## 21 Algorithmic & Simulation Capstone
+### 21.1 Problem 1: Simulating Synthetic "Fractional" Matter
+#### 1. Context: The Rules of the Universe
+#### 2. The Objective
+#### 3. Your Tasks
+#### 4. Technical Constraints
+#### 5. Deliverables
+### 21.2 Problem 3: Flexible Representation of Quantum Images (FRQI)
+#### 1. Context: Pixels vs. Amplitudes
+#### 2. The Objective
+#### 3. Your Tasks
+#### 4. Technical Constraints
+#### 5. Deliverables
+### 21.3 Problem 6: Shor's factoring
+
+## 22 Hardware Optimization Capstone & Next Steps
+### 22.1 Problem 2: Forensic Fingerprinting of Quantum Hardware
+#### 1. Context: The Digital Fingerprint
+#### 2. The Objective
+#### 3. Your Tasks
+#### 4. Technical Constraints
+#### 5. Deliverables
+### 22.2 Problem 4: Portfolio Optimization with Real Market Data
+#### 1. Context: The Risk-Reward Balance
+#### 2. The Objective
+#### 3. Your Tasks
+#### 4. Technical Constraints
+#### 5. Deliverables
+### 22.3 Problem 5: Quantum Nim (The State-Eater Game)
+#### 1. Context: The Game of Nim
+#### 2. The Objective
+#### 3. Your Tasks
+#### 4. Technical Constraints
+#### 5. Deliverables
+### 22.4 Reproducible packaging & paths forward
+#### Where to go next
+

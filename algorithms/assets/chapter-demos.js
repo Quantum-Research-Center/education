@@ -5,10 +5,274 @@
 // 4) rotation: Two-reflection planar rotation (amplitude amplification & overshoot)
 (() => {
   'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // Minimalist interactive left-to-right flowchart tree chapter mind map
+  // (matches Quantum Programming's Obsidian-style chapter header graph)
+  document.querySelectorAll('.chapter-header > .chapter-topic-map').forEach((nav) => {
+    const rootEl = nav.querySelector('.topic-map-root');
+    const branchEls = [...nav.querySelectorAll('.topic-map-branch')];
+    if (!rootEl || !branchEls.length) return;
+
+    const truncate = (s, max) => (s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s);
+    const hasTopics = branchEls.some((b) => b.querySelectorAll(':scope > ul > li > a').length > 0);
+
+    const rootTitle = rootEl.textContent.trim();
+    const sections = branchEls.map((branch, i) => {
+      const secLink = branch.querySelector(':scope > a.topic-map-section');
+      const numEl = secLink?.querySelector('span');
+      const num = numEl ? numEl.textContent.trim() : '';
+      const rawTitle = (() => {
+        if (!secLink) return '';
+        const cl = secLink.cloneNode(true);
+        cl.querySelectorAll('span').forEach((sp) => sp.remove());
+        return cl.textContent.replace(/^\d+(?:\.\d+)*\s*/, '').trim();
+      })();
+      const topics = [...branch.querySelectorAll(':scope > ul > li > a')].map((tLink, j) => ({
+        id: `top-${i}-${j}`,
+        kind: 'topic',
+        title: tLink.textContent.trim(),
+        label: truncate(tLink.textContent.trim(), 38),
+        href: tLink.getAttribute('href') || '',
+      }));
+      return {
+        id: `sec-${i}`,
+        kind: 'section',
+        num,
+        title: rawTitle,
+        label: truncate(num ? `${num} ${rawTitle}` : rawTitle, hasTopics ? 36 : 52),
+        href: secLink ? secLink.getAttribute('href') || '' : '',
+        topics,
+      };
+    });
+
+    const padX = 6;
+    const padY = 12;
+    const rootW = 166;
+    const rootH = 34;
+    const secW = hasTopics ? 278 : 390;
+    const secH = 26;
+    const topW = 260;
+    const topH = 22;
+    const colGap = 40;
+    const rowGap = 6;
+    const secGap = 10;
+
+    const xRoot = padX;
+    const xSec = xRoot + rootW + colGap;
+    const xTop = xSec + secW + colGap;
+
+    const nodes = [];
+    const edges = [];
+
+    let cursorY = padY;
+    const secPositions = sections.map((sec) => {
+      const nTop = sec.topics.length;
+      const blockH = nTop > 0 ? Math.max(secH, nTop * topH + (nTop - 1) * rowGap) : secH;
+      const secY = cursorY + (blockH - secH) / 2;
+      const topYs = sec.topics.map((_, j) => {
+        const totalTopH = nTop * topH + (nTop - 1) * rowGap;
+        const startY = cursorY + (blockH - totalTopH) / 2;
+        return startY + j * (topH + rowGap);
+      });
+      cursorY += blockH + secGap;
+      return { secY, topYs };
+    });
+
+    const totalH = Math.max(120, cursorY - secGap + padY);
+    const totalW = hasTopics ? xTop + topW + padX : xSec + secW + padX;
+    const rootY = (totalH - rootH) / 2;
+
+    const rootNode = {
+      id: 'root',
+      kind: 'root',
+      label: truncate(rootTitle, 22),
+      fullLabel: rootTitle,
+      href: '#chapter-top',
+      x: xRoot,
+      y: rootY,
+      w: rootW,
+      h: rootH,
+      parentId: null,
+      children: [],
+    };
+    nodes.push(rootNode);
+
+    sections.forEach((sec, i) => {
+      const { secY, topYs } = secPositions[i];
+      const sNode = {
+        id: sec.id,
+        kind: 'section',
+        num: sec.num,
+        label: sec.label,
+        fullLabel: sec.num ? `${sec.num} ${sec.title}` : sec.title,
+        href: sec.href,
+        x: xSec,
+        y: secY,
+        w: secW,
+        h: secH,
+        parentId: rootNode.id,
+        children: [],
+      };
+      nodes.push(sNode);
+      rootNode.children.push(sNode.id);
+      edges.push({ source: rootNode, target: sNode });
+
+      sec.topics.forEach((top, j) => {
+        const tNode = {
+          id: top.id,
+          kind: 'topic',
+          label: top.label,
+          fullLabel: top.title,
+          href: top.href,
+          x: xTop,
+          y: topYs[j],
+          w: topW,
+          h: topH,
+          parentId: sNode.id,
+          children: [],
+        };
+        nodes.push(tNode);
+        sNode.children.push(tNode.id);
+        edges.push({ source: sNode, target: tNode });
+      });
+    });
+
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+    const relatedIds = (node) => {
+      const set = new Set([node.id]);
+      let cur = node;
+      while (cur.parentId) {
+        set.add(cur.parentId);
+        cur = nodeById.get(cur.parentId);
+      }
+      const stack = [...node.children];
+      while (stack.length) {
+        const id = stack.pop();
+        set.add(id);
+        const child = nodeById.get(id);
+        if (child) stack.push(...child.children);
+      }
+      return set;
+    };
+
+    nav.classList.add('is-obsidian');
+
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'qp-graph-svg');
+    svg.setAttribute('viewBox', `0 0 ${totalW} ${totalH}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Chapter flowchart mind map for ${rootNode.fullLabel}`);
+    const edgeLayer = document.createElementNS(NS, 'g');
+    const nodeLayer = document.createElementNS(NS, 'g');
+    svg.append(edgeLayer, nodeLayer);
+    nav.appendChild(svg);
+
+    const edgeEls = edges.map((e) => {
+      const x1 = e.source.kind === 'root' ? e.source.x + e.source.w : e.source.x + e.source.w - 4;
+      const y1 = e.source.y + e.source.h / 2;
+      const x2 = e.target.x + 4;
+      const y2 = e.target.y + e.target.h / 2;
+      const mx = (x1 + x2) / 2;
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('class', 'qp-graph-edge');
+      p.setAttribute('d', `M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
+      edgeLayer.appendChild(p);
+      return p;
+    });
+
+    const nodeEls = nodes.map((n) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', `qp-graph-node is-${n.kind}`);
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'link');
+      g.setAttribute('aria-label', n.fullLabel);
+      g.setAttribute('transform', `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`);
+
+      const title = document.createElementNS(NS, 'title');
+      title.textContent = n.fullLabel;
+      g.appendChild(title);
+
+      if (n.kind === 'root') {
+        const box = document.createElementNS(NS, 'rect');
+        box.setAttribute('class', 'qp-node-box');
+        box.setAttribute('width', String(n.w));
+        box.setAttribute('height', String(n.h));
+        box.setAttribute('rx', '17');
+        const text = document.createElementNS(NS, 'text');
+        text.setAttribute('class', 'qp-graph-label');
+        text.setAttribute('x', String(n.w / 2));
+        text.setAttribute('y', String(n.h / 2 + 4.5));
+        text.setAttribute('text-anchor', 'middle');
+        text.textContent = n.label;
+        g.append(box, text);
+      } else {
+        const hit = document.createElementNS(NS, 'rect');
+        hit.setAttribute('class', 'qp-node-hit');
+        hit.setAttribute('width', String(n.w));
+        hit.setAttribute('height', String(n.h));
+        hit.setAttribute('rx', '5');
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('class', 'qp-node-dot');
+        dot.setAttribute('cx', '6');
+        dot.setAttribute('cy', String(n.h / 2));
+        dot.setAttribute('r', n.kind === 'section' ? '3.4' : '2.4');
+        const text = document.createElementNS(NS, 'text');
+        text.setAttribute('class', 'qp-graph-label');
+        text.setAttribute('x', '16');
+        text.setAttribute('y', String(n.h / 2 + 4));
+        text.textContent = n.label;
+        g.append(hit, dot, text);
+      }
+      nodeLayer.appendChild(g);
+      return g;
+    });
+
+    const setHighlight = (activeNode) => {
+      if (!activeNode) {
+        nodeEls.forEach((g) => g.classList.remove('is-dim', 'is-lit'));
+        edgeEls.forEach((p) => p.classList.remove('is-dim', 'is-lit'));
+        return;
+      }
+      const lit = relatedIds(activeNode);
+      nodes.forEach((n, idx) => {
+        const on = lit.has(n.id);
+        nodeEls[idx].classList.toggle('is-lit', on);
+        nodeEls[idx].classList.toggle('is-dim', !on);
+      });
+      edges.forEach((e, idx) => {
+        const on = lit.has(e.source.id) && lit.has(e.target.id);
+        edgeEls[idx].classList.toggle('is-lit', on);
+        edgeEls[idx].classList.toggle('is-dim', !on);
+      });
+    };
+
+    const jumpTo = (href) => {
+      if (!href) return;
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.location.hash = href;
+    };
+
+    nodes.forEach((n, idx) => {
+      const g = nodeEls[idx];
+      g.addEventListener('pointerenter', () => setHighlight(n));
+      g.addEventListener('pointerleave', () => setHighlight(null));
+      g.addEventListener('focus', () => setHighlight(n));
+      g.addEventListener('blur', () => setHighlight(null));
+      g.addEventListener('click', () => { g.blur(); jumpTo(n.href); });
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          jumpTo(n.href);
+        }
+      });
+    });
+  });
+
   const hosts = [...document.querySelectorAll('figure.qa-demo[data-demo]')];
   if (!hosts.length) return;
 
-  const NS = 'http://www.w3.org/2000/svg';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const texCache = new Map();
 
@@ -1629,7 +1893,7 @@
         sigmas.forEach((s, i) => {
           const bx = 140 + i * 124, h = s * 112;
           el('rect', { x: bx, y: baseY - h, width: 58, height: h, rx: 4, fill: C.teal, 'fill-opacity': 0.85 }, svg);
-          svgText(svg, bx + 29, baseY + 18, `σ${i + 1}`, { 'text-anchor': 'middle', 'font-size': 12, 'font-family': 'ui-monospace, monospace', fill: 'var(--muted)' });
+          svgMath(svg, bx + 29, baseY + 18, `\\sigma_${i + 1}`, { size: 12, color: 'var(--muted)' });
         });
         setReadout(readout, '<strong>Stage 1 (Non-unitary matrix):</strong> \\(A\\) stretches different directions by singular values \\(\\sigma_1,\\dots,\\sigma_4\\)—not a valid quantum gate on its own.');
       } else if (stage === 1) {
@@ -1644,8 +1908,8 @@
         svgText(svg, mx + 67, my + 95, '∗', { 'text-anchor': 'middle', 'font-size': 16, fill: 'var(--muted)' });
         el('rect', { x: mx + 134, y: my + 66, width: 118, height: 48, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.14 }, svg);
         svgText(svg, mx + 193, my + 95, '∗', { 'text-anchor': 'middle', 'font-size': 16, fill: 'var(--muted)' });
-        svgText(svg, 160, my + 40, 'ancilla |0⟩', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: C.blue });
-        svgText(svg, 560, my + 70, 'U is unitary (‖A/α‖ ≤ 1)', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+        svgMath(svg, 154, my + 38, '\\text{ancilla }\\ket{0}', { size: 11.5, color: C.blue });
+        svgMath(svg, 566, my + 68, 'U\\text{ unitary }\\;(\\|A/\\alpha\\|\\le 1)', { size: 11.5, color: 'var(--muted)' });
         setReadout(readout, '<strong>Stage 2 (Block encoding):</strong> adding ancillas embeds \\(A/\\alpha\\) in the \\(\\ket{0}_a\\) corner of a unitary \\(U\\), making it executable on quantum hardware.');
       } else if (stage === 2) {
         svgText(svg, 360, 96, `Interleaving U with phases applies polynomial P(x) for ${app.name}`, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
@@ -1662,18 +1926,18 @@
           const px = gx + s * gw, py = gy - app.fn(s) * gh;
           el('line', { x1: px, y1: gy, x2: px, y2: py, stroke: C.violet, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
           el('circle', { cx: px, cy: py, r: 5, fill: C.violet, stroke: '#ffffff', 'stroke-width': 1.4 }, svg);
-          svgText(svg, px, gy + 18, `σ${i + 1}`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'ui-monospace, monospace', fill: 'var(--muted)' });
+          svgMath(svg, px, gy + 18, `\\sigma_${i + 1}`, { size: 11.5, color: 'var(--muted)' });
         });
         setReadout(readout, app.note);
       } else {
-        svgText(svg, 360, 96, `${app.name} · ${app.outLabel}`, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+        svgText(svg, 360, 96, app.name, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
         const baseY = 224;
         el('line', { x1: 90, y1: baseY, x2: 630, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
         sigmas.forEach((s, i) => {
           const bx = 140 + i * 124, h0 = s * 106, h1 = app.fn(s) * 106;
           el('rect', { x: bx - 10, y: baseY - h0, width: 26, height: h0, rx: 3, fill: 'var(--muted)', 'fill-opacity': 0.25 }, svg);
           el('rect', { x: bx + 20, y: baseY - h1, width: 38, height: h1, rx: 4, fill: C.emerald, 'fill-opacity': 0.9 }, svg);
-          svgText(svg, bx + 29, baseY + 18, `P(σ${i + 1})`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'ui-monospace, monospace', fill: C.emerald });
+          svgMath(svg, bx + 29, baseY + 18, `P(\\sigma_${i + 1})`, { size: 11.5, color: C.emerald });
         });
         setReadout(readout, `<strong>Stage 4 (Transformed spectrum):</strong> grey bars show the original \\(\\sigma_j\\); green bars show \\(P(\\sigma_j)\\) after QSVT. ${app.note}`);
       }
@@ -1699,16 +1963,16 @@
       if (fmode === 'variational') {
         const col = C.amber;
         el('rect', { x: 16, y: 12, width: 688, height: 212, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
-        svgText(svg, 360, 36, 'Variational loop: classical optimizer updates circuit angles θ between runs', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+        svgMath(svg, 360, 34, '\\text{Variational loop: classical optimizer updates }\\vec{\\theta}\\text{ between runs}', { size: 12.5, color: col });
 
         const boxes = [
-          { x: 46, y: 66, w: 148, t: 'Shallow U(θ)', s: 'Parameterized gates', c: C.blue },
-          { x: 244, y: 66, w: 148, t: 'Measure R shots', s: 'Estimate energy E(θ)', c: C.violet },
-          { x: 442, y: 66, w: 220, t: 'Classical optimizer', s: 'Choose next angles θ′', c: C.amber },
+          { x: 46, y: 66, w: 148, t: '\\text{Shallow }U(\\vec{\\theta})', s: 'Parameterized gates', c: C.blue },
+          { x: 244, y: 66, w: 148, t: '\\text{Measure }R\\text{ shots}', s: 'Estimate energy', c: C.violet },
+          { x: 442, y: 66, w: 220, t: '\\text{Classical optimizer}', s: 'Update parameters', c: C.amber },
         ];
         boxes.forEach((b, i) => {
           el('rect', { x: b.x, y: b.y, width: b.w, height: 58, rx: 7, fill: b.c, 'fill-opacity': 0.14, stroke: b.c, 'stroke-width': 1.6 }, svg);
-          svgText(svg, b.x + b.w / 2, b.y + 24, b.t, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: b.c });
+          svgMath(svg, b.x + b.w / 2, b.y + 22, b.t, { size: 12.5, color: b.c });
           svgText(svg, b.x + b.w / 2, b.y + 44, b.s, { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
           if (i < 2) {
             const ax1 = b.x + b.w + 4, ax2 = boxes[i + 1].x - 4, ay = b.y + 29;
@@ -1720,7 +1984,7 @@
         el('path', { d: 'M 552 126 V 164 H 120 V 130', fill: 'none', stroke: C.amber, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
         el('polygon', { points: '120,126 115,134 125,134', fill: C.amber }, svg);
         svgText(svg, 336, 156, 'Outer loop: fresh circuit preparation each iteration', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: C.amber });
-        svgText(svg, 360, 200, 'Trade-off: shallow depth for noisy hardware · heuristic, O(1/ε²) shots, barren plateaus', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+        svgMath(svg, 360, 200, '\\text{Trade-off: shallow depth for noisy hardware; heuristic, }O(1/\\epsilon^2)\\text{ shots, barren plateaus}', { size: 11.5, color: 'var(--muted)', maxWidth: 660 });
 
         setReadout(readout, '<strong>Variational methods (VQE, QAOA):</strong> keep each quantum run shallow and let a classical optimizer tune \\(\\vec{\\theta}\\) across runs—trading provable guarantees for near-term feasibility.');
       } else {
@@ -1979,10 +2243,10 @@
         svgText(svg, gx - 16, gy - gh / 2, 'Steps', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)', transform: `rotate(-90 ${gx - 16} ${gy - gh / 2})` });
 
         const curves = [
-          { lbl: 'O(N²)', col: C.coral, fn: t => Math.pow(t, 2) },
+          { lbl: 'O(N^2)', col: C.coral, fn: t => Math.pow(t, 2) },
           { lbl: 'O(N)', col: C.amber, fn: t => t * 0.72 },
-          { lbl: 'O(√N)', col: C.blue, fn: t => Math.sqrt(t) * 0.40 },
-          { lbl: 'O(log N)', col: C.emerald, fn: t => Math.log2(1 + 15 * t) / 4 * 0.16 },
+          { lbl: 'O(\\sqrt{N})', col: C.blue, fn: t => Math.sqrt(t) * 0.40 },
+          { lbl: 'O(\\log N)', col: C.emerald, fn: t => Math.log2(1 + 15 * t) / 4 * 0.16 },
         ];
         curves.forEach(c => {
           const pts = [];
@@ -1991,23 +2255,23 @@
             pts.push(`${(gx + t * gw).toFixed(1)},${(gy - c.fn(t) * gh).toFixed(1)}`);
           }
           el('polyline', { points: pts.join(' '), fill: 'none', stroke: c.col, 'stroke-width': 2.5 }, svg);
-          svgText(svg, gx + gw - 4, gy - c.fn(1) * gh - 6, c.lbl, { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: c.col });
+          svgMath(svg, gx + gw - 4, gy - c.fn(1) * gh - 10, c.lbl, { size: 11.5, anchor: 'end', color: c.col });
         });
 
         // Right: concrete operation counts at chosen N
         el('rect', { x: 406, y: 12, width: 298, height: 242, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
-        svgText(svg, 555, 34, `Operation counts at N = ${fmtNum(N)}`, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--ink)' });
+        svgMath(svg, 555, 32, `\\text{Operation counts at } N = ${N === 100 ? '10^2' : (N === 10000 ? '10^4' : '10^6')}`, { size: 12.5, color: 'var(--ink)' });
 
         const rows = [
-          { name: 'O(log₂ N)', val: Math.log2(N), col: C.emerald, ex: 'Binary search / QFT bits' },
-          { name: 'O(√N)', val: Math.sqrt(N), col: C.blue, ex: 'Grover search' },
+          { name: 'O(\\log_2 N)', val: Math.log2(N), col: C.emerald, ex: 'Binary search / QFT bits' },
+          { name: 'O(\\sqrt{N})', val: Math.sqrt(N), col: C.blue, ex: 'Grover search' },
           { name: 'O(N)', val: N, col: C.amber, ex: 'Classical scan / loading' },
-          { name: 'O(N²)', val: N * N, col: C.coral, ex: 'Dense pairwise work' },
+          { name: 'O(N^2)', val: N * N, col: C.coral, ex: 'Dense pairwise work' },
         ];
         rows.forEach((r, i) => {
           const y = 64 + i * 46;
           el('rect', { x: 422, y: y - 14, width: 266, height: 36, rx: 6, fill: r.col, 'fill-opacity': 0.08, stroke: r.col, 'stroke-opacity': 0.25 }, svg);
-          svgText(svg, 434, y + 3, r.name, { 'font-size': 12, 'font-weight': 700, fill: r.col });
+          svgMath(svg, 434, y, r.name, { size: 12, anchor: 'start', color: r.col });
           svgText(svg, 434, y + 17, r.ex, { 'font-size': 11.5, fill: 'var(--muted)' });
           svgText(svg, 676, y + 8, fmtNum(r.val), { 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'ui-monospace, monospace', fill: r.col });
         });
@@ -2016,7 +2280,7 @@
       } else {
         // O vs Omega vs Theta envelope visualization
         el('rect', { x: 16, y: 12, width: 688, height: 242, rx: 8, fill: C.violet, 'fill-opacity': 0.04, stroke: C.violet, 'stroke-opacity': 0.24 }, svg);
-        svgText(svg, 360, 34, 'Tight bound Θ(g(N)): T(N) stays sandwiched between c₁·g(N) and c₂·g(N) for N ≥ N₀', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--ink)' });
+        svgMath(svg, 360, 32, '\\text{Tight bound }\\Theta(g(N)):\\; c_1 g(N) \\le T(N) \\le c_2 g(N)\\text{ for }N \\ge N_0', { size: 12.5, color: 'var(--ink)' });
 
         const gx = 70, gy = 216, gw = 580, gh = 152;
         el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
@@ -2026,7 +2290,7 @@
         // Threshold N0
         const n0x = gx + gw * 0.28;
         el('line', { x1: n0x, y1: gy, x2: n0x, y2: gy - gh + 8, stroke: 'var(--muted)', 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }, svg);
-        svgText(svg, n0x, gy + 16, 'N₀', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: 'var(--muted)' });
+        svgMath(svg, n0x, gy + 16, 'N_0', { size: 11.5, color: 'var(--muted)' });
 
         const upper = t => 0.92 * Math.pow(t, 0.85);
         const lower = t => 0.42 * Math.pow(t, 0.85);
@@ -2044,9 +2308,9 @@
         el('polyline', { points: poly(lower), fill: 'none', stroke: C.emerald, 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }, svg);
         el('polyline', { points: poly(actual), fill: 'none', stroke: C.blue, 'stroke-width': 2.8 }, svg);
 
-        svgText(svg, gx + gw - 4, gy - upper(1) * gh - 6, 'Upper bound: c₂·g(N)  [O]', { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: C.coral });
-        svgText(svg, gx + gw - 4, gy - actual(1) * gh - 6, 'Actual cost: T(N)  [Θ]', { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: C.blue });
-        svgText(svg, gx + gw - 4, gy - lower(1) * gh + 16, 'Lower bound: c₁·g(N)  [Ω]', { 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: C.emerald });
+        svgMath(svg, gx + gw - 4, gy - upper(1) * gh - 10, '\\text{Upper: } c_2 g(N)\\; [O]', { size: 11.5, anchor: 'end', color: C.coral });
+        svgMath(svg, gx + gw - 4, gy - actual(1) * gh - 10, '\\text{Actual: } T(N)\\; [\\Theta]', { size: 11.5, anchor: 'end', color: C.blue });
+        svgMath(svg, gx + gw - 4, gy - lower(1) * gh + 16, '\\text{Lower: } c_1 g(N)\\; [\\Omega]', { size: 11.5, anchor: 'end', color: C.emerald });
 
         setReadout(readout, '<strong>Envelope meaning:</strong> small-\\(N\\) bumps before \\(N_0\\) do not matter. Once \\(N \\ge N_0\\), \\(T(N) = O(g(N))\\) stays below \\(c_2 g(N)\\), \\(\\Omega(g(N))\\) stays above \\(c_1 g(N)\\), and \\(\\Theta(g(N))\\) means both hold.');
       }
@@ -2259,50 +2523,50 @@
 
     const profiles = {
       shor: {
-        title: 'Shor’s factoring (n-bit integer L)',
+        title: 'Shor’s factoring (n-bit integer)',
         badge: 'Exponential speedup',
         col: C.emerald,
         metrics: [
           { k: 'Qubits (width)', v: 'O(n)', d: 'Data + modular arithmetic ancillas', c: C.blue },
-          { k: 'Gates & T-count', v: 'Õ(n² – n³)', d: 'Dominated by modular exponentiation', c: C.blue },
-          { k: 'Loading & readout', v: 'O(n) / O(1)', d: 'Tiny input; O(1) runs + continued fractions', c: C.emerald },
-          { k: 'Classical baseline', v: 'exp(Õ(n¹/³))', d: 'General number field sieve (sub-exp)', c: C.coral },
+          { k: 'Gates & T-count', v: '\\tilde{O}(n^2)', d: 'Dominated by modular exponentiation', c: C.blue },
+          { k: 'Loading & readout', v: 'O(n) \\;/\\; O(1)', d: 'Tiny input; O(1) runs + continued fractions', c: C.emerald },
+          { k: 'Classical baseline', v: '\\exp(\\tilde{O}(n^{1/3}))', d: 'General number field sieve (sub-exp)', c: C.coral },
         ],
         note: '<strong>Shor’s factoring:</strong> polynomial width \\(O(n)\\) and gates \\(\\tilde{O}(n^2)\\) with \\(O(1)\\) repetitions outperform the best classical sub-exponential baseline.',
       },
       grover: {
-        title: 'Grover search (N = 2ⁿ items)',
+        title: 'Grover search (N items)',
         badge: 'Optimal quadratic speedup',
         col: C.blue,
         metrics: [
-          { k: 'Qubits (width)', v: 'O(log N)', d: 'n index qubits + oracle workspace', c: C.blue },
-          { k: 'Queries (tight)', v: 'Θ(√N)', d: 'Matches Ω(√N) lower bound', c: C.blue },
-          { k: 'Loading & readout', v: 'Procedural / O(1)', d: 'Oracle must be computed, not loaded from RAM', c: C.amber },
-          { k: 'Classical baseline', v: 'Θ(N)', d: 'Unstructured linear search', c: C.coral },
+          { k: 'Qubits (width)', v: 'O(\\log N)', d: 'Index qubits + oracle workspace', c: C.blue },
+          { k: 'Queries (tight)', v: '\\Theta(\\sqrt{N})', d: 'Matches lower bound', c: C.blue },
+          { k: 'Loading & readout', v: '\\text{Procedural} \\;/\\; O(1)', d: 'Oracle must be computed, not loaded from RAM', c: C.amber },
+          { k: 'Classical baseline', v: '\\Theta(N)', d: 'Unstructured linear search', c: C.coral },
         ],
         note: '<strong>Grover search:</strong> achieves the optimal \\(\\Theta(\\sqrt{N})\\) query complexity, but total gate cost multiplies by the oracle circuit size and requires procedural (not raw-database) access.',
       },
       qsvt: {
-        title: 'QSVT / Linear systems (N×N sparse A, cond. κ)',
+        title: 'QSVT / Linear systems',
         badge: 'Conditional exponential',
         col: C.violet,
         metrics: [
-          { k: 'Qubits (width)', v: 'O(log N)', d: 'System register + block-encoding ancillas', c: C.blue },
-          { k: 'Block-encoding calls', v: 'O(κ log(1/ε))', d: 'Scales linearly with condition number κ', c: C.violet },
-          { k: 'Loading & readout', v: 'O(polylog N) or Ω(N)', d: 'Scalar expectation fast; full vector is Ω(N)', c: C.amber },
-          { k: 'Classical baseline', v: 'O(N√κ log(1/ε))', d: 'Conjugate gradient for sparse systems', c: C.coral },
+          { k: 'Qubits (width)', v: 'O(\\log N)', d: 'System register + block-encoding ancillas', c: C.blue },
+          { k: 'Block-encoding calls', v: 'O(\\kappa\\log(1/\\epsilon))', d: 'Scales linearly with condition number', c: C.violet },
+          { k: 'Loading & readout', v: 'O(\\operatorname{polylog} N)\\text{ or }\\Omega(N)', d: 'Scalar expectation fast; full vector is linear', c: C.amber },
+          { k: 'Classical baseline', v: 'O(N\\sqrt{\\kappa}\\log(1/\\epsilon))', d: 'Conjugate gradient for sparse systems', c: C.coral },
         ],
         note: '<strong>QSVT linear systems:</strong> exponential speedup holds only when \\(\\kappa\\) is small, \\(A\\) and \\(\\ket{b}\\) load efficiently, and only a compact observable (not all \\(N\\) entries) is read out.',
       },
       vqe: {
-        title: 'Variational eigensolver (VQE, M Pauli terms)',
+        title: 'Variational eigensolver (VQE)',
         badge: 'Near-term heuristic',
         col: C.amber,
         metrics: [
-          { k: 'Qubits & depth', v: 'O(n), shallow', d: 'Designed to fit noisy hardware', c: C.blue },
-          { k: 'Shot budget', v: 'O(M / ε²)', d: 'Independent sampling (Chebyshev / Hoeffding)', c: C.amber },
-          { k: 'Optimization', v: 'Heuristic', d: 'No worst-case bound; barren plateaus at depth', c: C.coral },
-          { k: 'Classical baseline', v: 'Problem-dependent', d: 'Tensor networks, QMC, DFT, coupled cluster', c: C.coral },
+          { k: 'Qubits & depth', v: 'O(n),\\;\\text{shallow}', d: 'Designed to fit noisy hardware', c: C.blue },
+          { k: 'Shot budget', v: 'O(M / \\epsilon^2)', d: 'Independent sampling (Chebyshev / Hoeffding)', c: C.amber },
+          { k: 'Optimization', v: '\\text{Heuristic}', d: 'No worst-case bound; barren plateaus at depth', c: C.coral },
+          { k: 'Classical baseline', v: '\\text{Problem-dependent}', d: 'Tensor networks, QMC, DFT, coupled cluster', c: C.coral },
         ],
         note: '<strong>VQE:</strong> trades deep coherent circuits for shallow depth, but pays \\(O(1/\\epsilon^2)\\) measurement shots per step and lacks general asymptotic speedup guarantees.',
       },
@@ -2323,14 +2587,869 @@
         const y = 76 + i * 44;
         el('rect', { x: 34, y: y - 12, width: 654, height: 36, rx: 6, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.55 }, svg);
         svgText(svg, 48, y + 10, m.k, { 'font-size': 12, 'font-weight': 700, fill: 'var(--ink)' });
-        svgText(svg, 224, y + 10, m.v, { 'font-size': 12.5, 'font-weight': 700, 'font-family': 'ui-monospace, monospace', fill: m.c });
-        svgText(svg, 392, y + 10, m.d, { 'font-size': 11.5, fill: 'var(--muted)' });
+        svgMath(svg, 214, y + 6, m.v, { size: 12, anchor: 'start', color: m.c, maxWidth: 168 });
+        svgText(svg, 396, y + 10, m.d, { 'font-size': 11.5, fill: 'var(--muted)' });
       });
 
       setReadout(readout, p.note);
     }
 
     algBtns.forEach(b => b.addEventListener('click', () => { cur = b.dataset.alg; draw(); }));
+    draw();
+  }
+
+  // ================= CHAPTER 0 INTERACTIVE DIAGRAMS =================
+
+  // --- Ch0.1.1: Single-qubit amplitudes & relative phase ---
+  function initCh0Amplitudes(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const thSel = fig.querySelector('[data-control="c0-th"]');
+    const phSel = fig.querySelector('[data-control="c0-ph"]');
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const th = Number(thSel ? thSel.value : Math.PI / 2);
+      const ph = Number(phSel ? phSel.value : 0);
+      const c = Math.cos(th / 2), s = Math.sin(th / 2);
+      const p0 = c * c, p1 = s * s;
+      // After H: amp(+) = (c + s e^{i ph})/sqrt(2) -> prob(+) = (1 + sin(th) cos(ph))/2
+      const pPlus = (1 + Math.sin(th) * Math.cos(ph)) / 2;
+      const pMinus = 1 - pPlus;
+
+      // Left panel: Z-basis probabilities
+      el('rect', { x: 16, y: 12, width: 334, height: 212, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 183, 34, '\\text{Computational (}Z\\text{) basis: ignores }\\phi', { size: 12, color: C.blue });
+      const baseY = 178, maxH = 104;
+      el('line', { x1: 52, y1: baseY, x2: 314, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      [{ l: '\\ket{0}', p: p0, col: C.blue }, { l: '\\ket{1}', p: p1, col: C.teal }].forEach((b, i) => {
+        const bx = 94 + i * 116, h = b.p * maxH;
+        if (h > 0.5) el('rect', { x: bx, y: baseY - h, width: 62, height: h, rx: 5, fill: b.col, 'fill-opacity': 0.88 }, svg);
+        svgText(svg, bx + 31, baseY - Math.max(8, h) - 8, `${(b.p * 100).toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: b.col });
+        svgMath(svg, bx + 31, baseY + 18, b.l, { size: 12, color: 'var(--ink)' });
+      });
+
+      // Right panel: X-basis (after H) probabilities
+      el('rect', { x: 370, y: 12, width: 334, height: 212, rx: 8, fill: C.violet, 'fill-opacity': 0.04, stroke: C.violet, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 537, 34, '\\text{Hadamard (}X\\text{) basis: exposes }\\phi', { size: 12, color: C.violet });
+      el('line', { x1: 406, y1: baseY, x2: 668, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      [{ l: '\\ket{+}', p: pPlus, col: C.violet }, { l: '\\ket{-}', p: pMinus, col: C.coral }].forEach((b, i) => {
+        const bx = 448 + i * 116, h = b.p * maxH;
+        if (h > 0.5) el('rect', { x: bx, y: baseY - h, width: 62, height: h, rx: 5, fill: b.col, 'fill-opacity': 0.88 }, svg);
+        svgText(svg, bx + 31, baseY - Math.max(8, h) - 8, `${(b.p * 100).toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: b.col });
+        svgMath(svg, bx + 31, baseY + 18, b.l, { size: 12, color: 'var(--ink)' });
+      });
+
+      setReadout(readout, `<strong>State:</strong> \\(\\ket{\\psi} = ${c.toFixed(2)}\\ket{0} + ${s.toFixed(2)}e^{i\\phi}\\ket{1}\\). In the \\(Z\\) basis, \\(\\Pr[0]=${p0.toFixed(2)}\\) depends only on \\(\\theta\\); after \\(H\\), \\(\\Pr[+]=${pPlus.toFixed(2)}\\) directly detects the relative phase \\(\\phi\\).`);
+    }
+    if (thSel) thSel.addEventListener('change', draw);
+    if (phSel) phSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- Ch0.2.2: Product vs Entangled partial measurement ---
+  function initCh0Entangle(fig) {
+    const W = 720, H = 228;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const stBtns = [...fig.querySelectorAll('[data-estate]')];
+    const outBtns = [...fig.querySelectorAll('[data-eout]')];
+    let estate = 'product', eout = 0;
+
+    function draw() {
+      clearSvg(svg, W, H);
+      stBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.estate === estate)));
+      outBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.eout) === eout)));
+      const isBell = estate === 'bell';
+      const col = isBell ? C.violet : C.teal;
+
+      el('rect', { x: 16, y: 12, width: 688, height: 204, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+
+      // Left box: initial 2-qubit state
+      el('rect', { x: 34, y: 40, width: 226, height: 146, rx: 7, fill: 'var(--paper)', stroke: col, 'stroke-opacity': 0.4 }, svg);
+      svgText(svg, 147, 64, isBell ? 'Entangled Bell state' : 'Product state (factored)', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col });
+      svgMath(svg, 147, 114, isBell
+        ? '\\ket{\\Phi^+} = \\frac{\\ket{00}+\\ket{11}}{\\sqrt{2}}'
+        : '\\ket{+}\\ket{+} = \\frac{\\ket{0}+\\ket{1}}{\\sqrt{2}}\\otimes\\ket{+}',
+        { size: 12.5, color: 'var(--ink)', maxWidth: 206 });
+      svgMath(svg, 147, 162, `\\Pr[q_1 = ${eout}] = 50\\%`, { size: 11.5, color: 'var(--muted)' });
+
+      // Arrow -> Measure q1
+      el('line', { x1: 270, y1: 114, x2: 374, y2: 114, stroke: col, 'stroke-width': 2 }, svg);
+      el('polygon', { points: '380,114 372,109 372,119', fill: col }, svg);
+      svgMath(svg, 325, 98, `\\text{Measure } q_1 = ${eout}`, { size: 11.5, color: col });
+
+      // Right box: post-measurement state of q2
+      el('rect', { x: 390, y: 40, width: 296, height: 146, rx: 7, fill: 'var(--paper)', stroke: C.emerald, 'stroke-width': 1.6 }, svg);
+      svgText(svg, 538, 64, 'Conditional state of qubit 2', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: C.emerald });
+      const q2Tex = isBell ? `\\ket{${eout}}_2` : '\\ket{+}_2 = \\frac{\\ket{0}+\\ket{1}}{\\sqrt{2}}';
+      svgMath(svg, 538, 114, q2Tex, { size: 14, color: C.emerald });
+      svgText(svg, 538, 162, isBell ? 'Snaps to match qubit 1 (perfectly correlated)' : 'Unchanged regardless of qubit 1 outcome', {
+        'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)',
+      });
+
+      setReadout(readout, isBell
+        ? `<strong>Entangled:</strong> observing \\(q_1=${eout}\\) immediately collapses qubit 2 to \\(\\ket{${eout}}\\) with \\(100\\%\\) certainty.`
+        : `<strong>Product state:</strong> observing \\(q_1=${eout}\\) leaves qubit 2 completely unchanged in \\(\\ket{+}\\).`);
+    }
+    stBtns.forEach(b => b.addEventListener('click', () => { estate = b.dataset.estate; draw(); }));
+    outBtns.forEach(b => b.addEventListener('click', () => { eout = Number(b.dataset.eout); draw(); }));
+    draw();
+  }
+
+  // --- Ch0.3.1: Single-qubit gate sandbox ---
+  function initCh0Gates(fig) {
+    const W = 720, H = 228;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const btns = [...fig.querySelectorAll('[data-gapply]')];
+    const inv = 1 / Math.SQRT2;
+    const cMul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+    let st = [[1, 0], [0, 0]];
+    let hist = [];
+
+    function apply(g) {
+      const [a, b] = st;
+      if (g === 'reset') { st = [[1, 0], [0, 0]]; hist = []; return; }
+      if (g === 'X') st = [b, a];
+      else if (g === 'Z') st = [a, [-b[0], -b[1]]];
+      else if (g === 'H') st = [[(a[0] + b[0]) * inv, (a[1] + b[1]) * inv], [(a[0] - b[0]) * inv, (a[1] - b[1]) * inv]];
+      else if (g === 'S') st = [a, [-b[1], b[0]]];
+      else if (g === 'T') st = [a, cMul([inv, inv], b)];
+      hist.push(g);
+      if (hist.length > 8) hist = hist.slice(-8);
+    }
+
+    const fmtC = ([r, im]) => {
+      const rz = Math.abs(r) < 1e-3, iz = Math.abs(im) < 1e-3;
+      if (rz && iz) return '0';
+      if (iz) return r.toFixed(2);
+      if (rz) return `${im.toFixed(2)}i`;
+      return `(${r.toFixed(2)}${im >= 0 ? '+' : ''}${im.toFixed(2)}i)`;
+    };
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const p0 = st[0][0] * st[0][0] + st[0][1] * st[0][1];
+      const p1 = st[1][0] * st[1][0] + st[1][1] * st[1][1];
+
+      el('rect', { x: 16, y: 12, width: 688, height: 204, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.24 }, svg);
+      const seqTex = hist.length ? `${hist.join('\\to ')}\\text{ applied to }\\ket{0}` : '\\text{Initial state }\\ket{0}';
+      svgMath(svg, 360, 34, seqTex, { size: 12.5, color: C.blue });
+
+      // Left: State amplitudes
+      el('rect', { x: 34, y: 54, width: 320, height: 144, rx: 7, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgText(svg, 194, 78, 'Current state vector', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--ink)' });
+      svgMath(svg, 194, 126, `\\ket{\\psi} = ${fmtC(st[0])}\\ket{0} + ${fmtC(st[1])}\\ket{1}`, { size: 12.5, color: C.violet, maxWidth: 296 });
+      svgMath(svg, 194, 170, `|\\alpha|^2 + |\\beta|^2 = ${(p0 + p1).toFixed(2)}`, { size: 11.5, color: 'var(--muted)' });
+
+      // Right: Measurement probabilities
+      el('rect', { x: 374, y: 54, width: 312, height: 144, rx: 7, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      const baseY = 166, maxH = 82;
+      el('line', { x1: 406, y1: baseY, x2: 654, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      [{ l: '\\ket{0}', p: p0, col: C.blue }, { l: '\\ket{1}', p: p1, col: C.emerald }].forEach((b, i) => {
+        const bx = 446 + i * 110, h = b.p * maxH;
+        if (h > 0.5) el('rect', { x: bx, y: baseY - h, width: 58, height: h, rx: 5, fill: b.col, 'fill-opacity': 0.88 }, svg);
+        svgText(svg, bx + 29, baseY - Math.max(8, h) - 8, `${(b.p * 100).toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: b.col });
+        svgMath(svg, bx + 29, baseY + 18, b.l, { size: 11.5, color: 'var(--ink)' });
+      });
+
+      setReadout(readout, `<strong>Probabilities:</strong> \\(\\Pr[0] = ${(p0 * 100).toFixed(1)}\\%\\), \\(\\Pr[1] = ${(p1 * 100).toFixed(1)}\\%\\). Try \\(H\\to Z\\to H\\) to verify \\(HZH=X\\).`);
+    }
+    btns.forEach(b => b.addEventListener('click', () => { apply(b.dataset.gapply); draw(); }));
+    draw();
+  }
+
+  // --- Ch0.4.1: Roots-of-unity geometric cancellation ---
+  function initCh0Roots(fig) {
+    const W = 720, H = 240;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const jSel = fig.querySelector('[data-control="c0-j"]');
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const j = Number(jSel ? jSel.value : 1);
+      const col = j === 0 ? C.emerald : C.violet;
+
+      // Left: Unit circle arrows omega_8^{jk}
+      el('rect', { x: 16, y: 12, width: 310, height: 216, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 171, 32, `\\text{Terms } \\omega_8^{${j}k}\\text{ for } k = 0,\\dots,7`, { size: 12, color: col });
+      const cx = 171, cy = 132, R = 72;
+      el('circle', { cx, cy, r: R, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      el('line', { x1: cx - R - 8, y1: cy, x2: cx + R + 8, y2: cy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
+      el('line', { x1: cx, y1: cy - R - 8, x2: cx, y2: cy + R + 8, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
+
+      for (let k = 0; k < 8; k++) {
+        const ang = (2 * Math.PI * j * k) / 8;
+        const px = cx + R * Math.cos(ang), py = cy - R * Math.sin(ang);
+        el('line', { x1: cx, y1: cy, x2: px, y2: py, stroke: col, 'stroke-width': 1.8, 'stroke-opacity': 0.72 }, svg);
+        el('circle', { cx: px, cy: py, r: 4.5, fill: col, stroke: '#ffffff', 'stroke-width': 1.2 }, svg);
+      }
+
+      // Right: Sum readout & explanation
+      el('rect', { x: 342, y: 12, width: 362, height: 216, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgText(svg, 523, 42, j === 0 ? 'Constructive alignment' : 'Exact geometric cancellation', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: col });
+      svgMath(svg, 523, 98, `\\frac{1}{8}\\sum_{k=0}^{7} \\omega_8^{${j}k} = ${j === 0 ? '1' : '0'}`, { size: 16, color: col });
+      svgText(svg, 523, 152, j === 0 ? 'All 8 vectors point along +1 and add up' : 'Symmetric opposite vectors cancel in pairs', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+      svgMath(svg, 523, 186, j === 0 ? '\\omega_8^0 = 1 \\text{ for every } k' : `\\frac{1 - (\\omega_8^{${j}})^8}{1 - \\omega_8^{${j}}} = 0`, { size: 12, color: 'var(--ink)' });
+
+      setReadout(readout, j === 0
+        ? '<strong>Constructive peak (\\(j=0\\)):</strong> every term equals \\(1\\), so the normalized average is \\(1\\).'
+        : `<strong>Destructive cancellation (\\(j=${j}\\)):</strong> because \\(\\omega_8^{${j}}\\neq 1\\) and \\((\\omega_8^{${j}})^8 = 1\\), the geometric sum vanishes identically.`);
+    }
+    if (jSel) jSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // ================= CHAPTER 2 INTERACTIVE DIAGRAMS =================
+
+  // --- Ch2.1.1a: Random 4-qubit circuit generator illustrating input-ancilla-target entanglement ---
+  function initCh2GarbageExample(fig) {
+    const W = 720, H = 312;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const randBtn = fig.querySelector('[data-action="rand"]');
+    const modeBtns = [...fig.querySelectorAll('[data-gmode]')];
+    let gmode = 'dirty';
+
+    // Library of concrete 2-input Boolean circuits with nontrivial ancilla w(x1,x2) and target f(x1,x2)
+    // Wires: 0=x1, 1=x2, 2=ancilla w, 3=target t
+    const catalog = [
+      {
+        title: 'f(x_1,x_2) = (x_1 \\land x_2) \\oplus x_1',
+        wFormula: 'w = x_1 \\land x_2',
+        compute: [{ type: 'toffoli', c1: 0, c2: 1, t: 2 }],
+        copy: [{ type: 'cnot', c: 2, t: 3 }, { type: 'cnot', c: 0, t: 3 }],
+        evalW: (a, b) => a & b,
+        evalF: (a, b) => (a & b) ^ a,
+      },
+      {
+        title: 'f(x_1,x_2) = (x_1 \\land \\neg x_2) \\oplus x_2',
+        wFormula: 'w = x_1 \\land \\neg x_2',
+        compute: [{ type: 'x', t: 1 }, { type: 'toffoli', c1: 0, c2: 1, t: 2 }, { type: 'x', t: 1 }],
+        copy: [{ type: 'cnot', c: 2, t: 3 }, { type: 'cnot', c: 1, t: 3 }],
+        evalW: (a, b) => a & (1 - b),
+        evalF: (a, b) => (a & (1 - b)) ^ b,
+      },
+      {
+        title: 'f(x_1,x_2) = (\\neg x_1 \\land x_2) \\oplus x_1',
+        wFormula: 'w = \\neg x_1 \\land x_2',
+        compute: [{ type: 'x', t: 0 }, { type: 'toffoli', c1: 0, c2: 1, t: 2 }, { type: 'x', t: 0 }],
+        copy: [{ type: 'cnot', c: 2, t: 3 }, { type: 'cnot', c: 0, t: 3 }],
+        evalW: (a, b) => (1 - a) & b,
+        evalF: (a, b) => ((1 - a) & b) ^ a,
+      },
+      {
+        title: 'f(x_1,x_2) = (x_1 \\oplus x_2) \\land x_2',
+        wFormula: 'w = x_1 \\oplus x_2',
+        compute: [{ type: 'cnot', c: 0, t: 2 }, { type: 'cnot', c: 1, t: 2 }],
+        copy: [{ type: 'toffoli', c1: 2, c2: 1, t: 3 }],
+        evalW: (a, b) => a ^ b,
+        evalF: (a, b) => (a ^ b) & b,
+      },
+      {
+        title: 'f(x_1,x_2) = (x_1 \\land x_2) \\oplus x_1 \\oplus x_2',
+        wFormula: 'w = x_1 \\land x_2',
+        compute: [{ type: 'toffoli', c1: 0, c2: 1, t: 2 }],
+        copy: [{ type: 'cnot', c: 2, t: 3 }, { type: 'cnot', c: 0, t: 3 }, { type: 'cnot', c: 1, t: 3 }],
+        evalW: (a, b) => a & b,
+        evalF: (a, b) => (a & b) ^ a ^ b,
+      },
+      {
+        title: 'f(x_1,x_2) = \\neg(x_1 \\land x_2) \\oplus x_2',
+        wFormula: 'w = \\neg(x_1 \\land x_2)',
+        compute: [{ type: 'toffoli', c1: 0, c2: 1, t: 2 }, { type: 'x', t: 2 }],
+        copy: [{ type: 'cnot', c: 2, t: 3 }, { type: 'cnot', c: 1, t: 3 }],
+        evalW: (a, b) => 1 - (a & b),
+        evalF: (a, b) => (1 - (a & b)) ^ b,
+      },
+    ];
+
+    let curIdx = 0;
+
+    function drawGate(g, x, ys, col) {
+      if (g.type === 'x') {
+        const y = ys[g.t];
+        el('rect', { x: x - 11, y: y - 11, width: 22, height: 22, rx: 4, fill: 'var(--paper)', stroke: col, 'stroke-width': 1.6 }, svg);
+        svgText(svg, x, y + 4, 'X', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: col });
+      } else if (g.type === 'cnot') {
+        const yc = ys[g.c], yt = ys[g.t];
+        el('line', { x1: x, y1: yc, x2: x, y2: yt, stroke: col, 'stroke-width': 1.8 }, svg);
+        el('circle', { cx: x, cy: yc, r: 4.5, fill: col }, svg);
+        el('circle', { cx: x, cy: yt, r: 9.5, fill: 'var(--paper)', stroke: col, 'stroke-width': 1.8 }, svg);
+        el('line', { x1: x - 6, y1: yt, x2: x + 6, y2: yt, stroke: col, 'stroke-width': 1.6 }, svg);
+        el('line', { x1: x, y1: yt - 6, x2: x, y2: yt + 6, stroke: col, 'stroke-width': 1.6 }, svg);
+      } else if (g.type === 'toffoli') {
+        const y1 = ys[g.c1], y2 = ys[g.c2], yt = ys[g.t];
+        const yMin = Math.min(y1, y2, yt), yMax = Math.max(y1, y2, yt);
+        el('line', { x1: x, y1: yMin, x2: x, y2: yMax, stroke: col, 'stroke-width': 1.8 }, svg);
+        el('circle', { cx: x, cy: y1, r: 4.5, fill: col }, svg);
+        el('circle', { cx: x, cy: y2, r: 4.5, fill: col }, svg);
+        el('circle', { cx: x, cy: yt, r: 9.5, fill: 'var(--paper)', stroke: col, 'stroke-width': 1.8 }, svg);
+        el('line', { x1: x - 6, y1: yt, x2: x + 6, y2: yt, stroke: col, 'stroke-width': 1.6 }, svg);
+        el('line', { x1: x, y1: yt - 6, x2: x, y2: yt + 6, stroke: col, 'stroke-width': 1.6 }, svg);
+      }
+    }
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const spec = catalog[curIdx];
+      const isDirty = gmode === 'dirty';
+      const isPhase = gmode === 'phase';
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gmode === gmode)));
+      const accent = isDirty ? C.coral : (isPhase ? C.violet : C.teal);
+
+      // Top panel: spacious 4-wire circuit with clear Compute / Copy / Uncompute zone shading
+      el('rect', { x: 16, y: 10, width: 688, height: 168, rx: 8, fill: accent, 'fill-opacity': 0.04, stroke: accent, 'stroke-opacity': 0.25 }, svg);
+      svgMath(svg, 32, 28, `\\text{Example: } ${spec.title}`, { size: 12.5, anchor: 'start', color: 'var(--ink)' });
+      const statusTex = isDirty
+        ? `\\text{Dirty: } ${spec.wFormula}\\text{ left behind}`
+        : isPhase
+          ? '\\text{Clean phase oracle } O_f'
+          : '\\text{Clean bit oracle } U_f';
+      svgMath(svg, 688, 28, statusTex, { size: 11.5, anchor: 'end', color: accent });
+
+      const ys = [64, 94, 124, 154];
+      const inLbl = ['\\ket{x_1}', '\\ket{x_2}', '\\ket{0}_w', isPhase ? '\\ket{-}_t' : '\\ket{0}_t'];
+      const outLbl = isPhase
+        ? ['(-1)^{f}\\ket{x_1}', '\\ket{x_2}', '\\ket{0}_w', '\\ket{-}_t']
+        : ['\\ket{x_1}', '\\ket{x_2}', isDirty ? '\\ket{w(x)}_w' : '\\ket{0}_w', '\\ket{f(x)}_t'];
+
+      ys.forEach((y, i) => {
+        el('line', { x1: 84, y1: y, x2: 598, y2: y, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.5 }, svg);
+        svgMath(svg, 76, y, inLbl[i], { size: 11.5, anchor: 'end', color: i === 2 ? accent : 'var(--ink)' });
+        svgMath(svg, 606, y, outLbl[i], { size: 11.5, anchor: 'start', color: i === 2 ? accent : (isPhase && i === 0 ? C.violet : 'var(--ink)') });
+      });
+
+      // Lay out gates into three clean horizontal zones: Compute (116..266), Copy (296..412), Uncompute (442..576)
+      const placeZone = (gates, x0, x1, col, labelTex) => {
+        if (!gates.length) return;
+        el('rect', { x: x0 - 16, y: 44, width: (x1 - x0) + 32, height: 124, rx: 6, fill: col, 'fill-opacity': 0.06, stroke: col, 'stroke-opacity': 0.25, 'stroke-dasharray': '4 3' }, svg);
+        svgMath(svg, (x0 + x1) / 2, 52, labelTex, { size: 10.5, color: col });
+        const step = gates.length > 1 ? (x1 - x0) / (gates.length - 1) : 0;
+        const base = gates.length === 1 ? (x0 + x1) / 2 : x0;
+        gates.forEach((g, idx) => drawGate(g, base + idx * step, ys, col));
+      };
+      placeZone(spec.compute, 124, 244, C.blue, '\\text{Compute } C');
+      placeZone(spec.copy, 294, 398, isPhase ? C.violet : C.indigo, isPhase ? '\\text{Kickback}' : '\\text{Copy } f');
+      if (!isDirty) {
+        placeZone([...spec.compute].reverse(), 448, 568, C.teal, '\\text{Uncompute } C^\\dagger');
+      } else {
+        el('rect', { x: 444, y: 106, width: 136, height: 34, rx: 6, fill: C.coral, 'fill-opacity': 0.12, stroke: C.coral, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }, svg);
+        svgMath(svg, 512, 123, 'w(x)\\text{ not erased}', { size: 11.5, color: C.coral });
+      }
+
+      // Bottom panel: clean state decomposition (2 entangled sectors vs 1 factored state)
+      el('rect', { x: 16, y: 190, width: 688, height: 112, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+
+      const branches = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([a, b]) => ({
+        xStr: `${a}${b}`,
+        w: isDirty ? spec.evalW(a, b) : 0,
+        f: spec.evalF(a, b),
+      }));
+      const w0 = branches.filter(b => b.w === 0);
+      const w1 = branches.filter(b => b.w === 1);
+
+      if (isDirty) {
+        svgText(svg, 360, 212, 'Resulting superposition splits into two entangled workspace sectors:', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: C.coral });
+        const s0 = w0.map(b => `\\ket{${b.xStr}}\\ket{${b.f}}_t`).join(' + ');
+        const s1 = w1.map(b => `\\ket{${b.xStr}}\\ket{${b.f}}_t`).join(' + ');
+        // Sector |0>_w
+        el('rect', { x: 32, y: 224, width: 320, height: 48, rx: 6, fill: C.teal, 'fill-opacity': 0.08, stroke: C.teal, 'stroke-opacity': 0.35 }, svg);
+        svgMath(svg, 192, 248, `\\tfrac{1}{2}\\big(${s0}\\big)\\otimes\\ket{0}_w`, { size: 11.5, color: 'var(--ink)', maxWidth: 304 });
+        // Plus sign
+        svgMath(svg, 360, 248, '+', { size: 14, color: C.coral });
+        // Sector |1>_w
+        el('rect', { x: 368, y: 224, width: 320, height: 48, rx: 6, fill: C.coral, 'fill-opacity': 0.1, stroke: C.coral, 'stroke-opacity': 0.4 }, svg);
+        svgMath(svg, 528, 248, `\\tfrac{1}{2}\\big(${s1}\\big)\\otimes\\ket{1}_w`, { size: 11.5, color: 'var(--ink)', maxWidth: 304 });
+        svgMath(svg, 360, 288, '\\text{Entangled: branches in }\\ket{0}_w\\text{ and }\\ket{1}_w\\text{ sit in orthogonal subspaces and cannot interfere.}', { size: 11.5, color: 'var(--muted)', maxWidth: 660 });
+        setReadout(readout, `<strong>Dirty oracle:</strong> because \\(${spec.wFormula}\\) depends on \\(x\\), the workspace retains a which-path record and cannot be factored out.`);
+      } else if (!isPhase) {
+        svgMath(svg, 360, 210, '\\text{After uncomputation, all 4 branches share }\\ket{0}_w\\text{ and the workspace factors out:}', { size: 12, color: C.teal });
+        const sAll = branches.map(b => `\\ket{${b.xStr}}\\ket{${b.f}}_t`).join(' + ');
+        el('rect', { x: 32, y: 224, width: 656, height: 48, rx: 6, fill: C.teal, 'fill-opacity': 0.08, stroke: C.teal, 'stroke-opacity': 0.4 }, svg);
+        svgMath(svg, 360, 248, `\\tfrac{1}{2}\\big(${sAll}\\big)\\otimes\\ket{0}_w`, { size: 12.5, color: 'var(--ink)', maxWidth: 636 });
+        svgText(svg, 360, 290, 'Clean bit oracle: workspace is unentangled and ready for reuse.', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+        setReadout(readout, '<strong>Clean bit oracle:</strong> running \\(C^\\dagger\\) resets \\(w\\to 0\\) on every branch without touching the target, costing \\(2G+1\\) gates.');
+      } else {
+        svgMath(svg, 360, 210, '\\text{With target }\\ket{-}\\text{, both workspace and target factor out cleanly:}', { size: 12, color: C.violet });
+        const sPhase = branches.map((b, i) => `${i === 0 ? (b.f ? '-' : '') : (b.f ? ' - ' : ' + ')}\\ket{${b.xStr}}`).join('');
+        el('rect', { x: 32, y: 224, width: 656, height: 48, rx: 6, fill: C.violet, 'fill-opacity': 0.08, stroke: C.violet, 'stroke-opacity': 0.4 }, svg);
+        svgMath(svg, 360, 248, `\\tfrac{1}{2}\\big(${sPhase}\\big)\\otimes\\ket{0}_w\\otimes\\ket{-}_t`, { size: 12.5, color: 'var(--ink)', maxWidth: 636 });
+        svgText(svg, 360, 290, 'Clean phase oracle: f(x) lives purely in the relative signs on the input register.', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+        setReadout(readout, '<strong>Clean phase oracle:</strong> preparing the target in \\(\\ket{-}\\) kicks \\((-1)^{f(x)}\\) onto \\(\\ket{x}\\) while leaving both workspace and target unentangled.');
+      }
+    }
+
+    if (randBtn) randBtn.addEventListener('click', () => {
+      let next;
+      do { next = Math.floor(Math.random() * catalog.length); } while (next === curIdx);
+      curIdx = next;
+      draw();
+    });
+    modeBtns.forEach(b => b.addEventListener('click', () => { gmode = b.dataset.gmode; draw(); }));
+    draw();
+  }
+
+  // --- Ch2.1.1b: Dirty oracle vs Compute-Copy-Uncompute vs Phase oracle ---
+  function initCh2Uncompute(fig) {
+    const W = 720, H = 248;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const btns = [...fig.querySelectorAll('[data-umode]')];
+    let umode = 'clean';
+
+    function draw() {
+      clearSvg(svg, W, H);
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.umode === umode)));
+      const col = umode === 'dirty' ? C.coral : (umode === 'clean' ? C.teal : C.violet);
+      el('rect', { x: 16, y: 12, width: 688, height: 224, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+
+      const ys = [72, 130, 188];
+      const inLbls = umode === 'phase' ? ['\\ket{x}', '\\ket{0}_w', '\\ket{-}_t'] : ['\\ket{x}', '\\ket{0}_w', '\\ket{y}_t'];
+      const outLbls = umode === 'dirty'
+        ? ['\\ket{x}', '\\ket{w(x)}_w', '\\ket{y\\oplus f(x)}_t']
+        : umode === 'clean'
+          ? ['\\ket{x}', '\\ket{0}_w', '\\ket{y\\oplus f(x)}_t']
+          : ['(-1)^{f(x)}\\ket{x}', '\\ket{0}_w', '\\ket{-}_t'];
+
+      ys.forEach((y, i) => {
+        el('line', { x1: 112, y1: y, x2: 560, y2: y, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.6 }, svg);
+        svgMath(svg, 102, y, inLbls[i], { size: 12, anchor: 'end', color: 'var(--ink)' });
+        svgMath(svg, 570, y, outLbls[i], {
+          size: 12, anchor: 'start',
+          color: i === 1 ? (umode === 'dirty' ? C.coral : C.emerald) : (umode === 'phase' && i === 0 ? C.violet : 'var(--ink)'),
+        });
+      });
+
+      // Compute block C (wires 0 & 1)
+      el('rect', { x: 158, y: 50, width: 108, height: 102, rx: 7, fill: C.blue, 'fill-opacity': 0.14, stroke: C.blue, 'stroke-width': 1.6 }, svg);
+      svgMath(svg, 212, 94, '\\text{Compute } C', { size: 12.5, color: C.blue });
+      svgText(svg, 212, 116, 'Toffoli / CNOT', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+
+      // Copy CNOT (wire 1 -> wire 2)
+      const cx = 338;
+      el('line', { x1: cx, y1: 130, x2: cx, y2: 188, stroke: col, 'stroke-width': 2 }, svg);
+      el('circle', { cx, cy: 130, r: 5, fill: col }, svg);
+      el('circle', { cx, cy: 188, r: 11, fill: 'var(--paper)', stroke: col, 'stroke-width': 2 }, svg);
+      el('line', { x1: cx - 7, y1: 188, x2: cx + 7, y2: 188, stroke: col, 'stroke-width': 1.8 }, svg);
+      el('line', { x1: cx, y1: 181, x2: cx, y2: 195, stroke: col, 'stroke-width': 1.8 }, svg);
+      svgMath(svg, cx, 38, umode === 'phase' ? '\\text{Kickback }(-1)^{f(x)}' : '\\text{Copy }f(x)', { size: 11.5, color: col });
+
+      // Uncompute block C† (only in clean & phase modes)
+      if (umode !== 'dirty') {
+        el('rect', { x: 410, y: 50, width: 116, height: 102, rx: 7, fill: C.teal, 'fill-opacity': 0.16, stroke: C.teal, 'stroke-width': 1.6 }, svg);
+        svgMath(svg, 468, 94, '\\text{Uncompute } C^\\dagger', { size: 12.5, color: C.teal });
+        svgMath(svg, 468, 116, 'w(x) \\to 0', { size: 11.5, color: 'var(--muted)' });
+      } else {
+        el('rect', { x: 410, y: 112, width: 116, height: 36, rx: 6, fill: C.coral, 'fill-opacity': 0.14, stroke: C.coral, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg);
+        svgMath(svg, 468, 130, 'w(x)\\text{ left behind}', { size: 11.5, color: C.coral });
+      }
+
+      const notes = {
+        dirty: '<strong>Dirty oracle:</strong> skipping \\(C^\\dagger\\) leaves garbage \\(\\ket{w(x)}\\) entangled with \\(\\ket{x}\\), acting as a which-path record that ruins downstream interference.',
+        clean: '<strong>Compute–copy–uncompute:</strong> running \\(C^\\dagger\\) after copying \\(f(x)\\) resets every workspace qubit to \\(\\ket{0}\\), yielding a clean bit oracle in \\(2G+1\\) gates.',
+        phase: '<strong>Phase oracle:</strong> setting the target of a clean bit oracle to \\(\\ket{-}\\) kicks \\((-1)^{f(x)}\\) onto \\(\\ket{x}\\) while leaving both workspace and target unentangled and reusable.',
+      };
+      setReadout(readout, notes[umode]);
+    }
+    btns.forEach(b => b.addEventListener('click', () => { umode = b.dataset.umode; draw(); }));
+    draw();
+  }
+
+  // --- Ch2.1.2: Hadamard test (Re vs Im quadrature) ---
+  function initCh2HadamardTest(fig) {
+    const W = 720, H = 248;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const phiSel = fig.querySelector('[data-control="ht-phi"]');
+    const qBtns = [...fig.querySelectorAll('[data-quad]')];
+    let quad = 're';
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const phi = Number(phiSel ? phiSel.value : Math.PI / 2);
+      qBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.quad === quad)));
+      const p0 = quad === 're' ? (1 + Math.cos(phi)) / 2 : (1 + Math.sin(phi)) / 2;
+      const col = quad === 're' ? C.blue : C.violet;
+
+      // Left: Unit circle showing eigenphase e^{i phi} and its Re/Im projection
+      el('rect', { x: 16, y: 12, width: 280, height: 224, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 156, 32, '\\text{Eigenvalue } e^{i\\phi}\\text{ on unit circle}', { size: 12, color: 'var(--ink)' });
+      const cx = 156, cy = 132, R = 74;
+      el('circle', { cx, cy, r: R, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+      el('line', { x1: cx - R - 10, y1: cy, x2: cx + R + 10, y2: cy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
+      el('line', { x1: cx, y1: cy - R - 10, x2: cx, y2: cy + R + 10, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
+      const px = cx + R * Math.cos(phi), py = cy - R * Math.sin(phi);
+      if (quad === 're') {
+        el('line', { x1: cx, y1: cy, x2: px, y2: cy, stroke: col, 'stroke-width': 3 }, svg);
+        el('line', { x1: px, y1: py, x2: px, y2: cy, stroke: col, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
+      } else {
+        el('line', { x1: cx, y1: cy, x2: cx, y2: py, stroke: col, 'stroke-width': 3 }, svg);
+        el('line', { x1: px, y1: py, x2: cx, y2: py, stroke: col, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
+      }
+      el('line', { x1: cx, y1: cy, x2: px, y2: py, stroke: C.emerald, 'stroke-width': 2 }, svg);
+      el('circle', { cx: px, cy: py, r: 5.5, fill: C.emerald, stroke: '#ffffff', 'stroke-width': 1.5 }, svg);
+      svgText(svg, cx + R + 16, cy + 4, 'Re', { 'font-size': 11.5, fill: 'var(--muted)' });
+      svgText(svg, cx + 6, cy - R - 12, 'Im', { 'font-size': 11.5, fill: 'var(--muted)' });
+
+      // Right: Curve Pr[0](phi) + live readout bars
+      el('rect', { x: 312, y: 12, width: 392, height: 224, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgMath(svg, 508, 32, quad === 're' ? '\\Pr[0] = \\frac{1 + \\cos\\phi}{2}' : '\\Pr[0] = \\frac{1 + \\sin\\phi}{2}\\;(\\text{with }S^\\dagger)', { size: 12.5, color: col });
+
+      const gx = 352, gy = 178, gw = 316, gh = 112;
+      el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      el('line', { x1: gx, y1: gy, x2: gx, y2: gy - gh, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      const pts = [];
+      for (let i = 0; i <= 60; i++) {
+        const a = (2 * Math.PI * i) / 60;
+        const val = quad === 're' ? (1 + Math.cos(a)) / 2 : (1 + Math.sin(a)) / 2;
+        pts.push(`${(gx + (i / 60) * gw).toFixed(1)},${(gy - val * gh).toFixed(1)}`);
+      }
+      el('polyline', { points: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5 }, svg);
+      const dx = gx + (phi / (2 * Math.PI)) * gw, dy = gy - p0 * gh;
+      el('line', { x1: dx, y1: gy, x2: dx, y2: dy, stroke: C.emerald, 'stroke-width': 1.4, 'stroke-dasharray': '3 3' }, svg);
+      el('circle', { cx: dx, cy: dy, r: 5.5, fill: C.emerald, stroke: '#ffffff', 'stroke-width': 1.5 }, svg);
+      ['0', '\\pi/2', '\\pi', '3\\pi/2', '2\\pi'].forEach((lbl, idx) => {
+        svgMath(svg, gx + (idx / 4) * gw, gy + 16, lbl, { size: 11.5, color: 'var(--muted)' });
+      });
+      svgMath(svg, 508, 218, `\\Pr[0] = ${p0.toFixed(3)},\\qquad \\Pr[1] = ${(1 - p0).toFixed(3)}`, { size: 12, color: C.emerald });
+
+      const qName = quad === 're' ? '\\cos\\phi' : '\\sin\\phi';
+      const qVal = quad === 're' ? Math.cos(phi) : Math.sin(phi);
+      setReadout(readout, `<strong>Hadamard test (${quad === 're' ? 'real' : 'imaginary'} quadrature):</strong> \\(${qName} = ${qVal.toFixed(3)}\\), giving \\(\\Pr[0] = ${p0.toFixed(3)}\\). Combining both quadratures determines \\(\\phi\\) unambiguously modulo \\(2\\pi\\).`);
+    }
+    if (phiSel) phiSel.addEventListener('change', draw);
+    qBtns.forEach(b => b.addEventListener('click', () => { quad = b.dataset.quad; draw(); }));
+    draw();
+  }
+
+  // --- Ch2.2.1: 3-qubit Hadamard sign table ---
+  function initCh2HadamardSigns(fig) {
+    const W = 720, H = 224;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const rowSel = fig.querySelector('[data-control="h-row"]');
+
+    const parity = n => { let p = 0; while (n) { p ^= n & 1; n >>= 1; } return p; };
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const s = Number(rowSel ? rowSel.value : 5);
+      const sStr = s.toString(2).padStart(3, '0');
+
+      el('rect', { x: 16, y: 12, width: 688, height: 200, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 360, 34, `\\text{Row } s = ${sStr}\\text{ of } H^{\\otimes 3}:\\; (-1)^{s\\cdot x}\\text{ across all 8 inputs}`, { size: 12.5, color: C.blue });
+
+      const baseY = 122, bw = 58, gap = 22, sx = 54;
+      el('line', { x1: 38, y1: baseY, x2: 682, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      let plusCount = 0;
+      for (let x = 0; x < 8; x++) {
+        const dot = parity(s & x);
+        const sign = dot === 0 ? 1 : -1;
+        if (sign > 0) plusCount++;
+        const bx = sx + x * (bw + gap);
+        const col = sign > 0 ? C.blue : C.coral;
+        el('rect', { x: bx, y: sign > 0 ? baseY - 48 : baseY, width: bw, height: 48, rx: 4, fill: col, 'fill-opacity': 0.85 }, svg);
+        svgText(svg, bx + bw / 2, sign > 0 ? baseY - 54 : baseY + 62, sign > 0 ? '+1' : '−1', {
+          'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: col,
+        });
+        svgText(svg, bx + bw / 2, 198, x.toString(2).padStart(3, '0'), {
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'ui-monospace, monospace', fill: 'var(--muted)',
+        });
+      }
+      setReadout(readout, s === 0
+        ? `<strong>Row \\(s = 000\\):</strong> all \\(8\\) signs are \\(+1\\) (the uniform superposition).`
+        : `<strong>Row \\(s = ${sStr}\\):</strong> exactly \\(${plusCount}\\) entries are \\(+1\\) and \\(${8 - plusCount}\\) are \\(-1\\). Applying \\(H^{\\otimes 3}\\) to this sign pattern collapses \\(100\\%\\) of amplitude onto \\(\\ket{${sStr}}\\).`);
+    }
+    if (rowSel) rowSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- Ch2.2.2: Bernstein-Vazirani 3-qubit simulator ---
+  function initCh2BV(fig) {
+    const W = 720, H = 248;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const sSel = fig.querySelector('[data-control="bv-s"]');
+    const stepBtns = [...fig.querySelectorAll('[data-bvstep]')];
+    let step = 2;
+
+    const parity = n => { let p = 0; while (n) { p ^= n & 1; n >>= 1; } return p; };
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const s = Number(sSel ? sSel.value : 5);
+      const sStr = s.toString(2).padStart(3, '0');
+      stepBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.bvstep) === step)));
+
+      const col = step === 0 ? C.teal : (step === 1 ? C.blue : C.emerald);
+      el('rect', { x: 16, y: 12, width: 688, height: 224, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+      const titles = [
+        '\\text{Stage 1: Uniform superposition } H^{\\otimes 3}\\ket{000}',
+        `\\text{Stage 2: Phase query imprints } (-1)^{x\\cdot ${sStr}}`,
+        `\\text{Stage 3: Final } H^{\\otimes 3}\\text{ collapses }100\\%\\text{ onto }\\ket{${sStr}}`,
+      ];
+      svgMath(svg, 360, 34, titles[step], { size: 12.5, color: col });
+
+      const baseY = step === 1 ? 132 : 196;
+      const maxH = step === 1 ? 54 : 122;
+      const bw = 58, gap = 22, sx = 54;
+      el('line', { x1: 38, y1: baseY, x2: 682, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+
+      for (let x = 0; x < 8; x++) {
+        let amp = 0;
+        if (step === 0) amp = 0.354;
+        else if (step === 1) amp = parity(s & x) === 0 ? 0.354 : -0.354;
+        else amp = x === s ? 1 : 0;
+
+        const bx = sx + x * (bw + gap);
+        const h = Math.abs(amp) * maxH;
+        const bCol = step === 2 ? C.emerald : (amp >= 0 ? col : C.coral);
+        if (h > 0.5) {
+          el('rect', { x: bx, y: amp >= 0 ? baseY - h : baseY, width: bw, height: h, rx: 4, fill: bCol, 'fill-opacity': step === 2 ? 0.94 : 0.84 }, svg);
+        }
+        if (step === 1) {
+          svgText(svg, bx + bw / 2, amp >= 0 ? baseY - h - 7 : baseY + h + 15, amp >= 0 ? '+' : '−', {
+            'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: bCol,
+          });
+        } else if (step === 2 && x === s) {
+          svgText(svg, bx + bw / 2, baseY - h - 8, '100%', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: C.emerald });
+        }
+        svgText(svg, bx + bw / 2, 220, x.toString(2).padStart(3, '0'), {
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': step === 2 && x === s ? 700 : 400,
+          'font-family': 'ui-monospace, monospace', fill: step === 2 && x === s ? C.emerald : 'var(--muted)',
+        });
+      }
+
+      const notes = [
+        '<strong>Superposition:</strong> all \\(8\\) basis states start with equal positive amplitude \\(1/\\sqrt{8}\\).',
+        `<strong>1 phase query:</strong> \\(O_{f_s}\\) imprints \\((-1)^{x\\cdot ${sStr}}\\) across all \\(8\\) states in a single call.`,
+        `<strong>Exact readout:</strong> because \\(H^{\\otimes 3}\\) is self-inverse, measuring returns \\(s = ${sStr}\\) with probability \\(1\\)—using \\(1\\) quantum query instead of \\(n=3\\) classical queries.`,
+      ];
+      setReadout(readout, notes[step]);
+    }
+    if (sSel) sSel.addEventListener('change', draw);
+    stepBtns.forEach(b => b.addEventListener('click', () => { step = Number(b.dataset.bvstep); draw(); }));
+    draw();
+  }
+
+  // --- Ch2.2.3: Deutsch-Jozsa promise explorer ---
+  function initCh2DJ(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const kSel = fig.querySelector('[data-control="dj-k"]');
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const k = Number(kSel ? kSel.value : 4);
+      const inPromise = k === 0 || k === 4 || k === 8;
+      const prob0 = Math.pow(1 - (2 * k) / 8, 2);
+      const col = k === 0 || k === 8 ? C.emerald : (k === 4 ? C.blue : C.amber);
+
+      el('rect', { x: 16, y: 12, width: 688, height: 212, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+      svgMath(svg, 360, 34, `\\Pr[000] = (1 - 2k/8)^2\\text{ across } k \\in \\{0,\\dots,8\\}\\;\\;(\\text{selected } k = ${k})`, { size: 12.5, color: col });
+
+      const baseY = 186, maxH = 116, bw = 46, gap = 24, sx = 54;
+      el('line', { x1: 38, y1: baseY, x2: 682, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      for (let i = 0; i <= 8; i++) {
+        const p = Math.pow(1 - (2 * i) / 8, 2);
+        const bx = sx + i * (bw + gap);
+        const h = p * maxH;
+        const on = i === k;
+        const pCol = (i === 0 || i === 8) ? C.emerald : (i === 4 ? C.blue : C.amber);
+        if (h > 0.5) {
+          el('rect', { x: bx, y: baseY - h, width: bw, height: h, rx: 4, fill: pCol, 'fill-opacity': on ? 0.94 : 0.28, stroke: on ? pCol : 'none', 'stroke-width': on ? 2 : 0 }, svg);
+        } else {
+          el('rect', { x: bx, y: baseY - 4, width: bw, height: 4, rx: 2, fill: pCol, 'fill-opacity': on ? 0.95 : 0.35 }, svg);
+        }
+        if (on) {
+          svgText(svg, bx + bw / 2, baseY - Math.max(10, h) - 8, `${(p * 100).toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: pCol });
+        }
+        svgText(svg, bx + bw / 2, 206, `k=${i}`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': on ? 700 : 400, fill: on ? pCol : 'var(--muted)' });
+      }
+
+      setReadout(readout, inPromise
+        ? `<strong>Inside the promise (\\(k=${k}\\)):</strong> \\(\\Pr[000] = ${prob0.toFixed(3)}\\) — ${k === 4 ? 'balanced function never outputs \\(000\\).' : 'constant function outputs \\(000\\) with certainty.'}`
+        : `<strong>Outside the promise (\\(k=${k}\\)):</strong> \\(\\Pr[000] = ${prob0.toFixed(4)}\\). The circuit produces a mixed distribution because the promise is violated.`);
+    }
+    if (kSel) kSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- Ch2.3.1: Simon's orthogonal sampler ---
+  function initCh2Simon(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const sSel = fig.querySelector('[data-control="simon-s"]');
+    const sampleBtn = fig.querySelector('[data-action="sample"]');
+    const parity = n => { let p = 0; while (n) { p ^= n & 1; n >>= 1; } return p; };
+    let lastZ = null;
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const s = Number(sSel ? sSel.value : 6);
+      const sStr = s.toString(2).padStart(3, '0');
+      const allowed = [];
+      for (let z = 0; z < 8; z++) if (parity(s & z) === 0) allowed.push(z);
+      if (lastZ === null || !allowed.includes(lastZ)) lastZ = allowed[1];
+
+      el('rect', { x: 16, y: 12, width: 688, height: 212, rx: 8, fill: C.violet, 'fill-opacity': 0.04, stroke: C.violet, 'stroke-opacity': 0.26 }, svg);
+      svgMath(svg, 360, 34, `\\text{Simon’s output for } s = ${sStr}:\\;\\text{only } z \\text{ with } s\\cdot z = 0\\text{ survive}`, { size: 12.5, color: C.violet });
+
+      const baseY = 186, maxH = 112, bw = 58, gap = 22, sx = 54;
+      el('line', { x1: 38, y1: baseY, x2: 682, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      for (let z = 0; z < 8; z++) {
+        const ok = parity(s & z) === 0;
+        const picked = z === lastZ;
+        const bx = sx + z * (bw + gap);
+        const h = ok ? maxH * 0.78 : 4;
+        const bCol = picked ? C.emerald : (ok ? C.violet : 'var(--muted)');
+        el('rect', { x: bx, y: baseY - h, width: bw, height: h, rx: 4, fill: bCol, 'fill-opacity': picked ? 0.95 : (ok ? 0.55 : 0.2) }, svg);
+        if (ok) {
+          svgText(svg, bx + bw / 2, baseY - h - 8, picked ? 'sampled!' : '25%', { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: bCol });
+        }
+        svgText(svg, bx + bw / 2, 206, z.toString(2).padStart(3, '0'), {
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': picked ? 700 : 400,
+          'font-family': 'ui-monospace, monospace', fill: picked ? C.emerald : (ok ? C.violet : 'var(--muted)'),
+        });
+      }
+      const zStr = lastZ.toString(2).padStart(3, '0');
+      setReadout(readout, `<strong>Sampled \\(z = ${zStr}\\):</strong> satisfies \\(${sStr}\\cdot ${zStr} = 0 \\pmod 2\\). Every forbidden string (\\(s\\cdot z = 1\\)) cancels to \\(0\\%\\).`);
+    }
+    if (sSel) sSel.addEventListener('change', () => { lastZ = null; draw(); });
+    if (sampleBtn) sampleBtn.addEventListener('click', () => {
+      const s = Number(sSel ? sSel.value : 6);
+      const allowed = [];
+      for (let z = 0; z < 8; z++) if (parity(s & z) === 0) allowed.push(z);
+      lastZ = allowed[Math.floor(Math.random() * allowed.length)];
+      draw();
+    });
+    draw();
+  }
+
+  // --- Ch2.3.2: GF(2) solver visual ---
+  function initCh2GF2(fig) {
+    const W = 720, H = 228;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const sSel = fig.querySelector('[data-control="gf2-s"]');
+    const stepBtns = [...fig.querySelectorAll('[data-gf2step]')];
+    const parity = n => { let p = 0; while (n) { p ^= n & 1; n >>= 1; } return p; };
+    let gstep = 1;
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const s = Number(sSel ? sSel.value : 6);
+      const sStr = s.toString(2).padStart(3, '0');
+      stepBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.gf2step) === gstep)));
+
+      // Pick two linearly independent nonzero vectors orthogonal to s
+      const orth = [];
+      for (let z = 1; z < 8; z++) if (parity(s & z) === 0) orth.push(z);
+      const z1 = orth[0], z2 = orth[1];
+      const eqs = gstep === 0 ? [z1] : [z1, z2];
+      const survivors = [];
+      for (let c = 0; c < 8; c++) {
+        if (eqs.every(z => parity(c & z) === 0)) survivors.push(c);
+      }
+
+      const col = gstep === 1 ? C.emerald : C.amber;
+      el('rect', { x: 16, y: 12, width: 688, height: 204, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.26 }, svg);
+
+      // Left box: Collected GF(2) equations
+      el('rect', { x: 32, y: 28, width: 256, height: 172, rx: 7, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgText(svg, 160, 52, 'Collected GF(2) equations', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--ink)' });
+      eqs.forEach((z, i) => {
+        const zStr = z.toString(2).padStart(3, '0');
+        el('rect', { x: 48, y: 70 + i * 48, width: 224, height: 34, rx: 5, fill: C.blue, 'fill-opacity': 0.1, stroke: C.blue, 'stroke-opacity': 0.35 }, svg);
+        svgMath(svg, 160, 87 + i * 48, `z^{(${i + 1})} = ${zStr} \\implies ${zStr}\\cdot s = 0`, { size: 12, color: C.blue });
+      });
+
+      // Right box: Remaining candidate secrets
+      el('rect', { x: 312, y: 28, width: 376, height: 172, rx: 7, fill: 'var(--paper)', stroke: col, 'stroke-opacity': 0.4 }, svg);
+      svgText(svg, 500, 52, gstep === 0 ? '4 candidates survive (need 1 more equation)' : `Unique nonzero solution found: s = ${sStr}`, {
+        'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: col,
+      });
+      for (let c = 0; c < 8; c++) {
+        const row = Math.floor(c / 4), colIdx = c % 4;
+        const bx = 334 + colIdx * 86, by = 74 + row * 56;
+        const ok = survivors.includes(c);
+        const isTrue = gstep === 1 && c === s;
+        el('rect', {
+          x: bx, y: by, width: 74, height: 40, rx: 6,
+          fill: isTrue ? C.emerald : (ok ? col : 'var(--muted)'),
+          'fill-opacity': isTrue ? 0.94 : (ok ? 0.14 : 0.06),
+          stroke: isTrue ? C.emerald : (ok ? col : 'var(--line-strong, var(--line, #c4d1dc))'),
+          'stroke-width': isTrue ? 2 : 1.2,
+        }, svg);
+        svgText(svg, bx + 37, by + 25, c.toString(2).padStart(3, '0'), {
+          'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': ok ? 700 : 400,
+          'font-family': 'ui-monospace, monospace', fill: isTrue ? '#ffffff' : (ok ? col : 'var(--muted)'),
+        });
+      }
+
+      setReadout(readout, gstep === 0
+        ? `<strong>1 equation:</strong> cuts the \\(8\\) candidates in half to \\(4\\) strings. One more independent sample is needed.`
+        : `<strong>2 independent equations (\\(n-1=2\\)):</strong> Gaussian elimination over GF(2) leaves only \\(\\{000, ${sStr}\\}\\), uniquely recovering \\(s = ${sStr}\\).`);
+    }
+    if (sSel) sSel.addEventListener('change', draw);
+    stepBtns.forEach(b => b.addEventListener('click', () => { gstep = Number(b.dataset.gf2step); draw(); }));
+    draw();
+  }
+
+  // --- Ch2.4.1: Phase-gradient continuous kickback on the unit circle ---
+  function initCh2PhaseGrad(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const valSel = fig.querySelector('[data-control="pg-val"]');
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const g = Number(valSel ? valSel.value : 3);
+      const bits = g.toString(2).padStart(3, '0');
+      const ang = (2 * Math.PI * g) / 8;
+
+      // Left: Unit circle with 8th roots of unity
+      el('rect', { x: 16, y: 12, width: 280, height: 212, rx: 8, fill: C.violet, 'fill-opacity': 0.04, stroke: C.violet, 'stroke-opacity': 0.24 }, svg);
+      const cx = 156, cy = 122, R = 74;
+      el('circle', { cx, cy, r: R, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+      el('line', { x1: cx - R - 8, y1: cy, x2: cx + R + 8, y2: cy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
+      el('line', { x1: cx, y1: cy - R - 8, x2: cx, y2: cy + R + 8, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1 }, svg);
+
+      for (let k = 0; k < 8; k++) {
+        const a = (2 * Math.PI * k) / 8;
+        const px = cx + R * Math.cos(a), py = cy - R * Math.sin(a);
+        const on = k === g;
+        el('circle', { cx: px, cy: py, r: on ? 6.5 : 3.5, fill: on ? C.violet : 'var(--muted)', 'fill-opacity': on ? 1 : 0.4, stroke: on ? '#ffffff' : 'none', 'stroke-width': 1.5 }, svg);
+      }
+      const gx = cx + R * Math.cos(ang), gy = cy - R * Math.sin(ang);
+      el('line', { x1: cx, y1: cy, x2: gx, y2: gy, stroke: C.violet, 'stroke-width': 2.4 }, svg);
+      svgMath(svg, 156, 28, '\\text{8th roots of unity: } e^{2\\pi i g/8}', { size: 12, color: C.violet });
+
+      // Right: Binary fraction decomposition
+      el('rect', { x: 312, y: 12, width: 392, height: 212, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgMath(svg, 508, 38, `\\text{Binary register } g(x) = ${g}\\;\\;(\\text{bits } ${bits})`, { size: 13, color: 'var(--ink)' });
+
+      const weights = ['1/2\\;(\\pi)', '1/4\\;(\\pi/2)', '1/8\\;(\\pi/4)'];
+      bits.split('').forEach((b, i) => {
+        const bx = 342 + i * 116, on = b === '1';
+        el('rect', { x: bx, y: 62, width: 100, height: 66, rx: 7, fill: on ? C.violet : 'var(--muted)', 'fill-opacity': on ? 0.14 : 0.06, stroke: on ? C.violet : 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': on ? 1.8 : 1 }, svg);
+        svgText(svg, bx + 50, 88, `bit ${i + 1} = ${b}`, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: on ? C.violet : 'var(--muted)' });
+        svgMath(svg, bx + 50, 110, weights[i], { size: 11.5, color: 'var(--muted)' });
+      });
+
+      svgMath(svg, 508, 162, `\\text{Binary fraction: } \\varphi = ${g}/8 = ${(g / 8).toFixed(3)}`, { size: 12.5, color: C.blue });
+      svgMath(svg, 508, 192, `\\text{Kicked-back phase: } e^{2\\pi i\\cdot ${g}/8}\\;\\;(${g * 45}^\\circ)`, { size: 12, color: C.violet });
+
+      setReadout(readout, `<strong>Phase-gradient kickback:</strong> adding \\(g(x)=${g}\\) modulo \\(8\\) into the Fourier state \\(\\ket{\\psi_{\\text{grad}}}\\) kicks back \\(e^{2\\pi i (${g}/8)}\\) onto \\(\\ket{x}\\) while leaving \\(\\ket{\\psi_{\\text{grad}}}\\) reusable.`);
+    }
+    if (valSel) valSel.addEventListener('change', draw);
     draw();
   }
 
@@ -2351,5 +3470,18 @@
     else if (kind === 'bigo-growth') initBigOGrowth(fig);
     else if (kind === 'bigo-practice') initBigOPractice(fig);
     else if (kind === 'resource-ledger') initResourceLedger(fig);
+    else if (kind === 'ch0-amplitudes') initCh0Amplitudes(fig);
+    else if (kind === 'ch0-entangle') initCh0Entangle(fig);
+    else if (kind === 'ch0-gates') initCh0Gates(fig);
+    else if (kind === 'ch0-roots') initCh0Roots(fig);
+    else if (kind === 'ch2-garbage-example') initCh2GarbageExample(fig);
+    else if (kind === 'ch2-uncompute') initCh2Uncompute(fig);
+    else if (kind === 'ch2-hadamard-test') initCh2HadamardTest(fig);
+    else if (kind === 'ch2-hadamard-signs') initCh2HadamardSigns(fig);
+    else if (kind === 'ch2-bv') initCh2BV(fig);
+    else if (kind === 'ch2-dj') initCh2DJ(fig);
+    else if (kind === 'ch2-simon') initCh2Simon(fig);
+    else if (kind === 'ch2-gf2') initCh2GF2(fig);
+    else if (kind === 'ch2-phase-grad') initCh2PhaseGrad(fig);
   });
 })();
