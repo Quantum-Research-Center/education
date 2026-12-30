@@ -84,7 +84,7 @@ physical = pm.run(abstract)
 physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-005-0.png"/></figure></div>
 <p class="qp-takeaway"><strong>Takeaway</strong> Configure generate_preset_pass_manager and benchmark gate cancellation and depth reduction.</p></section>
 <section aria-labelledby="section-17-2-heading" class="book-section" id="section-17-2"><h2 id="section-17-2-heading">17.2 Passes</h2>
-<h3>1. Layout Selection (Placement)</h3>
+<h3 id="topic-17-2-1">1. Layout Selection (Placement)</h3>
 <p><em>Determines how virtual qubits from your circuit are mapped to physical hardware qubits.</em></p>
 <table>
 <thead>
@@ -128,7 +128,7 @@ physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit dra
 </tr>
 </tbody>
 </table>
-<h3>2. Routing</h3>
+<h3 id="topic-17-2-2">2. Routing</h3>
 <p><em>Inserts SWAP gates to move quantum states across the chip to satisfy connectivity constraints.</em></p>
 <table>
 <thead>
@@ -160,7 +160,7 @@ physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit dra
 </tr>
 </tbody>
 </table>
-<h3>3. Basis Change</h3>
+<h3 id="topic-17-2-3">3. Basis Change</h3>
 <p><em>Translates abstract gates into the native gates (Basis Gates) of the target backend.</em></p>
 <table>
 <thead>
@@ -192,7 +192,7 @@ physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit dra
 </tr>
 </tbody>
 </table>
-<h3>4. Optimizations</h3>
+<h3 id="topic-17-2-4">4. Optimizations</h3>
 <p><em>Reduces gate count and circuit depth to improve performance and fight noise.</em></p>
 <table>
 <thead>
@@ -232,7 +232,7 @@ physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit dra
 </tr>
 </tbody>
 </table>
-<h3>5. Scheduling &amp; Noise Mitigation</h3>
+<h3 id="topic-17-2-5">5. Scheduling &amp; Noise Mitigation</h3>
 <p><em>Manages the timing of gates to minimize decoherence and errors.</em></p>
 <table>
 <thead>
@@ -264,7 +264,7 @@ physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit dra
 </tr>
 </tbody>
 </table>
-<h3>6. Circuit Analysis</h3>
+<h3 id="topic-17-2-6">6. Circuit Analysis</h3>
 <p><em>Non-destructive passes that gather data about the circuit's complexity.</em></p>
 <table>
 <thead>
@@ -298,7 +298,7 @@ physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit dra
 </table>
 <p class="qp-takeaway"><strong>Takeaway</strong> Distinguish analysis vs. transformation passes and author custom passes inside a PassManager.</p></section>
 <section aria-labelledby="section-17-3-heading" class="book-section" id="section-17-3"><h2 id="section-17-3-heading">17.3 generate_preset_pass_manager</h2>
-<h3>Parameters</h3>
+<h3 id="topic-17-3-1">Parameters</h3>
 <ul>
 <li><code>optimization_level</code> (<code>int</code>) – The optimization level to generate a StagedPassManager for. By default optimization level 2 is used if this is not specified. This can be 0, 1, 2, or 3. Higher levels generate potentially more optimized circuits, at the expense of longer transpilation time:<ul>
 <li>0: no optimization</li>
@@ -471,7 +471,7 @@ staged_pm = StagedPassManager(
 )</code></pre></div>
 <p class="qp-takeaway"><strong>Takeaway</strong> Apply Custom Pass Managers directly in Qiskit and compare against the expected state or measurement output.</p></section>
 <section aria-labelledby="section-17-5-heading" class="book-section" id="section-17-5"><h2 id="section-17-5-heading">17.5 Low level details</h2>
-<h3>Target</h3>
+<h3 id="topic-17-5-1">Target</h3>
 <ul>
 <li><code>Target</code> is the chip description of the QPU.</li>
 </ul>
@@ -777,7 +777,7 @@ cx(25, 22): 2.8444444444444443e-07 s
 cx(25, 24): 3.6266666666666663e-07 s
 cx(25, 26): 3.093333333333333e-07 s
 cx(26, 25): 2.382222222222222e-07 s</code></pre></div>
-<h3>CouplingMap</h3>
+<h3 id="topic-17-5-2">CouplingMap</h3>
 <ul>
 <li>
 <p>Directed graph specifying fixed coupling.</p>
@@ -955,7 +955,7 @@ ref_pm = generate_preset_pass_manager(
 <ul>
 <li>The translation stage is responsible for rewriting all gates in the circuit into ones that are supported by the target ISA. For example, if a <code>cx</code> is requested on hardware qubits 0 and 1, but the ISA only contains a <code>cz</code> operation on those qubits, the translation stage must find a way of representing the <code>cx</code> gate using the <code>cz</code> and available one-qubit gates.</li>
 </ul>
-<h3>Built-in pluggins for translation</h3>
+<h3 id="topic-17-7-1">Built-in pluggins for translation</h3>
 <ul>
 <li><code>default</code> :   Use a Qiskit-chosen default translation method.</li>
 <li><code>translator</code> :    Symbolic translation of gates to the target basis using known equivalences.</li>
@@ -1093,7 +1093,7 @@ Depth comparison:   16 → 61</code></pre></div>
 <ul>
 <li>The scheduling stage, if requested, is responsible for inserting explicit Delay instructions to make idle periods of qubits explicit. Plugins may optionally choose to do walltime-sensitive transformations, such as inserting dynamical decoupling sequences.</li>
 </ul>
-<h3>Built-in pluggins for scheduling</h3>
+<h3 id="topic-17-9-1">Built-in pluggins for scheduling</h3>
 <ul>
 <li><code>default</code> :   Attempt to satisfy timing alignment constraints without otherwise scheduling.</li>
 <li><code>alap</code> :  Schedule the circuit, preferring operations to be as late as possible.</li>

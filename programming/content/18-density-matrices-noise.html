@@ -5,7 +5,7 @@
 <li>This is done using <strong>density operators</strong>.</li>
 <li>We first define the density operator of a single qubit and its Pauli expansion, then compute the <strong>partial trace</strong> of a multi-qubit density operator to obtain the <strong>reduced density operator</strong> for each subsystem.</li>
 </ul>
-<h3>Density operator of a qubit</h3>
+<h3 id="topic-18-1-1">Density operator of a qubit</h3>
 <ul>
 <li>In addition to representing state of a qubit using a vector \(\ket{\psi}\), there is an equivalent representation as an outer product.</li>
 <li>This outer product is called density operator \(\rho\) given by
@@ -113,7 +113,7 @@ e^{i\varphi}\sin\frac{\theta}{2}\cos\frac{\theta}{2} &amp; \sin^2\frac{\theta}{2
 e^{i\varphi}\sin\theta &amp; 1-\cos\theta\end{bmatrix}\]</li>
 </ul>
 <details><summary>Solution</summary><p>Multiply \(\ket{\psi}\bra{\psi}\) directly using \(\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}\) and apply the half-angle identities \(\cos^2\frac{\theta}{2} = \frac{1+\cos\theta}{2}\), \(\sin^2\frac{\theta}{2} = \frac{1-\cos\theta}{2}\), and \(2\sin\frac{\theta}{2}\cos\frac{\theta}{2} = \sin\theta\).</p></details>
-<h3>Density operator from statevector</h3>
+<h3 id="topic-18-1-2">Density operator from statevector</h3>
 <ul>
 <li>Use <code>DensityMatrix</code> from <code>qiskit.quantum_info</code></li>
 </ul>
@@ -131,7 +131,7 @@ rho.draw('latex')</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
 \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \end{bmatrix}\]</div></div>
-<h3>Pauli matrices</h3>
+<h3 id="topic-18-1-3">Pauli matrices</h3>
 <p>\[\begin{aligned}
 \sigma_1 = \sigma_x &amp;= \begin{bmatrix}0 &amp; 1\\ 1 &amp; 0\end{bmatrix} = \vert 0\rangle\langle 1\vert  + \vert 1\rangle\langle 0\vert \\
 \sigma_2 = \sigma_y &amp;= \begin{bmatrix}0 &amp; -i\\ i &amp; 0\end{bmatrix} = -i\vert 0\rangle\langle 1\vert  + i\vert 1\rangle\langle 0\vert \\
@@ -237,7 +237,7 @@ rho.draw('latex')</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
   where \(\vec{r} = (r_x, r_y, r_z)\) are real with \(|\vec{r}| = 1\) and \(\vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)\).</li>
 </ul>
 <details><summary>Solution</summary><p>Compare \(\rho = \frac{1}{2}\begin{bmatrix}1+\cos\theta &amp; e^{-i\varphi}\sin\theta\\ e^{i\varphi}\sin\theta &amp; 1-\cos\theta\end{bmatrix}\) entry-by-entry with \(\frac{1}{2}(I + r_x\sigma_x + r_y\sigma_y + r_z\sigma_z) = \frac{1}{2}\begin{bmatrix}1+r_z &amp; r_x - ir_y\\ r_x + ir_y &amp; 1-r_z\end{bmatrix}\). Matching entries gives \(r_x = \sin\theta\cos\varphi\), \(r_y = \sin\theta\sin\varphi\), \(r_z = \cos\theta\), so \(r_x^2 + r_y^2 + r_z^2 = 1\).</p></details>
-<h3>Trace</h3>
+<h3 id="topic-18-1-4">Trace</h3>
 <ul>
 <li>Trace of a matrix is defined as the sum of diagonal entries.</li>
 <li>
@@ -305,7 +305,7 @@ ho) = 1\):<code class="qp-caption-code">np.trace(rho.data)  # 1.0 + 0j</code></f
 <li>Show that trace is a cyclic function, i.e. \(tr(AB) = tr(BA)\)</li>
 </ul>
 <details><summary>Solution</summary><p>Each Pauli matrix is traceless: \(\mathrm{Tr}(\sigma_x) = \mathrm{Tr}(\sigma_y) = \mathrm{Tr}(\sigma_z) = 0\). For cyclicity, \(\mathrm{Tr}(AB) = \sum_i (AB)_{ii} = \sum_{i,k} A_{ik}B_{ki} = \sum_k \sum_i B_{ki}A_{ik} = \sum_k (BA)_{kk} = \mathrm{Tr}(BA)\).</p></details>
-<h3>Partial trace</h3>
+<h3 id="topic-18-1-5">Partial trace</h3>
 <ul>
 <li>
 <p>Density operator for a two qubit system can be written as 
@@ -441,7 +441,7 @@ from qiskit_aer.noise import (
     pauli_error,
     thermal_relaxation_error,
 )</code></pre></div>
-<h3>Qiskit Aer Noise module</h3>
+<h3 id="topic-18-2-1">Qiskit Aer Noise module</h3>
 <p>The Qiskit Aer noise module contains Python classes to build customized noise models for simulation. There are three key classes:</p>
 <ol>
 <li>The <code>NoiseModel</code> class which stores a noise model used for noisy simulation.</li>
@@ -452,7 +452,7 @@ from qiskit_aer.noise import (
 </li>
 <li>The <code>ReadoutError</code> class which describes classical readout errors.</li>
 </ol>
-<h3>Quantum errors</h3>
+<h3 id="topic-18-2-2">Quantum errors</h3>
 <ul>
 <li><code>kraus_error</code> : \[\mathcal{E}(\rho) = \sum_k E_k\rho E_k^\dagger\] such that \(\sum_k E_k^\dagger E_k = I\)</li>
 <li><code>depolarizing_error</code> : \[\mathcal{E}(\rho) = (1-\lambda)\rho + \lambda\frac{I}{2} = \left(1-\frac{3\lambda}{4}\right)\rho + \frac{\lambda}{4}(X\rho X + Y\rho Y + Z\rho Z)\]</li>
@@ -23476,7 +23476,7 @@ p1given0 = 0.05
 
 ReadoutError([[1 - p1given0, p1given0], [p0given1, 1 - p0given1]])</code></pre><pre class="nb-output"><code>ReadoutError([[0.95 0.05]
  [0.1  0.9 ]])</code></pre></div>
-<h3>Add errors to a noise model</h3>
+<h3 id="topic-18-2-3">Add errors to a noise model</h3>
 <p>When adding a quantum error to a noise model, we must specify the type of <em>instructions</em> that it acts on and what qubits to apply it to. There are two cases of quantum errors:</p>
 <ol>
 <li>All-qubit quantum error</li>

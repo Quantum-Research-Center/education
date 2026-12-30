@@ -4,13 +4,13 @@
 <ul>
 <li>Transpilation is the process of rewriting a given input circuit to match the topology of a specific quantum device, and optimize the circuit instructions for execution on noisy quantum computers.</li>
 </ul>
-<h3>Default transpilation</h3>
+<h3 id="topic-16-1-1">Default transpilation</h3>
 <ul>
 <li>For default transpilation, we use <code>qiskit.compiler.transpile</code></li>
 </ul>
 <div class="nb-cell"><pre><code class="language-python">transpiled_circuit = transpile(circuit, backend)
 transpiled_circuit.draw('mpl', style="iqp")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-003-0.png"/></figure></div>
-<h3>Transpiler stages</h3>
+<h3 id="topic-16-1-2">Transpiler stages</h3>
 <p>Qiskit's prebuilt transpiler pipeline consists of six fundamental stages:</p>
 <ol>
 <li><code>init</code> - This pass runs any initial passes that are required before the circuit can be embedded. This typically involves unrolling custom instructions and converting the circuit to all single- and two-qubit gates. By default, this validates the circuit instructions and translates multi-qubit gates into single- and two-qubit gates.</li>
@@ -94,7 +94,7 @@ After init ops:    OrderedDict({'ry': 12, 'rz': 12, 'cx': 8, 'cz': 2, 'h': 1, 'b
 <li>At any given point in a circuit, we can identify a mapping between currently active “virtual” qubits of the input circuit to hardware qubits of the backend. A hardware qubit can only ever represent a single virtual qubit at a given point, but the mapping might vary over the course of the circuit. In principle, some virtual qubits might not be mapped at all points in the circuit execution, if the lifetime of a virtual qubit state can be shortened, though Qiskit’s built-in pipelines do not use this currently.</li>
 <li>The choice of initial layout is one of the most important factors that affects the quality of the output circuit. The layout stage is often the most computationally expensive stage in the default pipelines; the default plugin for layout even tries several different algorithms</li>
 </ul>
-<h3>Built-in pluggins for layout</h3>
+<h3 id="topic-16-3-1">Built-in pluggins for layout</h3>
 <ul>
 <li><code>default</code> : At the highest optimization levels, attempts to find a perfect layout, then tries a Sabre-based layout-and-routing combined pass.</li>
 <li><code>dense</code> : Finds the densest subgraph (in terms of qubit link degrees) of the backend to use as the initial qubits.</li>

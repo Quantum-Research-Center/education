@@ -2,7 +2,7 @@
 <section class="book-section" id="section-3-1" aria-labelledby="section-3-1-heading"><h2 id="section-3-1-heading">3.1 Statevectors &amp; canonical basis states</h2>
 <p class="qp-intuition">A single qubit is a unit arrow in a two-dimensional complex vector space \(\mathbb{C}^2\)—every valid state is just two complex numbers whose squared lengths add up to 1.</p>
 <div class="qp-contrast"><div class="qp-contrast-card"><h4>Vector form (math)</h4><ul><li>\(\ket{\psi} = a\ket{0} + b\ket{1}\) with \(a, b \in \mathbb{C}\).</li><li>Normalization: \(|a|^2 + |b|^2 = 1\).</li><li>Six axis states: \(\ket{0},\ket{1},\ket{+},\ket{-},\ket{r},\ket{l}\).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Qiskit form (code)</h4><ul><li><code>Statevector([a, b])</code> constructs custom amplitudes.</li><li>Divide by <code>np.linalg.norm(coeff)</code> to normalize.</li><li><code>Statevector.from_label('+')</code> creates canonical basis states.</li></ul></div></div>
-<h3>Qubit representation &amp; normalization</h3>
+<h3 id="topic-3-1-1">Qubit representation &amp; normalization</h3>
 <p>Any two-level physical system can act as a <strong>qubit</strong>—represented mathematically as a unit vector in a 2-dimensional complex Hilbert space.</p>
 <figure class="book-drawing" data-qp-anim="qubit-concept" id="fig-qubit-concept">
 <div class="qp-anim-bar" hidden="">
@@ -92,7 +92,7 @@
 <p class="exercise-note">The reason for using \(\frac{\theta}{2}\) instead of \(\theta\) will become clear when we visualize the state on the Bloch sphere.</p>
 <details><summary>Solution</summary><p>Write \(a = r_0 e^{i\gamma_0}\) and \(b = r_1 e^{i\gamma_1}\) in polar form with \(r_0, r_1 \ge 0\). Since \(r_0^2 + r_1^2 = 1\), set \(r_0 = \cos(\theta/2)\) and \(r_1 = \sin(\theta/2)\) for \(\theta \in [0, \pi]\). Factoring out the global phase \(e^{i\gamma_0}\) gives \(\ket{\psi} = e^{i\gamma_0}(\cos\frac{\theta}{2}\ket{0} + e^{i(\gamma_1 - \gamma_0)}\sin\frac{\theta}{2}\ket{1})\), with \(\varphi = \gamma_1 - \gamma_0 \pmod{2\pi}\).</p></details>
 </aside>
-<h3>Creating statevectors in Qiskit</h3>
+<h3 id="topic-3-1-2">Creating statevectors in Qiskit</h3>
 <p>Creating a qubit state in Qiskit’s <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info"><code>qiskit.quantum_info</code></a> module covers five essentials: importing the tools, building a coefficient array, constructing &amp; drawing <code>Statevector</code>, parameterizing with angles, and normalizing arbitrary vectors.</p>
 <figure class="book-drawing" data-qp-anim="qiskit-statevector-steps" id="fig-qiskit-statevector-steps">
 <div class="qp-anim-bar" hidden="">
@@ -282,7 +282,7 @@ display(ket.draw('latex')) # prints normalized state</code></pre><pre class="nb-
 </div>
 <figcaption>Practice translating symbolic, angle-parameterized, and unnormalized single-qubit states into Qiskit <code>Statevector</code> code.</figcaption>
 </figure>
-<h3>Canonical axis states (labels)</h3>
+<h3 id="topic-3-1-3">Canonical axis states (labels)</h3>
 <ul>
 <li>There are some special qubit states that occur frequently. Qiskit provides labels for them to create.
 \[\begin{aligned}
@@ -339,7 +339,7 @@ display(Statevector.from_label('1').draw("latex"))</code></figcaption>
 </section>
 <section class="book-section" id="section-3-2" aria-labelledby="section-3-2-heading"><h2 id="section-3-2-heading">3.2 Inner products, outer products &amp; Bloch geometry</h2>
 <p class="qp-intuition">The inner product measures how much two quantum states overlap; the outer product turns states into operators; the Bloch sphere draws every pure single-qubit state as a point on a unit 3D sphere.</p>
-<h3>Inner &amp; outer products</h3>
+<h3 id="topic-3-2-1">Inner &amp; outer products</h3>
 <figure class="book-drawing" data-qp-anim="inner-outer-products" id="fig-inner-outer-products">
 <div aria-label="Comparison of inner product, outer product, and operator action on kets" class="drawing-scroll" role="region" tabindex="0">
 <svg aria-label="Inner product, outer product, and ket action" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 178" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -473,7 +473,7 @@ op.draw('latex')</code></pre><div class="nb-output nb-math">\[|\psi\rangle = (0.
     \[\bra{b}\cdot|\phi\rangle\langle\psi|\cdot\ket{k} = \langle b|\phi\rangle\cdot\langle\psi|k\rangle = c_1c_2\]
   which results in a complex number.</li>
 </ul>
-<h3>The Bloch sphere</h3>
+<h3 id="topic-3-2-2">The Bloch sphere</h3>
 <ul>
 <li>For \(\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}\), the real 3-d vector \(\vec{r} = (\cos\varphi\sin\theta, \sin\varphi\sin\theta, \cos\theta)\) which is a point on sphere of radius 1. </li>
 <li>This provides a way to visually represent a state as a point on a sphere called Bloch sphere.</li>
@@ -591,7 +591,7 @@ plt.show()
 </section>
 <section class="book-section" id="section-3-3" aria-labelledby="section-3-3-heading"><h2 id="section-3-3-heading">3.3 Born rule &amp; projective measurement</h2>
 <p class="qp-intuition">Measuring a qubit does not passively read its amplitudes—it picks a basis, rolls the dice according to squared overlap (the Born rule), and collapses the state to that basis outcome.</p>
-<h3>Computational-basis &amp; projective measurement</h3>
+<h3 id="topic-3-3-1">Computational-basis &amp; projective measurement</h3>
 <p>Measuring a qubit converts its complex <strong>probability amplitudes</strong> into random basis outcomes via the Born rule and collapses the state.</p>
 <figure class="book-drawing" data-qp-anim="born-collapse" id="fig-born-collapse">
 <div class="qp-anim-bar" hidden="">

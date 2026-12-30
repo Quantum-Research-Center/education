@@ -18,21 +18,21 @@
 <p class="qp-takeaway"><strong>Takeaway</strong> Run fixed or parameterized circuits to collect shot counts and analyze sampling variance.</p></section>
 <section aria-labelledby="section-12-2-heading" class="book-section" id="section-12-2"><h2 id="section-12-2-heading">12.2 Core Primitives</h2>
 <p>There are two main types of Primitives, designed for the two most common tasks in quantum computing:</p>
-<h3>Sampler (For bitstrings and distributions)</h3>
+<h3 id="topic-12-2-1">Sampler (For bitstrings and distributions)</h3>
 <p>The Sampler is used when you want to know the probability of measuring each state (\(|00\rangle, |01\rangle\), etc.).</p>
 <ul>
 <li><strong>Input</strong>: A Quantum Circuit.</li>
 <li><strong>Output</strong>: Measured bitstrings, which can be tallied into counts.</li>
 <li><strong>Use Case</strong>: Grover’s algorithm, Shor’s algorithm, or simple random number generation.</li>
 </ul>
-<h3>Estimator (For physical properties/observables)</h3>
+<h3 id="topic-12-2-2">Estimator (For physical properties/observables)</h3>
 <p>The Estimator is used when you want to calculate the "expectation value" of an operator (like energy or magnetism).</p>
 <ul>
 <li><strong>Input</strong>: A Quantum Circuit + an Observable (e.g., a Pauli string like \(ZZ\)).</li>
 <li><strong>Output</strong>: A single real number (the average value of that operator).</li>
 <li><strong>Use Case</strong>: VQE (Variational Quantum Eigensolver), chemistry simulations, and QAOA.</li>
 </ul>
-<h3>Implementation Tiers</h3>
+<h3 id="topic-12-2-3">Implementation Tiers</h3>
 <p>You can run the same Primitive code on three different "engines":</p>
 <ul>
 <li>
@@ -45,7 +45,7 @@
 <p>Runtime Implementation: (e.g., <code>Sampler</code> from <code>qiskit_ibm_runtime</code>). Runs on actual IBM Quantum hardware with full error mitigation.</p>
 </li>
 </ul>
-<h3>Local sampler</h3>
+<h3 id="topic-12-2-4">Local sampler</h3>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.primitives import StatevectorSampler as Sampler
 from qiskit import QuantumCircuit
 from qiskit.circuit.library import real_amplitudes

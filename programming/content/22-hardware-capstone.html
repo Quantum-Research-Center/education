@@ -1,15 +1,15 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 6 · Projects &amp; Next Steps</span><span class="qp-ch-obj-pill">Apply</span></div><p><strong>Chapter objective:</strong> Complete a hardware-aware project with full transpilation and noise reporting, then chart your next learning path.</p><ul><li><strong>Hardware fingerprinting, portfolio optimization, or Quantum Nim:</strong> Compile for a target fake backend, tune optimization level, analyze error impact, and interpret results. <em>(Try it: Produce a depth, error, and mitigation report on a chosen capstone.)</em></li><li><strong>Reproducible packaging &amp; paths forward:</strong> Archive dependencies, Qiskit versions, and choose next courses (Quantum Algorithms, Error Correction, QML). <em>(Try it: Checklist-verified notebook plus a personal next-steps reading plan.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/22-hardware-capstone.ipynb">22-hardware-capstone.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
 <section aria-labelledby="section-22-1-heading" class="book-section" id="section-22-1"><h2 id="section-22-1-heading">22.1 Problem 2: Forensic Fingerprinting of Quantum Hardware</h2><p class="qp-intuition">Complete a hardware-aware project with full transpilation and noise reporting, then chart your next learning path.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Compile &amp; benchmark</h4><ul><li>Transpile onto a realistic fake backend coupling map.</li><li>Compare depth and two-qubit gate counts across opt levels 0–3.</li><li>Apply basic readout mitigation and report raw vs. mitigated results.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Reproduce &amp; advance</h4><ul><li>Pin Python, Qiskit, Aer, and Runtime versions cleanly.</li><li>Archive backend metadata and random seeds.</li><li>Branch into Quantum Algorithms, QEC, or QML next.</li></ul></div></div>
 <hr/>
-<h3>1. Context: The Digital Fingerprint</h3>
+<h3 id="topic-22-1-1">1. Context: The Digital Fingerprint</h3>
 <p>In the classical world, no two pieces of hardware are truly identical. Every digital camera sensor has "hot pixels," and every printer has microscopic patterns in how it sprays ink. These imperfections act as a <strong>fingerprint</strong> that can be used to identify which specific machine created a document or a photo.</p>
 <p>Quantum computers are no different. In the current <strong>NISQ (Noisy Intermediate-Scale Quantum)</strong> era, every Quantum Processing Unit (QPU) has its own "personality." This personality is defined by its unique noise profile: how often a bit flips accidentally, how quickly a qubit loses its quantum state (\(T_1\) and \(T_2\) times), and how much "crosstalk" exists between neighbors. </p>
 <p>If you run the same circuit on two different IBM quantum computers, the results will look slightly different because of these "ghosts" in the hardware.</p>
 <hr/>
-<h3>2. The Objective</h3>
+<h3 id="topic-22-1-2">2. The Objective</h3>
 <p>Your goal is to act as a <strong>Quantum Forensic Analyst</strong>. You will build a "Fingerprint Library" for several simulated quantum backends and then write a classification script that can identify an "Unknown" backend based solely on the noise in its output.</p>
 <hr/>
-<h3>3. Your Tasks</h3>
+<h3 id="topic-22-1-3">3. Your Tasks</h3>
 <ol>
 <li><strong>Characterize the Targets:</strong> Use <code>qiskit-aer</code> to create three distinct noisy simulators (using <code>NoiseModel.from_backend</code>) based on real IBM devices (e.g., <code>ibm_brisbane</code>, <code>ibm_kyoto</code>, and <code>ibm_osaka</code>).</li>
 <li><strong>Design "Probe" Circuits:</strong> Create a suite of 3–5 short circuits designed to "stress" the hardware and amplify its specific noise. <ul>
@@ -24,14 +24,14 @@
 <li><strong>Identify the Source:</strong> Correctively label which of your three target backends produced the unknown data.</li>
 </ol>
 <hr/>
-<h3>4. Technical Constraints</h3>
+<h3 id="topic-22-1-4">4. Technical Constraints</h3>
 <ul>
 <li><strong>Software:</strong> Use <code>qiskit</code> (v1.0+) and <code>qiskit-aer</code>.</li>
 <li><strong>Metrics:</strong> You must use a formal statistical method to compare distributions; "eyeballing" the graphs is not sufficient for full credit.</li>
 <li><strong>Consistency:</strong> Ensure you use the same number of <code>shots</code> for both your library generation and your blind test to maintain statistical parity.</li>
 </ul>
 <hr/>
-<h3>5. Deliverables</h3>
+<h3 id="topic-22-1-5">5. Deliverables</h3>
 <p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
 <ul>
 <li>Your <strong>Fingerprint Library</strong> showing the unique noise signatures of your chosen backends.</li>
@@ -42,14 +42,14 @@
 <p class="qp-takeaway"><strong>Takeaway</strong> Compile for a target fake backend, tune optimization level, analyze error impact, and interpret results.</p></section>
 <section aria-labelledby="section-22-2-heading" class="book-section" id="section-22-2"><h2 id="section-22-2-heading">22.2 Problem 4: Portfolio Optimization with Real Market Data</h2>
 <hr/>
-<h3>1. Context: The Risk-Reward Balance</h3>
+<h3 id="topic-22-2-1">1. Context: The Risk-Reward Balance</h3>
 <p>In the financial world, an investor’s goal is to pick a "Portfolio" (a collection of stocks) that provides the highest possible return for the lowest possible risk. This is known as <strong>Mean-Variance Optimization</strong>. </p>
 <p>As the number of available stocks increases, the number of possible combinations grows exponentially. Finding the "Perfect" balance becomes a massive search problem. While classical computers use calculus to solve this, Quantum Computers use an algorithm called <strong>QAOA (Quantum Approximate Optimization Algorithm)</strong> to "shape" a quantum state until it represents the most profitable combination of assets.</p>
 <hr/>
-<h3>2. The Objective</h3>
+<h3 id="topic-22-2-2">2. The Objective</h3>
 <p>Your goal is to build a hybrid quantum-classical pipeline that pulls <strong>real-time stock market data</strong>, processes it into a mathematical format a quantum computer understands, and uses a quantum algorithm to suggest the best 3-stock portfolio from a list of 6 candidates.</p>
 <hr/>
-<h3>3. Your Tasks</h3>
+<h3 id="topic-22-2-3">3. Your Tasks</h3>
 <ol>
 <li><strong>Data Acquisition:</strong> Use a Python library (like <code>yfinance</code>) to download at least 6 months of historical closing prices for 6 tickers of your choice (e.g., <code>AAPL</code>, <code>TSLA</code>, <code>BTC-USD</code>, <code>GOOGL</code>, <code>AMZN</code>, <code>NFLX</code>).</li>
 <li><strong>Calculate the Statistics:</strong> Compute the <strong>Expected Returns</strong> (how much the stock goes up on average) and the <strong>Covariance Matrix</strong> (how much the stocks move together or apart).</li>
@@ -61,14 +61,14 @@
 <li><strong>Benchmark:</strong> Solve the exact same problem using a classical solver (like <code>NumPyMinimumEigensolver</code> or a brute-force search) and compare the results.</li>
 </ol>
 <hr/>
-<h3>4. Technical Constraints</h3>
+<h3 id="topic-22-2-4">4. Technical Constraints</h3>
 <ul>
 <li><strong>Software:</strong> Use <code>qiskit-optimization</code> and <code>yfinance</code>.</li>
 <li><strong>Penalty Factor:</strong> You will need to choose a "Penalty" value (\(\rho\)) for your budget constraint. If it’s too low, the quantum computer will ignore your budget; if it’s too high, it won't find the best stocks.</li>
 <li><strong>Backend:</strong> You may use the <code>AerSimulator</code> for your quantum runs.</li>
 </ul>
 <hr/>
-<h3>5. Deliverables</h3>
+<h3 id="topic-22-2-5">5. Deliverables</h3>
 <p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
 <ul>
 <li>A table showing the <strong>Expected Returns</strong> and <strong>Risk</strong> of the 6 stocks you chose.</li>
@@ -79,14 +79,14 @@
 <p class="qp-takeaway"><strong>Takeaway</strong> Archive dependencies, Qiskit versions, and choose next courses (Quantum Algorithms, Error Correction, QML).</p></section>
 <section aria-labelledby="section-22-3-heading" class="book-section" id="section-22-3"><h2 id="section-22-3-heading">22.3 Problem 5: Quantum Nim (The State-Eater Game)</h2>
 <hr/>
-<h3>1. Context: The Game of Nim</h3>
+<h3 id="topic-22-3-1">1. Context: The Game of Nim</h3>
 <p>In the classical game of <strong>Nim</strong>, players take turns removing objects (like matches or stones) from distinct heaps. The person who takes the last object wins (or loses, depending on the variation). It is a game of pure mathematical strategy, where every position can be defined as "winning" or "losing" based on binary logic.</p>
 <p>In <strong>Quantum Nim</strong>, we don't have heaps of stones. Instead, we have a <strong>shared quantum state</strong> (a multi-qubit system). The "objects" are the possible outcomes (basis states) of the system. Instead of simply picking up a stone, a player's "move" consists of applying a <strong>Unitary Transformation</strong> or a <strong>Partial Measurement</strong> to "eat" or collapse parts of the quantum state.</p>
 <hr/>
-<h3>2. The Objective</h3>
+<h3 id="topic-22-3-2">2. The Objective</h3>
 <p>Your goal is to build a 3-qubit Quantum Nim engine. You will start with a highly entangled state (a <strong>W-state</strong>), and two players (Alice and Bob) will take turns "consuming" the entanglement. The winner is the player who successfully forces the system into a specific "Target State" (the \(|000\rangle\) ground state) after a set number of moves.</p>
 <hr/>
-<h3>3. Your Tasks</h3>
+<h3 id="topic-22-3-3">3. Your Tasks</h3>
 <ol>
 <li><strong>Initialize the "Heap":</strong> Write a function to prepare a 3-qubit <strong>W-state</strong>: 
     \[|W\rangle = \frac{1}{\sqrt{3}}(|001\rangle + |010\rangle + |100\rangle)\]
@@ -103,14 +103,14 @@
 </li>
 </ol>
 <hr/>
-<h3>4. Technical Constraints</h3>
+<h3 id="topic-22-3-4">4. Technical Constraints</h3>
 <ul>
 <li><strong>Software:</strong> Use <code>qiskit</code> (v1.0+) and the <code>Statevector</code> class for precise probability tracking.</li>
 <li><strong>Winning Condition:</strong> A player wins if, after their move, the probability of the system being in the \(|000\rangle\) state is \(&gt; 90\%\).</li>
 <li><strong>Simulation:</strong> Run 500 simulated games of "Random Move" vs "Strategic Move" to collect win-rate data.</li>
 </ul>
 <hr/>
-<h3>5. Deliverables</h3>
+<h3 id="topic-22-3-5">5. Deliverables</h3>
 <p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
 <ul>
 <li>The code for the <strong>W-state</strong> preparation and the interactive Game Loop.</li>
@@ -118,4 +118,4 @@
 <li><strong>Discussion Question:</strong> In classical Nim, the game is "Solved" (the first player can always win if they know the math). Is Quantum Nim also "Solved"? Based on your entanglement simulations, does the first player still have a guaranteed advantage, or does quantum uncertainty make the game unpredictable?</li>
 </ul>
 <p class="qp-takeaway"><strong>Takeaway</strong> Apply Problem 5: Quantum Nim (The State-Eater Game) directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-22-4-heading" class="book-section" id="section-22-4"><h2 id="section-22-4-heading">22.4 Reproducible packaging &amp; paths forward</h2><p>Before sharing or archiving a quantum computing project:</p><ul><li><strong>Pin versions:</strong> record Python, Qiskit, Aer, and Runtime versions (as in <code>TESTING.md</code> and <code>requirements.txt</code>).</li><li><strong>Log hardware metadata:</strong> save the backend name, coupling map, optimization level, and random seeds.</li><li><strong>Report both ideal and noisy results:</strong> always show the noiseless reference beside noisy Aer or QPU data.</li></ul><h3>Where to go next</h3><ul><li><strong><a href="../algorithms/index.html">Quantum Algorithms</a></strong> — deeper asymptotic analysis, QSVT, and quantum walks.</li><li><strong><a href="../error-correction/index.html">Quantum Error Correction</a></strong> — stabilizer codes, surface codes, and fault-tolerant thresholds.</li><li><strong><a href="../qml/index.html">Quantum Machine Learning</a></strong> — variational circuits, kernels, and barren plateaus.</li></ul><p class="qp-takeaway"><strong>Takeaway</strong> Apply Reproducible packaging &amp; paths forward directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 22 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 22):</strong> Before moving on, check that you can complete these quick hands-on items:</p><ul><li>Produce a depth, error, and mitigation report on a chosen capstone.</li><li>Checklist-verified notebook plus a personal next-steps reading plan.</li></ul></aside></section>
+<section aria-labelledby="section-22-4-heading" class="book-section" id="section-22-4"><h2 id="section-22-4-heading">22.4 Reproducible packaging &amp; paths forward</h2><p>Before sharing or archiving a quantum computing project:</p><ul><li><strong>Pin versions:</strong> record Python, Qiskit, Aer, and Runtime versions (as in <code>TESTING.md</code> and <code>requirements.txt</code>).</li><li><strong>Log hardware metadata:</strong> save the backend name, coupling map, optimization level, and random seeds.</li><li><strong>Report both ideal and noisy results:</strong> always show the noiseless reference beside noisy Aer or QPU data.</li></ul><h3 id="topic-22-4-1">Where to go next</h3><ul><li><strong><a href="../algorithms/index.html">Quantum Algorithms</a></strong> — deeper asymptotic analysis, QSVT, and quantum walks.</li><li><strong><a href="../error-correction/index.html">Quantum Error Correction</a></strong> — stabilizer codes, surface codes, and fault-tolerant thresholds.</li><li><strong><a href="../qml/index.html">Quantum Machine Learning</a></strong> — variational circuits, kernels, and barren plateaus.</li></ul><p class="qp-takeaway"><strong>Takeaway</strong> Apply Reproducible packaging &amp; paths forward directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 22 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 22):</strong> Before moving on, check that you can complete these quick hands-on items:</p><ul><li>Produce a depth, error, and mitigation report on a chosen capstone.</li><li>Checklist-verified notebook plus a personal next-steps reading plan.</li></ul></aside></section>

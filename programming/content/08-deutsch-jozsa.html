@@ -17,7 +17,7 @@
 <li>Suppose that one of the four Boolean functions is chosen at random, say \(f\).</li>
 <li>Is \(f\) constant or balanced?</li>
 </ul>
-<h3>Classical solution</h3>
+<h3 id="topic-8-2-1">Classical solution</h3>
 <ul>
 <li>We have to compute \(f\) for both inputs \(x = 0\) and \(x = 1\).</li>
 </ul>
@@ -72,7 +72,7 @@ display(oracle(0).draw("mpl"))
 display(oracle(1).draw("mpl"))
 display(oracle(2).draw("mpl"))
 display(oracle(3).draw("mpl"))</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-007-0.png"/></figure><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-007-1.png"/></figure><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-007-2.png"/></figure><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-007-3.png"/></figure></div>
-<h3>Quantum Parallelism</h3>
+<h3 id="topic-8-3-1">Quantum Parallelism</h3>
 <ul>
 <li>Because we are implementing function computation as a unitary transform \(U_f\), it can be applied to a general input state, say \(a|x_1\rangle + b|x_2\rangle\)
     \[U_f(a|x_1\rangle + b|x_2\rangle)|y\rangle = a|x_1\rangle|y\oplus f(x_1)\rangle + b|x_2\rangle|y\oplus f(x_2)\rangle\]</li>
@@ -190,7 +190,7 @@ Constant</code></pre><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= - \fr
 </ul>
 </li>
 </ul>
-<h3>Task:</h3>
+<h3 id="topic-8-5-1">Task:</h3>
 <ul>
 <li>Fix \(n\) and \(N = 2^n\). </li>
 <li>Let \(\mathcal{C}\) be the set of constant Boolean functions and \(\mathcal{B}\) be the set of balanced Boolean functions.</li>
@@ -199,7 +199,7 @@ Constant</code></pre><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= - \fr
 <li>It is possible to evaluate \(f\) at any input \(x\), i.e. we can query \(f\).</li>
 <li>The task is to determine whether \(f\in \mathcal{C}\) or \(f\in \mathcal{B}\) using as few queries to \(f\).</li>
 </ul>
-<h3>Classical algorithms:</h3>
+<h3 id="topic-8-5-2">Classical algorithms:</h3>
 <h4>Deterministic strategy</h4>
 <ul>
 <li>It requires querying \(f\) at least \(\frac{N}{2} + 1\) times.</li>
@@ -208,11 +208,11 @@ Constant</code></pre><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= - \fr
 <ul>
 <li>Query \(k\) random inputs and answer "constant" if all values agree: a balanced function is misjudged with probability about \(2^{1-k}\), so 3 queries give error below \(1/4\).</li>
 </ul>
-<h3>Quantum algorithm:</h3>
+<h3 id="topic-8-5-3">Quantum algorithm:</h3>
 <ul>
 <li>One query to \(f\) and no error.</li>
 </ul>
-<h3>Quantum strategy</h3>
+<h3 id="topic-8-5-4">Quantum strategy</h3>
 <ul>
 <li>We need a quantum oracle for querying \(f\).<ul>
 <li>It will be implemented as a unitary operator \(U_f\) \[|x\rangle|y\rangle\xrightarrow{U_f}|x\rangle|y\oplus f(x)\rangle\]</li>
@@ -241,7 +241,7 @@ import numpy as np</code></pre></div>
 <div class="nb-cell"><pre><code class="language-python">temp = QuantumCircuit(4)
 t1 = temp.compose(Hn(4))
 t1.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-018-0.png"/></figure></div>
-<h3>Constructing the Oracle \(U_f\) for constant function</h3>
+<h3 id="topic-8-5-5">Constructing the Oracle \(U_f\) for constant function</h3>
 <ul>
 <li>This is the easy part, just let input \(x\) pass.</li>
 <li>Choose the target bit to be 0 or 1 by applying not gate to it at random.</li>
@@ -254,7 +254,7 @@ t1.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by 
     return qc</code></pre></div>
 <div class="nb-cell"><pre><code class="language-python">display(constant(3).draw("mpl"))
 display(constant(3).num_qubits)</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-021-0.png"/></figure><pre class="nb-output"><code>4</code></pre></div>
-<h3>Constructing the Oracle \(U_f\) for balanced function</h3>
+<h3 id="topic-8-5-6">Constructing the Oracle \(U_f\) for balanced function</h3>
 <ul>
 <li>Partition \(\{0,1\}^n\) into equal parts \(A, B\) at random.</li>
 <li>Say \(A\) is mapped to 1</li>
@@ -293,7 +293,7 @@ def balanced(num_qubits):
     display(Statevector(qc).draw("latex"))
     return qc</code></pre></div>
 <div class="nb-cell"><pre><code class="language-python">balanced(3).draw("mpl")</code></pre><pre class="nb-output"><code>[7 0 1 6]</code></pre><div class="nb-output nb-math">\[|1000\rangle\]</div><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-024-2.png"/></figure></div>
-<h3>Deutsch Oracle</h3>
+<h3 id="topic-8-5-7">Deutsch Oracle</h3>
 <ul>
 <li>Choose constant or balanced functions sets at random.</li>
 <li>Use the appropriate oracle for \(f\)</li>
@@ -311,7 +311,7 @@ def balanced(num_qubits):
 display(U_f.num_qubits)
 # display(Uc.draw("mpl"))
 # U_f = Uc.to_gate(label="U_f")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/08-deutsch-jozsa-027-0.png"/></figure><pre class="nb-output"><code>4</code></pre></div>
-<h3>Circuit</h3>
+<h3 id="topic-8-5-8">Circuit</h3>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
 def deutsch_circuit(oracle):
     n = oracle.num_qubits - 1

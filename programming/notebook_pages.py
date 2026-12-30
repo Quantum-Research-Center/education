@@ -221,7 +221,7 @@ def chapter(number, path):
                 level, title = item[1], item[2]
                 if level == 3:
                     k += 1
-                    out.append(f'<h3>{escape(title)}</h3>')
+                    out.append(f'<h3 id="topic-{number}-{m}-{k}">{escape(title)}</h3>')  # the anchor course_builder gives it; the outline check reads its number
                 else:
                     out.append(f'<h{level}>{escape(title)}</h{level}>')
             else:

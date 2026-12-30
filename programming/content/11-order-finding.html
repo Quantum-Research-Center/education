@@ -4,7 +4,7 @@
 <li><strong>Input</strong>: Positive integers \(N\) and \(a \lt N\) and they are coprime to each other.</li>
 <li><strong>Task</strong>: Find smallest integer \(r\) such that \[a^r\equiv 1\bmod N\]</li>
 </ul>
-<h3>Oracle</h3>
+<h3 id="topic-11-1-1">Oracle</h3>
 <ul>
 <li>Construct the oracle \(U_a\) such that \[U_a|x\rangle = |ax\bmod N\rangle\]</li>
 <li>Here after, we assume that all multiplications within a ket are \(\bmod N\).</li>
@@ -127,7 +127,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>Subgroup: Hidden subgroup \(K\) </li>
 <li>A function \(F: G\to X\) such that \(F\) is constant on cosets of \(K\)</li>
 </ul>
-<h3>Deutsch Problem</h3>
+<h3 id="topic-11-5-1">Deutsch Problem</h3>
 <ul>
 <li>Input: \(f:\{0,1\}\to\{0,1\}\) which can be either constant or balanced.</li>
 <li>Task: Determine whether \(f\) is constant or balanced.</li>
@@ -136,7 +136,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>\(K = \{0,1\}\) for constant and \(K = \{0\}\) for balanced</li>
 <li>\(F\) is constant on cosets of \(K\)</li>
 </ul>
-<h3>Deutsch-Jozsa Problem</h3>
+<h3 id="topic-11-5-2">Deutsch-Jozsa Problem</h3>
 <ul>
 <li>Input: \(f:\{0,1\}^n\to\{0,1\}\) which can be either constant or balanced.</li>
 <li>Task: Determine whether \(f\) is constant or balanced.</li>
@@ -149,7 +149,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
                     \[x\oplus_p y = p^{-1}(p(x)\oplus^n p(y))\]
                     where \(\oplus^n\) is bit-wise \(\oplus\).</li>
 </ul>
-<h3>Simon's algorithm</h3>
+<h3 id="topic-11-5-3">Simon's algorithm</h3>
 <ul>
 <li>Input: \(f:\{0,1\}^n\to\{0,1\}^n\)</li>
 <li>Promise: \(f\) is one-to-one or two-to-one</li>
@@ -164,7 +164,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>\(F = f: f(x\oplus s) = f(x)\)</li>
 <li>\(K = \{0^n\}\) or \(K = \{0^n, s\}\)</li>
 </ul>
-<h3>Period-finding</h3>
+<h3 id="topic-11-5-4">Period-finding</h3>
 <ul>
 <li>Input: \(f: Z\to Z\) such that \(\exists r\) \(f(x + r) = f(x)\)</li>
 <li>Task: find \(r\)</li>
@@ -173,7 +173,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>\(K = \{0, r, 2r, \dots\}\)</li>
 <li>\(F : f(x + r) = f(x)\)</li>
 </ul>
-<h3>Order-finding</h3>
+<h3 id="topic-11-5-5">Order-finding</h3>
 <ul>
 <li>Input: \(N\) and \(a\) such that \(1\leq a &lt; N\) is co-prime to \(N\)</li>
 <li>Task: Find smallest \(r\) such that \(a^r\equiv 1\mod N\)</li>

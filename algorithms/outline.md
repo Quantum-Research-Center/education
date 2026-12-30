@@ -1,6 +1,6 @@
 # Quantum Algorithms
 
-## 0 Foundations and Prerequisites
+## 0 Foundations and Prerequisites {hilbert-space, tensor-product, quantum-circuits}
 ### 0.1 Linear Algebra and Dirac Notation
 #### 0.1.1 Kets, bras, inner products, and normalization§
 #### 0.1.2 Unitary operators, Hermitian matrices, and eigenvalues§
@@ -13,22 +13,24 @@
 ### 0.4 Mathematical Toolkit for Algorithms
 #### 0.4.1 Complex roots of unity and geometric cancellation§
 #### 0.4.2 Probability, modular arithmetic, and binary notation§
-## 1 Quantum Algorithmic Thinking
+
+## 1 Quantum Algorithmic Thinking {quantum-algorithms}
 ### 1.1 How a Quantum Algorithm Works
 #### 1.1.1 The quantum algorithm workflow§
 #### 1.1.2 Elements of quantum computation§
-#### 1.1.3 Universal gate sets§
+#### 1.1.3 Universal gate sets§ {universal-gate-sets}
 ### 1.2 Core Quantum Algorithmic Paradigms
-#### 1.2.1 Structure and symmetry: phases and the Fourier transform§
-#### 1.2.2 Geometry and amplification: reflections and quantum walks§
-#### 1.2.3 Linear algebra as a circuit: block encodings and polynomial transforms§
+#### 1.2.1 Structure and symmetry: phases and the Fourier transform§ {quantum-fourier-transform}
+#### 1.2.2 Geometry and amplification: reflections and quantum walks§ {quantum-walks}
+#### 1.2.3 Linear algebra as a circuit: block encodings and polynomial transforms§ {block-encoding}
 ### 1.3 Classical Feedback and Algorithm Composition
-#### 1.3.1 Variational circuits and adaptive measurement§
+#### 1.3.1 Variational circuits and adaptive measurement§ {variational-quantum-circuits}
 #### 1.3.2 How algorithms are built by composition§
-### 1.4 Algorithm Resource Analysis
+### 1.4 Algorithm Resource Analysis {quantum-advantage}
 #### 1.4.1 Asymptotic growth and Big-O notation§
 #### 1.4.2 Quantum resource metrics and end-to-end cost§
-## 2 Phase Encoding
+
+## 2 Phase Encoding {reversible-computation, controlled-unitaries, phase-estimation, simons-algorithm}
 ### 2.1 Clean Oracles and Controlled Phases
 #### 2.1.1 Clean uncomputation and phase oracles§
 #### 2.1.2 Eigenstate kickback and the Hadamard test§
@@ -41,18 +43,19 @@
 #### 2.3.2 Recovering the secret over GF(2)§
 ### 2.4 Continuous Phase Encoding
 #### 2.4.1 Phase arithmetic and precision§
-## 3 Fourier Methods
+
+## 3 Fourier Methods {quantum-fourier-transform}
 ### 3.1 The Fourier Transform
 #### 3.1.1 Roots of unity and cancellation§
 #### 3.1.2 Periodic states and frequency peaks§
 #### 3.1.3 Circuit construction§
 #### 3.1.4 Approximation and cost§
-### 3.2 Phase Estimation
+### 3.2 Phase Estimation {phase-estimation}
 #### 3.2.1 Controlled powers and kickback§
 #### 3.2.2 Exact phases§
 #### 3.2.3 Resolution and success probability§
 #### 3.2.4 Superpositions of eigenstates§
-### 3.3 Order Finding
+### 3.3 Order Finding {shors-algorithm}
 #### 3.3.1 Modular multiplication as a unitary§
 #### 3.3.2 Eigenstates and the sample s/r§
 #### 3.3.3 Continued fractions§
@@ -60,7 +63,8 @@
 #### 3.4.1 From order to factors§
 #### 3.4.2 Resources§
 #### 3.4.3 Hidden subgroup problems§
-## 4 Amplitude Manipulation
+
+## 4 Amplitude Manipulation {amplitude-amplification, grovers-algorithm}
 ### 4.1 Reflections
 #### 4.1.1 The good–bad plane§
 #### 4.1.2 Two reflections make a rotation§
@@ -68,14 +72,15 @@
 ### 4.2 Phase Sequences
 #### 4.2.1 Exact amplification§
 #### 4.2.2 Fixed-point amplification§
-### 4.3 Amplitude Estimation
+### 4.3 Amplitude Estimation {amplitude-estimation}
 #### 4.3.1 Eigenvalues of the iterate§
 #### 4.3.2 Estimation by phase estimation§
 #### 4.3.3 Mean estimation§
 ### 4.4 Search Applications
 #### 4.4.1 Minimum finding§
 #### 4.4.2 Optimality and limits§
-## 5 Quantum Walks
+
+## 5 Quantum Walks {quantum-walks}
 ### 5.1 Discrete Walks
 #### 5.1.1 Classical random walks§
 #### 5.1.2 Coin and shift registers§
@@ -89,12 +94,13 @@
 #### 5.3.2 Phase gap and spectral gap§
 ### 5.4 Walk Algorithms
 #### 5.4.1 Searching with a walk§
-#### 5.4.2 Element distinctness§
+#### 5.4.2 Element distinctness§ {element-distinctness-walk}
 #### 5.4.3 Exponential speedups and limits§
+
 ## 6 Operator Embedding
 ### 6.1 Unitary Embeddings
 #### 6.1.1 Matrices that are not unitary§
-#### 6.1.2 Block encodings§
+#### 6.1.2 Block encodings§ {block-encoding}
 #### 6.1.3 Postselection and success probability§
 ### 6.2 Linear Combinations of Unitaries
 #### 6.2.1 PREPARE and SELECT§
@@ -103,25 +109,27 @@
 ### 6.3 Composing Encodings
 #### 6.3.1 Products of encoded matrices§
 #### 6.3.2 Error propagation§
-#### 6.3.3 Oblivious amplitude amplification§
+#### 6.3.3 Oblivious amplitude amplification§ {amplitude-amplification}
 ### 6.4 Access Models
 #### 6.4.1 Sparse access§
 #### 6.4.2 Classical data and dequantization§
+
 ## 7 Polynomial Transformations
-### 7.1 Signal Processing
+### 7.1 Signal Processing {quantum-signal-processing}
 #### 7.1.1 The signal rotation§
 #### 7.1.2 Phase sequences§
 #### 7.1.3 Parity and boundedness§
 ### 7.2 Spectral Transformations
 #### 7.2.1 Acting on eigenvalues§
-#### 7.2.2 Qubitization§
-#### 7.2.3 Singular value transformation§
+#### 7.2.2 Qubitization§ {qubitization}
+#### 7.2.3 Singular value transformation§ {quantum-singular-value-transformation}
 ### 7.3 Algorithm Construction
 #### 7.3.1 Filters and projectors§
 #### 7.3.2 Matrix inversion§
 #### 7.3.3 Hamiltonian simulation by polynomials§
-## 8 Evolution Engineering
-### 8.1 Product Formulas
+
+## 8 Evolution Engineering {hamiltonian-simulation}
+### 8.1 Product Formulas {product-formulas}
 #### 8.1.1 The simulation problem§
 #### 8.1.2 Commuting and noncommuting terms§
 #### 8.1.3 First-order error and step selection§
@@ -134,26 +142,28 @@
 #### 8.3.1 Following an eigenstate§
 #### 8.3.2 Gap and runtime§
 #### 8.3.3 Adiabatic optimization and its limits§
-## 9 Variational Methods
+
+## 9 Variational Methods {variational-quantum-eigensolver}
 ### 9.1 Parameterized Circuits
 #### 9.1.1 Trial states and expressiveness§
 #### 9.1.2 Objectives as expectation values§
 #### 9.1.3 Measurement budgets§
-### 9.2 Optimization
+### 9.2 Optimization {quantum-approximate-optimization-algorithm}
 #### 9.2.1 Parameter-shift gradients§
 #### 9.2.2 Shot noise and hardware noise§
 #### 9.2.3 Barren plateaus and trainability§
 ### 9.3 Variational Algorithms
 #### 9.3.1 The variational eigensolver§
-#### 9.3.2 The quantum approximate optimization algorithm§
+#### 9.3.2 The quantum approximate optimization algorithm§ {quantum-approximate-optimization-algorithm}
 #### 9.3.3 Evidence and benchmarking§
-## 10 Adaptive Measurement
+
+## 10 Adaptive Measurement {dynamic-circuits}
 ### 10.1 Conditional Computation
 #### 10.1.1 Branches and classical records§
 #### 10.1.2 Deferred measurement§
 #### 10.1.3 Measurement-dependent corrections§
 ### 10.2 Adaptive Estimation
-#### 10.2.1 Iterative phase estimation§
+#### 10.2.1 Iterative phase estimation§ {phase-estimation}
 #### 10.2.2 A worked example with feedback§
 #### 10.2.3 Precision limits and robust estimation§
 ### 10.3 Measurement-Based Methods

@@ -13,7 +13,7 @@
 \[QFT_2 = \frac{1}{\sqrt{2}}\sum_{x = 0}^{1}\sum_{y = 0}^{1}\omega^{xy}|x\rangle\langle y|=\frac{1}{\sqrt{2}}(|0\rangle\langle 0| + |0\rangle\langle 1| + |1\rangle\langle 0| - |1\rangle\langle 1|)=H\]</p>
 </li>
 </ul>
-<h3>Fast Fourier trick</h3>
+<h3 id="topic-10-1-1">Fast Fourier trick</h3>
 <ul>
 <li>Consider \(x\) and \(y\) to be bit strings representing states. \[\begin{align}|x\rangle|a\rangle &amp;= |2x + a\rangle\\|b\rangle|y\rangle &amp;= |2^{n-1}b + y\rangle\end{align}\]</li>
 <li>Recursive backtracking (\(n\geq 2\)) \[\begin{align*}
@@ -31,7 +31,7 @@ QFT_n |2x + a\rangle = QFT_n|x\rangle|a\rangle &amp;= \frac{1}{\sqrt{2^n}}\sum_{
 \end{align*}\]</li>
 <li>\(QFT_n = SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\cdot CR_{n}\cdot (QFT_{n-1}\otimes I)\)</li>
 </ul>
-<h3>Phase gates</h3>
+<h3 id="topic-10-1-2">Phase gates</h3>
 <ul>
 <li>
 <p>The gates \(CR_n\) act as follows: \[|y\rangle|a\rangle\to \omega^{ay}|y\rangle|a\rangle\]
@@ -115,7 +115,7 @@ CRn(2)
 1 &amp;amp; 0  \\
  0 &amp;amp; 1  \\
  \end{bmatrix}\]</div><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/10-qft-phase-estimation-007-2.png"/></figure><pre class="nb-output"><code>Instruction(name='CR2', num_qubits=2, num_clbits=0, params=[])</code></pre></div>
-<h3>Swap gate</h3>
+<h3 id="topic-10-1-3">Swap gate</h3>
 <ul>
 <li>We need \(|y\rangle|b\rangle\to |b\rangle|y\rangle\)</li>
 <li>We can think of it as cyclic shift.</li>
@@ -206,7 +206,7 @@ def QFT(num_qubits):
 <ul>
 <li>Here \(\varphi_t\) is \(t\)-bit approximation of \(\varphi\).</li>
 </ul>
-<h3>Qiskit implimentation</h3>
+<h3 id="topic-10-3-1">Qiskit implimentation</h3>
 <ul>
 <li>\(U\) is usually treated as a block box.</li>
 <li>We need to sample a random unitary gate \(U\) and need to know it's eigen vector \(|u\rangle\).</li>
