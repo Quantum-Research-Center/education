@@ -1,32 +1,159 @@
-/* Consistent reading hierarchy across the computing course. */
+/* Minimalist, relaxing reading hierarchy across Quantum Computing (aligned with Quantum Programming). */
 @media screen{
- .ebook .chapter-header{padding-bottom:32px;margin-bottom:36px;border-bottom:1px solid var(--line-strong)}
- .ebook .chapter-header h1{font-size:clamp(34px,4vw,48px);line-height:1.14;letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
+ .ebook .chapter-header{padding-bottom:1.6rem;margin-bottom:2.2rem;border-bottom:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent)}
+ .ebook .chapter-header h1{font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-.03em;max-width:22ch;text-wrap:balance}
  .ebook .chapter-kicker,.ebook .book-kicker{font-size:11px;letter-spacing:.1em}
- .ebook .chapter-subtitle{font-size:1.12em;line-height:1.7;max-width:65ch;color:var(--ink-soft)}
- .ebook .chapter-banner{padding:0;border:0;border-radius:0;background:transparent;margin-bottom:32px}
- .ebook .chapter-pagination a{padding:14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:13px}
+ .ebook .chapter-subtitle{font-size:1.1em;line-height:1.68;max-width:64ch;color:var(--ink-soft)}
+ .ebook .chapter-intro{max-width:66ch;line-height:1.74}
+ .ebook .chapter-banner{padding:0;border:0;border-radius:10px;overflow:hidden;background:transparent;margin-bottom:1.8rem}
+ .ebook .chapter-pagination a{padding:12px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);border-radius:0;background:transparent;font-size:13px}
  .ebook .chapter-pagination a:hover{border-color:var(--blue);color:var(--blue-strong)}
- .ebook .chapter-pagination small{font-size:10px;letter-spacing:.04em;margin-bottom:5px}
- .ebook .chapter-pagination-top{gap:12px;margin-bottom:30px}
- .ebook .chapter-topic-map{padding:24px 0;border-block:1px solid var(--line);border-inline:0;border-radius:0;background:transparent}
- .ebook .topic-map-branch li a{font-size:13px;line-height:1.6}
- .ebook .book-part{margin-top:3.5em;padding-top:2em;border-top:2px solid var(--line-strong)}
- .ebook .book-part h2{font-size:1.7em;line-height:1.3;letter-spacing:-.02em}
- .ebook .reading-topic>.topic-heading{font-size:1.28em;line-height:1.45;padding-left:16px;border-left:3px solid var(--subsection-heading)}
- .ebook .reading-topic .book-exposition>p{line-height:1.85;margin-bottom:1.15em}
- .ebook .heading-link{opacity:.55}
+ .ebook .chapter-pagination small{font-size:10px;letter-spacing:.04em;margin-bottom:4px}
+ .ebook .chapter-pagination-top{gap:12px;margin-bottom:1.8rem}
+
+ /* Calm, hairline-style section rhythm & comfortable reading measure. */
+ .ebook .book-part{margin-top:3rem;padding-top:1.8rem;border-top:1px solid color-mix(in srgb,var(--line-strong,#cbd5d1) 75%,transparent)}
+ .ebook .book-part h2{font-size:1.65em;line-height:1.3;letter-spacing:-.02em;margin-bottom:.8rem}
+ .ebook .reading-topic>.topic-heading{font-size:1.26em;line-height:1.42;padding-left:14px;border-left:2px solid var(--subsection-heading,var(--blue))}
+ .ebook .reading-topic .book-exposition>p,
+ .ebook .reading-topic .book-exposition>ul,
+ .ebook .reading-topic .book-exposition>ol{max-width:68ch;line-height:1.74;margin-bottom:1.05em}
+ .ebook .reading-topic .book-exposition>ul li,
+ .ebook .reading-topic .book-exposition>ol li{margin:.4em 0}
+ .ebook .heading-link{opacity:.45}
  .ebook .heading-link:hover,.ebook .heading-link:focus{opacity:1}
- .ebook #book-navigation .nav-chapter{margin-block:12px}
- .ebook #book-navigation .nav-chapter>summary{padding-block:10px;border-bottom:1px solid var(--line)}
- .ebook #book-navigation a[aria-current]{font-weight:600;box-shadow:inset 3px 0 var(--blue);border-radius:0 6px 6px 0}
- .ebook .book-drawing,.ebook .book-lab{border-radius:0;border-color:var(--line-strong)}
- .ebook .probing-question{padding:18px 20px;background:var(--blue-wash);border:1px solid var(--line);border-radius:0}
- .ebook .probing-question>summary{cursor:pointer;line-height:1.6}
+
+ /* Softened navigation sidebar. */
+ .ebook #book-navigation .nav-chapter{margin-block:10px}
+ .ebook #book-navigation .nav-chapter>summary{padding-block:9px;border-bottom:1px solid color-mix(in srgb,var(--line,#dce3ea) 70%,transparent)}
+ .ebook #book-navigation a[aria-current]{font-weight:600;box-shadow:inset 2px 0 var(--blue);border-radius:0 6px 6px 0}
+
+ /* Airy figure, lab, and question framing matching Quantum Programming. */
+ .ebook .book-drawing,.ebook .book-lab{
+  margin:1.8rem 0 2rem;padding:16px 16px 12px;
+  border:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  border-radius:10px;background:color-mix(in srgb,var(--card,#ffffff) 92%,var(--paper,#fafbfb));
+ }
+ .ebook .book-drawing>figcaption,.ebook .book-lab>figcaption{
+  margin:10px 0 0;padding:8px 2px 0;
+  border-top:1px solid color-mix(in srgb,var(--line,#dce3ea) 65%,transparent);
+  font:400 13px/1.6 var(--sans);color:var(--muted,#5b6569);
+ }
+ .ebook .probing-question{
+  margin:1.6rem 0;padding:14px 18px;border:0;
+  border-left:2px solid var(--blue,var(--accent,#225c66));
+  border-radius:0 8px 8px 0;
+  background:color-mix(in srgb,var(--surface,#f7f9fa) 65%,transparent);
+ }
+ .ebook .probing-question>summary{cursor:pointer;line-height:1.6;font-weight:500}
+ .ebook .learning-guide{
+  margin:1.2rem 0 1.8rem;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--line,#dce3ea) 80%,transparent);
+  background:color-mix(in srgb,var(--surface,#f8fafa) 55%,transparent);
+ }
+ html[data-theme=dark] .ebook .book-drawing,
+ html[data-theme=dark] .ebook .book-lab{
+  background:color-mix(in srgb,var(--surface,#161d22) 85%,transparent);
+  border-color:rgba(255,255,255,.1);
+ }
+ html[data-theme=dark] .ebook .probing-question{
+  background:color-mix(in srgb,var(--surface,#182026) 80%,transparent);
+ }
+
+ /* Minimalist SVG flowchart tree chapter mind map (shared with Quantum Programming). */
+ .ebook .chapter-topic-map.is-obsidian{position:relative;padding:6px 0 4px;border:0;margin:1.2rem 0 1.8rem}
+ .ebook .chapter-topic-map.is-obsidian .topic-map-root,
+ .ebook .chapter-topic-map.is-obsidian .topic-map-branches{display:none}
+ .qp-graph-svg{display:block;width:100%;height:auto;overflow:visible}
+ .qp-graph-edge{fill:none;stroke:var(--line-strong,#c5cfd2);stroke-width:1.25;transition:opacity .18s ease,stroke .18s ease,stroke-width .18s ease}
+ .qp-graph-edge.is-dim{opacity:.2}
+ .qp-graph-edge.is-lit{stroke:var(--blue-strong,var(--accent,#225c66));stroke-width:1.8;opacity:1}
+ .qp-graph-node{cursor:pointer;outline:none;transition:opacity .18s ease}
+ .qp-graph-node:focus,.qp-graph-node:focus-visible{outline:none}
+ .qp-graph-node.is-dim{opacity:.28}
+ .qp-graph-node .qp-node-hit{fill:transparent;transition:fill .15s ease}
+ .qp-graph-node:hover .qp-node-hit,.qp-graph-node:focus-visible .qp-node-hit{fill:rgba(34,92,102,.07)}
+ html[data-theme=dark] .qp-graph-node:hover .qp-node-hit,html[data-theme=dark] .qp-graph-node:focus-visible .qp-node-hit{fill:rgba(99,199,196,.1)}
+ .qp-graph-node.is-root .qp-node-box{fill:var(--card,#ffffff);stroke:var(--blue-strong,var(--accent,#225c66));stroke-width:1.25}
+ html[data-theme=dark] .qp-graph-node.is-root .qp-node-box{fill:var(--surface,#182026);stroke:#63c7c4}
+ .qp-graph-node .qp-node-dot{fill:var(--blue-strong,var(--accent,#225c66));transition:r .15s ease}
+ .qp-graph-node.is-topic .qp-node-dot{fill:var(--muted,#8a9599)}
+ .qp-graph-node.is-topic.is-lit .qp-node-dot,.qp-graph-node.is-topic:hover .qp-node-dot{fill:var(--blue-strong,var(--accent,#225c66))}
+ html[data-theme=dark] .qp-graph-node .qp-node-dot{fill:#63c7c4}
+ html[data-theme=dark] .qp-graph-node.is-topic .qp-node-dot{fill:#7f8e96}
+ .qp-graph-label{font:500 12px/1.2 var(--sans);fill:var(--ink,#272c30);transition:fill .15s ease}
+ html[data-theme=dark] .qp-graph-label{fill:#dce4e9}
+ .qp-graph-node.is-root .qp-graph-label{font:600 13px/1.2 var(--reading-font,var(--sans));fill:var(--blue-strong,var(--accent,#225c66))}
+ html[data-theme=dark] .qp-graph-node.is-root .qp-graph-label{fill:#63c7c4}
+ .qp-graph-node.is-section:hover .qp-graph-label,.qp-graph-node.is-section.is-lit .qp-graph-label{fill:var(--blue-strong,var(--accent,#225c66))}
+ .qp-graph-node.is-topic .qp-graph-label{font:400 11.2px/1.2 var(--sans);fill:var(--muted,#5e686c)}
+ .qp-graph-node.is-topic:hover .qp-graph-label,.qp-graph-node.is-topic.is-lit .qp-graph-label{fill:var(--ink,#272c30)}
+ html[data-theme=dark] .qp-graph-node.is-topic .qp-graph-label{fill:#9aaab3}
+ html[data-theme=dark] .qp-graph-node.is-topic:hover .qp-graph-label,html[data-theme=dark] .qp-graph-node.is-topic.is-lit .qp-graph-label{fill:#eef3f6}
 }
+@media print{.qp-graph-svg{display:none!important}.ebook .chapter-topic-map.is-obsidian .topic-map-root{display:block!important}.ebook .chapter-topic-map.is-obsidian .topic-map-branches{display:grid!important}}
 @media screen and (max-width:600px){
- .ebook .chapter-topic-map{padding:18px 14px}
+ .ebook .book-drawing,.ebook .book-lab{padding:12px 12px 10px;margin:1.4rem 0 1.6rem}
  .ebook .chapter-pagination a{padding:10px;font-size:12px}
  .ebook .reading-topic>.topic-heading{padding-left:12px}
- .ebook .book-section .book-exposition>p{line-height:1.8}
+ .ebook .book-section .book-exposition>p{line-height:1.72}
+}
+
+/* 4-beat concept presentation components (aligned with Quantum Programming). */
+.ebook .qp-intuition {
+  margin: .3rem 0 1.4rem; max-width: 64ch;
+  font: 400 1.08rem/1.62 Georgia, 'Times New Roman', serif;
+  color: var(--heading, #1e2a30);
+}
+.ebook .qp-contrast {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  margin: 1.4rem 0 1.8rem;
+}
+.ebook .qp-contrast-card {
+  padding: 14px 16px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--line, #dce3ea) 85%, transparent);
+  background: color-mix(in srgb, var(--surface, #f8fafa) 60%, transparent);
+  font: 400 13.5px/1.58 var(--sans);
+}
+.ebook .qp-contrast-card h4 {
+  margin: 0 0 8px; font: 600 11px/1.2 var(--sans); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--muted, #5b6569);
+}
+.ebook .qp-contrast-card.is-accent {
+  border-color: color-mix(in srgb, var(--blue, #225c66) 35%, var(--line, #dce3ea));
+  background: color-mix(in srgb, var(--blue, #225c66) 5%, var(--card, #ffffff));
+}
+.ebook .qp-contrast-card.is-accent h4 { color: var(--blue-strong, #225c66); }
+.ebook .qp-contrast-card ul { margin: 0; padding-left: 16px; }
+.ebook .qp-contrast-card li { margin: 4px 0; }
+.ebook .qp-takeaway {
+  margin: 1.8rem 0 1rem; padding: 10px 16px; max-width: 68ch;
+  border-top: 1px solid color-mix(in srgb, var(--line, #dce3ea) 80%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line, #dce3ea) 80%, transparent);
+  font: 400 14px/1.6 var(--sans); color: var(--heading, #1f282c);
+}
+.ebook .qp-takeaway strong {
+  font: 600 11px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase;
+  color: var(--blue-strong, #225c66); margin-right: 6px;
+}
+.ebook aside.qp-ch-obj {
+  margin: 1.2rem 0 1.6rem; padding: 11px 16px; border: 0;
+  border-left: 2px solid color-mix(in srgb, var(--blue, #225c66) 55%, transparent);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--surface, #f7f9fa) 65%, transparent);
+  font: 400 13.5px/1.6 var(--sans); color: var(--ink-soft, var(--ink, #374147));
+}
+.ebook aside.qp-ch-obj p { margin: 0; max-width: 68ch; }
+html[data-theme=dark] .ebook .qp-intuition { color: #e6eef2; }
+html[data-theme=dark] .ebook .qp-contrast-card.is-accent {
+  background: rgba(99, 199, 196, .08); border-color: rgba(99, 199, 196, .3);
+}
+html[data-theme=dark] .ebook .qp-contrast-card.is-accent h4,
+html[data-theme=dark] .ebook .qp-takeaway strong { color: #63c7c4; }
+html[data-theme=dark] .ebook aside.qp-ch-obj {
+  background: color-mix(in srgb, var(--surface, #182026) 75%, transparent);
+  border-left-color: #63c7c4;
+}
+@media (max-width: 720px) {
+  .ebook .qp-contrast { grid-template-columns: 1fr; }
 }

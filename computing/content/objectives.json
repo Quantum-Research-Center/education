@@ -1,0 +1,333 @@
+{
+  "course": {
+    "statement": "By the end of this book, you will be able to trace the path from classical logic and reversible computation through complex probability amplitudes, quantum states, multi-qubit circuits, query algorithms, Grover’s search, and complexity-theoretic quantum advantage.",
+    "note": "Four-part, 10-chapter arc from classical foundations to quantum advantage.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "classical-foundations",
+      "title": "Classical Foundations",
+      "colour": "--blue",
+      "outcome": "Understand formal reasoning, models of computation, computability limits, and why physical reversibility matters before introducing quantum mechanics.",
+      "modules": [
+        {
+          "title": "Logic and Computability",
+          "level": "Recognize",
+          "objective": "Distinguish decidable from undecidable problems and relate mechanical reasoning to formal models of computation.",
+          "sections": [
+            {
+              "title": "Formal Reasoning and Decision Problems",
+              "objective": "Formulate yes/no problems precisely using alphabets, strings, and formal languages.",
+              "level": "Recognize",
+              "deliverable": "Write a formal decision-problem specification with instance and yes-condition."
+            },
+            {
+              "title": "Models of Computation",
+              "objective": "Compare finite-state machines, Turing machines, and universal computation.",
+              "level": "Recognize",
+              "deliverable": "Trace a simple Turing-machine transition table on a binary input."
+            },
+            {
+              "title": "Computability and Its Limits",
+              "objective": "Explain diagonalization and why the halting problem cannot be solved algorithmically.",
+              "level": "Analyze",
+              "deliverable": "Outline the contradiction proof for undecidability of halting."
+            },
+            {
+              "title": "From Computability to Reversibility",
+              "objective": "Connect logical erasure to thermodynamic cost and motivate reversible computing.",
+              "level": "Recognize",
+              "deliverable": "Identify which inputs are lost in an irreversible operation."
+            }
+          ]
+        },
+        {
+          "title": "Boolean and Reversible Computation",
+          "level": "Build",
+          "objective": "Design Boolean circuits and embed any irreversible function into a bijective reversible circuit using ancillas.",
+          "sections": [
+            {
+              "title": "Boolean Functions",
+              "objective": "Represent Boolean functions using truth tables, normal forms, and algebraic expressions.",
+              "level": "Build",
+              "deliverable": "Convert a 3-variable truth table into canonical DNF."
+            },
+            {
+              "title": "Boolean Circuits",
+              "objective": "Compose NAND, AND, OR, and NOT gates to compute arbitrary Boolean functions.",
+              "level": "Build",
+              "deliverable": "Build a half-adder using standard logic gates."
+            },
+            {
+              "title": "Information Erasure",
+              "objective": "Quantify information loss and connect many-to-one maps to Landauer’s principle.",
+              "level": "Analyze",
+              "deliverable": "Compute the number of preimages for an AND gate output."
+            },
+            {
+              "title": "Reversible Gates",
+              "objective": "Construct reversible circuits with NOT, CNOT, and Toffoli gates and uncompute ancillas.",
+              "level": "Build",
+              "deliverable": "Implement a reversible AND using Toffoli and verify invertibility."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amplitudes-states",
+      "title": "Amplitudes & Quantum States",
+      "colour": "--violet",
+      "outcome": "Build the mathematical leap from nonnegative probabilities to signed and complex amplitudes, interference, linear algebra, and measurement postulates.",
+      "modules": [
+        {
+          "title": "Probability Amplitudes and Interference",
+          "level": "Apply",
+          "objective": "Use the sum and product rules with signed and complex weights to derive constructive and destructive interference.",
+          "sections": [
+            {
+              "title": "States and Transitions",
+              "objective": "Model discrete stochastic processes as transition graphs and stochastic matrices.",
+              "level": "Build",
+              "deliverable": "Compute a two-step probability distribution by matrix multiplication."
+            },
+            {
+              "title": "Sum and Product Rules",
+              "objective": "Combine alternative paths by addition and sequential steps by multiplication.",
+              "level": "Apply",
+              "deliverable": "Evaluate path weights through a two-layer transition diagram."
+            },
+            {
+              "title": "Signed Weights",
+              "objective": "See how negative weights allow alternative paths to cancel.",
+              "level": "Analyze",
+              "deliverable": "Design a two-path transition whose total amplitude equals zero."
+            },
+            {
+              "title": "Complex Amplitudes and Interference",
+              "objective": "Compute outcome probabilities via squared modulus |α|² of complex amplitude sums.",
+              "level": "Apply",
+              "deliverable": "Compare classical probability vs. Born-rule interference on a Mach–Zehnder model."
+            }
+          ]
+        },
+        {
+          "title": "Quantum States and Measurement",
+          "level": "Apply",
+          "objective": "Formalize pure quantum states, Dirac notation, unitary operators, and projective measurement.",
+          "sections": [
+            {
+              "title": "Vectors and Matrices",
+              "objective": "Work fluently with inner products, norms, orthonormal bases, Hermitian, and unitary matrices.",
+              "level": "Apply",
+              "deliverable": "Verify orthonormality and unitarity on a 2×2 matrix example."
+            },
+            {
+              "title": "Postulates",
+              "objective": "Apply the state-space, evolution, and measurement postulates to single-qubit systems.",
+              "level": "Apply",
+              "deliverable": "Compute measurement probabilities and post-measurement state in two bases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantum-computation",
+      "title": "Quantum Computation & Circuits",
+      "colour": "--topic-information",
+      "outcome": "Operate single- and multi-qubit registers, harness entanglement, prove no-cloning, run teleportation and Deutsch’s algorithm, and prove circuit universality.",
+      "modules": [
+        {
+          "title": "Quantum Model of Computation",
+          "level": "Apply",
+          "objective": "Combine state preparation, single-qubit unitaries, and measurement into the complete quantum model.",
+          "sections": [
+            {
+              "title": "Quantum Model of Computation",
+              "objective": "Contrast probabilistic and quantum computational models step by step.",
+              "level": "Recognize",
+              "deliverable": "Map each stage of a quantum experiment to its mathematical object."
+            },
+            {
+              "title": "Single-Qubit Computation",
+              "objective": "Apply Hadamard, phase, and rotation gates and track relative phase.",
+              "level": "Apply",
+              "deliverable": "Compute the output state of HSH on |0⟩ and |1⟩."
+            },
+            {
+              "title": "Pauli Operators",
+              "objective": "Use X, Y, Z eigenvalues, commutation, and anticommutation identities.",
+              "level": "Apply",
+              "deliverable": "Verify XZ = −ZX and find the eigenstates of X and Y."
+            }
+          ]
+        },
+        {
+          "title": "Multi-Qubit Computation",
+          "level": "Analyze",
+          "objective": "Work with tensor-product registers, Bell entanglement, no-cloning, teleportation, and quantum parallelism.",
+          "sections": [
+            {
+              "title": "Registers and Operations",
+              "objective": "Expand tensor-product states and apply local and controlled operations.",
+              "level": "Build",
+              "deliverable": "Compute (H ⊗ X)|01⟩ and verify normalization."
+            },
+            {
+              "title": "Entangled States",
+              "objective": "Distinguish separable from entangled states and construct the four Bell states.",
+              "level": "Analyze",
+              "deliverable": "Test separability via outer-vs-inner amplitude products."
+            },
+            {
+              "title": "Quantum Information Constraints",
+              "objective": "Prove the no-cloning theorem from linearity and explain its operational limits.",
+              "level": "Analyze",
+              "deliverable": "Show a linear copier fails on |+⟩."
+            },
+            {
+              "title": "Quantum Teleportation",
+              "objective": "Trace Bell measurement and classical feedforward corrections step by step.",
+              "level": "Build",
+              "deliverable": "Verify Bob’s recovered state for all four Bell outcomes."
+            },
+            {
+              "title": "Quantum Parallelism",
+              "objective": "Prepare uniform superpositions of function evaluations and explain readout limits.",
+              "level": "Analyze",
+              "deliverable": "Explain why direct measurement only yields one random input–output pair."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Queries and Phase Kickback",
+          "level": "Apply",
+          "objective": "Turn Boolean oracles into phase oracles and extract global function properties via interference.",
+          "sections": [
+            {
+              "title": "Phase Kickback",
+              "objective": "Derive how an ancilla in |−⟩ transfers a function value into a relative phase.",
+              "level": "Apply",
+              "deliverable": "Compute the state after applying U_f to |x⟩|−⟩."
+            },
+            {
+              "title": "Global Properties",
+              "objective": "Contrast single-input evaluation with global interference properties.",
+              "level": "Analyze",
+              "deliverable": "Classify constant vs. balanced 1-bit Boolean functions."
+            },
+            {
+              "title": "Deutsch’s Algorithm",
+              "objective": "Decide whether a 1-bit Boolean function is constant or balanced in one query.",
+              "level": "Apply",
+              "deliverable": "Trace Deutsch’s circuit on all four 1-bit functions."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Circuits and Universality",
+          "level": "Build",
+          "objective": "Manipulate circuit identities, build controlled gates, analyze universal gate sets, and weigh physical constraints.",
+          "sections": [
+            {
+              "title": "Circuit Identities",
+              "objective": "Simplify circuits using conjugation identities such as HXH = Z and CNOT reversals.",
+              "level": "Apply",
+              "deliverable": "Prove CNOT flips direction when surrounded by Hadamards."
+            },
+            {
+              "title": "Controlled Gates",
+              "objective": "Construct controlled-U and multi-controlled gates from single-qubit gates and CNOTs.",
+              "level": "Build",
+              "deliverable": "Decompose a controlled-Z gate using H and CNOT."
+            },
+            {
+              "title": "Universal Gate Sets",
+              "objective": "Explain how finite gate sets (e.g. Clifford + T) approximate arbitrary unitaries.",
+              "level": "Analyze",
+              "deliverable": "Identify the role of T in moving beyond Clifford simulation."
+            },
+            {
+              "title": "Physical Constraints",
+              "objective": "Relate circuit depth, connectivity, and noise to practical quantum execution.",
+              "level": "Recognize",
+              "deliverable": "List three physical limits affecting real quantum processors."
+            },
+            {
+              "title": "Extra Reading",
+              "objective": "Connect core circuit universality to Solovay–Kitaev and advanced decompositions.",
+              "level": "Recognize",
+              "deliverable": "Summarize the polylogarithmic gate-overhead scaling."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search-complexity",
+      "title": "Search & Complexity",
+      "colour": "--warm",
+      "outcome": "Derive quadratic speedup via Grover’s algorithm and amplitude amplification, and place quantum algorithms inside formal complexity classes.",
+      "modules": [
+        {
+          "title": "Quantum Search and Amplitude Amplification",
+          "level": "Apply",
+          "objective": "Analyze Grover’s geometric rotation and generalize it to arbitrary amplitude amplification.",
+          "sections": [
+            {
+              "title": "The Search Problem",
+              "objective": "Formulate unstructured search and prove the classical Ω(N) query baseline.",
+              "level": "Recognize",
+              "deliverable": "Compute expected classical queries for a single marked item in size N."
+            },
+            {
+              "title": "Grover's Algorithm",
+              "objective": "Derive the oracle + diffuser rotation angle in the 2D marked/unmarked plane.",
+              "level": "Apply",
+              "deliverable": "Compute the optimal iteration count for N = 8, M = 1."
+            },
+            {
+              "title": "Amplitude Amplification",
+              "objective": "Generalize Grover iterations to any state-preparation unitary A.",
+              "level": "Apply",
+              "deliverable": "Write the generalized reflection operator S_0 and diffusion step."
+            }
+          ]
+        },
+        {
+          "title": "Computational Complexity and Quantum Advantage",
+          "level": "Analyze",
+          "objective": "Frame asymptotic resource bounds, compare P, BPP, BQP, and NP, and interpret query lower bounds.",
+          "sections": [
+            {
+              "title": "Resource Bounds",
+              "objective": "Measure algorithmic efficiency using asymptotic time, space, and query complexity.",
+              "level": "Recognize",
+              "deliverable": "Classify three algorithms by growth rate in big-O notation."
+            },
+            {
+              "title": "Complexity Classes",
+              "objective": "Distinguish P, BPP, BQP, NP, and PSPACE and known containment relations.",
+              "level": "Analyze",
+              "deliverable": "Place deterministic, randomized, and quantum search in their classes."
+            },
+            {
+              "title": "Query Lower Bounds",
+              "objective": "Explain why Grover’s Ω(√N) bound is asymptotically optimal for unstructured search.",
+              "level": "Analyze",
+              "deliverable": "Summarize the hybrid-argument idea behind the BBBV lower bound."
+            },
+            {
+              "title": "Quantum Advantage",
+              "objective": "Separate proven oracle speedups from conjectured structural advantages like factoring.",
+              "level": "Analyze",
+              "deliverable": "Compare exponential vs. polynomial quantum speedups on two examples."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

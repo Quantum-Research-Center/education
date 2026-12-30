@@ -27,6 +27,8 @@ COURSE = Course(book_key='qec',
     resources='<nav class="book-resources" aria-label="Related courses"><a href="../information-theory/index.html">Quantum Information Theory</a><a href="../computing/index.html">Quantum Computing</a></nav>',
     search_example='stabilizer, syndrome, or threshold',
     guide=METHOD_GUIDE,
+    styles=('../shared/minimal-reader.css',),
+    scripts=('../computing/assets/chapter-mindmap.js',),
     prepare=make_circuits,
 )
 

@@ -8,13 +8,10 @@
 <p><strong>Study method:</strong> Derive each displayed relation yourself before reading the paragraph that follows it, attempt every worked example before opening its solution, then solve the ten end-of-chapter problems.</p>
 <p><strong>Notation.</strong> \(\Phi^\pm,\Psi^\pm\) denote the four Bell states, \(X,Z,Y\) the Pauli matrices, \(e_b\) the bit-error rate, \(e_p\) the phase-error rate, \(h_2\) the binary entropy in bits, and \(\varepsilon\) a smoothing or failure parameter. \(H_{\min}^{\varepsilon}\) and \(H_{\max}^{\varepsilon}\) are smooth min- and max-entropies, not Shannon entropies. Logarithms are base two.</p>
 </aside>
-
 <p>Chapters 1 and 2 treated BB84 as an experiment Alice performs and Bob measures. Security, though, is a statement about what Eve could know, and the cleanest way to bound that is to describe the same experiment differently: as a source that hands Alice and Bob an entangled pair which they each measure. If the pair is pure, Eve is provably uncorrelated; if the pair is noisy, the noise splits into two measurable kinds—bit errors and phase errors—each of which costs key material. This chapter builds that description, keeps its assumptions visible, and derives the asymptotic rate that Chapters 4 and 5 will refine.</p>
-
 <section aria-labelledby="section-3-1-heading" class="book-section" id="section-3-1">
-<h2 id="section-3-1-heading">3.1 A source shared by Alice and Bob</h2>
+<h2 id="section-3-1-heading">3.1 A source shared by Alice and Bob</h2><p class="qp-intuition">Convert prepare-and-measure BB84 into an equivalent entanglement protocol and derive the Shor–Preskill / Devetak–Winter rate.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Prepare-and-measure (BB84)</h4><ul><li>Alice picks a random bit and basis, then prepares and sends a qubit.</li><li>Easier to build directly in optical hardware.</li><li>Harder to analyze Eve’s coherent quantum attacks directly.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Entanglement-based proof</h4><ul><li>Alice prepares \(\ket{\Phi^+}\), keeps qubit \(A\), sends qubit \(B\).</li><li>Monogamy limits how entangled Eve can be with \(A\).</li><li>Asymptotic rate: \(r = 1 - h(e_{\text{bit}}) - h(e_{\text{phase}})\).</li></ul></div></div>
 <p>Everything in this chapter rests on one equivalence: a prepare-and-measure protocol can be rewritten as a measurement on a shared entangled state without changing any statistic either Bob or Eve can observe. This section establishes the equivalence and then asks when the resulting pair is clean enough to imply secrecy.</p>
-
 <h3>3.1.1 Calculate Bell-pair correlations</h3>
 <p>The Bell state \(|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2\) gives identical random outcomes when both parties measure Z. Rewriting it in the X basis,</p>
 \[|\Phi^+\rangle=\frac{|++\rangle+|--\rangle}{\sqrt2},\]
@@ -42,7 +39,6 @@
 <p>\(P(00)=P(11)=1/2\) and \(P(01)=P(10)=0\). Tracing out Bob removes the cross terms \(|00\rangle\langle11|\) and \(|11\rangle\langle00|\), leaving \(I/2\). Note that the reduced state is maximally mixed even though the joint state is pure: local randomness and perfect correlation are two features of one vector.</p>
 </details>
 </div>
-
 <h3>3.1.2 Derive remote preparation as an equality of experiments</h3>
 <p>Start from \(|\Phi^+\rangle_{AB}=(|00\rangle+|11\rangle)/\sqrt2\) and let Alice measure Z, obtaining \(a\). The unnormalised conditional state on Bob is</p>
 \[\langle a|\Phi^+\rangle=|a\rangle/\sqrt2,\]
@@ -52,44 +48,44 @@
 <p>with the complex conjugate appearing because \(|\Phi^+\rangle=\sum_j|j\rangle|j\rangle\) pairs matching indices. This is why one should check the chosen basis rather than assume every entangled preparation carries identical labels. BB84's Z and X states are real, so the conjugation leaves the protocol unchanged; a protocol using \(Y\)-basis states would not be so forgiving.</p>
 <p>The equivalence itself rests on commutation. Alice's measurement acts on \(A\), while Eve's channel and Bob's measurement act on \(B\) and its environment. Operations on different subsystems commute, so Alice's measurement may be delayed, even until after Bob's, without changing any joint probability. That is the source-replacement argument: a convenient virtual experiment reproduces the actual observable one.</p>
 <figure class="crypto-figure" id="figure-3-1-2">
-<svg viewBox="0 0 580 320" role="img" aria-labelledby="fig-replace-title fig-replace-desc">
+<svg aria-labelledby="fig-replace-title fig-replace-desc" role="img" viewbox="0 0 580 320">
 <title id="fig-replace-title">Actual and virtual descriptions of one BB84 round</title>
 <desc id="fig-replace-desc">Top: Alice prepares a state in her chosen basis, sends it through Eve's channel, and Bob measures in his basis. Bottom: a source emits a Bell pair, Alice measures one half, and the other half passes through Eve's channel to Bob. Because operations on different subsystems commute, both descriptions give the same joint statistics.</desc>
 <text class="muted" x="40" y="30">Actual experiment</text>
-<rect class="pill" x="40" y="40" width="118" height="46" rx="6"/>
-<text x="99" y="60" text-anchor="middle">Alice</text>
-<text class="muted" x="99" y="76" text-anchor="middle">prepares |a⟩ in θ</text>
-<line class="wire" x1="158" y1="63" x2="222" y2="63"/>
-<path class="head" d="M230,63 l-9,-4.5 v9 z"/>
-<rect class="mem" x="232" y="40" width="96" height="46" rx="6"/>
-<text x="280" y="60" text-anchor="middle">Eve</text>
-<text class="muted" x="280" y="76" text-anchor="middle">channel</text>
-<line class="wire" x1="328" y1="63" x2="392" y2="63"/>
-<path class="head" d="M400,63 l-9,-4.5 v9 z"/>
-<rect class="pill" x="402" y="40" width="130" height="46" rx="6"/>
-<text x="467" y="60" text-anchor="middle">Bob</text>
-<text class="muted" x="467" y="76" text-anchor="middle">measures in φ</text>
+<rect class="pill" height="46" rx="6" width="118" x="40" y="40"></rect>
+<text text-anchor="middle" x="99" y="60">Alice</text>
+<text class="muted" text-anchor="middle" x="99" y="76">prepares |a⟩ in θ</text>
+<line class="wire" x1="158" x2="222" y1="63" y2="63"></line>
+<path class="head" d="M230,63 l-9,-4.5 v9 z"></path>
+<rect class="mem" height="46" rx="6" width="96" x="232" y="40"></rect>
+<text text-anchor="middle" x="280" y="60">Eve</text>
+<text class="muted" text-anchor="middle" x="280" y="76">channel</text>
+<line class="wire" x1="328" x2="392" y1="63" y2="63"></line>
+<path class="head" d="M400,63 l-9,-4.5 v9 z"></path>
+<rect class="pill" height="46" rx="6" width="130" x="402" y="40"></rect>
+<text text-anchor="middle" x="467" y="60">Bob</text>
+<text class="muted" text-anchor="middle" x="467" y="76">measures in φ</text>
 <text class="muted" x="40" y="132">Virtual experiment</text>
-<rect class="pill" x="40" y="146" width="118" height="46" rx="6"/>
-<text x="99" y="166" text-anchor="middle">Alice</text>
-<text class="muted" x="99" y="182" text-anchor="middle">measures half A</text>
-<rect class="pill" x="40" y="222" width="118" height="46" rx="6"/>
-<text x="99" y="242" text-anchor="middle">Source</text>
-<text class="muted" x="99" y="258" text-anchor="middle">emits |Φ⁺⟩</text>
-<line class="wire" x1="99" y1="220" x2="99" y2="198"/>
-<path class="head" d="M99,192 l-4.5,9 h9 z"/>
-<line class="wire" x1="158" y1="245" x2="222" y2="245"/>
-<path class="head" d="M230,245 l-9,-4.5 v9 z"/>
-<rect class="mem" x="232" y="222" width="96" height="46" rx="6"/>
-<text x="280" y="242" text-anchor="middle">Eve</text>
-<text class="muted" x="280" y="258" text-anchor="middle">channel</text>
-<line class="wire" x1="328" y1="245" x2="392" y2="245"/>
-<path class="head" d="M400,245 l-9,-4.5 v9 z"/>
-<rect class="pill" x="402" y="222" width="130" height="46" rx="6"/>
-<text x="467" y="242" text-anchor="middle">Bob</text>
-<text class="muted" x="467" y="258" text-anchor="middle">measures in φ</text>
-<text class="muted halo" x="110" y="212" text-anchor="start">half A</text>
-<text class="muted halo" x="164" y="235" text-anchor="start">half B</text>
+<rect class="pill" height="46" rx="6" width="118" x="40" y="146"></rect>
+<text text-anchor="middle" x="99" y="166">Alice</text>
+<text class="muted" text-anchor="middle" x="99" y="182">measures half A</text>
+<rect class="pill" height="46" rx="6" width="118" x="40" y="222"></rect>
+<text text-anchor="middle" x="99" y="242">Source</text>
+<text class="muted" text-anchor="middle" x="99" y="258">emits |Φ⁺⟩</text>
+<line class="wire" x1="99" x2="99" y1="220" y2="198"></line>
+<path class="head" d="M99,192 l-4.5,9 h9 z"></path>
+<line class="wire" x1="158" x2="222" y1="245" y2="245"></line>
+<path class="head" d="M230,245 l-9,-4.5 v9 z"></path>
+<rect class="mem" height="46" rx="6" width="96" x="232" y="222"></rect>
+<text text-anchor="middle" x="280" y="242">Eve</text>
+<text class="muted" text-anchor="middle" x="280" y="258">channel</text>
+<line class="wire" x1="328" x2="392" y1="245" y2="245"></line>
+<path class="head" d="M400,245 l-9,-4.5 v9 z"></path>
+<rect class="pill" height="46" rx="6" width="130" x="402" y="222"></rect>
+<text text-anchor="middle" x="467" y="242">Bob</text>
+<text class="muted" text-anchor="middle" x="467" y="258">measures in φ</text>
+<text class="muted halo" text-anchor="start" x="110" y="212">half A</text>
+<text class="muted halo" text-anchor="start" x="164" y="235">half B</text>
 </svg>
 <figcaption>The same round in two descriptions. In the actual experiment Alice's preparation is a state travelling to Bob; in the virtual one a source emits \(|\Phi^+\rangle_{AB}\), Alice measures half A and Bob later measures half B. Delaying Alice's measurement changes no joint statistic, so the equivalence is about probabilities, not about hardware: it does not claim that every transmitter emits a pure Bell pair.</figcaption>
 </figure>
@@ -99,7 +95,6 @@
 <p>The rule gives \(|u^*\rangle=(|0\rangle-i|1\rangle)/\sqrt2\), the opposite relative phase. Ignoring the conjugation would predict the original state and therefore the wrong probabilities for any later measurement that reads that phase, for instance a Y-basis measurement. For the real BB84 states \(u^*=u\), which is exactly why the protocol is insensitive to this subtlety—and why a careless generalisation to complex bases can fail silently.</p>
 </details>
 </div>
-
 <h3>3.1.3 A pure shared pair leaves Eve uncorrelated</h3>
 <p>Suppose \(AB\) is exactly pure and in a Bell state, and Eve holds any extension whatsoever, possibly entangled with both halves. Because the reduced state on \(AB\) is pure, it has rank one. Purify the full state and expand in a Schmidt decomposition across \(AB\) versus everything else: a rank-one reduced state admits exactly one nonzero Schmidt coefficient, so the extension factors as</p>
 \[\rho_{ABE}=|\Phi^+\rangle\langle\Phi^+|_{AB}\otimes\rho_E.\]
@@ -110,12 +105,10 @@
 <p>Both give identical uniform Z bits. The pure pair has \(\langle X\otimes X\rangle=1\), whereas the mixture gives zero X correlation, because each product state \(|00\rangle\) or \(|11\rangle\) produces independent fair X outcomes. The mixture can also be extended by Eve holding the common Z label, so its Z agreement says nothing about secrecy. Purity is not visible in the basis you happen to test; the complementary correlation is what distinguishes coherence from a classical record.</p>
 </details>
 </div>
-</section>
-
+<p class="qp-takeaway"><strong>Takeaway</strong> Replace Alice’s random preparation with measuring one half of a Bell pair and show identical outcome statistics.</p><aside aria-label="Try it 3.1" class="qp-ch-obj"><p><strong>Try it (3.1):</strong> Verify that Z/X measurements on |Φ+⟩ reproduce BB84 probabilities.</p></aside></section>
 <section aria-labelledby="section-3-2-heading" class="book-section" id="section-3-2">
 <h2 id="section-3-2-heading">3.2 Bit errors and phase errors</h2>
 <p>A real pair is not pure, and Bob's measured string will disagree with Alice's somewhere. This section separates that noise into two kinds, gives each kind a label, and shows why correcting only the visible one is not enough.</p>
-
 <h3>3.2.1 Look in complementary bases</h3>
 <p>Apply \(Z\) to Bob's half of \(|\Phi^+\rangle\) and the state becomes \(|\Phi^-\rangle=(|00\rangle-|11\rangle)/\sqrt2\). Its Z outcomes still agree, but its X outcomes now differ, as the table in Section 3.1.1 records. A phase error is therefore invisible to a Z-only agreement test: the two states are indistinguishable unless you look in the complementary basis.</p>
 <p>For a Z-basis raw key, complementary-basis observations are what constrain the phase errors entering a security proof. In a simplified Bell-diagonal picture the rule is easy to remember:</p>
@@ -138,7 +131,6 @@
 <p>The Z-basis bit error is \(p_X+p_Y=0.03+0.02=0.05\), because either error flips the Z correlation. The X-basis error is \(p_Z+p_Y=0.05+0.02=0.07\), which is the phase-error rate in this model. The two rates differ, so a protocol that reported only one of them would misdescribe the channel.</p>
 </details>
 </div>
-
 <h3>3.2.2 Use Bell labels as an error ledger</h3>
 <p>Define \(|\beta_{uv}\rangle=(I\otimes X^uZ^v)|\Phi^+\rangle\) for binary \(u\) and \(v\). The stabilisers \(Z\otimes Z\) and \(X\otimes X\) have eigenvalues \((-1)^u\) and \((-1)^v\) respectively, so \(u\) records a bit disagreement and \(v\) a phase disagreement. A Bell-diagonal state is then a classical mixture of these four labels,</p>
 \[\rho_{AB}=\sum_{u,v}p_{uv}|\beta_{uv}\rangle\langle\beta_{uv}|,\]
@@ -166,7 +158,6 @@
 <p>Here \(2q-1=0.1\), so \(0.1\le p_{11}\le0.55\). The lower bound is not zero because \(p_{00}=1-2q+p_{11}=p_{11}-0.1\) must stay nonnegative: a Bell-diagonal mixture cannot carry more than half its weight in errors and still reproduce these two rates without some weight on the clean state. At \(p_{11}=0.1\) the clean weight vanishes; at \(p_{11}=0.55\) the mixed-error weight does, leaving \(p_{00}=0.45\) and \(p_{10}=p_{01}=0\). Two entirely different joint distributions, one pair of measurements.</p>
 </details>
 </div>
-
 <h3>3.2.3 Count the information needed to correct a typical error pattern</h3>
 <p>Suppose a block of \(n\) bits carries independent errors at rate \(q\). A typical string has about \(nq\) errors, and the number of ways to place them is \(\binom n{nq}\). Stirling's approximation gives</p>
 \[\log_2\binom n{nq}\approx n\,h_2(q)\]
@@ -181,12 +172,10 @@
 <p>\(h_2(0.05)\approx0.2864\), so there are about \(2^{286}\) typical patterns and naming one needs about 286 bits. Transcribing the 50 positions instead would cost \(50\log_2 1000\approx500\) bits—more than necessary, because a transcript ignores what the decoder already knows: roughly how many errors to expect. The entropy count is the target a good reconciliation protocol approaches, not a length every code attains at \(n=1000\).</p>
 </details>
 </div>
-</section>
-
+<p class="qp-takeaway"><strong>Takeaway</strong> Relate Eve’s information in the Z basis to Bob’s phase error rate measured in the X basis.</p><aside aria-label="Try it 3.2" class="qp-ch-obj"><p><strong>Try it (3.2):</strong> Explain why high correlation in both Z and X certifies low entanglement with Eve.</p></aside></section>
 <section aria-labelledby="section-3-3-heading" class="book-section" id="section-3-3">
 <h2 id="section-3-3-heading">3.3 An asymptotic key fraction</h2>
 <p>With a bit-error cost and a phase-error cost in hand, the rate follows by subtraction. This section states the resulting bound, locates its zero, and then shows the second, entropy-based route that does not go through CSS codes at all.</p>
-
 <h3>3.3.1 State what the formula assumes</h3>
 <p>For ideal single-photon BB84 with one-way processing, a familiar asymptotic lower bound per sifted key bit is</p>
 \[r\ge 1-h_2(e_b)-h_2(e_p),\]
@@ -212,7 +201,6 @@
 <p>\(h_2(0.05)\approx0.2864\), so \(r\ge1-2(0.2864)=0.4272\) secret bits per sifted bit in this asymptotic model. At \(q=0\) the entropy vanishes and the expression equals one—the ideal case where every sifted bit could survive, before finite-block and authentication costs.</p>
 </details>
 </div>
-
 <h3>3.3.2 Recover the rate and locate its threshold</h3>
 <p>The binary entropy vanishes at zero error, equals one at \(q=1/2\), and increases on \([0,1/2]\). Differentiation gives</p>
 \[h_2'(q)=\log_2\frac{1-q}{q},\]
@@ -223,26 +211,26 @@
 \[r\gtrsim 1-f_{\rm EC}h_2(e_b)-h_2(e_p).\]
 <p>At \(e_b=e_p=0.05\) and \(f_{\rm EC}=1.15\) this gives \(1-2.15(0.2864)=0.3842\), against \(0.4272\) for ideal reconciliation. At a sifted rate of 10,000 bits per second those correspond to about 3,842 and 4,272 bits per second before other costs, under the same model. The overhead does not merely scale the rate; it moves the zero, as the next figure shows.</p>
 <figure class="crypto-figure" id="figure-3-3-2">
-<svg viewBox="0 0 580 300" role="img" aria-labelledby="fig-threshold-title fig-threshold-desc">
+<svg aria-labelledby="fig-threshold-title fig-threshold-desc" role="img" viewbox="0 0 580 300">
 <title id="fig-threshold-title">Zero crossing of the rate against reconciliation overhead</title>
 <desc id="fig-threshold-desc">As the reconciliation overhead factor rises from one to 1.3, the error rate at which the asymptotic key fraction reaches zero falls from about 11 percent to about 9 percent. The crossing is 11.0 percent at overhead one and 9.9 percent at overhead 1.15.</desc>
-<line class="axis" x1="70" y1="240" x2="510" y2="240"/>
-<line class="axis" x1="70" y1="40" x2="70" y2="250"/>
-<line class="grid" x1="70" y1="73.3" x2="500" y2="73.3"/>
-<line class="grid" x1="70" y1="140" x2="500" y2="140"/>
-<line class="grid" x1="70" y1="206.7" x2="500" y2="206.7"/>
-<text class="muted" x="62" y="77" text-anchor="end">11%</text>
-<text class="muted" x="62" y="144" text-anchor="end">10%</text>
-<text class="muted" x="62" y="211" text-anchor="end">9%</text>
-<text class="muted" x="70" y="262" text-anchor="middle">1.00</text>
-<text class="muted" x="285" y="262" text-anchor="middle">1.15</text>
-<text class="muted" x="500" y="262" text-anchor="middle">1.30</text>
-<text class="muted" x="290" y="282" text-anchor="middle">Reconciliation overhead f</text>
-<polyline class="curve" points="70,73.3 141.7,100 213.3,124.7 285,148 356.7,170 428.3,190.7 500,210"/>
-<circle class="point" cx="70" cy="73.3" r="4.5"/>
-<circle class="point" cx="285" cy="148" r="4.5"/>
-<text class="muted halo" x="80" y="66" text-anchor="start">11.0%</text>
-<text class="muted halo" x="296" y="177" text-anchor="start">9.88%</text>
+<line class="axis" x1="70" x2="510" y1="240" y2="240"></line>
+<line class="axis" x1="70" x2="70" y1="40" y2="250"></line>
+<line class="grid" x1="70" x2="500" y1="73.3" y2="73.3"></line>
+<line class="grid" x1="70" x2="500" y1="140" y2="140"></line>
+<line class="grid" x1="70" x2="500" y1="206.7" y2="206.7"></line>
+<text class="muted" text-anchor="end" x="62" y="77">11%</text>
+<text class="muted" text-anchor="end" x="62" y="144">10%</text>
+<text class="muted" text-anchor="end" x="62" y="211">9%</text>
+<text class="muted" text-anchor="middle" x="70" y="262">1.00</text>
+<text class="muted" text-anchor="middle" x="285" y="262">1.15</text>
+<text class="muted" text-anchor="middle" x="500" y="262">1.30</text>
+<text class="muted" text-anchor="middle" x="290" y="282">Reconciliation overhead f</text>
+<polyline class="curve" points="70,73.3 141.7,100 213.3,124.7 285,148 356.7,170 428.3,190.7 500,210"></polyline>
+<circle class="point" cx="70" cy="73.3" r="4.5"></circle>
+<circle class="point" cx="285" cy="148" r="4.5"></circle>
+<text class="muted halo" text-anchor="start" x="80" y="66">11.0%</text>
+<text class="muted halo" text-anchor="start" x="296" y="177">9.88%</text>
 </svg>
 <figcaption>The error rate at which \(1-(1+f)h_2(q)\) reaches zero, as a function of reconciliation overhead \(f\). Ideal reconciliation crosses at 11.0%; overhead 1.15 moves the crossing to 9.88%, and 1.30 to 8.95%. Every point on this curve solves \(h_2(q^\ast)=1/(1+f)\).</figcaption>
 </figure>
@@ -252,7 +240,6 @@
 <p>Since \(h_2(0.11)\approx0.49992\), the rate is \(1-2(0.49992)=0.00017\), essentially zero—the crossing is just below 11%. Requiring \(1-(1+f)h_2(0.11)\le0\) gives \(f\ge1/0.49992-1\approx1.0003\), so even a 0.03% reconciliation overhead pushes 11% error into the no-key regime. The crossing therefore belongs to a protocol specification—post-processing included—rather than to BB84 as a name.</p>
 </details>
 </div>
-
 <h3>3.3.3 Connect complementarity to an entropy proof</h3>
 <p>A second route bounds Eve's uncertainty directly and does not pass through CSS codes. For two measurements with overlap</p>
 \[c=\max_{z,x}|\langle z|x\rangle|^2,\]
@@ -260,40 +247,39 @@
 \[H_{\min}^{\varepsilon}(Z_A^n|E)+H_{\max}^{\varepsilon}(X_A^n|B)\ge n.\]
 <p>The first term measures how much uncertainty about the key survives in Eve's hands; the second measures how hard it is to predict Bob's complementary outcomes. Neither is the Shannon entropy of Alice's measured histogram. The inequality is a theorem, quoted here rather than proved; see <a href="https://arxiv.org/abs/1009.2015">Tomamichel and Renner</a>.</p>
 <figure class="crypto-figure" id="figure-3-3-3">
-<svg viewBox="0 0 580 170" role="img" aria-labelledby="fig-chain-title fig-chain-desc">
+<svg aria-labelledby="fig-chain-title fig-chain-desc" role="img" viewbox="0 0 580 170">
 <title id="fig-chain-title">The chain from physical overlap to key length</title>
 <desc id="fig-chain-desc">Four stages in order: the physical overlap of the two measurements, a bound on how well Bob's complementary outcomes can be predicted, a lower bound on Eve's uncertainty about the key, and finally a key length after leakage and margins are subtracted.</desc>
-<rect class="pill" x="10" y="40" width="126" height="78" rx="6"/>
-<text x="73" y="62" text-anchor="middle">① overlap</text>
-<text class="muted" x="73" y="82" text-anchor="middle">c = 1/2</text>
-<text class="muted" x="73" y="100" text-anchor="middle">for Z and X</text>
-<line class="wire" x1="136" y1="79" x2="150" y2="79"/>
-<path class="head" d="M158,79 l-9,-4.5 v9 z"/>
-<rect class="pill" x="160" y="40" width="126" height="78" rx="6"/>
-<text x="223" y="62" text-anchor="middle">② predictability</text>
-<text class="muted" x="223" y="82" text-anchor="middle">H<tspan font-size="10" dy="3">max</tspan><tspan font-size="14" dy="-3">(X|B)</tspan></text>
-<text class="muted" x="223" y="100" text-anchor="middle">≤ n h₂(ē<tspan font-size="10" dy="3">p</tspan><tspan font-size="14" dy="-3">)</tspan></text>
-<line class="wire" x1="286" y1="79" x2="300" y2="79"/>
-<path class="head" d="M308,79 l-9,-4.5 v9 z"/>
-<rect class="pill" x="310" y="40" width="126" height="78" rx="6"/>
-<text x="373" y="62" text-anchor="middle">③ uncertainty</text>
-<text class="muted" x="373" y="82" text-anchor="middle">H<tspan font-size="10" dy="3">min</tspan><tspan font-size="14" dy="-3">(Z|E)</tspan></text>
-<text class="muted" x="373" y="100" text-anchor="middle">≥ n[1−h₂(ē<tspan font-size="10" dy="3">p</tspan><tspan font-size="14" dy="-3">)]</tspan></text>
-<line class="wire" x1="436" y1="79" x2="450" y2="79"/>
-<path class="head" d="M458,79 l-9,-4.5 v9 z"/>
-<rect class="pill" x="460" y="40" width="110" height="78" rx="6"/>
-<text x="515" y="62" text-anchor="middle">④ key</text>
-<text class="muted" x="515" y="82" text-anchor="middle">minus leakage</text>
-<text class="muted" x="515" y="100" text-anchor="middle">and margins</text>
-<text class="muted" x="290" y="140" text-anchor="middle">each arrow is a theorem; none is an identity</text>
+<rect class="pill" height="78" rx="6" width="126" x="10" y="40"></rect>
+<text text-anchor="middle" x="73" y="62">① overlap</text>
+<text class="muted" text-anchor="middle" x="73" y="82">c = 1/2</text>
+<text class="muted" text-anchor="middle" x="73" y="100">for Z and X</text>
+<line class="wire" x1="136" x2="150" y1="79" y2="79"></line>
+<path class="head" d="M158,79 l-9,-4.5 v9 z"></path>
+<rect class="pill" height="78" rx="6" width="126" x="160" y="40"></rect>
+<text text-anchor="middle" x="223" y="62">② predictability</text>
+<text class="muted" text-anchor="middle" x="223" y="82">H<tspan dy="3" font-size="10">max</tspan><tspan dy="-3" font-size="14">(X|B)</tspan></text>
+<text class="muted" text-anchor="middle" x="223" y="100">≤ n h₂(ē<tspan dy="3" font-size="10">p</tspan><tspan dy="-3" font-size="14">)</tspan></text>
+<line class="wire" x1="286" x2="300" y1="79" y2="79"></line>
+<path class="head" d="M308,79 l-9,-4.5 v9 z"></path>
+<rect class="pill" height="78" rx="6" width="126" x="310" y="40"></rect>
+<text text-anchor="middle" x="373" y="62">③ uncertainty</text>
+<text class="muted" text-anchor="middle" x="373" y="82">H<tspan dy="3" font-size="10">min</tspan><tspan dy="-3" font-size="14">(Z|E)</tspan></text>
+<text class="muted" text-anchor="middle" x="373" y="100">≥ n[1−h₂(ē<tspan dy="3" font-size="10">p</tspan><tspan dy="-3" font-size="14">)]</tspan></text>
+<line class="wire" x1="436" x2="450" y1="79" y2="79"></line>
+<path class="head" d="M458,79 l-9,-4.5 v9 z"></path>
+<rect class="pill" height="78" rx="6" width="110" x="460" y="40"></rect>
+<text text-anchor="middle" x="515" y="62">④ key</text>
+<text class="muted" text-anchor="middle" x="515" y="82">minus leakage</text>
+<text class="muted" text-anchor="middle" x="515" y="100">and margins</text>
+<text class="muted" text-anchor="middle" x="290" y="140">each arrow is a theorem; none is an identity</text>
 </svg>
 <figcaption>The dependency chain of an entropy-based proof. Each arrow replaces a statement about physical states with a statement about entropies, and each replacement needs its own hypotheses: the overlap fixes the constant in stage ①, sampling supplies the phase-error bound in ②, the uncertainty relation gives ③, and the leftover-hash lemma plus a leakage accounting gives ④.</figcaption>
 </figure>
 <p>A phase-error analysis bounding the second term by approximately \(nh_2(\bar e_p)\) then supplies a min-entropy lower bound near \(n[1-h_2(\bar e_p)]\). Subtracting reconciliation leakage and applying the quantum leftover-hash lemma yields a secret length. That chain—physical overlap, complementary predictability, Eve's conditional entropy, extraction—makes the logical dependencies visible.</p>
 <p>For a finite block the conventions must match across steps: smoothing, conditioning on acceptance, parameter-estimation failure, and leakage each consume part of the same error budget, and a term counted twice produces an optimistic key length. <a href="https://arxiv.org/abs/1103.4130">Tight Finite-Key Analysis for Quantum Cryptography</a> gives a protocol-specific treatment. Chapter 4 teaches the extraction and accounting steps without pretending that one asymptotic formula already covers those finite-size details.</p>
 <aside aria-labelledby="rate-explorer-title" class="crypto-explorer" id="rate-explorer"><h4 id="rate-explorer-title">Explore the asymptotic rate</h4><p>Assume ideal single photons, equal bit and phase error q, and reconciliation overhead f. The curve shows r = 1 − (1 + f)h₂(q), per sifted bit. Finite-block and authentication costs are excluded.</p><label for="rate-q">Error q: <output for="rate-q" id="rate-q-value">5.0%</output></label><input id="rate-q" max="20" min="0" step="0.1" type="range" value="5"/><label for="rate-overhead">Reconciliation overhead f: <output for="rate-overhead" id="rate-overhead-value">1.00</output></label><input id="rate-overhead" max="1.3" min="1" step="0.01" type="range" value="1"/><svg aria-labelledby="rate-plot-title rate-plot-desc" role="img" viewbox="0 0 530 280"><title id="rate-plot-title">Ideal BB84 rate as error increases</title><desc id="rate-plot-desc">The rate decreases with error and crosses zero near eleven percent for ideal reconciliation. The current point and numeric output update with the controls.</desc><line class="rate-axis" x1="54" x2="54" y1="28" y2="238"></line><line class="rate-axis" x1="54" x2="494" y1="151.53" y2="151.53"></line><text class="rate-label" x="30" y="34">1</text><text class="rate-label" x="30" y="157">0</text><text class="rate-label" x="48" y="260">0%</text><text class="rate-label" x="259" y="260">10%</text><text class="rate-label" x="473" y="260">20%</text><path class="rate-curve" d="M54,28 L164,98.76 L274,143.87 L384,178.78 L494,206.36" id="rate-curve"></path><circle class="rate-marker" cx="164" cy="98.76" id="rate-marker" r="5"></circle></svg><p class="rate-result" role="status">Expression: <output id="rate-expression">0.4272</output>. Guaranteed nonnegative fraction from this model: <output id="rate-key">0.4272</output>. <span id="rate-verdict">Positive asymptotic bound under these assumptions.</span></p><p>Try increasing f while holding q fixed. Why does reconciliation overhead change the zero crossing? Without JavaScript, the displayed values show q=5%, f=1.</p></aside>
-</section>
-
+<p class="qp-takeaway"><strong>Takeaway</strong> Evaluate the asymptotic key fraction r = 1 − h(e_bit) − h(e_phase) using the interactive rate explorer.</p><aside aria-label="Try it 3.3" class="qp-ch-obj"><p><strong>Try it (3.3):</strong> Find the error threshold where the ideal BB84 key rate drops to zero (~11%).</p></aside></section>
 <section id="reading">
 <h2>Further reading</h2>
 <p>These sources carry the constructions and theorems this chapter quotes.</p>

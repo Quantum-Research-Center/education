@@ -1,0 +1,657 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to trace an experimental claim from raw detector clicks and calibration protocols through quantum predictions, uncertainty bounds, and explicit assumption ledgers.",
+    "note": "Six-part, 24-chapter arc from counting statistics and interference to Bell tests, Wigner’s friend, sensing, and a reproducible capstone audit.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "observations",
+      "title": "I · Observations and models",
+      "colour": "--blue",
+      "outcome": "Turn raw detector clicks, spectra, and sequential filter counts into calibrated, assumption-explicit physical claims.",
+      "modules": [
+        {
+          "title": "From Clicks to Evidence",
+          "level": "Recognize",
+          "objective": "Separate raw detector clicks from calibrated probability estimates by accounting for binomial noise, efficiency bias, and explicit assumptions.",
+          "sections": [
+            {
+              "title": "Counting events in a two-outcome apparatus",
+              "objective": "Distinguish preparation, transformation, and measurement stages inside a single triggered two-outcome trial.",
+              "level": "Recognize",
+              "deliverable": "Diagram the three stages of one heralded click cycle and mark where unheralded losses occur."
+            },
+            {
+              "title": "Binomial fluctuations and detection efficiency",
+              "objective": "Quantify binomial uncertainty \\(1/\\sqrt{N}\\) and distinguish random sampling scatter from systematic efficiency bias.",
+              "level": "Recognize",
+              "deliverable": "Compute the standard error \\(\\sqrt{p(1-p)/N}\\) for \\(N=100\\) and \\(N=400\\) at \\(p=0.5\\), and compare it to an efficiency shift \\(\\eta_A/\\eta_B=1.5\\)."
+            },
+            {
+              "title": "Protocols, calibration, and the assumption ledger",
+              "objective": "Cancel detector asymmetry with a port-swap calibration protocol and document every assumption supporting the claim.",
+              "level": "Recognize",
+              "deliverable": "Calculate the geometric-mean estimator \\(\\hat{p}_{\\mathrm{cal}}\\) from two swapped detector configurations and list two assumptions it relies on."
+            }
+          ]
+        },
+        {
+          "title": "Energy Comes in Steps",
+          "level": "Recognize",
+          "objective": "Infer discrete energy scales from photoelectric stopping potentials, atomic spectra, and Franck–Hertz inelastic collisions while distinguishing matter from field quantization.",
+          "sections": [
+            {
+              "title": "Photoemission, line spectra, and inelastic collisions",
+              "objective": "Connect photoemission thresholds, discrete spectral lines, and Franck–Hertz dips to a shared energy-conservation picture.",
+              "level": "Recognize",
+              "deliverable": "Compare the observables of photoemission, line spectroscopy, and Franck–Hertz experiments in a 3-row table."
+            },
+            {
+              "title": "Linear stopping potentials and level differences",
+              "objective": "Extract Planck’s constant \\(h\\) and work function \\(\\phi\\) from linear stopping-potential data and atomic term differences.",
+              "level": "Recognize",
+              "deliverable": "Given stopping potentials at two light frequencies, compute the slope \\(h/e\\) and the threshold frequency \\(\\nu_0\\)."
+            },
+            {
+              "title": "Energy quantization versus field quantization",
+              "objective": "Explain what photoelectric and spectroscopic data establish about quantized matter levels versus requiring a quantized electromagnetic field.",
+              "level": "Recognize",
+              "deliverable": "State why a semiclassical model with quantized atoms explains most photoelectric threshold data, and name one observation that requires quantized fields."
+            }
+          ]
+        },
+        {
+          "title": "Matter Waves and the Double Slit",
+          "level": "Build",
+          "objective": "Explain how localized single-particle arrivals build up double-slit interference fringes whose spacing scales with de Broglie wavelength.",
+          "sections": [
+            {
+              "title": "Localized arrivals and two-aperture geometry",
+              "objective": "Separate single-shot localized arrivals from the ensemble probability density mapped by double-slit geometry.",
+              "level": "Build",
+              "deliverable": "Explain why reducing source intensity so one particle traverses the apparatus at a time does not eliminate the fringe pattern."
+            },
+            {
+              "title": "Superposing amplitudes and de Broglie wavelength",
+              "objective": "Calculate fringe spacing from slit separation, screen distance, and de Broglie wavelength \\(\\lambda = h/p\\).",
+              "level": "Build",
+              "deliverable": "Compute the de Broglie wavelength and fringe spacing \\(\\Delta y\\) for electrons accelerated across a known voltage through slits of separation \\(d\\)."
+            },
+            {
+              "title": "Disentangling path records from phase drift",
+              "objective": "Distinguish loss of visibility caused by path-record entanglement from classical phase drift across the source or apparatus.",
+              "level": "Build",
+              "deliverable": "Describe a control measurement that separates slow slit vibration/phase drift from genuine which-path marking."
+            }
+          ]
+        },
+        {
+          "title": "Stern–Gerlach and Sequential Measurements",
+          "level": "Build",
+          "objective": "Predict outcome fractions in cascaded Stern–Gerlach analyzers using half-angle spin projections and projective state updates.",
+          "sections": [
+            {
+              "title": "Magnetic gradients and sequential spin analyzers",
+              "objective": "Trace how magnetic field gradients split spin beams into discrete ports in sequential Stern–Gerlach stages.",
+              "level": "Build",
+              "deliverable": "Map the blocked and transmitted beam fractions for a two-stage \\(S_z \\to S_z\\) versus \\(S_z \\to S_x\\) setup."
+            },
+            {
+              "title": "Half-angle spin projections and cascaded filtering",
+              "objective": "Compute cascaded transmission probabilities using the spin-1/2 half-angle rule \\(P = \\cos^2(\\theta/2)\\).",
+              "level": "Build",
+              "deliverable": "Calculate the final \\(-z\\) output fraction of an unpolarized beam passing through \\(+z\\), then \\(+x\\), then \\(-z\\) analyzers."
+            },
+            {
+              "title": "Projective state update and postselection accounting",
+              "objective": "Apply projective state updates while accounting correctly for discarded ports and postselected totals.",
+              "level": "Build",
+              "deliverable": "Verify that conditioning on the \\(+x\\) middle port gives \\(P(-z\\mid +x)=1/2\\), while the unconditional throughput is \\(1/8\\)."
+            }
+          ]
+        },
+        {
+          "title": "Polarization and Three Filters",
+          "level": "Build",
+          "objective": "Apply Malus’s law to three-polarizer cascades and distinguish classical transverse-wave projection from single-photon counting statistics.",
+          "sections": [
+            {
+              "title": "Crossed polarizers and intermediate state projection",
+              "objective": "Model crossed polarizers and an inserted intermediate polarizer as sequential linear projections.",
+              "level": "Build",
+              "deliverable": "Compute the transmitted fraction through \\(0^\\circ \\to 45^\\circ \\to 90^\\circ\\) polarizers starting from horizontally polarized input."
+            },
+            {
+              "title": "Malus’s law and noncommuting projections",
+              "objective": "Apply Malus’s law \\(\\cos^2\\Delta\\theta\\) and compare full-angle polarization projection to half-angle spin-1/2 projection.",
+              "level": "Build",
+              "deliverable": "Explain why orthogonal linear polarizations sit \\(90^\\circ\\) apart physically whereas orthogonal spin states sit \\(180^\\circ\\) apart on the Bloch sphere."
+            },
+            {
+              "title": "Separating wave projection from photon statistics",
+              "objective": "Identify why three-polarizer transmission does not by itself prove single photons—and what coincidence test is needed.",
+              "level": "Build",
+              "deliverable": "Contrast mean transmission through three filters for a laser beam versus a heralded single-photon source."
+            }
+          ]
+        },
+        {
+          "title": "Single Photons and Coincidences",
+          "level": "Build",
+          "objective": "Use Hanbury Brown–Twiss coincidence measurements and \\(g^{(2)}(0)\\) to distinguish single-photon antibunching from classical coherent or thermal light.",
+          "sections": [
+            {
+              "title": "Hanbury Brown–Twiss beam-splitter correlations",
+              "objective": "Trace a Hanbury Brown–Twiss beam-splitter interferometer and explain how start–stop timing builds a coincidence histogram.",
+              "level": "Build",
+              "deliverable": "Sketch the delay-time histogram \\(\\tau = t_2 - t_1\\) expected for coherent, thermal, and single-photon sources."
+            },
+            {
+              "title": "Second-order correlation and the antibunching dip",
+              "objective": "Compute the normalized second-order correlation \\(g^{(2)}(0)\\) and verify the classical lower bound \\(g^{(2)}(0)\\ge 1\\).",
+              "level": "Build",
+              "deliverable": "Calculate \\(g^{(2)}(0) = \\langle n(n-1)\\rangle/\\langle n\\rangle^2\\) for a Fock state \\(\\lvert 1\\rangle\\) and a 2-photon state \\(\\lvert 2\\rangle\\)."
+            },
+            {
+              "title": "Dead time, accidental subtraction, and source claims",
+              "objective": "Correct raw coincidence counts for detector dead time, dark counts, and finite coincidence windows before claiming antibunching.",
+              "level": "Build",
+              "deliverable": "Show how accidental coincidences \\(N_1 N_2 \\Delta t / T\\) inflate measured \\(g^{(2)}(0)\\) in a noisy detector setup."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paths",
+      "title": "II · Paths, information, and time",
+      "colour": "--teal",
+      "outcome": "Analyze interference, path records, delayed choice, quantum erasure, and interaction-free detection using amplitudes and timing audits.",
+      "modules": [
+        {
+          "title": "Mach–Zehnder: Adding Alternatives",
+          "level": "Build",
+          "objective": "Predict Mach–Zehnder port probabilities using beam-splitter matrices, track fringe visibility, and audit phase drift in single-photon scans.",
+          "sections": [
+            {
+              "title": "Two-arm recombination in a Mach–Zehnder interferometer",
+              "objective": "Follow both arm amplitudes through a Mach–Zehnder interferometer from the first beam splitter through phase shift to recombination.",
+              "level": "Build",
+              "deliverable": "Trace the phase accumulated along the reflected versus transmitted arms and identify the constructive and destructive output ports."
+            },
+            {
+              "title": "Beam-splitter matrices and fringe visibility",
+              "objective": "Multiply beam-splitter and phase matrices to compute port probabilities and fringe visibility \\(V\\).",
+              "level": "Build",
+              "deliverable": "Compute \\(P_1(\\phi)\\) and \\(P_2(\\phi)\\) by multiplying \\(U_{\\mathrm{BS}} U_\\phi U_{\\mathrm{BS}} \\lvert 0\\rangle\\) explicitly."
+            },
+            {
+              "title": "Phase scans, drift controls, and single-photon fringes",
+              "objective": "Design phase-scan controls to distinguish real single-photon interference fringes from thermal drift and unbalanced arm loss.",
+              "level": "Build",
+              "deliverable": "Calculate how unequal arm transmission \\(T_a \\neq T_b\\) caps the maximum achievable fringe visibility \\(V\\)."
+            }
+          ]
+        },
+        {
+          "title": "Einstein’s Recoiling Slit",
+          "level": "Analyze",
+          "objective": "Quantify the trade-off between path distinguishability and interference visibility when a path couples to a movable mechanical pointer.",
+          "sections": [
+            {
+              "title": "Coupling path alternatives to a mechanical pointer",
+              "objective": "Write the entangled system–pointer state created when path alternatives kick a movable slit into \\(\\lvert\\chi_1\\rangle\\) or \\(\\lvert\\chi_2\\rangle\\).",
+              "level": "Analyze",
+              "deliverable": "Show that the interference cross term is multiplied directly by the pointer overlap \\(\\langle\\chi_1\\mid\\chi_2\\rangle\\)."
+            },
+            {
+              "title": "Pointer overlap and the visibility–distinguishability tradeoff",
+              "objective": "Verify the complementarity inequality \\(D^2 + V^2 \\le 1\\) using pointer state overlap and Helstrom distinguishability.",
+              "level": "Analyze",
+              "deliverable": "Compute \\(V\\) and \\(D\\) when pointer overlap is \\(\\lvert\\langle\\chi_1\\mid\\chi_2\\rangle\\rvert = 0.6\\) and check \\(D^2+V^2\\)."
+            },
+            {
+              "title": "Entanglement with the apparatus versus classical noise",
+              "objective": "Distinguish decoherence caused by entanglement with a controllable pointer from random classical momentum kicks.",
+              "level": "Analyze",
+              "deliverable": "Explain why classical phase averaging and pointer entanglement give identical screen patterns yet differ when the pointer is measured jointly."
+            }
+          ]
+        },
+        {
+          "title": "Wheeler’s Delayed Choice",
+          "level": "Analyze",
+          "objective": "Explain Wheeler’s delayed-choice experiment without retrocausality by focusing on incompatible observables and spacelike switching audits.",
+          "sections": [
+            {
+              "title": "Selecting path readout or recombination after entry",
+              "objective": "Trace how inserting or removing the second beam splitter selects between path readout and recombination.",
+              "level": "Analyze",
+              "deliverable": "Compare the outcome probabilities with the second beam splitter in versus out for a fixed arm phase \\(\\phi\\)."
+            },
+            {
+              "title": "Incompatible observables on a single two-path state",
+              "objective": "Map Wheeler’s two configurations onto incompatible qubit measurements (\\(Z\\) vs. \\(X\\)) on a single two-path state.",
+              "level": "Analyze",
+              "deliverable": "Show that inserting the second beam splitter acts as a basis rotation from \\(\\{\\lvert 0\\rangle,\\lvert 1\\rangle\\}\\) to \\(\\{\\lvert +\\rangle,\\lvert -\\rangle\\}\\)."
+            },
+            {
+              "title": "Spacelike switching and experimental timing audits",
+              "objective": "Audit the timing diagram required for spacelike separation between the random choice event and entry into the interferometer.",
+              "level": "Analyze",
+              "deliverable": "Check the light-travel-time condition \\(L/c > \\Delta t_{\\mathrm{switch}}\\) to rule out classical signalling from entry to switch."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Erasure and Conditional Fringes",
+          "level": "Analyze",
+          "objective": "Explain how conditional fringes emerge from coincidence sorting of entangled path markers while preserving strict no-signalling.",
+          "sections": [
+            {
+              "title": "Entangled path markers and coincidence sorting",
+              "objective": "Write the entangled signal–marker state and verify why tracing out the marker erases fringes from the raw signal pattern.",
+              "level": "Analyze",
+              "deliverable": "Show that \\(\\operatorname{Tr}_{\\mathrm{marker}}(\\lvert\\Psi\\rangle\\langle\\Psi\\rvert)\\) removes the interference cross term for any orthogonal marker states."
+            },
+            {
+              "title": "Basis rotation of the marker and antiphase fringes",
+              "objective": "Rotate the marker measurement into the \\(\\{\\lvert +\\rangle,\\lvert -\\rangle\\}\\) basis and derive the two complementary antiphase fringe patterns.",
+              "level": "Analyze",
+              "deliverable": "Expand the joint state in the marker \\(\\lvert\\pm\\rangle\\) basis and verify that the two conditional signal patterns sum to a constant."
+            },
+            {
+              "title": "No-signalling and coincidence-window discipline",
+              "objective": "Verify no-signalling and explain why coincidence-window discipline prevents fake fringes from dark counts or timing skew.",
+              "level": "Analyze",
+              "deliverable": "Explain why a delayed eraser measurement on the idler photon cannot send even one bit of information to the signal detector."
+            }
+          ]
+        },
+        {
+          "title": "The Elitzur–Vaidman Bomb Tester",
+          "level": "Analyze",
+          "objective": "Analyze the Elitzur–Vaidman bomb tester by computing its three-outcome branching probabilities and Zeno-enhanced efficiency.",
+          "sections": [
+            {
+              "title": "Blocking one arm of a dark-port interferometer",
+              "objective": "Trace how blocking one arm of a dark-port Mach–Zehnder interferometer destroys the cancellation that keeps the dark port empty.",
+              "level": "Analyze",
+              "deliverable": "Compute the amplitudes arriving at both output ports when the upper arm is blocked after the first 50:50 beam splitter."
+            },
+            {
+              "title": "Three-outcome branching and certification efficiency",
+              "objective": "Calculate the three outcome probabilities—absorbed, inconclusive, and interaction-free—and maximize certification efficiency.",
+              "level": "Analyze",
+              "deliverable": "Optimize the beam-splitter reflectivity \\(R\\) to maximize the ratio \\(P_{\\mathrm{IF}} / (P_{\\mathrm{IF}} + P_{\\mathrm{abs}})\\)."
+            },
+            {
+              "title": "Imperfect extinction, false positives, and Zeno extensions",
+              "objective": "Account for imperfect dark-port extinction (false positives) and explain how repeated weak rotations approach \\(100\\%\\) efficiency via the Zeno effect.",
+              "level": "Analyze",
+              "deliverable": "Show how a dark-port leak rate of \\(1\\%\\) affects confidence in an interaction-free detection event."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "III · Control and reconstruction",
+      "colour": "--purple",
+      "outcome": "Model tunnelling, resonant coherent control, Ramsey decoherence/echo, and quantum state tomography with realistic calibration limits.",
+      "modules": [
+        {
+          "title": "Tunnelling Through a Barrier",
+          "level": "Build",
+          "objective": "Compute evanescent decay constants and rectangular-barrier transmission probabilities, and separate elastic tunnelling from thermal activation.",
+          "sections": [
+            {
+              "title": "Sub-barrier scattering and scanning tunnelling probes",
+              "objective": "Relate sub-barrier scattering geometry to scanning tunnelling microscopy (STM) current sensitivity to tip–surface distance.",
+              "level": "Build",
+              "deliverable": "Estimate the fractional change in tunnelling current when an STM tip retracts by \\(0.1\\,\\mathrm{nm}\\) for a typical decay constant \\(\\kappa\\)."
+            },
+            {
+              "title": "Evanescent decay constant and exact rectangular transmission",
+              "objective": "Compute the evanescent decay constant \\(\\kappa = \\sqrt{2m(V_0-E)}/\\hbar\\) and exact rectangular-barrier transmission \\(T(E)\\).",
+              "level": "Build",
+              "deliverable": "Evaluate \\(\\kappa\\) and the WKB estimate \\(e^{-2\\kappa a}\\) for an electron facing a barrier \\(V_0-E = 2\\,\\mathrm{eV}\\) of width \\(a = 0.5\\,\\mathrm{nm}\\)."
+            },
+            {
+              "title": "Separating elastic tunnelling from thermal activation",
+              "objective": "Design a temperature-dependence control experiment to distinguish elastic tunnelling from thermally activated barrier hopping.",
+              "level": "Build",
+              "deliverable": "Plot or compare the qualitative \\(T\\)-dependence of current for elastic tunnelling versus Arrhenius hopping."
+            }
+          ]
+        },
+        {
+          "title": "Rabi Oscillations and Coherent Control",
+          "level": "Build",
+          "objective": "Predict coherent population oscillations under resonant and detuned driving using the rotating-frame Hamiltonian and pulse area.",
+          "sections": [
+            {
+              "title": "Resonant driving of a two-level transition",
+              "objective": "Track coherent population transfer between \\(\\lvert 0\\rangle\\) and \\(\\lvert 1\\rangle\\) under a resonant control pulse.",
+              "level": "Build",
+              "deliverable": "Identify the pulse durations corresponding to a \\(\\pi/2\\)-pulse, \\(\\pi\\)-pulse, and \\(2\\pi\\)-pulse at Rabi frequency \\(\\Omega\\)."
+            },
+            {
+              "title": "Rotating-frame Hamiltonian, pulse area, and detuning",
+              "objective": "Use the rotating-frame Hamiltonian to compute generalized Rabi frequency \\(\\Omega_{\\mathrm{eff}}\\) and peak inversion versus detuning \\(\\Delta\\).",
+              "level": "Build",
+              "deliverable": "Calculate the maximum excited-state probability when detuning equals the Rabi frequency (\\(\\Delta = \\Omega\\))."
+            },
+            {
+              "title": "Amplitude scaling, leakage, and control calibration",
+              "objective": "Verify amplitude-to-angle calibration and identify signatures of leakage to non-computational energy levels.",
+              "level": "Build",
+              "deliverable": "Describe a pulse-train calibration sweep that measures both Rabi rate linearity and \\(\\pi\\)-pulse over-rotation error."
+            }
+          ]
+        },
+        {
+          "title": "Ramsey, Decoherence, and Echo",
+          "level": "Build",
+          "objective": "Model Ramsey interference and Hahn spin echo to separate reversible static dephasing (\\(T_2^*\\)) from irreversible decoherence (\\(T_2\\)) and relaxation (\\(T_1\\)).",
+          "sections": [
+            {
+              "title": "Separated oscillatory fields and Hahn spin echo",
+              "objective": "Trace the Bloch vector through a Ramsey sequence and show how a central \\(\\pi\\) pulse reverses static phase accumulation.",
+              "level": "Build",
+              "deliverable": "Show that a constant detuning \\(\\delta\\) accumulated in the first \\(\\tau/2\\) cancels exactly after a refocusing \\(\\pi\\) pulse."
+            },
+            {
+              "title": "Transverse decay envelopes and relaxation bounds",
+              "objective": "Fit transverse decay envelopes to extract \\(T_2^*\\), \\(T_2\\), and verify the relaxation bound \\(T_2 \\le 2T_1\\).",
+              "level": "Build",
+              "deliverable": "Given measured \\(T_1 = 40\\,\\mu\\mathrm{s}\\), state the upper bound on \\(T_2\\) and explain what causes \\(T_2 < 2T_1\\)."
+            },
+            {
+              "title": "Noise spectroscopy and reduced-state interpretation",
+              "objective": "Interpret dynamical-decoupling curves as frequency filters for environmental noise and link them to reduced-state purity loss.",
+              "level": "Build",
+              "deliverable": "Explain why adding more evenly spaced \\(\\pi\\) pulses suppresses low-frequency noise while leaving high-frequency noise intact."
+            }
+          ]
+        },
+        {
+          "title": "Reconstructing a Quantum State",
+          "level": "Build",
+          "objective": "Reconstruct a single-qubit density matrix from Pauli-basis measurements on fresh copies and verify physicality (positivity and purity).",
+          "sections": [
+            {
+              "title": "Measuring fresh copies across Pauli bases",
+              "objective": "Explain why quantum state tomography requires an ensemble of identically prepared copies measured in incompatible bases.",
+              "level": "Build",
+              "deliverable": "Write the three Pauli measurement settings needed to reconstruct an arbitrary single-qubit density matrix."
+            },
+            {
+              "title": "Bloch vector inversion, positivity, and purity",
+              "objective": "Invert observed expectation values into the Bloch vector and check positivity (\\(\\rho \\ge 0\\)) and purity \\(\\operatorname{Tr}(\\rho^2)\\).",
+              "level": "Build",
+              "deliverable": "Reconstruct \\(\\rho\\) from \\((\\langle X\\rangle,\\langle Y\\rangle,\\langle Z\\rangle)=(0.6, 0, 0.6)\\), compute its eigenvalues and purity, and check physicality."
+            },
+            {
+              "title": "Detector calibration and ensemble ambiguity",
+              "objective": "Identify how finite-shot noise produces unphysical \\(\\lvert\\vec{r}\\rvert>1\\) estimates and how SPAM calibration bias skews \\(\\rho\\).",
+              "level": "Build",
+              "deliverable": "Explain why raw linear inversion can yield a negative eigenvalue for a near-pure state and name one mitigation method."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "correlations",
+      "title": "IV · Correlations and constraints",
+      "colour": "--amber",
+      "outcome": "Test two-photon indistinguishability, Bell/CHSH inequalities, GHZ contextuality, and teleportation protocols against classical benchmarks.",
+      "modules": [
+        {
+          "title": "Two-Photon Interference and Entanglement",
+          "level": "Build",
+          "objective": "Derive the Hong–Ou–Mandel coincidence dip from bosonic interference and apply entanglement witnesses to two-photon states.",
+          "sections": [
+            {
+              "title": "Hong–Ou–Mandel coincidence suppression at a beam splitter",
+              "objective": "Trace the four output paths when two photons enter opposite ports of a 50:50 beam splitter.",
+              "level": "Build",
+              "deliverable": "List all four two-photon outcomes and mark which two contribute to a coincidence click across separate detectors."
+            },
+            {
+              "title": "Bosonic mode algebra and the overlap dip",
+              "objective": "Use bosonic creation-operator algebra to derive the Hong–Ou–Mandel cancellation at zero arrival delay.",
+              "level": "Build",
+              "deliverable": "Expand \\(a_1^\\dagger a_2^\\dagger \\to \\frac{1}{2}(a_3^\\dagger + a_4^\\dagger)(a_3^\\dagger - a_4^\\dagger)\\) and verify that the \\(a_3^\\dagger a_4^\\dagger\\) term vanishes."
+            },
+            {
+              "title": "Baseline normalization and entanglement witnesses",
+              "objective": "Normalize dip depth to the distinguishable baseline and test whether a measured correlation violates an entanglement witness bound.",
+              "level": "Build",
+              "deliverable": "Compute the HOM visibility from a dip count of \\(120\\) and a baseline count of \\(800\\), and discuss what degrades it below \\(1\\)."
+            }
+          ]
+        },
+        {
+          "title": "EPR, Bohm, and Bell Tests",
+          "level": "Analyze",
+          "objective": "Derive the CHSH inequality from local hidden-variable factorization, compute the quantum violation \\(2\\sqrt{2}\\), and audit Bell-test loopholes.",
+          "sections": [
+            {
+              "title": "Singlet anticorrelations and switched analyzer settings",
+              "objective": "Verify singlet anticorrelations across matching analyzer settings and track why random switched settings are essential.",
+              "level": "Analyze",
+              "deliverable": "Compute the correlation \\(E(a,b)\\) for a singlet measured at relative angle \\(\\theta = 0, \\pi/4, \\pi/2\\)."
+            },
+            {
+              "title": "Local hidden-variable factorization and the CHSH bound",
+              "objective": "Derive the CHSH bound \\(\\lvert S\\rvert \\le 2\\) algebraically and verify the quantum maximum \\(S = 2\\sqrt{2}\\).",
+              "level": "Analyze",
+              "deliverable": "Plug the four standard CHSH angles \\((0, \\pi/4, \\pi/2, 3\\pi/4)\\) into \\(E(\\theta)=-\\cos\\theta\\) and sum the four terms."
+            },
+            {
+              "title": "Loopholes, no-signalling, and assumption packages",
+              "objective": "Audit the locality, detection, and freedom-of-choice loopholes and explain what each closed Bell test rules out.",
+              "level": "Analyze",
+              "deliverable": "Identify which assumption is weakened by low detector efficiency \\(\\eta\\) and why fair-sampling must be explicitly stated."
+            }
+          ]
+        },
+        {
+          "title": "GHZ and Contextuality",
+          "level": "Analyze",
+          "objective": "Derive deterministic sign-parity contradictions in GHZ triples and the Peres–Mermin magic square, and evaluate Mermin inequalities.",
+          "sections": [
+            {
+              "title": "Three-party parity products and compatible operator grids",
+              "objective": "Check the mutual commutativity of the four GHZ stabilizer operators and the rows/columns of the Peres–Mermin square.",
+              "level": "Analyze",
+              "deliverable": "Verify that \\(XYY\\), \\(YXY\\), \\(YYX\\), and \\(XXX\\) all pairwise commute on three qubits."
+            },
+            {
+              "title": "Sign parity contradictions in GHZ and Peres–Mermin tables",
+              "objective": "Derive the exact \\(\\pm 1\\) sign contradiction when attempting to assign pre-existing noncontextual values to GHZ and Peres–Mermin tables.",
+              "level": "Analyze",
+              "deliverable": "Multiply the four GHZ parity assignments and show every local variable appears twice, forcing \\(+1 = -1\\)."
+            },
+            {
+              "title": "Mermin inequalities and operational context independence",
+              "objective": "Translate ideal algebraic contradictions into experimental Mermin inequalities robust against finite visibility and error bars.",
+              "level": "Analyze",
+              "deliverable": "Compute the classical maximum and ideal quantum value of the three-party Mermin parameter \\(M\\)."
+            }
+          ]
+        },
+        {
+          "title": "Teleportation and Entanglement Swapping",
+          "level": "Build",
+          "objective": "Trace quantum teleportation and entanglement swapping across all four Pauli-frame branches and compare fidelity against classical measure-and-prepare bounds.",
+          "sections": [
+            {
+              "title": "Joint Bell measurement and classical feed-forward",
+              "objective": "Diagram the Bell measurement and classical feed-forward loop linking Alice’s unknown input to Bob’s receiver qubit.",
+              "level": "Build",
+              "deliverable": "State why Bob’s qubit looks maximally mixed (\\(I/2\\)) until Alice’s two classical bits arrive."
+            },
+            {
+              "title": "Four Pauli-frame branches and entanglement swapping",
+              "objective": "Derive all four Pauli-frame branches of teleportation and extend the exact same algebra to entanglement swapping.",
+              "level": "Build",
+              "deliverable": "Verify that when Alice measures \\(\\lvert\\Psi^+\\rangle\\), applying \\(X\\) on Bob’s qubit recovers \\(\\alpha\\lvert 0\\rangle+\\beta\\lvert 1\\rangle\\)."
+            },
+            {
+              "title": "Classical measure-and-prepare benchmarks and heralding",
+              "objective": "Benchmark experimental teleportation fidelity against the classical \\(2/3\\) limit and explain heralding postselection.",
+              "level": "Build",
+              "deliverable": "State what a measured average fidelity of \\(F = 0.80 \\pm 0.03\\) certifies compared with the classical bound \\(2/3\\)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observers",
+      "title": "V · Records and observers",
+      "colour": "--red",
+      "outcome": "Separate environmental decoherence from the definite-outcome problem and dissect Wigner’s friend and extended-friend no-go theorems.",
+      "modules": [
+        {
+          "title": "Schrödinger’s Cat and the Measurement Problem",
+          "level": "Analyze",
+          "objective": "Separate environmental decoherence of reduced density matrices from the definite-outcome (measurement) problem.",
+          "sections": [
+            {
+              "title": "Amplifying a microscopic superposition into pointer records",
+              "objective": "Track how an ideal von Neumann premeasurement correlates a microscopic superposition with distinct macroscopic pointer states.",
+              "level": "Analyze",
+              "deliverable": "Write the entangled system–pointer state formed when \\((\\alpha\\lvert 0\\rangle+\\beta\\lvert 1\\rangle)\\lvert\\mathrm{ready}\\rangle\\) interacts unitarily."
+            },
+            {
+              "title": "Reduced density matrices and environmental decoherence",
+              "objective": "Compute the reduced density matrix after coupling to an environment and track off-diagonal decay via \\(\\langle E_0\\mid E_1\\rangle\\).",
+              "level": "Analyze",
+              "deliverable": "Show that \\(\\rho_{01}\\) shrinks to \\(\\alpha\\beta^*\\langle E_1\\mid E_0\\rangle\\) and vanishes when environment states become orthogonal."
+            },
+            {
+              "title": "Decoherence versus the definite-outcome problem",
+              "objective": "Articulate precisely what decoherence solves (basis selection, suppressed interference) and what it leaves open (single definite outcomes).",
+              "level": "Analyze",
+              "deliverable": "Explain in two sentences why a diagonal reduced state \\(\\rho = \\frac{1}{2}(\\lvert 0\\rangle\\langle 0\\rvert + \\lvert 1\\rangle\\langle 1\\rvert)\\) does not by itself derive Born-rule single events."
+            }
+          ]
+        },
+        {
+          "title": "Wigner’s Friend",
+          "level": "Analyze",
+          "objective": "Compare the inside friend’s collapsed state assignment against the outside superobserver’s coherent unitary description using CNOT uncomputation.",
+          "sections": [
+            {
+              "title": "An isolated laboratory inside a superobserver’s apparatus",
+              "objective": "Contrast the physical assumptions required to model a friend’s laboratory as an isolated coherent quantum memory versus a classical room.",
+              "level": "Analyze",
+              "deliverable": "List the thermodynamic and isolation differences between a superconducting qubit “friend” and a human observer."
+            },
+            {
+              "title": "Uncomputing a CNOT premeasurement and joint interference",
+              "objective": "Model the friend’s premeasurement as a CNOT gate and uncompute it to compare interference probabilities between the two descriptions.",
+              "level": "Analyze",
+              "deliverable": "Compute the probability of outcome \\(\\lvert +\\rangle\\) after applying a second CNOT to \\(\\frac{1}{\\sqrt{2}}(\\lvert 00\\rangle+\\lvert 11\\rangle)\\) versus a classical mixture."
+            },
+            {
+              "title": "Environmental record leakage and observer assumptions",
+              "objective": "Explain how even one bit of leaked environmental record destroys the superobserver’s interference and reconciles both predictions.",
+              "level": "Analyze",
+              "deliverable": "Show that tracing out a single qubit correlated with the friend’s memory removes the interference advantage."
+            }
+          ]
+        },
+        {
+          "title": "Extended Friends and Consistency",
+          "level": "Evaluate",
+          "objective": "Dissect extended Wigner’s friend no-go theorems (Frauchiger–Renner / Local Friendliness) by tracking the three-term cancellation and explicit assumption packages.",
+          "sections": [
+            {
+              "title": "Two entangled laboratories and superobserver basis choices",
+              "objective": "Set up the two entangled friend laboratories and define each party’s measurement basis choices.",
+              "level": "Evaluate",
+              "deliverable": "Map the four agents (two friends, two superobservers) and their respective input/output variables."
+            },
+            {
+              "title": "Three-term amplitude cancellation and the one-twelfth probability",
+              "objective": "Compute the joint amplitude of the conflicting event and verify the famous \\(1/12\\) probability in the Frauchiger–Renner state.",
+              "level": "Evaluate",
+              "deliverable": "Show that the relevant joint amplitude evaluates to \\(1/\\sqrt{12}\\), yielding probability \\(P = 1/12\\)."
+            },
+            {
+              "title": "Dissecting no-go assumption packages",
+              "objective": "Audit the assumption package (universality, single-world absoluteness, consistency/locality) and identify which premise each interpretation drops.",
+              "level": "Evaluate",
+              "deliverable": "Build a 3-row table noting which single assumption is relaxed by at least three different foundational viewpoints."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "investigation",
+      "title": "VI · From models to investigation",
+      "colour": "--blue",
+      "outcome": "Propagate shot noise in atomic clocks and audit a phase-scan interference dataset into a reproducible, appropriately limited report.",
+      "modules": [
+        {
+          "title": "Quantum Sensing and Atomic Clocks",
+          "level": "Evaluate",
+          "objective": "Derive atomic-clock frequency sensitivity from Ramsey slope and shot noise, optimize interrogation time, and audit systematic shifts.",
+          "sections": [
+            {
+              "title": "Ramsey frequency interrogation and clock feedback loops",
+              "objective": "Trace how a Ramsey clock sits on the steepest fringe slope and converts population imbalance into a feedback frequency correction.",
+              "level": "Evaluate",
+              "deliverable": "Identify the two operating phase points (\\(\\phi = \\pm\\pi/2\\)) that maximize sensitivity to small frequency offsets."
+            },
+            {
+              "title": "Shot-noise error propagation and optimal interrogation time",
+              "objective": "Propagate binomial shot noise through the fringe slope to find frequency uncertainty \\(\\delta\\omega\\) and optimal interrogation time \\(\\tau_{\\mathrm{opt}}\\).",
+              "level": "Evaluate",
+              "deliverable": "Verify that sensitivity improves as \\(1/\\sqrt{N}\\) with atom number and hits a minimum when \\(\\tau\\) balances fringe contrast against \\(\\tau\\) growth."
+            },
+            {
+              "title": "Systematic shifts, dead time, and stability metrics",
+              "objective": "Separate statistical instability (Allan deviation) from systematic frequency shifts, dead time, and Dick-effect aliasing.",
+              "level": "Evaluate",
+              "deliverable": "Explain why averaging longer lowers shot noise (\\(\\propto 1/\\sqrt{T}\\)) but never removes a constant systematic magnetic-field shift."
+            }
+          ]
+        },
+        {
+          "title": "Capstone: Audit an Interference Claim",
+          "level": "Evaluate",
+          "objective": "Execute a complete, reproducible experimental audit of a phase-scan interference dataset: provenance, Fourier visibility, uncertainty, and appropriately limited conclusions.",
+          "sections": [
+            {
+              "title": "Provenance and structure of a phase-scan dataset",
+              "objective": "Inspect the provenance, column schema, and synthetic/experimental labels of a phase-scan count dataset.",
+              "level": "Evaluate",
+              "deliverable": "Download or load the capstone phase-scan CSV and verify sample counts per phase point and missing/outlier entries."
+            },
+            {
+              "title": "Fourier-moment visibility estimation and plug-in variance",
+              "objective": "Compute visibility \\(V\\), phase offset \\(\\phi_0\\), and plug-in standard error from the first Fourier harmonic of the counts.",
+              "level": "Evaluate",
+              "deliverable": "Calculate \\(V = 2\\sqrt{a_1^2 + b_1^2}/a_0\\) from the phase-scan data and propagate binomial count variance to \\(\\sigma_V\\)."
+            },
+            {
+              "title": "Writing a reproducible experimental audit report",
+              "objective": "Write a concise audit report summarizing the estimator, goodness-of-fit check, systematic caveats, and justified scope of the claim.",
+              "level": "Evaluate",
+              "deliverable": "Produce a 1-paragraph conclusion stating \\(V \\pm \\sigma_V\\), two verified controls, and one limitation that remains untested."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

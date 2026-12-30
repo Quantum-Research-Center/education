@@ -43,45 +43,30 @@
   "sections": [
    {
     "id": "section-2-1",
-    "title": "The Qiskit ecosystem at a glance",
+    "title": "Your first Bell circuit",
     "number": "2.1",
-    "subsections": []
+    "subsections": [
+     "The Qiskit ecosystem at a glance",
+     "Building a Bell circuit step by step"
+    ]
    },
    {
     "id": "section-2-2",
-    "title": "Building your first quantum circuit",
+    "title": "Previewing quantum_info & visualizers",
     "number": "2.2",
-    "subsections": []
+    "subsections": [
+     "States, unitaries & observables",
+     "Built-in Qiskit visualizers"
+    ]
    },
    {
     "id": "section-2-3",
-    "title": "Inspecting states and operators (qiskit.quantum_info)",
+    "title": "Previewing primitives, transpilation & backends",
     "number": "2.3",
-    "subsections": []
-   },
-   {
-    "id": "section-2-4",
-    "title": "Running circuits with Primitives",
-    "number": "2.4",
-    "subsections": []
-   },
-   {
-    "id": "section-2-5",
-    "title": "Transpilation: adapting a circuit for hardware",
-    "number": "2.5",
-    "subsections": []
-   },
-   {
-    "id": "section-2-6",
-    "title": "Simulators, noise, and real quantum hardware",
-    "number": "2.6",
-    "subsections": []
-   },
-   {
-    "id": "section-2-7",
-    "title": "Visualizing circuits and results",
-    "number": "2.7",
-    "subsections": []
+    "subsections": [
+     "Primitives: Sampler & Estimator",
+     "Transpilation & backends"
+    ]
    }
   ],
   "status": "draft"
@@ -130,29 +115,21 @@
   "sections": [
    {
     "id": "section-4-1",
-    "title": "Multi-qubit statevectors",
+    "title": "Tensor products & little-endian ordering",
     "number": "4.1",
-    "subsections": [
-     "Random quantum state",
-     "Ordering in Qiskit",
-     "Two-qubit measurement",
-     "Entanglement",
-     "Multi-qubit systems"
-    ]
+    "subsections": []
    },
    {
     "id": "section-4-2",
-    "title": "Visualizing multi-qubit states",
+    "title": "Separable vs. entangled states",
     "number": "4.2",
     "subsections": [
-     "Multivector on Bloch sphere",
-     "Qsphere",
-     "Other visualization methods"
+     "Entanglement & Bell states"
     ]
    },
    {
     "id": "section-4-3",
-    "title": "Entanglement as a resource",
+    "title": "Visualizing multi-qubit pure states",
     "number": "4.3",
     "subsections": []
    }
@@ -167,50 +144,27 @@
   "sections": [
    {
     "id": "section-5-1",
-    "title": "Linear transformations",
+    "title": "Linear operators & adjoints",
     "number": "5.1",
-    "subsections": [
-     "Writing an operator in outer product notation",
-     "Adjoint of an operator \\(T^\\dagger\\)",
-     "\\(TT^\\dagger \\neq T^\\dagger T\\)"
-    ]
+    "subsections": []
    },
    {
     "id": "section-5-2",
-    "title": "State evolution",
+    "title": "Single-qubit gates & decompositions",
     "number": "5.2",
     "subsections": [
-     "Single qubit Unitary operators",
-     "Unitary gate decompositions"
+     "State evolution & single-qubit unitaries",
+     "Mapping inputs & utilizing superposition"
     ]
    },
    {
     "id": "section-5-3",
-    "title": "Multiple qubit gates",
+    "title": "Controlled gates, CNOT & universality",
     "number": "5.3",
     "subsections": [
-     "CNOT gate",
-     "Controlled Gate",
-     "SWAP gate"
+     "Multi-qubit controlled gates",
+     "Universality"
     ]
-   },
-   {
-    "id": "section-5-4",
-    "title": "Universality",
-    "number": "5.4",
-    "subsections": []
-   },
-   {
-    "id": "section-5-5",
-    "title": "Mapping input to states",
-    "number": "5.5",
-    "subsections": []
-   },
-   {
-    "id": "section-5-6",
-    "title": "Utilizing superposition",
-    "number": "5.6",
-    "subsections": []
    }
   ],
   "status": "draft"
@@ -223,26 +177,23 @@
   "sections": [
    {
     "id": "section-6-1",
-    "title": "Quantum Circuits",
+    "title": "Building & composing circuits",
     "number": "6.1",
-    "subsections": [
-     "Creating Quantum circuits in qiskit"
-    ]
+    "subsections": []
    },
    {
     "id": "section-6-2",
-    "title": "Hadamard gate",
+    "title": "Bell, GHZ & SWAP constructions",
     "number": "6.2",
     "subsections": [
-     "Exercise",
-     "Creating entangled states",
-     "Exercise",
-     "Creating a swap operation using CNOT gates",
-     "Exercise",
-     "Constructing single qubit controlled gates",
-     "Toffoli gate",
-     "Using Toffoli gate for multi-controlled gates"
+     "Hadamard, Bell & SWAP constructions"
     ]
+   },
+   {
+    "id": "section-6-3",
+    "title": "Toffoli & multi-controlled logic",
+    "number": "6.3",
+    "subsections": []
    }
   ],
   "status": "draft"
@@ -255,23 +206,17 @@
   "sections": [
    {
     "id": "section-7-1",
-    "title": "Qubit copying gate",
+    "title": "No-cloning theorem & implications",
     "number": "7.1",
-    "subsections": []
-   },
-   {
-    "id": "section-7-2",
-    "title": "No-cloning theorem",
-    "number": "7.2",
     "subsections": [
-     "How close can we come to cloning?",
-     "Implication"
+     "Testing a qubit-copying gate",
+     "Proof of the no-cloning theorem"
     ]
    },
    {
-    "id": "section-7-3",
-    "title": "Quantum teleportation",
-    "number": "7.3",
+    "id": "section-7-2",
+    "title": "Quantum teleportation protocol",
+    "number": "7.2",
     "subsections": []
    }
   ],
@@ -285,46 +230,24 @@
   "sections": [
    {
     "id": "section-8-1",
-    "title": "Boolean function \\(f:\\{0,1\\}\\to\\{0,1\\}\\)",
+    "title": "Reversible Boolean oracles",
     "number": "8.1",
-    "subsections": []
+    "subsections": [
+     "Boolean functions & Deutsch problem",
+     "Constructing reversible oracles"
+    ]
    },
    {
     "id": "section-8-2",
-    "title": "Deutsch Problem",
+    "title": "Deutsch’s algorithm",
     "number": "8.2",
-    "subsections": [
-     "Classical solution"
-    ]
-   },
-   {
-    "id": "section-8-3",
-    "title": "Oracles for functions",
-    "number": "8.3",
-    "subsections": [
-     "Quantum Parallelism"
-    ]
-   },
-   {
-    "id": "section-8-4",
-    "title": "Deutsch's algorithm",
-    "number": "8.4",
     "subsections": []
    },
    {
-    "id": "section-8-5",
-    "title": "Deutsch-Jozsa algorithm",
-    "number": "8.5",
-    "subsections": [
-     "Task:",
-     "Classical algorithms:",
-     "Quantum algorithm:",
-     "Quantum strategy",
-     "Constructing the Oracle \\(U_f\\) for constant function",
-     "Constructing the Oracle \\(U_f\\) for balanced function",
-     "Deutsch Oracle",
-     "Circuit"
-    ]
+    "id": "section-8-3",
+    "title": "Deutsch–Jozsa generalization",
+    "number": "8.3",
+    "subsections": []
    }
   ],
   "status": "draft"
@@ -337,29 +260,21 @@
   "sections": [
    {
     "id": "section-9-1",
-    "title": "Grover's Search algorithm",
+    "title": "Geometric view of Grover iterations",
     "number": "9.1",
-    "subsections": [
-     "Oracle",
-     "Reflection",
-     "Initial State",
-     "Operations in new 2-dimensional basis",
-     "Grover's operator"
-    ]
+    "subsections": []
    },
    {
     "id": "section-9-2",
-    "title": "Grover search in qiskit",
+    "title": "Implementing Grover search in Qiskit",
     "number": "9.2",
     "subsections": []
    },
    {
     "id": "section-9-3",
-    "title": "Amplitude Amplification",
+    "title": "Amplitude amplification",
     "number": "9.3",
-    "subsections": [
-     "State preparation"
-    ]
+    "subsections": []
    }
   ],
   "status": "draft"
@@ -372,33 +287,19 @@
   "sections": [
    {
     "id": "section-10-1",
-    "title": "Quantum Fourier Transform",
+    "title": "QFT factorization & circuit",
     "number": "10.1",
-    "subsections": [
-     "Fast Fourier trick",
-     "Phase gates",
-     "Swap gate"
-    ]
+    "subsections": []
    },
    {
     "id": "section-10-2",
-    "title": "Phase Estimation",
+    "title": "Quantum Phase Estimation (QPE)",
     "number": "10.2",
-    "subsections": []
-   },
-   {
-    "id": "section-10-3",
-    "title": "Pseudocode",
-    "number": "10.3",
     "subsections": [
-     "Qiskit implimentation"
+     "Phase estimation overview",
+     "Algorithm pseudocode",
+     "Controlled powers of U"
     ]
-   },
-   {
-    "id": "section-10-4",
-    "title": "Controlled \\(U^j\\) gates",
-    "number": "10.4",
-    "subsections": []
    }
   ],
   "status": "draft"
@@ -411,41 +312,24 @@
   "sections": [
    {
     "id": "section-11-1",
-    "title": "Order-finding algorithm",
+    "title": "Modular order finding & continued fractions",
     "number": "11.1",
     "subsections": [
-     "Oracle"
+     "Order-finding setup & algorithm",
+     "Continued fractions"
     ]
    },
    {
     "id": "section-11-2",
-    "title": "Algorithm",
+    "title": "Factoring reduction (Shor’s core)",
     "number": "11.2",
     "subsections": []
    },
    {
     "id": "section-11-3",
-    "title": "Continued fractions",
+    "title": "Synthesis: the Hidden Subgroup lens",
     "number": "11.3",
     "subsections": []
-   },
-   {
-    "id": "section-11-4",
-    "title": "Factoring",
-    "number": "11.4",
-    "subsections": []
-   },
-   {
-    "id": "section-11-5",
-    "title": "Hidden subgroup problem",
-    "number": "11.5",
-    "subsections": [
-     "Deutsch Problem",
-     "Deutsch-Jozsa Problem",
-     "Simon's algorithm",
-     "Period-finding",
-     "Order-finding"
-    ]
    }
   ],
   "status": "draft"
@@ -458,24 +342,22 @@
   "sections": [
    {
     "id": "section-12-1",
-    "title": "Primitive",
+    "title": "Sampling bitstrings with Sampler",
     "number": "12.1",
-    "subsections": []
-   },
-   {
-    "id": "section-12-2",
-    "title": "Core Primitives",
-    "number": "12.2",
     "subsections": [
-     "Sampler (For bitstrings and distributions)",
-     "Estimator (For physical properties/observables)",
-     "Implementation Tiers",
-     "Local sampler"
+     "What is a Primitive?",
+     "Core Sampler interface"
     ]
    },
    {
+    "id": "section-12-2",
+    "title": "Expectation values with Estimator",
+    "number": "12.2",
+    "subsections": []
+   },
+   {
     "id": "section-12-3",
-    "title": "Local estimator",
+    "title": "Parameterized circuits & variational loops",
     "number": "12.3",
     "subsections": []
    }
@@ -490,23 +372,15 @@
   "sections": [
    {
     "id": "section-13-1",
-    "title": "Qiskit Aer",
+    "title": "AerSimulator methods & scaling",
     "number": "13.1",
-    "subsections": [
-     "Core functionalities",
-     "Simulating a Quantum Circuit",
-     "Simulation methods",
-     "Saving Simulator state",
-     "Setting the simulator to a custom state"
-    ]
+    "subsections": []
    },
    {
     "id": "section-13-2",
-    "title": "Backend",
+    "title": "Seeds, batching & runtime benchmarking",
     "number": "13.2",
-    "subsections": [
-     "Backend simulation"
-    ]
+    "subsections": []
    }
   ],
   "status": "draft"
@@ -519,15 +393,15 @@
   "sections": [
    {
     "id": "section-14-1",
-    "title": "IBM Runtime Service",
+    "title": "Service setup & backend selection",
     "number": "14.1",
-    "subsections": [
-     "Credentials",
-     "Service",
-     "Ideal circuit",
-     "Configuration",
-     "Live properties (update every 24 hours)"
-    ]
+    "subsections": []
+   },
+   {
+    "id": "section-14-2",
+    "title": "Job submission, monitoring & archival",
+    "number": "14.2",
+    "subsections": []
    }
   ],
   "status": "draft"
@@ -540,13 +414,13 @@
   "sections": [
    {
     "id": "section-15-1",
-    "title": "Backends (Fake providers)",
+    "title": "Coupling maps & connectivity graphs",
     "number": "15.1",
     "subsections": []
    },
    {
     "id": "section-15-2",
-    "title": "Backend",
+    "title": "Native basis gates & calibration target",
     "number": "15.2",
     "subsections": []
    }
@@ -561,37 +435,26 @@
   "sections": [
    {
     "id": "section-16-1",
-    "title": "Transpilation",
+    "title": "Initialization & basis translation",
     "number": "16.1",
     "subsections": [
-     "Default transpilation",
-     "Transpiler stages"
+     "Transpilation overview",
+     "Initialization stage"
     ]
    },
    {
     "id": "section-16-2",
-    "title": "Initialization stage",
+    "title": "Automatic & manual qubit layout",
     "number": "16.2",
-    "subsections": []
-   },
-   {
-    "id": "section-16-3",
-    "title": "Layout stage",
-    "number": "16.3",
     "subsections": [
-     "Built-in pluggins for layout"
+     "Automatic layout stage",
+     "Manual qubit layout"
     ]
    },
    {
-    "id": "section-16-4",
-    "title": "Routing stage",
-    "number": "16.4",
-    "subsections": []
-   },
-   {
-    "id": "section-16-5",
-    "title": "Manual Layout",
-    "number": "16.5",
+    "id": "section-16-3",
+    "title": "Routing & SWAP overhead",
+    "number": "16.3",
     "subsections": []
    }
   ],
@@ -605,73 +468,28 @@
   "sections": [
    {
     "id": "section-17-1",
-    "title": "Pass Managers",
+    "title": "Preset optimization levels (0–3)",
     "number": "17.1",
-    "subsections": []
+    "subsections": [
+     "Preset pass manager",
+     "Translation & optimization stages"
+    ]
    },
    {
     "id": "section-17-2",
-    "title": "Passes",
+    "title": "DAGCircuit & custom transpiler passes",
     "number": "17.2",
     "subsections": [
-     "1. Layout Selection (Placement)",
-     "2. Routing",
-     "3. Basis Change",
-     "4. Optimizations",
-     "5. Scheduling & Noise Mitigation",
-     "6. Circuit Analysis"
+     "Pass managers & passes",
+     "Custom pass managers & DAG internals",
+     "Writing custom passes"
     ]
    },
    {
     "id": "section-17-3",
-    "title": "generate_preset_pass_manager",
+    "title": "Scheduling & timing alignment",
     "number": "17.3",
-    "subsections": [
-     "Parameters"
-    ]
-   },
-   {
-    "id": "section-17-4",
-    "title": "Custom Pass Managers",
-    "number": "17.4",
     "subsections": []
-   },
-   {
-    "id": "section-17-5",
-    "title": "Low level details",
-    "number": "17.5",
-    "subsections": [
-     "Target",
-     "CouplingMap"
-    ]
-   },
-   {
-    "id": "section-17-6",
-    "title": "Custom passes",
-    "number": "17.6",
-    "subsections": []
-   },
-   {
-    "id": "section-17-7",
-    "title": "Translation stage",
-    "number": "17.7",
-    "subsections": [
-     "Built-in pluggins for translation"
-    ]
-   },
-   {
-    "id": "section-17-8",
-    "title": "Optimization stage",
-    "number": "17.8",
-    "subsections": []
-   },
-   {
-    "id": "section-17-9",
-    "title": "Scheduling stage",
-    "number": "17.9",
-    "subsections": [
-     "Built-in pluggins for scheduling"
-    ]
    }
   ],
   "status": "draft"
@@ -684,25 +502,21 @@
   "sections": [
    {
     "id": "section-18-1",
-    "title": "Density operators and subsystems",
+    "title": "Density operators, partial trace & purity",
     "number": "18.1",
-    "subsections": [
-     "Density operator of a qubit",
-     "Density operator from statevector",
-     "Pauli matrices",
-     "Trace",
-     "Partial trace"
-    ]
+    "subsections": []
    },
    {
     "id": "section-18-2",
-    "title": "Building noise models",
+    "title": "Coherent vs. incoherent noise channels",
     "number": "18.2",
-    "subsections": [
-     "Qiskit Aer Noise module",
-     "Quantum errors",
-     "Add errors to a noise model"
-    ]
+    "subsections": []
+   },
+   {
+    "id": "section-18-3",
+    "title": "Composing NoiseModel in Aer",
+    "number": "18.3",
+    "subsections": []
    }
   ],
   "status": "draft"
@@ -715,13 +529,13 @@
   "sections": [
    {
     "id": "section-19-1",
-    "title": "Readout error and confusion matrices",
+    "title": "Readout error & confusion matrices",
     "number": "19.1",
     "subsections": []
    },
    {
     "id": "section-19-2",
-    "title": "Device-derived noise and fidelity comparison",
+    "title": "Device-derived noise & fidelity comparison",
     "number": "19.2",
     "subsections": []
    }
@@ -736,7 +550,7 @@
   "sections": [
    {
     "id": "section-20-1",
-    "title": "Readout mitigation and dynamical decoupling",
+    "title": "Readout mitigation & dynamical decoupling",
     "number": "20.1",
     "subsections": []
    },
@@ -757,32 +571,17 @@
   "sections": [
    {
     "id": "section-21-1",
-    "title": "Problem 1: Simulating Synthetic \"Fractional\" Matter",
+    "title": "Shor’s factoring or synthetic matter simulation",
     "number": "21.1",
     "subsections": [
-     "1. Context: The Rules of the Universe",
-     "2. The Objective",
-     "3. Your Tasks",
-     "4. Technical Constraints",
-     "5. Deliverables"
+     "Synthetic fractional matter simulation",
+     "Shor’s factoring"
     ]
    },
    {
     "id": "section-21-2",
-    "title": "Problem 3: Flexible Representation of Quantum Images (FRQI)",
+    "title": "Quantum image encoding (FRQI)",
     "number": "21.2",
-    "subsections": [
-     "1. Context: Pixels vs. Amplitudes",
-     "2. The Objective",
-     "3. Your Tasks",
-     "4. Technical Constraints",
-     "5. Deliverables"
-    ]
-   },
-   {
-    "id": "section-21-3",
-    "title": "Problem 6: Shor's factoring",
-    "number": "21.3",
     "subsections": []
    }
   ],
@@ -796,47 +595,19 @@
   "sections": [
    {
     "id": "section-22-1",
-    "title": "Problem 2: Forensic Fingerprinting of Quantum Hardware",
+    "title": "Hardware fingerprinting, portfolio optimization, or Quantum Nim",
     "number": "22.1",
     "subsections": [
-     "1. Context: The Digital Fingerprint",
-     "2. The Objective",
-     "3. Your Tasks",
-     "4. Technical Constraints",
-     "5. Deliverables"
+     "Forensic hardware fingerprinting",
+     "Portfolio optimization",
+     "Quantum Nim"
     ]
    },
    {
     "id": "section-22-2",
-    "title": "Problem 4: Portfolio Optimization with Real Market Data",
-    "number": "22.2",
-    "subsections": [
-     "1. Context: The Risk-Reward Balance",
-     "2. The Objective",
-     "3. Your Tasks",
-     "4. Technical Constraints",
-     "5. Deliverables"
-    ]
-   },
-   {
-    "id": "section-22-3",
-    "title": "Problem 5: Quantum Nim (The State-Eater Game)",
-    "number": "22.3",
-    "subsections": [
-     "1. Context: The Game of Nim",
-     "2. The Objective",
-     "3. Your Tasks",
-     "4. Technical Constraints",
-     "5. Deliverables"
-    ]
-   },
-   {
-    "id": "section-22-4",
     "title": "Reproducible packaging & paths forward",
-    "number": "22.4",
-    "subsections": [
-     "Where to go next"
-    ]
+    "number": "22.2",
+    "subsections": []
    }
   ],
   "status": "draft"

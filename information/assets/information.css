@@ -58,3 +58,66 @@
  .ebook .landscape-mindmap .mindmap-compact {display:none!important;}
  .ebook .landscape-mindmap svg {min-width:0;}
 }
+
+
+/* Minimalist, relaxing reading hierarchy & SVG mind map (aligned with Quantum Programming). */
+@media screen {
+  .ebook .chapter-header { padding-bottom: 1.6rem; margin-bottom: 2.2rem; border-bottom: 1px solid color-mix(in srgb, var(--line, #dce3ea) 80%, transparent); }
+  .ebook .chapter-subtitle { font-size: 1.08em; line-height: 1.68; max-width: 64ch; color: var(--ink-soft); }
+  .ebook .book-part { margin-top: 2.8rem; padding-top: 1.6rem; border-top: 1px solid color-mix(in srgb, var(--line, #dce3ea) 75%, transparent); }
+  .ebook .book-part:first-of-type { margin-top: 1rem; padding-top: 0; border-top: 0; }
+  .ebook .reading-topic p,
+  .ebook .reading-topic ul,
+  .ebook .reading-topic ol { max-width: 68ch; line-height: 1.74; }
+  .ebook .book-drawing, .ebook .book-lab {
+    margin: 1.8rem 0 2rem; padding: 16px 16px 12px;
+    border: 1px solid color-mix(in srgb, var(--line, #dce3ea) 80%, transparent);
+    border-radius: 10px; background: color-mix(in srgb, var(--card, #ffffff) 92%, var(--paper, #fafbfb));
+  }
+  .ebook .prediction {
+    margin: 1.4rem 0 1.8rem; padding: 12px 18px; border: 0;
+    border-left: 2px solid var(--topic-information, var(--accent, #225c66));
+    border-radius: 0 8px 8px 0;
+    background: color-mix(in srgb, var(--surface, #f7f9fa) 65%, transparent);
+  }
+  html[data-theme=dark] .ebook .book-drawing,
+  html[data-theme=dark] .ebook .book-lab {
+    background: color-mix(in srgb, var(--surface, #161d22) 85%, transparent);
+    border-color: rgba(255, 255, 255, .1);
+  }
+  html[data-theme=dark] .ebook .prediction {
+    background: color-mix(in srgb, var(--surface, #182026) 80%, transparent);
+  }
+}
+
+/* Minimalist SVG flowchart tree chapter mind map (shared with Quantum Programming). */
+.ebook .chapter-topic-map.is-obsidian { position: relative; padding: 6px 0 4px; border: 0; margin: 1.2rem 0 1.8rem; }
+.ebook .chapter-topic-map.is-obsidian .topic-map-root,
+.ebook .chapter-topic-map.is-obsidian .topic-map-branches { display: none; }
+.qp-graph-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.qp-graph-edge { fill: none; stroke: var(--line-strong, #c5cfd2); stroke-width: 1.25; transition: opacity .18s ease, stroke .18s ease, stroke-width .18s ease; }
+.qp-graph-edge.is-dim { opacity: .2; }
+.qp-graph-edge.is-lit { stroke: var(--topic-information, var(--accent, #225c66)); stroke-width: 1.8; opacity: 1; }
+.qp-graph-node { cursor: pointer; outline: none; transition: opacity .18s ease; }
+.qp-graph-node:focus, .qp-graph-node:focus-visible { outline: none; }
+.qp-graph-node.is-dim { opacity: .28; }
+.qp-graph-node .qp-node-hit { fill: transparent; transition: fill .15s ease; }
+.qp-graph-node:hover .qp-node-hit, .qp-graph-node:focus-visible .qp-node-hit { fill: rgba(34, 92, 102, .07); }
+html[data-theme=dark] .qp-graph-node:hover .qp-node-hit, html[data-theme=dark] .qp-graph-node:focus-visible .qp-node-hit { fill: rgba(99, 199, 196, .1); }
+.qp-graph-node.is-root .qp-node-box { fill: var(--card, #ffffff); stroke: var(--topic-information, var(--accent, #225c66)); stroke-width: 1.25; }
+html[data-theme=dark] .qp-graph-node.is-root .qp-node-box { fill: var(--surface, #182026); stroke: #63c7c4; }
+.qp-graph-node .qp-node-dot { fill: var(--topic-information, var(--accent, #225c66)); transition: r .15s ease; }
+.qp-graph-node.is-topic .qp-node-dot { fill: var(--muted, #8a9599); }
+.qp-graph-node.is-topic.is-lit .qp-node-dot, .qp-graph-node.is-topic:hover .qp-node-dot { fill: var(--topic-information, var(--accent, #225c66)); }
+html[data-theme=dark] .qp-graph-node .qp-node-dot { fill: #63c7c4; }
+html[data-theme=dark] .qp-graph-node.is-topic .qp-node-dot { fill: #7f8e96; }
+.qp-graph-label { font: 500 12px/1.2 var(--sans); fill: var(--ink, #272c30); transition: fill .15s ease; }
+html[data-theme=dark] .qp-graph-label { fill: #dce4e9; }
+.qp-graph-node.is-root .qp-graph-label { font: 600 13px/1.2 var(--reading-font, var(--sans)); fill: var(--topic-information, var(--accent, #225c66)); }
+html[data-theme=dark] .qp-graph-node.is-root .qp-graph-label { fill: #63c7c4; }
+.qp-graph-node.is-section:hover .qp-graph-label, .qp-graph-node.is-section.is-lit .qp-graph-label { fill: var(--topic-information, var(--accent, #225c66)); }
+.qp-graph-node.is-topic .qp-graph-label { font: 400 11.2px/1.2 var(--sans); fill: var(--muted, #5e686c); }
+.qp-graph-node.is-topic:hover .qp-graph-label, .qp-graph-node.is-topic.is-lit .qp-graph-label { fill: var(--ink, #272c30); }
+html[data-theme=dark] .qp-graph-node.is-topic .qp-graph-label { fill: #9aaab3; }
+html[data-theme=dark] .qp-graph-node.is-topic:hover .qp-graph-label, html[data-theme=dark] .qp-graph-node.is-topic.is-lit .qp-graph-label { fill: #eef3f6; }
+@media print { .qp-graph-svg { display: none !important; } .ebook .chapter-topic-map.is-obsidian .topic-map-root { display: block !important; } .ebook .chapter-topic-map.is-obsidian .topic-map-branches { display: grid !important; } }

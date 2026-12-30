@@ -1,10 +1,14 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 2 · Ideal Circuits</span><span class="qp-ch-obj-pill">Apply</span></div><p><strong>Chapter objective:</strong> Reduce integer factoring to modular order finding and synthesize abelian algorithms under the Hidden Subgroup lens.</p><ul><li><strong>Modular order finding &amp; continued fractions:</strong> Estimate modular exponentiation orders via QPE and recover the period with continued fractions. <em>(Try it: Recover the period r of \(a^x \bmod 15\) from QPE measurement bits.)</em></li><li><strong>Factoring reduction (Shor’s core):</strong> Extract nontrivial factors of a composite integer from an even order using gcd. <em>(Try it: Factor N = 15 end-to-end from the recovered order r.)</em></li><li><strong>Synthesis: the Hidden Subgroup lens:</strong> Recognize Deutsch–Jozsa, Simon, and order finding as instances of finding a hidden abelian subgroup. <em>(Try it: Complete a comparison table mapping group, function, and transform.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/11-order-finding.ipynb">11-order-finding.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-11-1-heading" class="book-section" id="section-11-1"><h2 id="section-11-1-heading">11.1 Order-finding algorithm</h2><p class="qp-intuition">Reduce integer factoring to modular order finding and synthesize abelian algorithms under the Hidden Subgroup lens.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Quantum subroutine (QPE)</h4><ul><li>Estimates \(s/r\) from modular exponentiation \(U\ket{y} = \ket{ay \bmod N}\).</li><li>Delivers exponential speedup over known classical factoring.</li><li>Outputs a binary fraction close to a multiple of \(1/r\).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Classical post-processing</h4><ul><li>Continued fractions recover the period \(r\) from the measured ratio.</li><li>Even \(r\) with \(a^{r/2} \not\equiv -1 \pmod N\) yields \(\gcd(a^{r/2}\pm 1, N)\).</li><li>Fits inside the unifying abelian Hidden Subgroup framework.</li></ul></div></div>
+<section aria-labelledby="section-11-1-heading" class="book-section" id="section-11-1">
+<h2 id="section-11-1-heading">11.1 Modular order finding &amp; continued fractions</h2>
+<p class="qp-intuition">Reduce integer factoring to modular order finding and synthesize abelian algorithms under the Hidden Subgroup lens.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Quantum subroutine (QPE)</h4><ul><li>Estimates \(s/r\) from modular exponentiation \(U\ket{y} = \ket{ay \bmod N}\).</li><li>Delivers exponential speedup over known classical factoring.</li><li>Outputs a binary fraction close to a multiple of \(1/r\).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Classical post-processing</h4><ul><li>Continued fractions recover the period \(r\) from the measured ratio.</li><li>Even \(r\) with \(a^{r/2} \not\equiv -1 \pmod N\) yields \(\gcd(a^{r/2}\pm 1, N)\).</li><li>Fits inside the unifying abelian Hidden Subgroup framework.</li></ul></div></div>
+<h3>Order-finding setup &amp; algorithm</h3>
 <ul>
 <li><strong>Input</strong>: Positive integers \(N\) and \(a \lt N\) and they are coprime to each other.</li>
 <li><strong>Task</strong>: Find smallest integer \(r\) such that \[a^r\equiv 1\bmod N\]</li>
 </ul>
-<h3 id="topic-11-1-1">Oracle</h3>
+<h4>Oracle</h4>
 <ul>
 <li>Construct the oracle \(U_a\) such that \[U_a|x\rangle = |ax\bmod N\rangle\]</li>
 <li>Here after, we assume that all multiplications within a ket are \(\bmod N\).</li>
@@ -55,8 +59,6 @@
 </li>
 <li>Starting with \(|1\rangle\) instead of \(|u_s\rangle\), we can use phase estimation algorithm.</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Estimate modular exponentiation orders via QPE and recover the period with continued fractions.</p></section>
-<section aria-labelledby="section-11-2-heading" class="book-section" id="section-11-2"><h2 id="section-11-2-heading">11.2 Algorithm</h2>
 <p>\[\begin{align}
 |0^{\otimes t}\rangle|1\rangle &amp;\xrightarrow{H^{\otimes t}} \frac{1}{\sqrt{2^t}}\sum_{j = 0}^{2^t - 1}|j\rangle |1\rangle\\
 &amp;\xrightarrow{c-U^j_a} \frac{1}{\sqrt{2^t}}\sum_{j = 0}^{2^t - 1}|j\rangle |a^j\rangle\\
@@ -65,8 +67,7 @@
 &amp;\xrightarrow{measure}\varphi_{s,t}\quad (t-\text{bits of } \frac{s}{r})\\
 &amp;\xrightarrow{continued fraction} r
 \end{align}\]</p>
-<p class="qp-takeaway"><strong>Takeaway</strong> Extract nontrivial factors of a composite integer from an even order using gcd.</p></section>
-<section aria-labelledby="section-11-3-heading" class="book-section" id="section-11-3"><h2 id="section-11-3-heading">11.3 Continued fractions</h2>
+<h3>Continued fractions</h3>
 <ul>
 <li>
 <p>Express a real number as \(x = [a_0, a_1, \dots, a_N]\):
@@ -99,8 +100,11 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 </ul>
 </li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Recognize Deutsch–Jozsa, Simon, and order finding as instances of finding a hidden abelian subgroup.</p></section>
-<section aria-labelledby="section-11-4-heading" class="book-section" id="section-11-4"><h2 id="section-11-4-heading">11.4 Factoring</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Estimate modular exponentiation orders via QPE and recover the period with continued fractions.</p>
+<aside aria-label="Try it 11.1" class="qp-ch-obj"><p><strong>Try it (11.1):</strong> Recover the period r of a^x mod 15 from QPE measurement bits.</p></aside>
+</section>
+<section aria-labelledby="section-11-2-heading" class="book-section" id="section-11-2">
+<h2 id="section-11-2-heading">11.2 Factoring reduction (Shor’s core)</h2>
 <ul>
 <li>Task: Find factors of an integer \(N\).</li>
 <li>Choose a number \(x\) between \(3\) and \(N-1\). <ul>
@@ -119,15 +123,18 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 </ul>
 </li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Factoring directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-11-5-heading" class="book-section" id="section-11-5"><h2 id="section-11-5-heading">11.5 Hidden subgroup problem</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Extract nontrivial factors of a composite integer from an even order using gcd.</p>
+<aside aria-label="Try it 11.2" class="qp-ch-obj"><p><strong>Try it (11.2):</strong> Factor N = 15 end-to-end from the recovered order r.</p></aside>
+</section>
+<section aria-labelledby="section-11-3-heading" class="book-section" id="section-11-3">
+<h2 id="section-11-3-heading">11.3 Synthesis: the Hidden Subgroup lens</h2>
 <ul>
 <li>Domain: A group \(G\)</li>
 <li>Range: A set \(X\)</li>
 <li>Subgroup: Hidden subgroup \(K\) </li>
 <li>A function \(F: G\to X\) such that \(F\) is constant on cosets of \(K\)</li>
 </ul>
-<h3 id="topic-11-5-1">Deutsch Problem</h3>
+<h4>Deutsch Problem</h4>
 <ul>
 <li>Input: \(f:\{0,1\}\to\{0,1\}\) which can be either constant or balanced.</li>
 <li>Task: Determine whether \(f\) is constant or balanced.</li>
@@ -136,7 +143,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>\(K = \{0,1\}\) for constant and \(K = \{0\}\) for balanced</li>
 <li>\(F\) is constant on cosets of \(K\)</li>
 </ul>
-<h3 id="topic-11-5-2">Deutsch-Jozsa Problem</h3>
+<h4>Deutsch-Jozsa Problem</h4>
 <ul>
 <li>Input: \(f:\{0,1\}^n\to\{0,1\}\) which can be either constant or balanced.</li>
 <li>Task: Determine whether \(f\) is constant or balanced.</li>
@@ -149,7 +156,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
                     \[x\oplus_p y = p^{-1}(p(x)\oplus^n p(y))\]
                     where \(\oplus^n\) is bit-wise \(\oplus\).</li>
 </ul>
-<h3 id="topic-11-5-3">Simon's algorithm</h3>
+<h4>Simon's algorithm</h4>
 <ul>
 <li>Input: \(f:\{0,1\}^n\to\{0,1\}^n\)</li>
 <li>Promise: \(f\) is one-to-one or two-to-one</li>
@@ -164,7 +171,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>\(F = f: f(x\oplus s) = f(x)\)</li>
 <li>\(K = \{0^n\}\) or \(K = \{0^n, s\}\)</li>
 </ul>
-<h3 id="topic-11-5-4">Period-finding</h3>
+<h4>Period-finding</h4>
 <ul>
 <li>Input: \(f: Z\to Z\) such that \(\exists r\) \(f(x + r) = f(x)\)</li>
 <li>Task: find \(r\)</li>
@@ -173,7 +180,7 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>\(K = \{0, r, 2r, \dots\}\)</li>
 <li>\(F : f(x + r) = f(x)\)</li>
 </ul>
-<h3 id="topic-11-5-5">Order-finding</h3>
+<h4>Order-finding</h4>
 <ul>
 <li>Input: \(N\) and \(a\) such that \(1\leq a &lt; N\) is co-prime to \(N\)</li>
 <li>Task: Find smallest \(r\) such that \(a^r\equiv 1\mod N\)</li>
@@ -182,4 +189,6 @@ q_n &amp;= a_n q_{n-1} + q_{n-2}
 <li>\(K = \{0, r, 2r, \dots\}\)</li>
 <li>\(f(x) = a^x\mod N\) such that \(f(x + r) = f(x)\)</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Hidden subgroup problem directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 11 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 11):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="12-primitives.html">Chapter 12: Primitives: Sampler, Estimator &amp; Variational Loops</a>.</p><ul><li>Recover the period r of \(a^x \bmod 15\) from QPE measurement bits.</li><li>Factor N = 15 end-to-end from the recovered order r.</li><li>Complete a comparison table mapping group, function, and transform.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Recognize Deutsch–Jozsa, Simon, and order finding as instances of finding a hidden abelian subgroup.</p>
+<aside aria-label="Try it 11.3" class="qp-ch-obj"><p><strong>Try it (11.3):</strong> Complete a comparison table mapping group, function, and transform. Next up: <a href="12-primitives.html">Chapter 12: Primitives: Sampler, Estimator &amp; Variational Loops</a>.</p></aside>
+</section>

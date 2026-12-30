@@ -59,6 +59,14 @@ def build_blueprint_index():
 
 BLUEPRINT_BY_STEM,PARTS_CFG=build_blueprint_index()
 
+QISKIT_BRIDGES={
+ '00-foundations-and-prerequisites':('../programming/03-statevector.html','Quantum Programming Ch. 03–05 (Statevectors & Gates)'),
+ '02-phase-encoding':('../programming/08-deutsch-jozsa.html','Quantum Programming Ch. 08 (Deutsch & Deutsch–Jozsa in Qiskit)'),
+ '03-fourier-methods':('../programming/10-qft-phase-estimation.html','Quantum Programming Ch. 10–11 (QFT, QPE & Order Finding in Qiskit)'),
+ '04-amplitude-manipulation':('../programming/09-grover.html','Quantum Programming Ch. 09 (Grover Search in Qiskit)'),
+ '09-variational-methods':('../programming/12-primitives.html','Quantum Programming Ch. 12 (Sampler, Estimator & Variational Loops)'),
+}
+
 def chapter_objective_card(stem):
  """Render the Quantum Programming-style hairline chapter objective card."""
  info=BLUEPRINT_BY_STEM.get(stem)
@@ -70,6 +78,10 @@ def chapter_objective_card(stem):
   +'</li>'
   for s in mod.get('sections',[])
  )
+ bridge=''
+ if stem in QISKIT_BRIDGES:
+  href,label=QISKIT_BRIDGES[stem]
+  bridge=f'<p class="qa-qiskit-bridge">Hands-on companion: <a href="{esc(href)}">{esc(label)} →</a></p>'
  return (
   f'<div class="qp-ch-obj" style="--swatch:var({esc(info["colour"])})">'
   f'<div class="qp-ch-obj-meta">'
@@ -78,6 +90,7 @@ def chapter_objective_card(stem):
   f'</div>'
   f'<p><strong>Chapter objective:</strong> {esc(mod.get("objective",""))}</p>'
   f'<ul>{items}</ul>'
+  f'{bridge}'
   f'</div>'
  )
 

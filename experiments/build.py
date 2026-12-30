@@ -9,6 +9,7 @@ sys.path.insert(0,str(ROOT.parent))
 from types import SimpleNamespace
 from site_navigation import COURSE_NAV, course_bits
 from course_landing_map import render_course_landing_map
+from course_map import render_chapter_map
 from asset_versions import version_pages
 from concept_asides import inject_concept_asides
 import chapter_summary
@@ -29,8 +30,8 @@ def nav(current):
 
 def shell(stem,title,body):
  _logo,_crumbs=course_bits('experiments','Quantum Experiments',stem,title)
- styles=['../shared/book.css','../../styles.css','../shared/learning.css','../course.css','assets/experiments.css']
- scripts=['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/models.js','assets/experiments.js','assets/search-index.js','../computing/assets/book.js']
+ styles=['../shared/topic-map.css','../shared/book.css','../../styles.css','../shared/learning.css','../shared/minimal-reader.css','../course.css','assets/experiments.css']
+ scripts=['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/models.js','assets/experiments.js','assets/search-index.js','../computing/assets/book.js','../computing/assets/chapter-mindmap.js']
  description=next((c['question'] for c in CHAPTERS if c['stem']==stem),'Laboratory and thought experiments in 24 lessons, with interactive models, worked examples, and solved problems.')
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · Quantum Experiments</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="https://quantumresearch.center/education/experiments/{'' if stem=='index' else stem+'.html'}"><link rel="icon" href="../../icons/icon.svg"><script src="../../assets/theme.js"></script><script src="../../navigation.js"></script>{''.join(f'<link rel="stylesheet" href="{s}">' for s in styles)}{''.join(f'<script defer src="{s}"></script>' for s in scripts)}</head>
@@ -74,7 +75,7 @@ def main():
   for section in soup.select('section[id]'):search.append(dict(title=section.h2.get_text(),chapter=c['title'],url=c['stem']+'.html#'+section['id'],text=section.get_text(' ',strip=True)))
   inject_concept_asides(soup)
   toc=''.join(f'<li><a href="#{s["id"]}">{esc(s["title"])}</a></li>' for s in c['sections'])+'<li><a href="#explore">Interactive experiment</a></li><li><a href="#practice">Problems and solutions</a></li>'
-  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">Quantum Experiments · {esc(c["part"])} · Chapter {i+1:02}</p><h1>{esc(c["title"])}</h1><p class="chapter-subtitle">{esc(c["question"])}</p><details class="chapter-contents"><summary>In this chapter</summary><ol>{toc}</ol></details></header>'+str(soup)
+  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">Quantum Experiments · {esc(c["part"])} · Chapter {i+1:02}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}<p class="chapter-subtitle">{esc(c["question"])}</p><details class="chapter-contents"><summary>In this chapter</summary><ol>{toc}</ol></details></header>'+str(soup)
   prev=CHAPTERS[i-1] if i else None;nxt=CHAPTERS[i+1] if i+1<len(CHAPTERS) else None
   links=(f'<a rel="prev" href="{prev["stem"]}.html">← {esc(prev["title"])}</a>' if prev else '<a href="index.html">← Course overview</a>')+(f'<a rel="next" href="{nxt["stem"]}.html">{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html">Course overview →</a>')
   body+='<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'

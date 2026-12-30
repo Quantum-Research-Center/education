@@ -1,0 +1,183 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to formulate composable QKD security definitions, analyze BB84 attacks, derive asymptotic key rates via entanglement and entropy, execute reconciliation and privacy amplification, and audit real optical implementations.",
+    "note": "Three-part, 6-chapter arc from security definitions to optical hardware and limits beyond QKD.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "protocol-foundations",
+      "title": "Protocols & Signals",
+      "colour": "--blue",
+      "outcome": "Define composable key secrecy mathematically and construct the prepare-and-measure BB84 protocol.",
+      "modules": [
+        {
+          "title": "What Does a Secret Key Promise?",
+          "level": "Recognize",
+          "objective": "Separate correctness from secrecy, frame adversaries using trace distance, and explain why authentication is indispensable.",
+          "sections": [
+            {
+              "title": "The task and the adversary",
+              "objective": "Contrast computational assumptions with information-theoretic security against an unbounded Eve.",
+              "level": "Recognize",
+              "deliverable": "State the exact resource budget (authentic classical channel + untrusted quantum link)."
+            },
+            {
+              "title": "Defining a secret key",
+              "objective": "Write the trace-distance criterion combining ε-correctness and ε-secrecy against quantum side information.",
+              "level": "Build",
+              "deliverable": "Compute the trace distance between an ideal uniform key and a slightly biased key."
+            },
+            {
+              "title": "Authentication and composition",
+              "objective": "Explain why unauthenticated QKD collapses to a man-in-the-middle attack and why trace distance composes safely.",
+              "level": "Analyze",
+              "deliverable": "Calculate the one-time-pad / Wegman–Carter key cost of authenticating one QKD round."
+            }
+          ]
+        },
+        {
+          "title": "BB84: Preparing and Measuring",
+          "level": "Build",
+          "objective": "Trace sifting, error estimation, and intercept–resend attacks in prepare-and-measure BB84.",
+          "sections": [
+            {
+              "title": "States, bases, and sifting",
+              "objective": "Encode bits in the Z and X bases and explain why basis reconciliation discards half the raw signals.",
+              "level": "Build",
+              "deliverable": "Trace a 12-round BB84 transcript through basis sifting and compute the sifted key."
+            },
+            {
+              "title": "Disturbance from interception",
+              "objective": "Show why an intercept–resend eavesdropper induces a 25% quantum bit error rate (QBER) on sifted rounds.",
+              "level": "Apply",
+              "deliverable": "Verify the 25% QBER formula using bb84_lab.py."
+            },
+            {
+              "title": "Parameter estimation and aborts",
+              "objective": "Use random sample checks and Hoeffding/Serfling bounds to decide when to accept or abort a protocol run.",
+              "level": "Analyze",
+              "deliverable": "Compute the sample size needed to bound QBER within a chosen confidence margin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-extraction",
+      "title": "Security Proofs & Key Extraction",
+      "colour": "--violet",
+      "outcome": "Turn observed error rates into rigorous security bounds via entanglement, then distill a uniform secret key.",
+      "modules": [
+        {
+          "title": "Entanglement and Security Proofs",
+          "level": "Analyze",
+          "objective": "Convert prepare-and-measure BB84 into an equivalent entanglement protocol and derive the Shor–Preskill / Devetak–Winter rate.",
+          "sections": [
+            {
+              "title": "The entanglement version",
+              "objective": "Replace Alice’s random preparation with measuring one half of a Bell pair and show identical outcome statistics.",
+              "level": "Apply",
+              "deliverable": "Verify that Z/X measurements on |Φ+⟩ reproduce BB84 probabilities."
+            },
+            {
+              "title": "Monogamy and phase error",
+              "objective": "Relate Eve’s information in the Z basis to Bob’s phase error rate measured in the X basis.",
+              "level": "Analyze",
+              "deliverable": "Explain why high correlation in both Z and X certifies low entanglement with Eve."
+            },
+            {
+              "title": "Key rates and finite data",
+              "objective": "Evaluate the asymptotic key fraction r = 1 − h(e_bit) − h(e_phase) using the interactive rate explorer.",
+              "level": "Apply",
+              "deliverable": "Find the error threshold where the ideal BB84 key rate drops to zero (~11%)."
+            }
+          ]
+        },
+        {
+          "title": "From Raw Bits to a Usable Key",
+          "level": "Build",
+          "objective": "Correct discrepancies between Alice and Bob and compress away Eve’s partial knowledge using universal hashing.",
+          "sections": [
+            {
+              "title": "Error reconciliation",
+              "objective": "Use binary parity checks and syndromes to reconcile Alice’s and Bob’s sifted strings while tracking leaked bits.",
+              "level": "Build",
+              "deliverable": "Reconcile two short strings using a parity-check matrix and count the leaked syndrome bits."
+            },
+            {
+              "title": "Privacy amplification",
+              "objective": "Shrink the reconciled key with a 2-universal (Toeplitz) hash function based on Eve’s min-entropy.",
+              "level": "Build",
+              "deliverable": "Apply a Toeplitz hash in bb84_lab.py to extract a shorter, uniform final key."
+            },
+            {
+              "title": "The complete key budget",
+              "objective": "Account for every bit consumed by parameter estimation, reconciliation leakage, privacy amplification, and authentication.",
+              "level": "Analyze",
+              "deliverable": "Audit a finite-key net length budget across all four subtraction terms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devices-beyond",
+      "title": "Practical Devices & Beyond QKD",
+      "colour": "--warm",
+      "outcome": "Test ideal assumptions against real optical lasers, detectors, and channels—and map the fundamental limits of quantum cryptography.",
+      "modules": [
+        {
+          "title": "Sources, Detectors, and Quantum Links",
+          "level": "Analyze",
+          "objective": "Model weak coherent pulses, photon-number-splitting attacks, decoy-state estimation, and detector side channels.",
+          "sections": [
+            {
+              "title": "Weak coherent pulses and decoy states",
+              "objective": "Explain why multi-photon pulses enable photon-number splitting (PNS) and how varying intensities bounds single-photon yield.",
+              "level": "Analyze",
+              "deliverable": "Compute the single-photon fraction of a Poisson laser pulse at μ = 0.5."
+            },
+            {
+              "title": "Loss, dark counts, and detectors",
+              "objective": "Predict how channel attenuation and detector dark counts drive QBER up at long fiber distances.",
+              "level": "Apply",
+              "deliverable": "Calculate maximum distance before dark counts dominate a 0.2 dB/km link."
+            },
+            {
+              "title": "Side channels and device independence",
+              "objective": "Contrast detector-blinding attacks with measurement-device-independent (MDI) and device-independent QKD.",
+              "level": "Analyze",
+              "deliverable": "Identify which hardware assumption MDI-QKD removes using an untrusted relay."
+            }
+          ]
+        },
+        {
+          "title": "Beyond Key Distribution",
+          "level": "Analyze",
+          "objective": "Compare QKD with post-quantum cryptography and prove why secure two-party bit commitment cannot exist unconditionally.",
+          "sections": [
+            {
+              "title": "Other quantum cryptographic tasks",
+              "objective": "Contrast QKD with quantum signatures, secret sharing, and quantum money.",
+              "level": "Recognize",
+              "deliverable": "Map one quantum resource to its security advantage in each task."
+            },
+            {
+              "title": "Limits: no-go theorems",
+              "objective": "Explain intuitively why entanglement purification allows cheating in unconditionally secure bit commitment.",
+              "level": "Analyze",
+              "deliverable": "Show how Alice’s local unitary breaks binding for a purified commitment."
+            },
+            {
+              "title": "QKD, post-quantum crypto, and a final project",
+              "objective": "Compare computational post-quantum algorithms (lattices) with physical-layer QKD and scope the capstone project.",
+              "level": "Analyze",
+              "deliverable": "Draft a balanced deployment comparison covering key length, trust, and infrastructure."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

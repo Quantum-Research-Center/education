@@ -1,7 +1,5 @@
-<section class="book-part" id="section-3-1" data-title="The Fourier Transform">
-<p>Which unitary reads a pattern of steadily advancing phases, as the Hadamard transform reads signs? The requirement that the patterns for different numbers be perfectly distinguishable fixes it. Once we have the transform, we ask what it does to a state whose amplitudes repeat with some period. A general unitary on \(n\) qubits needs exponentially many gates, so we then look for structure that gives a short circuit, and finally ask which of its gates can be dropped.</p>
-</section>
-<article class="reading-topic" id="topic-3-1-1" data-title="Roots of unity and cancellation" data-keywords="root of unity; quantum Fourier transform">
+<section class="book-part" data-title="The Fourier Transform" id="section-3-1"><p class="qp-intuition">Complex roots of unity turn periodic integer spacing into sharp constructive frequency peaks. Here we derive the Quantum Fourier Transform, factor it into an \(O(n^2)\) circuit, and quantify its approximate cost.</p></section>
+<article class="reading-topic" data-keywords="root of unity; quantum Fourier transform" data-title="Roots of unity and cancellation" id="topic-3-1-1">
 <p>Kickback from controlled powers will leave a register of dimension \(N\) in a state like</p>
 <p>\[\frac{1}{\sqrt N}\sum_{k=0}^{N-1}e^{2\pi ijk/N}\ket k.\]</p>
 <p>Each basis state carries a phase that advances by the same step \(2\pi j/N\), like the hand of a clock. Suppose \(j\) is an unknown integer between \(0\) and \(N-1\). Can a measurement tell us \(j\)? In the computational basis every outcome has probability \(1/N\), whatever \(j\) is. The information sits entirely in the phases.</p>
@@ -20,7 +18,7 @@
 <li><p>Show that \(F_N^2\ket x=\ket{-x\bmod N}\). What is \(F_N^4\)?</p><div class="solution"><p>\[F_N^2\ket x=\frac1N\sum_y\sum_z\omega^{xy}\omega^{yz}\ket z=\frac1N\sum_z\big(\sum_y\omega^{y(x+z)}\big)\ket z\]. The inner sum is \(N\) when \(z\equiv-x\) and \(0\) otherwise. So \(F_N^2\) is the reflection \(x\mapsto-x\), and \(F_N^4=I\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-1-2" data-title="Periodic states and frequency peaks" data-keywords="period; frequency">
+<article class="reading-topic" data-keywords="period; frequency" data-title="Periodic states and frequency peaks" id="topic-3-1-2">
 <p>What does \(F_N\) do to a state whose amplitudes repeat? Take \(N=8\) and the state supported on every second position,</p>
 <p>\[\ket{\psi_0}=\tfrac12(\ket0+\ket2+\ket4+\ket6).\]</p>
 <aside class="predict"><p>The figure plots a period-2 amplitude comb on an 8-dimensional register before and after the discrete Fourier transform \(F_8\). Compare the input spacing \(r=2\) against the output frequency peaks to see where constructive interference concentrates the probability.</p><div class="answer"><p>Two outcomes, \(0\) and \(4\), each with probability \(\frac12\). A pattern of <em>period</em> 2 in a register of size 8 produces peaks at multiples of \(8/2=4\).</p></div></aside>
@@ -29,13 +27,21 @@
 <p>Now shift the pattern by one: \(\ket{\psi_1}=\tfrac12(\ket1+\ket3+\ket5+\ket7)\). Every term gains an extra factor \(\omega^{y}\), so \(F_8\ket{\psi_1}=\tfrac{1}{\sqrt2}(\ket0-\ket4)\). The probabilities are unchanged. The Fourier transform converts a shift into a phase, exactly as the Hadamard transform did in Simon’s algorithm, and a phase is invisible to measurement.</p>
 <figure data-figure="periodic-fourier"></figure>
 <p>In general, if \(r\) divides \(N\) and a state is uniform on \(x_0,x_0+r,x_0+2r,\ldots\), its Fourier transform is uniform over the \(r\) multiples of \(N/r\), the <em>frequencies</em> \(0,N/r,2N/r,\ldots\), with phases depending on \(x_0\). For \(N=8\) and \(r=2\) these are \(0\) and \(4\), as we found. Measuring gives a random frequency \(kN/r\), which carries information about \(r\). When \(r\) does not divide \(N\), the peaks are no longer exact: they spread over nearby integers, and recovering \(r\) then needs more work.</p>
+
+<figure class="qa-demo" data-demo="ch3-qft" id="demo-ch3-qft">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive visualizer · Quantum Fourier Transform</p><p class="qa-demo-title">Periodic superposition in position space \(\to\) sharp constructive peaks in frequency space</p></div></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive visualizer · Quantum Fourier Transform" class="qa-demo-svg" role="img"></svg></div>
+<div class="qa-demo-controls"><label>Period \(r\) <select data-control="r"><option value="2">r = 2</option><option selected="" value="4">r = 4</option><option value="8">r = 8</option></select></label><label>Shift \(x_0\) <select data-control="x0"><option selected="" value="0">0</option><option value="1">1</option><option value="2">2</option></select></label></div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Notice that shifting the starting offset \(x_0\) changes only complex phases—the QFT probability peaks stay locked at multiples of \(N/r\).</figcaption>
+</figure>
 <ol class="problems">
 <li><p>For \(N=8\), compute \(F_8\) of \(\tfrac{1}{\sqrt2}(\ket0+\ket4)\).</p><div class="solution"><p>The amplitude of \(y\) is \(\frac{1}{4}(1+\omega^{4y})=\frac14(1+(-1)^y)\): \(\frac12\) for even \(y\) and \(0\) for odd. So the result is \(\frac12(\ket0+\ket2+\ket4+\ket6)\). Period 4 gives frequencies at multiples of 2. (This also follows from \(F_8^2\) being \(x\mapsto-x\).)</p></div></li>
 <li><p>For \(N=12\) and a state uniform on \(\{1,4,7,10\}\) (period 3), which outcomes occur after \(F_{12}\)?</p><div class="solution"><p>Multiples of \(12/3=4\): outcomes \(0,4,8\), each with probability \(\frac13\). The offset \(x_0=1\) contributes only phases \(\omega^{y}\).</p></div></li>
 <li><p>A student measures one outcome, \(4\), in the \(N=12\) example. Can they conclude \(r=3\)? What about the outcome \(0\)?</p><div class="solution"><p>From \(4=kN/r\) with \(k=1\) they would get \(r=3\), but \(k\) is unknown: \(4=2\cdot12/6\) is also consistent with \(r=6\) (outcomes \(0,2,4,\ldots\)). The outcome \(0\) carries no information at all. Several samples are needed: the gcd of the observed outcomes and \(N\) gives \(N/r\) with high probability.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-1-3" data-title="Circuit construction" data-keywords="controlled phase gate; product representation">
+<article class="reading-topic" data-keywords="controlled phase gate; product representation" data-title="Circuit construction" id="topic-3-1-3">
 <p>A unitary on \(n=\log_2N\) qubits is a \(2^n\times2^n\) matrix; a general one needs exponentially many gates. The Fourier transform is special. Write \(x=\sum_jx_j2^j\) and \(y=\sum_ky_k2^k\). The phase \(\omega^{xy}=e^{2\pi ixy/2^n}\) depends on \(xy/2^n\) only modulo one, and</p>
 <p>\[\frac{xy}{2^n}=\sum_k y_k\,\frac{x\,2^k}{2^n}\equiv\sum_ky_k\,(0.x_{n-k-1}\cdots x_1x_0)\pmod 1,\]</p>
 <p>because multiplying \(x\) by \(2^k\) shifts its binary point, and the integer part contributes nothing. Each output bit \(y_k\) receives a phase determined by a binary fraction of the input bits. The sum over \(y\) therefore factors into a product over output bits:</p>
@@ -50,7 +56,7 @@
 <li><p>The QFT acts on \(2^n\) amplitudes with \(O(n^2)\) gates, while the classical fast Fourier transform of a list of \(2^n\) numbers takes \(O(n2^n)\) operations. Why is this not an exponential speedup for computing Fourier transforms of data?</p><div class="solution"><p>The QFT transforms amplitudes, which cannot be read out: measurement returns one sample \(y\) with probability \(|\hat\alpha_y|^2\). Loading \(2^n\) classical numbers into amplitudes costs about \(2^n\) operations, and estimating \(2^n\) output coefficients costs at least \(2^n\) runs. The QFT is fast as a step inside an algorithm whose input is produced coherently and whose output is a few samples, as in phase estimation and period finding.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-1-4" data-title="Approximation and cost" data-keywords="approximate QFT">
+<article class="reading-topic" data-keywords="approximate QFT" data-title="Approximation and cost" id="topic-3-1-4">
 <p>The smallest rotations in the QFT have angles \(2\pi/2^n\). For large \(n\) they are physically tiny and, in fault-tolerant gate sets, expensive to synthesize. Do we need them?</p>
 <p>A controlled phase \(\mathrm{C}P(\theta)\) differs from the identity only on \(\ket{11}\), by \(e^{i\theta}-1\), whose magnitude is at most \(|\theta|\). So omitting it changes the operation by at most \(|\theta|\) in operator norm. By the error-composition bound for products of unitaries, omitting several gates changes the whole circuit by at most the sum of their angles. If we drop every rotation with angle below \(2\pi/2^b\), each wire loses rotations \(2\pi/2^{b+1},2\pi/2^{b+2},\ldots\), totalling less than \(2\pi/2^b\). Over \(n\) wires, the <em>approximate QFT</em> has error less than \(2\pi n/2^b\).</p>
 <figure data-figure="aqft-table"></figure>
@@ -61,10 +67,8 @@
 <li><p>The approximate QFT bound adds errors linearly. Why is that safe even though the omitted gates are not the last ones in the circuit?</p><div class="solution"><p>The composition argument writes the difference between two products as a sum of terms, each containing one error factor surrounded by unitaries. Unitaries preserve lengths, so the position of an error inside the circuit does not amplify it. That is why the bound holds regardless of where the omitted gates sit.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-3-2" data-title="Phase Estimation">
-<p>The Hadamard test reads an eigenphase one noisy bit at a time, so precision \(\epsilon\) costs about \(1/\epsilon^2\) runs. Can we read many digits of the phase at once? Controlled powers of the unitary kick back a clock pattern onto a register of control qubits, and the inverse Fourier transform reads that pattern. We first do this for a phase that is an exact grid point, then bound how well it works for any phase. Finally we ask what happens when the target is not an eigenstate at all.</p>
-</section>
-<article class="reading-topic" id="topic-3-2-1" data-title="Controlled powers and kickback" data-keywords="phase estimation; controlled powers">
+<section class="book-part" data-title="Phase Estimation" id="section-3-2"><p class="qp-intuition">Phase estimation pairs controlled powers \(U^{2^k}\) with the inverse QFT to read out an eigenphase \(\varphi\) in binary—and works seamlessly even on superpositions of eigenstates.</p></section>
+<article class="reading-topic" data-keywords="phase estimation; controlled powers" data-title="Controlled powers and kickback" id="topic-3-2-1">
 <p>How do we write a clock pattern whose step is an unknown eigenphase? Let \(U\) be a unitary with eigenstate \(\ket u\) and eigenvalue \(e^{2\pi i\phi}\), where \(0\le\phi&lt;1\). <em>Phase estimation</em> is the task of finding \(\phi\). Assume we can prepare \(\ket u\) and apply controlled-\(U^{2^j}\) for \(j=0,\ldots,m-1\).</p>
 <p>Take \(m\) control qubits, each in \(\ket+\). Control qubit \(j\) (counting the lowest as \(j=0\)) controls \(U^{2^j}\), which kicks back \(e^{2\pi i\,2^j\phi}\) onto its \(\ket1\) branch, because \(U^k\ket u=e^{2\pi ik\phi}\ket u\). The target stays \(\ket u\). The control register becomes</p>
 <p>\[\bigotimes_{j=m-1}^{0}\frac{\ket0+e^{2\pi i\,2^j\phi}\ket1}{\sqrt2}=\frac{1}{\sqrt{2^m}}\sum_{k=0}^{2^m-1}e^{2\pi ik\phi}\ket k,\]</p>
@@ -77,7 +81,7 @@
 <li><p>Why must the eigenstate \(\ket u\) be the same for every controlled power, and what happens if each power is applied to a fresh copy of \(\ket u\) instead?</p><div class="solution"><p>Kickback leaves \(\ket u\) unchanged, so one copy can serve all the controlled powers. Using fresh copies also works when \(\ket u\) is an exact eigenstate: each copy factors out. The difference matters when the target is a superposition of eigenstates: with one shared target, all controls are kicked by the same eigenvalue, so the outcome reflects a single eigenphase. With separate copies, different controls would sample different eigenphases and the bits would not form a consistent estimate.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-2-2" data-title="Exact phases" data-keywords="inverse quantum Fourier transform">
+<article class="reading-topic" data-keywords="inverse quantum Fourier transform" data-title="Exact phases" id="topic-3-2-2">
 <p>When does the inverse transform read the phase perfectly? Compare the control register with the Fourier transform of a basis state. With \(M=2^m\),</p>
 <p>\[F_M\ket j=\frac{1}{\sqrt M}\sum_ke^{2\pi ijk/M}\ket k.\]</p>
 <p>If \(\phi=j/M\) exactly, for an integer \(j\), the control register is \(F_M\ket j\). Applying the <em>inverse quantum Fourier transform</em> \(F_M^\dagger\) returns \(\ket j\), and measuring gives \(j\) with certainty. In binary, \(\phi=0.j_{m-1}\cdots j_0\): phase estimation reads the first \(m\) binary digits of the phase.</p>
@@ -90,7 +94,7 @@
 <li><p>A student applies \(F_M\) instead of \(F_M^\dagger\) at the end. What is measured for \(\phi=3/8\), \(m=3\)?</p><div class="solution"><p>\(F_8\cdot F_8\ket3=\ket{-3\bmod8}=\ket5\), since \(F_N^2\ket x=\ket{-x\bmod N}\). The output is \(5\), corresponding to \(5/8=1-3/8\): the sign of the phase is reversed. With the opposite sign convention for \(F\), the roles of \(F\) and \(F^\dagger\) swap; consistency between kickback sign and transform sign is what matters.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-2-3" data-title="Resolution and success probability" data-keywords="phase resolution">
+<article class="reading-topic" data-keywords="phase resolution" data-title="Resolution and success probability" id="topic-3-2-3">
 <p>Most phases are not exact multiples of \(1/M\). Then the inverse transform cannot concentrate all amplitude on one outcome. How much lands near the right answer?</p>
 <p>The amplitude of outcome \(j\) is the overlap of the register with \(F_M\ket j\):</p>
 <p>\[a_j=\frac1M\sum_{k=0}^{M-1}e^{2\pi ik(\phi-j/M)}.\]</p>
@@ -106,7 +110,7 @@
 <li><p>Why does the nearest-grid-point bound \(4/\pi^2\) not tell us the probability of an answer within \(1/M\) of \(\phi\)? Give a better lower bound for that event.</p><div class="solution"><p>An answer within \(1/M\) includes the two grid points bracketing \(\phi\), not just the nearest one. Their probabilities sum to at least \(8/\pi^2\approx0.81\): with \(\Delta\) and \(\Delta-1/M\) on either side, the sum \[\frac{\sin^2(\pi M\Delta)}{M^2}\big(\frac{1}{\sin^2\pi\Delta}+\frac{1}{\sin^2\pi(1/M-\Delta)}\big)\] is minimized when \(\phi\) is midway, giving at least \(8/\pi^2\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-2-4" data-title="Superpositions of eigenstates" data-keywords="eigenbasis expansion">
+<article class="reading-topic" data-keywords="eigenbasis expansion" data-title="Superpositions of eigenstates" id="topic-3-2-4">
 <p>What if the target is not an eigenstate? We would like to write it as a combination of eigenstates and let linearity handle each one. Two facts are needed. First, eigenstates of a unitary with different eigenvalues are orthogonal. Suppose \(U\ket u=\lambda\ket u\) and \(U\ket v=\mu\ket v\) with \(\lambda\neq\mu\). Then</p>
 <p>\[\braket uv=\braket{Uu}{Uv}=\lambda^*\mu\braket uv.\]</p>
 <p>Since \(|\lambda|=1\), \(\lambda^*=1/\lambda\), so \(\lambda^*\mu=\mu/\lambda\neq1\), and therefore \(\braket uv=0\). Second, the eigenstates of a unitary can be chosen to form an orthonormal basis. This is the spectral theorem of linear algebra, which we assume. Together they let us write any state as \(\ket\psi=\sum_sc_s\ket{u_s}\), with \(U\ket{u_s}=e^{2\pi i\phi_s}\ket{u_s}\) and \(\sum_s|c_s|^2=1\). This eigenbasis expansion is the key: phase estimation is linear, so it acts on each term separately:</p>
@@ -121,16 +125,14 @@
 <li><p>Is the post-measurement target always an exact eigenstate? Consider two eigenphases that round to the same outcome.</p><div class="solution"><p>No. If two eigenphases \(\phi_1\ne\phi_2\) both produce substantial amplitude on outcome \(j\), observing \(j\) leaves the target in a superposition of \(\ket{u_1}\) and \(\ket{u_2}\). Phase estimation resolves eigenvalues only to within its resolution \(1/M\). Eigenstates whose phases differ by less than that are not separated.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-3-3" data-title="Order Finding">
-<p>Take integers \(a\) and \(L\) with no common factor, and multiply by \(a\) repeatedly modulo \(L\). How long until we return to \(1\)? No efficient classical method for answering this is known. Phase estimation could answer it if the answer were an eigenphase of a unitary we can implement. We build that unitary from modular multiplication and find that the answer appears in the denominators of its eigenphases. An easy state turns out to be a superposition of exactly the right eigenstates. The sample it yields is only an approximation, so we finally need a classical way to recover a fraction with small denominator from a close approximation.</p>
-</section>
-<article class="reading-topic" id="topic-3-3-1" data-title="Modular multiplication as a unitary" data-keywords="order; modular exponentiation; modular addition; reversible arithmetic">
+<section class="book-part" data-title="Order Finding" id="section-3-3"><p class="qp-intuition">Modular multiplication acts as a unitary whose eigenphases are fractions \(s/r\). Sampling those fractions via phase estimation and rounding with continued fractions extracts the hidden order \(r\).</p></section>
+<article class="reading-topic" data-keywords="order; modular exponentiation; modular addition; reversible arithmetic" data-title="Modular multiplication as a unitary" id="topic-3-3-1">
 <p>Which unitary carries the question? Let \(L\) have \(n\) bits and \(\gcd(a,L)=1\). On an \(n\)-qubit register define</p>
 <p>\[U_a\ket y=\ket{ay\bmod L}\quad(0\le y&lt;L),\qquad U_a\ket y=\ket y\quad(L\le y&lt;2^n).\]</p>
 <p>Because \(a\) has an inverse modulo \(L\), multiplication by \(a\) permutes the residues \(0,\ldots,L-1\), so \(U_a\) is a permutation and hence unitary. It can be built from <em>reversible arithmetic</em>—specifically reversible <em>modular addition</em>—using \(O(n^2)\) gates with schoolbook arithmetic.</p>
 <p>The return time is visible in the orbit of \(1\): \(1\to a\to a^2\to\cdots\to a^{r-1}\to1\). Take \(L=15\), \(a=7\):</p>
 <p>\[1\to7\to49\bmod15=4\to28\bmod15=13\to91\bmod15=1,\]</p>
-<p>The smallest \(r>0\) with \(a^r\equiv1\pmod L\) is the <em>order</em> of \(a\) modulo \(L\), so here \(r=4\). Classically, finding \(r\) by stepping along the orbit takes up to \(r\) steps, and \(r\) can be nearly as large as \(L\), exponential in \(n\).</p>
+<p>The smallest \(r&gt;0\) with \(a^r\equiv1\pmod L\) is the <em>order</em> of \(a\) modulo \(L\), so here \(r=4\). Classically, finding \(r\) by stepping along the orbit takes up to \(r\) steps, and \(r\) can be nearly as large as \(L\), exponential in \(n\).</p>
 <figure data-figure="orbit-table"></figure>
 <p>For phase estimation we need controlled-\(U_a^{2^j}\). Since \(U_a^{2^j}=U_{a^{2^j}\bmod L}\), compute \(a^{2^j}\bmod L\) classically by repeated squaring, \(m\) squarings in all, and build a controlled multiplier by that constant. All the controlled powers together form <em>modular exponentiation</em>, \(\ket k\ket y\mapsto\ket k\ket{a^ky\bmod L}\), which costs \(m\) controlled multiplications, \(O(mn^2)\) gates. This avoids the exponential cost of building each power by repeating controlled-\(U_a\).</p>
 <ol class="problems">
@@ -139,7 +141,7 @@
 <li><p>Compute \(7^{2^j}\bmod15\) for \(j=0,1,2\) by repeated squaring, and say which multipliers the phase estimation circuit with \(m=3\) uses.</p><div class="solution"><p>\(7^1=7\), \(7^2=49\equiv4\), \(7^4=4^2=16\equiv1\). The controlled multipliers are by \(7\), \(4\), and \(1\); the last is the identity, consistent with \(r=4\) dividing \(4\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-3-2" data-title="Eigenstates and the sample s/r" data-keywords="order finding">
+<article class="reading-topic" data-keywords="order finding" data-title="Eigenstates and the sample s/r" id="topic-3-3-2">
 <p>What are the eigenstates of \(U_a\)? Since \(U_a\) cycles \(1\to a\to\cdots\to a^{r-1}\to1\), it acts on the orbit like a shift on \(r\) positions. We saw with periodic states that the Fourier transform turns a shift into a phase, so Fourier-type states on the orbit should be eigenstates. For \(s=0,1,\ldots,r-1\), define</p>
 <p>\[\ket{u_s}=\frac{1}{\sqrt r}\sum_{k=0}^{r-1}e^{-2\pi isk/r}\ket{a^k\bmod L}.\]</p>
 <p>Applying \(U_a\) shifts \(k\) to \(k+1\), and the same substitution we used for the phase-gradient state gives \(U_a\ket{u_s}=e^{2\pi is/r}\ket{u_s}\). The eigenphases are \(s/r\): the order is in the denominator.</p>
@@ -151,10 +153,10 @@
 <ol class="problems">
 <li><p>Verify \(U_a\ket{u_1}=e^{2\pi i/4}\ket{u_1}\) for \(L=15\), \(a=7\).</p><div class="solution"><p>\(\ket{u_1}=\frac12(\ket1-i\ket7-\ket4+i\ket{13})\). Applying \(U_7\): \(\ket1\to\ket7\), \(\ket7\to\ket4\), \(\ket4\to\ket{13}\), \(\ket{13}\to\ket1\). Result: \[\frac12(\ket7-i\ket4-\ket{13}+i\ket1)=i\cdot\frac12(\ket1-i\ket7-\ket4+i\ket{13})\]. And \(e^{2\pi i/4}=i\).</p></div></li>
 <li><p>With \(r=6\) and \(s\) uniform, what is the probability that \(\gcd(s,6)=1\), so that the reduced fraction \(s/r\) has denominator exactly \(6\)?</p><div class="solution"><p>\(s\in\{1,5\}\) out of six values: probability \(1/3\). Otherwise the fraction reduces (\(2/6=1/3\), \(3/6=1/2\), …) and yields a divisor of \(r\). Combining the denominators from two runs by their least common multiple recovers \(r\) with good probability.</p></div></li>
-<li><p>Why does it not matter that phase estimation is run on \(\ket1\) rather than on a single eigenstate, given that the answer we want is \(r\), not a particular \(s\)?</p><div class="solution"><p>Every eigenphase \(s/r\) carries the same denominator \(r\) (before reduction). A random \(s\) is as good as a chosen one, and often better: we could not choose \(s\) anyway. The randomness costs only occasional reductions \(\gcd(s,r)>1\), which repetition handles.</p></div></li>
+<li><p>Why does it not matter that phase estimation is run on \(\ket1\) rather than on a single eigenstate, given that the answer we want is \(r\), not a particular \(s\)?</p><div class="solution"><p>Every eigenphase \(s/r\) carries the same denominator \(r\) (before reduction). A random \(s\) is as good as a chosen one, and often better: we could not choose \(s\) anyway. The randomness costs only occasional reductions \(\gcd(s,r)&gt;1\), which repetition handles.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-3-3" data-title="Continued fractions" data-keywords="continued fraction; convergent">
+<article class="reading-topic" data-keywords="continued fraction; convergent" data-title="Continued fractions" id="topic-3-3-3">
 <p>When \(r\) does not divide \(2^m\), phase estimation returns an integer \(j\) with \(j/2^m\approx s/r\). How do we recover \(r\) from an approximation? Two facts help. The fraction \(s/r\) has a <em>small</em> denominator, \(r&lt;L\), and the approximation can be made very good. We need a way to find the fractions with small denominators that lie close to a given number.</p>
 <p>Euclid’s algorithm supplies one. Take a worked case. Let \(L=21\) and \(a=2\). The powers of \(2\) modulo \(21\) are \(2,4,8,16,11,1\), so \(r=6\). Take \(m=9\), so \(2^m=512\). Suppose \(s=1\); then \(512/6\approx85.3\), and the most likely outcome is \(j=85\). Run Euclid on \(85/512\):</p>
 <p>\[512=6\cdot85+2,\qquad85=42\cdot2+1,\qquad2=2\cdot1.\]</p>
@@ -172,11 +174,9 @@
 <li><p>Why is \(m\approx2n\) needed rather than \(m\approx n\)?</p><div class="solution"><p>Two distinct fractions with denominators below \(L\) can be as close as about \(1/L^2\). To single out \(s/r\) among them we need error below \(1/(2r^2)\ge1/(2L^2)\), which requires resolution \(2^{-m}\) of order \(1/L^2\), so \(m\approx2\log_2L=2n\). With only \(n\) bits, several small-denominator fractions would be consistent with the measurement.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-3-4" data-title="Factoring and Hidden Structure">
-<p>We can now find orders efficiently. Why would anyone want orders? Because a short classical argument turns an order into a factor of \(L\). With that argument the algorithm is complete, and we can ask what it costs in gates and qubits. Then we ask which feature of order finding, shared with Simon’s problem, made Fourier sampling work, and for which other groups the same strategy succeeds.</p>
-</section>
-<article class="reading-topic" id="topic-3-4-1" data-title="From order to factors" data-keywords="Shor’s algorithm; factoring reduction">
-<p>How can an order reveal a factor? Suppose \(L\) is odd, not a prime power, and we want a nontrivial factor. Pick \(a\) at random in \(\{2,\ldots,L-1\}\). If \(\gcd(a,L)>1\), we have a factor already. Otherwise find the order \(r\) of \(a\). If \(r\) is even, then</p>
+<section class="book-part" data-title="Factoring and Hidden Structure" id="section-3-4"><p class="qp-intuition">A single non-trivial order \(r\) splits a composite integer \(N\) via classical greatest common divisors. We tally Shor’s end-to-end resources and place factoring inside the Hidden Subgroup Problem.</p></section>
+<article class="reading-topic" data-keywords="Shor’s algorithm; factoring reduction" data-title="From order to factors" id="topic-3-4-1">
+<p>How can an order reveal a factor? Suppose \(L\) is odd, not a prime power, and we want a nontrivial factor. Pick \(a\) at random in \(\{2,\ldots,L-1\}\). If \(\gcd(a,L)&gt;1\), we have a factor already. Otherwise find the order \(r\) of \(a\). If \(r\) is even, then</p>
 <p>\[a^r-1=(a^{r/2}-1)(a^{r/2}+1)\equiv0\pmod L.\]</p>
 <p>So \(L\) divides the product. It does not divide \(a^{r/2}-1\), since \(r\) is the smallest exponent with \(a^r\equiv1\). If also \(a^{r/2}\not\equiv-1\pmod L\), then \(L\) does not divide \(a^{r/2}+1\) either, and the prime factors of \(L\) must be split between the two factors. Then \(\gcd(a^{r/2}-1,L)\) is a nontrivial factor, computed by Euclid’s algorithm.</p>
 <p>For \(L=15\), \(a=7\), \(r=4\): \(7^2=49\equiv4\), and \(\gcd(3,15)=3\), \(\gcd(5,15)=5\). For \(L=21\), \(a=2\), \(r=6\): \(2^3=8\), \(\gcd(7,21)=7\), \(\gcd(9,21)=3\).</p>
@@ -188,7 +188,7 @@
 <li><p>Why can the reduction not be used for prime \(L\), and how is that case handled?</p><div class="solution"><p>A prime has no nontrivial factors; for prime \(L\) the gcds are always trivial. Primality is tested efficiently by classical algorithms (for example Miller–Rabin), so the algorithm checks primality first. Prime powers are detected by checking whether \(L^{1/k}\) is an integer for small \(k\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-4-2" data-title="Resources" data-keywords="resource estimate">
+<article class="reading-topic" data-keywords="resource estimate" data-title="Resources" id="topic-3-4-2">
 <p>Where does the cost of Shor’s algorithm go? Take an \(n\)-bit \(L\) and follow the circuit from left to right.</p>
 <p>Phase estimation needs about \(2n\) control qubits, and each controls one modular multiplication by a precomputed constant. With schoolbook arithmetic a multiplication costs \(O(n^2)\) gates, so modular exponentiation costs \(O(n^3)\) gates and dominates. Faster multiplication algorithms lower the exponent asymptotically. The arithmetic acts on an \(n\)-qubit target with \(O(n)\) workspace.</p>
 <p>The inverse QFT on \(2n\) qubits then costs \(O(n^2)\) gates exactly, or \(O(n\log n)\) approximately. If its corrections are applied after measurement by classical feedback, one recycled control qubit replaces all \(2n\). What remains is classical: continued fractions, gcds and modular checks, all polynomial in \(n\), repeated over a few runs.</p>
@@ -201,12 +201,25 @@
 <li><p>“Shor’s algorithm proves that quantum computers are exponentially faster than classical ones.” Correct this statement.</p><div class="solution"><p>Shor’s algorithm factors in polynomial time, superpolynomially faster than the best <em>known</em> classical algorithm. No one has proved that factoring requires superpolynomial classical time, so this is not a proof of separation. Moreover, the advantage holds for factoring and related problems (discrete logarithms), not for computation in general.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-3-4-3" data-title="Hidden subgroup problems" data-keywords="hidden subgroup problem">
+<article class="reading-topic" data-keywords="hidden subgroup problem" data-title="Hidden subgroup problems" id="topic-3-4-3">
 <p>What do Simon’s problem and order finding have in common? In each, a function \(f\) on a group is constant on the cosets of a hidden subgroup and distinct across cosets. In Simon’s problem the group is \(\{0,1\}^n\) under XOR and the subgroup is \(\{0,s\}\). In order finding the group is the integers under addition and the subgroup is the multiples of \(r\), since \(a^x\) is constant on each coset \(x_0+r\mathbb Z\) and differs between cosets. The task in the <em>hidden subgroup problem</em> is to find the subgroup.</p>
 <p>The algorithm is the same in both: evaluate \(f\) on a uniform superposition, measure the output to collapse onto a random coset, apply the Fourier transform of the group, and measure. The Fourier transform turns the random coset shift into a phase and leaves a sample that constrains the subgroup. Classical processing of a few samples recovers it.</p>
 <figure data-figure="hsp-table"></figure>
 <p>Does it work for every group? For every finite abelian group it works efficiently, as a quoted result. Discrete logarithms, the basis of elliptic-curve cryptography, are an abelian hidden subgroup problem over \(\mathbb Z_N\times\mathbb Z_N\), solved in Shor’s same paper. For some nonabelian groups, where the order of combination matters, the same Fourier sampling is known to give too little information per sample. A polynomial number of queries still suffices in principle, but no efficient way to process them is known. The table lists two such cases, the dihedral and symmetric groups; for the dihedral group the best known algorithm (<a href="https://arxiv.org/abs/quant-ph/0302112">Kuperberg</a>) is subexponential, not polynomial.</p>
 <p>Fourier methods resolve periodicity, but they return useful outcomes only with some probability, and estimating a quantity to precision \(\epsilon\) still costs on the order of \(1/\epsilon\) controlled operations. When a useful outcome has small probability, can we make it large without knowing the outcome in advance?</p>
+<figure class="qa-demo" data-demo="ch3-practice" id="demo-ch3-practice">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Fourier &amp; factoring drill</p><p class="qa-demo-title">Random QFT peaks, binary eigenphases, and modular order drill</p></div><p class="qa-practice-score" data-score="">Score: 0 / 0</p></div>
+<div class="qa-practice-box">
+<p class="qa-practice-prompt" data-prompt=""></p>
+<div class="qa-practice-choices" data-choices=""></div>
+</div>
+<div class="qa-demo-controls">
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="qft">QFT frequency peaks</option><option value="qpe">Phase estimation bits</option><option value="order">Modular order</option></select></label>
+<button data-action="next" type="button">New problem →</button>
+</div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Practice predicting constructive QFT peaks, binary phase fractions, and multiplicative orders modulo \(N\).</figcaption>
+</figure>
 <ol class="problems">
 <li><p>Identify the group, the hidden subgroup, and the cosets for order finding with \(a=7\), \(L=15\), restricted to \(x\in\{0,\ldots,15\}\).</p><div class="solution"><p>The group is the integers modulo \(16\) under addition (the control register). The hidden subgroup is \(\{0,4,8,12\}\), the multiples of \(r=4\). The cosets are \(\{0,4,8,12\}\), \(\{1,5,9,13\}\), \(\{2,6,10,14\}\), \(\{3,7,11,15\}\), on which \(7^x\bmod15\) takes the values \(1,7,4,13\).</p></div></li>
 <li><p>In Simon’s problem, what plays the role of the Fourier transform, and what plays the role of continued fractions?</p><div class="solution"><p>The Hadamard transform \(H^{\otimes n}\) is the Fourier transform of \(\{0,1\}^n\) under XOR. Gaussian elimination over GF(2) plays the role of continued fractions: it combines the samples \(z\) with \(s\cdot z=0\) into the subgroup \(\{0,s\}\).</p></div></li>

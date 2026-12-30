@@ -1,5 +1,8 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 1 · Basics</span><span class="qp-ch-obj-pill">Analyze</span></div><p><strong>Chapter objective:</strong> Construct tensor-product states, respect Qiskit little-endian ordering, identify entanglement, and visualize multi-qubit states.</p><ul><li><strong>Tensor products &amp; little-endian ordering:</strong> Build multi-qubit statevectors, respect Qiskit bit ordering, and simulate partial qubit measurement. <em>(Try it: Measure qubit 0 only of a 2-qubit state and verify probabilities.)</em></li><li><strong>Separable vs. entangled states:</strong> Test whether a two-qubit state factors into a product state and construct all four Bell states. <em>(Try it: Verify separability on 4 candidate two-qubit states in Python.)</em></li><li><strong>Visualizing multi-qubit pure states:</strong> Inspect multi-qubit amplitudes and relative phases using Q-spheres, city/Hinton, and Bloch multivectors. <em>(Try it: Plot a Bell state on both the Q-sphere and Bloch multivector.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/04-multi-qubit-states.ipynb">04-multi-qubit-states.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-4-1-heading" class="book-section" id="section-4-1"><h2 id="section-4-1-heading">4.1 Multi-qubit statevectors</h2><p class="qp-intuition">Construct tensor-product states, respect Qiskit little-endian ordering, identify entanglement, and visualize multi-qubit states.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Separable (product) state</h4><ul><li>Factors cleanly as \(\ket{\psi_1} \otimes \ket{\psi_0}\).</li><li>Each qubit has its own independent Bloch vector.</li><li>Measuring one qubit leaves the other unchanged.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Entangled state</h4><ul><li>Cannot factor into individual qubit states (e.g. \(\ket{\Phi^+}\)).</li><li>Joint outcomes are correlated beyond classical mixtures.</li><li>Qiskit orders basis strings little-endian: \(\ket{q_{n-1}\cdots q_1 q_0}\).</li></ul></div></div>
+<section aria-labelledby="section-4-1-heading" class="book-section" id="section-4-1">
+<h2 id="section-4-1-heading">4.1 Tensor products &amp; little-endian ordering</h2>
+<p class="qp-intuition">Construct tensor-product states, respect Qiskit little-endian ordering, identify entanglement, and visualize multi-qubit states.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Separable (product) state</h4><ul><li>Factors cleanly as \(\ket{\psi_1} \otimes \ket{\psi_0}\).</li><li>Each qubit has its own independent Bloch vector.</li><li>Measuring one qubit leaves the other unchanged.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Entangled state</h4><ul><li>Cannot factor into individual qubit states (e.g. \(\ket{\Phi^+}\)).</li><li>Joint outcomes are correlated beyond classical mixtures.</li><li>Qiskit orders basis strings little-endian: \(\ket{q_{n-1}\cdots q_1 q_0}\).</li></ul></div></div>
 <ul>
 <li>Formally, the Hilbert space of a two qubit system is equal to tensor product of Hilbert spaces of each of the qubits, written as \[\mathcal{H}^{\otimes 2} = \mathcal{H}\otimes\mathcal{H}\]</li>
 <li>Two qubit basis vectors are
@@ -77,14 +80,14 @@ coeff_norm = coeff/norm
 ket = Statevector(coeff_norm)
 
 ket.draw('latex') </code></pre><div class="nb-output nb-math">\[\frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div></div>
-<h3 id="topic-4-1-1">Random quantum state</h3>
+<h4>Random quantum state</h4>
 <ul>
 <li>use <code>random_statevector(n)</code> to create random state of dimension <code>n</code>.</li>
 </ul>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import random_statevector
 psi_2 = random_statevector(4) # two qubits
 psi_2.draw('latex')</code></pre><div class="nb-output nb-math">\[(0.3906556688 + 0.6006204911 i) |00\rangle+(0.5255811464 + 0.1177069612 i) |01\rangle+(-0.1376671446 + 0.3231319095 i) |10\rangle+(0.1715094912 - 0.2092145424 i) |11\rangle\]</div></div>
-<h3 id="topic-4-1-2">Ordering in Qiskit</h3>
+<h4>Ordering in Qiskit</h4>
 <ul>
 <li>The qubits in qiskit are arranged from right to left \[\ket{q_{n-1}q_{n-2}\cdots q_1q_0}\]</li>
 </ul>
@@ -116,7 +119,7 @@ psi_2.draw('latex')</code></pre><div class="nb-output nb-math">\[(0.3906556688 +
 </div>
 <figcaption>Qiskit uses little-endian ordering: top circuit wire <code>q0</code> is the rightmost bit in ket strings <code>|q₂q₁q₀⟩</code> and measurement counts.</figcaption>
 </figure>
-<h3 id="topic-4-1-3">Two-qubit measurement</h3>
+<h4>Two-qubit measurement</h4>
 <ul>
 <li>A full measurement performed on \(\ket{\psi} = a\ket{00} + b\ket{01} + c\ket{10} + d\ket{11}\) results in<ul>
 <li>\(\ket{00}\) with probability \(|a|^2\), or</li>
@@ -223,7 +226,7 @@ print(f"outcome: {outcome}")
 print(f"probability: {prob_q0}")
 measured_ket0.draw("latex")</code></pre><pre class="nb-output"><code>outcome: 1
 probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |01\rangle+\frac{\sqrt{2}}{2} |11\rangle\]</div></div>
-<h3 id="topic-4-1-4">Entanglement</h3>
+<h4>Entanglement</h4>
 <ul>
 <li>What are the states of individual qubits when \(\ket{\psi}\) is the state of the two-qubit system?</li>
 <li>Consider two possible states \[\begin{aligned}\ket{\psi_s} &amp;= \frac{1}{2}[\ket{00} - \ket{01} + \ket{10} - \ket{11}]\\ \ket{\psi_e} &amp;= \frac{1}{\sqrt{2}}[\ket{00} + \ket{11}]\end{aligned}\]</li>
@@ -270,7 +273,7 @@ probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{
 </li>
 </ul>
 <details><summary>Solution</summary><p>1. <strong>Separable</strong>: \(\ket{+}\otimes\ket{+}\). 2. <strong>Separable</strong>: \(\ket{+}\otimes(\frac{1}{2}\ket{0}+\frac{\sqrt{3}}{2}\ket{1})\). 3. <strong>Entangled</strong>: \(\frac{3}{5}\ket{01} + \frac{4}{5}\ket{10}\) has coefficient matrix determinant \(-\frac{12}{25} \neq 0\), so it cannot factor.</p></details>
-<h3 id="topic-4-1-5">Multi-qubit systems</h3>
+<h4>Multi-qubit systems</h4>
 <ul>
 <li>For \(n\) qubit systems, the basis states are \(\ket{x}\) where \(x\) is all possible sequence of 0s and 1s of length \(n\). \[x = 00101011\quad \ket{x}=\ket{00101011}\]</li>
 <li>Again we require the states to be unit. \[\ket{\psi} = \sum_x c_x\ket{x}\] such that \(\sum_x|c_x|^2 = 1\)</li>
@@ -278,101 +281,12 @@ probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{
 <li>Visualization of multi-qubit system is challenging.</li>
 <li>A key aspect is determining amount of entanglement in the system.</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Build multi-qubit statevectors, respect Qiskit bit ordering, and simulate partial qubit measurement.</p></section>
-<section aria-labelledby="section-4-2-heading" class="book-section" id="section-4-2"><h2 id="section-4-2-heading">4.2 Visualizing multi-qubit states</h2>
-<figure class="book-drawing" data-qp-anim="qiskit-vis-guide" id="fig-qiskit-vis-guide">
-<div aria-label="Qiskit multi-qubit state visualization methods compared" class="drawing-scroll" role="region" tabindex="0">
-<svg aria-label="Qiskit multi-qubit visualization methods" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 164" width="100%" xmlns="http://www.w3.org/2000/svg">
-<rect fill="#fafcfb" height="148" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
-<g aria-label="Bloch multivector visualization" aria-pressed="true" class="qp-basis-card is-active" data-basis="bloch" role="button" tabindex="0">
-<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="150" x="22" y="20"></rect>
-<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="97" y="39">BLOCH MULTIVECTOR</text>
-<circle cx="72" cy="76" fill="#eef5f6" r="18" stroke="var(--accent, #225c66)" stroke-width="1.2"></circle>
-<line stroke="var(--accent, #225c66)" stroke-width="2" x1="72" x2="84" y1="76" y2="65"></line>
-<circle cx="122" cy="76" fill="#eef5f6" r="18" stroke="var(--accent, #225c66)" stroke-width="1.2"></circle>
-<line stroke="var(--accent, #225c66)" stroke-width="2" x1="122" x2="112" y1="76" y2="64"></line>
-<text data-qp-math="1 sphere per qubit (\(\rho_k\))" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="97" y="114">1 sphere per qubit (ρₖ)</text>
-<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="97" y="131">plot_bloch_multivector</text>
-</g>
-<g aria-label="Q-sphere visualization" aria-pressed="false" class="qp-basis-card" data-basis="qsphere" role="button" tabindex="0">
-<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#347449" stroke-width="1.3" width="150" x="184" y="20"></rect>
-<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="259" y="39">Q-SPHERE</text>
-<circle cx="259" cy="76" fill="#f3faf5" r="24" stroke="#347449" stroke-width="1.2"></circle>
-<ellipse cx="259" cy="76" fill="none" rx="24" ry="8" stroke="#347449" stroke-dasharray="3 2" stroke-width="0.9"></ellipse>
-<circle cx="259" cy="52" fill="#2c663f" r="4.5"></circle>
-<circle cx="243" cy="76" fill="#b27142" r="4.5"></circle>
-<circle cx="275" cy="76" fill="#225c66" r="4.5"></circle>
-<circle cx="259" cy="100" fill="#2c663f" r="4.5"></circle>
-<text data-qp-math="size = \(|c_k|^2\), color = phase" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="259" y="114">size = |cₖ|², color = phase</text>
-<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="259" y="131">plot_state_qsphere</text>
-</g>
-<g aria-label="City and Hinton density matrix plots" aria-pressed="false" class="qp-basis-card" data-basis="city" role="button" tabindex="0">
-<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#b27142" stroke-width="1.3" width="150" x="346" y="20"></rect>
-<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="421" y="39">CITY &amp; HINTON</text>
-<rect fill="#b27142" height="16" rx="2" width="16" x="382" y="54"></rect>
-<rect fill="#e2b497" height="10" rx="2" width="10" x="404" y="60"></rect>
-<rect fill="#e2b497" height="10" rx="2" width="10" x="422" y="60"></rect>
-<rect fill="#b27142" height="16" rx="2" width="16" x="440" y="54"></rect>
-<rect fill="#e2b497" height="10" rx="2" width="10" x="382" y="76"></rect>
-<rect fill="#b27142" height="16" rx="2" width="16" x="404" y="76"></rect>
-<rect fill="#b27142" height="16" rx="2" width="16" x="422" y="76"></rect>
-<rect fill="#e2b497" height="10" rx="2" width="10" x="446" y="82"></rect>
-<text data-qp-math="full \(\mathrm{Re}(\rho)\) &amp;amp; \(\mathrm{Im}(\rho)\) grid" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="421" y="114">full Re(ρ) &amp; Im(ρ) grid</text>
-<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="421" y="131">plot_state_city / hinton</text>
-</g>
-<g aria-label="Pauli vector expectation plot" aria-pressed="false" class="qp-basis-card" data-basis="pauli" role="button" tabindex="0">
-<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#5b508d" stroke-width="1.3" width="150" x="508" y="20"></rect>
-<text fill="#4b4078" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="583" y="39">PAULI VECTOR</text>
-<line stroke="#5b508d" stroke-width="1" x1="526" x2="640" y1="88" y2="88"></line>
-<rect fill="#5b508d" height="32" rx="2" width="16" x="534" y="56"></rect>
-<rect fill="#8c82b8" height="18" rx="2" width="16" x="558" y="70"></rect>
-<rect fill="#b9b2d8" height="12" rx="2" width="16" x="582" y="88"></rect>
-<rect fill="#5b508d" height="26" rx="2" width="16" x="606" y="62"></rect>
-<text data-qp-math="Pauli expectations \(\langle P\rangle\)" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="583" y="114">Pauli expectations ⟨P⟩</text>
-<text fill="#4b4078" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="583" y="131">plot_state_paulivec</text>
-</g>
-</svg>
-</div>
-<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong>Bloch multivector</strong> — plots one Bloch sphere per qubit from its reduced density matrix \(
-ho_k\); entangled qubits shrink toward the sphere center:<code class="qp-caption-code">from qiskit.visualization import plot_bloch_multivector
-plot_bloch_multivector(psi)</code></figcaption>
-</figure>
-<h3 id="topic-4-2-1">Multivector on Bloch sphere</h3>
-<ul>
-<li>Plot reduced density matrices for each qubit.</li>
-<li>Use <code>plot_bloch_multivector</code></li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_bloch_multivector
-plot_bloch_multivector(psi)</code></pre><figure class="nb-figure"><img alt="Bloch sphere drawn by the code above" loading="lazy" src="assets/notebooks/04-multi-qubit-states-015-0.png"/></figure></div>
-<h3 id="topic-4-2-2">Qsphere</h3>
-<ul>
-<li>For a state \(\ket{\psi}\), the coefficients of each computational basis \(\ket{k}\) can be written as \(\sqrt{p_k}e^{i\varphi_k}\).</li>
-<li>Many visualization methods find a way to represent these coefficients. <code>plot_state_qsphere</code></li>
-<li>In qsphere, a sphere is sliced horizontally creating layers (latitudes).</li>
-<li>At the North pole, all zeros state \(|000...\rangle\) is place and at the South pole, all ones state \(\ket{111...}\) is placed.</li>
-<li>For any other state a layer is assigned depending on the number of 0s or 1s.<ul>
-<li>For example, states with only one 1 are assigned layer just below North pole.</li>
-</ul>
-</li>
-<li>Size of disk shows \(\sqrt{p_k}\) and phase \(\varphi_k\) is shown by color.</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_state_qsphere
-display(psi.draw("latex", prefix=psi_L.strip("$ ") + " = "))
-plot_state_qsphere(psi, show_state_phases = True, use_degrees = True)</code></pre><div class="nb-output nb-math">\[|\psi\rangle = \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div><figure class="nb-figure"><img alt="Q-sphere drawn by the code above" loading="lazy" src="assets/notebooks/04-multi-qubit-states-017-1.png"/></figure></div>
-<h3 id="topic-4-2-3">Other visualization methods</h3>
-<ul>
-<li>qiskit.visualization<ul>
-<li>plot_histogram</li>
-<li>plot_state_city</li>
-<li>plot_bloch_multivector</li>
-<li>plot_state_hinton</li>
-<li>plot_state_paulivec</li>
-<li>plot_state_qsphere</li>
-</ul>
-</li>
-</ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Test whether a two-qubit state factors into a product state and construct all four Bell states.</p></section>
-<section aria-labelledby="section-4-3-heading" class="book-section" id="section-4-3"><h2 id="section-4-3-heading">4.3 Entanglement as a resource</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Build multi-qubit statevectors, respect Qiskit bit ordering, and simulate partial qubit measurement.</p>
+<aside aria-label="Try it 4.1" class="qp-ch-obj"><p><strong>Try it (4.1):</strong> Measure qubit 0 only of a 2-qubit state and verify probabilities.</p></aside>
+</section>
+<section aria-labelledby="section-4-2-heading" class="book-section" id="section-4-2">
+<h2 id="section-4-2-heading">4.2 Separable vs. entangled states</h2>
+<h3>Entanglement &amp; Bell states</h3>
 <ul>
 <li>
 <p>Maximally entangled two qubit states
@@ -466,4 +380,102 @@ plt.title('Comparison of Entanglement Measures')
 plt.legend()
 plt.grid(True)
 plt.show()</code></pre><figure class="nb-figure"><img alt="Figure produced by the code above" loading="lazy" src="assets/notebooks/04-multi-qubit-states-020-0.png"/></figure></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Inspect multi-qubit amplitudes and relative phases using Q-spheres, city/Hinton, and Bloch multivectors.</p><aside aria-label="Chapter 4 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 4):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="05-gates.html">Chapter 5: Unitary Operators &amp; Quantum Gates</a>.</p><ul><li>Measure qubit 0 only of a 2-qubit state and verify probabilities.</li><li>Verify separability on 4 candidate two-qubit states in Python.</li><li>Plot a Bell state on both the Q-sphere and Bloch multivector.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Test whether a two-qubit state factors into a product state and construct all four Bell states.</p>
+<aside aria-label="Try it 4.2" class="qp-ch-obj"><p><strong>Try it (4.2):</strong> Verify separability on 4 candidate two-qubit states in Python.</p></aside>
+</section>
+<section aria-labelledby="section-4-3-heading" class="book-section" id="section-4-3">
+<h2 id="section-4-3-heading">4.3 Visualizing multi-qubit pure states</h2>
+<figure class="book-drawing" data-qp-anim="qiskit-vis-guide" id="fig-qiskit-vis-guide">
+<div aria-label="Qiskit multi-qubit state visualization methods compared" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-label="Qiskit multi-qubit visualization methods" class="qp-svg" role="img" style="max-width:680px;height:auto;display:block;margin:0 auto" viewbox="0 0 680 164" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fafcfb" height="148" rx="8" stroke="var(--line, #dce3ea)" stroke-width="1" width="664" x="8" y="8"></rect>
+<g aria-label="Bloch multivector visualization" aria-pressed="true" class="qp-basis-card is-active" data-basis="bloch" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="var(--accent, #225c66)" stroke-width="1.3" width="150" x="22" y="20"></rect>
+<text fill="var(--accent, #225c66)" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="97" y="39">BLOCH MULTIVECTOR</text>
+<circle cx="72" cy="76" fill="#eef5f6" r="18" stroke="var(--accent, #225c66)" stroke-width="1.2"></circle>
+<line stroke="var(--accent, #225c66)" stroke-width="2" x1="72" x2="84" y1="76" y2="65"></line>
+<circle cx="122" cy="76" fill="#eef5f6" r="18" stroke="var(--accent, #225c66)" stroke-width="1.2"></circle>
+<line stroke="var(--accent, #225c66)" stroke-width="2" x1="122" x2="112" y1="76" y2="64"></line>
+<text data-qp-math="1 sphere per qubit (\(\rho_k\))" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="97" y="114">1 sphere per qubit (ρₖ)</text>
+<text fill="var(--accent, #225c66)" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="97" y="131">plot_bloch_multivector</text>
+</g>
+<g aria-label="Q-sphere visualization" aria-pressed="false" class="qp-basis-card" data-basis="qsphere" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#347449" stroke-width="1.3" width="150" x="184" y="20"></rect>
+<text fill="#2c663f" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="259" y="39">Q-SPHERE</text>
+<circle cx="259" cy="76" fill="#f3faf5" r="24" stroke="#347449" stroke-width="1.2"></circle>
+<ellipse cx="259" cy="76" fill="none" rx="24" ry="8" stroke="#347449" stroke-dasharray="3 2" stroke-width="0.9"></ellipse>
+<circle cx="259" cy="52" fill="#2c663f" r="4.5"></circle>
+<circle cx="243" cy="76" fill="#b27142" r="4.5"></circle>
+<circle cx="275" cy="76" fill="#225c66" r="4.5"></circle>
+<circle cx="259" cy="100" fill="#2c663f" r="4.5"></circle>
+<text data-qp-math="size = \(|c_k|^2\), color = phase" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="259" y="114">size = |cₖ|², color = phase</text>
+<text fill="#2c663f" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="259" y="131">plot_state_qsphere</text>
+</g>
+<g aria-label="City and Hinton density matrix plots" aria-pressed="false" class="qp-basis-card" data-basis="city" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#b27142" stroke-width="1.3" width="150" x="346" y="20"></rect>
+<text fill="#8a4a20" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="421" y="39">CITY &amp; HINTON</text>
+<rect fill="#b27142" height="16" rx="2" width="16" x="382" y="54"></rect>
+<rect fill="#e2b497" height="10" rx="2" width="10" x="404" y="60"></rect>
+<rect fill="#e2b497" height="10" rx="2" width="10" x="422" y="60"></rect>
+<rect fill="#b27142" height="16" rx="2" width="16" x="440" y="54"></rect>
+<rect fill="#e2b497" height="10" rx="2" width="10" x="382" y="76"></rect>
+<rect fill="#b27142" height="16" rx="2" width="16" x="404" y="76"></rect>
+<rect fill="#b27142" height="16" rx="2" width="16" x="422" y="76"></rect>
+<rect fill="#e2b497" height="10" rx="2" width="10" x="446" y="82"></rect>
+<text data-qp-math="full \(\mathrm{Re}(\rho)\) &amp;amp; \(\mathrm{Im}(\rho)\) grid" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="421" y="114">full Re(ρ) &amp; Im(ρ) grid</text>
+<text fill="#8a4a20" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="421" y="131">plot_state_city / hinton</text>
+</g>
+<g aria-label="Pauli vector expectation plot" aria-pressed="false" class="qp-basis-card" data-basis="pauli" role="button" tabindex="0">
+<rect class="qp-basis-bg" fill="#ffffff" height="124" rx="6" stroke="#5b508d" stroke-width="1.3" width="150" x="508" y="20"></rect>
+<text fill="#4b4078" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" font-weight="700" text-anchor="middle" x="583" y="39">PAULI VECTOR</text>
+<line stroke="#5b508d" stroke-width="1" x1="526" x2="640" y1="88" y2="88"></line>
+<rect fill="#5b508d" height="32" rx="2" width="16" x="534" y="56"></rect>
+<rect fill="#8c82b8" height="18" rx="2" width="16" x="558" y="70"></rect>
+<rect fill="#b9b2d8" height="12" rx="2" width="16" x="582" y="88"></rect>
+<rect fill="#5b508d" height="26" rx="2" width="16" x="606" y="62"></rect>
+<text data-qp-math="Pauli expectations \(\langle P\rangle\)" fill="var(--muted, #535d61)" font-family="var(--sans, system-ui, sans-serif)" font-size="9.5" text-anchor="middle" x="583" y="114">Pauli expectations ⟨P⟩</text>
+<text fill="#4b4078" font-family="var(--mono, ui-monospace, monospace)" font-size="9" text-anchor="middle" x="583" y="131">plot_state_paulivec</text>
+</g>
+</svg>
+</div>
+<figcaption aria-live="polite" class="qp-anim-status" data-qp-status=""><strong>Bloch multivector</strong> — plots one Bloch sphere per qubit from its reduced density matrix \(
+ho_k\); entangled qubits shrink toward the sphere center:<code class="qp-caption-code">from qiskit.visualization import plot_bloch_multivector
+plot_bloch_multivector(psi)</code></figcaption>
+</figure>
+<h4>Multivector on Bloch sphere</h4>
+<ul>
+<li>Plot reduced density matrices for each qubit.</li>
+<li>Use <code>plot_bloch_multivector</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_bloch_multivector
+plot_bloch_multivector(psi)</code></pre><figure class="nb-figure"><img alt="Bloch sphere drawn by the code above" loading="lazy" src="assets/notebooks/04-multi-qubit-states-015-0.png"/></figure></div>
+<h4>Qsphere</h4>
+<ul>
+<li>For a state \(\ket{\psi}\), the coefficients of each computational basis \(\ket{k}\) can be written as \(\sqrt{p_k}e^{i\varphi_k}\).</li>
+<li>Many visualization methods find a way to represent these coefficients. <code>plot_state_qsphere</code></li>
+<li>In qsphere, a sphere is sliced horizontally creating layers (latitudes).</li>
+<li>At the North pole, all zeros state \(|000...\rangle\) is place and at the South pole, all ones state \(\ket{111...}\) is placed.</li>
+<li>For any other state a layer is assigned depending on the number of 0s or 1s.<ul>
+<li>For example, states with only one 1 are assigned layer just below North pole.</li>
+</ul>
+</li>
+<li>Size of disk shows \(\sqrt{p_k}\) and phase \(\varphi_k\) is shown by color.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_state_qsphere
+display(psi.draw("latex", prefix=psi_L.strip("$ ") + " = "))
+plot_state_qsphere(psi, show_state_phases = True, use_degrees = True)</code></pre><div class="nb-output nb-math">\[|\psi\rangle = \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div><figure class="nb-figure"><img alt="Q-sphere drawn by the code above" loading="lazy" src="assets/notebooks/04-multi-qubit-states-017-1.png"/></figure></div>
+<h4>Other visualization methods</h4>
+<ul>
+<li>qiskit.visualization<ul>
+<li>plot_histogram</li>
+<li>plot_state_city</li>
+<li>plot_bloch_multivector</li>
+<li>plot_state_hinton</li>
+<li>plot_state_paulivec</li>
+<li>plot_state_qsphere</li>
+</ul>
+</li>
+</ul>
+<p class="qp-takeaway"><strong>Takeaway</strong> Inspect multi-qubit amplitudes and relative phases using Q-spheres, city/Hinton, and Bloch multivectors.</p>
+<aside aria-label="Try it 4.3" class="qp-ch-obj"><p><strong>Try it (4.3):</strong> Plot a Bell state on both the Q-sphere and Bloch multivector. Next up: <a href="05-gates.html">Chapter 5: Unitary Operators &amp; Quantum Gates</a>.</p></aside>
+</section>

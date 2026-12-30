@@ -1,0 +1,466 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to frame physical theories operationally as generalized probabilistic theories, reconstruct finite-dimensional quantum mechanics from physical principles paired with foils, derive observables, state update, contextuality, entanglement, identical particles, and open-system channels, and evaluate what changes in infinite dimensions and alternative reconstructions.",
+    "note": "Four-part, 17-chapter progression: The Operational Framework → Principles & Reconstruction of Quantum Theory → Structure, Contextuality & Open Systems → Infinite Dimensions & Critical Review.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "operational-framework",
+      "title": "The Operational Framework",
+      "colour": "--blue",
+      "outcome": "Build the minimal operational language of preparations, transformations, effects, convex state spaces, and no-signaling composite systems.",
+      "modules": [
+        {
+          "title": "What a Physical Theory Must Say",
+          "level": "Recognize",
+          "objective": "Contrast principle theories with constructive theories and establish the operational language of preparations, transformations, measurements, and foils.",
+          "sections": [
+            {
+              "title": "Principles and Construction",
+              "objective": "Explain why finite outcome tables underdetermine theories and distinguish principle-based derivations from postulate-based models.",
+              "level": "Recognize",
+              "deliverable": "Describe two distinct models that reproduce the same Stern–Gerlach outcome table."
+            },
+            {
+              "title": "The Operational Language",
+              "objective": "Formalize preparations, transformations, measurements, and repeated relative frequencies as the raw primitives of a testable theory.",
+              "level": "Recognize",
+              "deliverable": "Express a simple prepare–transform–measure experiment as an operational probability table."
+            },
+            {
+              "title": "The Plan of the Course",
+              "objective": "Explain how foils isolate the exact logical work done by each physical principle.",
+              "level": "Recognize",
+              "deliverable": "State what role a foil theory plays when testing whether a principle is independent."
+            }
+          ]
+        },
+        {
+          "title": "States as Predictions",
+          "level": "Apply",
+          "objective": "Represent states as convex sets of prediction vectors determined by finitely many fiducial measurements.",
+          "sections": [
+            {
+              "title": "Mixing and Convexity",
+              "objective": "Derive convexity of the state space from probabilistic mixing and distinguish pure extremal states from mixed states.",
+              "level": "Apply",
+              "deliverable": "Verify that the midpoint of two valid probability vectors is itself a valid mixed state."
+            },
+            {
+              "title": "Fiducial Measurements",
+              "objective": "Identify a minimal fiducial set of outcomes and determine the state-space dimension K.",
+              "level": "Apply",
+              "deliverable": "Count the fiducial parameters K needed to fix a classical die state vs. a polarized photon state."
+            },
+            {
+              "title": "Linearity of Probabilities",
+              "objective": "Show why operational equivalence forces outcome probabilities to act linearly on state vectors.",
+              "level": "Analyze",
+              "deliverable": "Prove that mixing two preparations averages their fiducial probability vectors."
+            }
+          ]
+        },
+        {
+          "title": "Effects and Measurements",
+          "level": "Apply",
+          "objective": "Formulate measurement outcomes as linear effects, define operational capacity N, and compare concrete foil state spaces.",
+          "sections": [
+            {
+              "title": "Effects",
+              "objective": "Define effects as linear functionals into [0, 1] and complete measurements as sets summing to the unit effect u.",
+              "level": "Apply",
+              "deliverable": "Check whether two given linear functionals on a 2D state space form a valid complete measurement."
+            },
+            {
+              "title": "Distinguishability",
+              "objective": "Define perfectly distinguishable states and identify the information capacity N of a system.",
+              "level": "Apply",
+              "deliverable": "Determine the capacity N for a line segment, a square (gbit), and a disc."
+            },
+            {
+              "title": "A Gallery of Theories",
+              "objective": "Contrast classical simplices (bits, trits) with non-classical convex state spaces (squares, discs, balls).",
+              "level": "Analyze",
+              "deliverable": "Show that the center of a square state space admits two distinct pure-state decompositions."
+            }
+          ]
+        },
+        {
+          "title": "Composite Systems",
+          "level": "Analyze",
+          "objective": "Derive no-signaling and local tomography (K_AB = K_A K_B) for bipartite systems and explore super-quantum PR-box correlations.",
+          "sections": [
+            {
+              "title": "Causality and No-Signaling",
+              "objective": "Enforce that local marginal probabilities cannot depend on distant measurement settings.",
+              "level": "Apply",
+              "deliverable": "Check the no-signaling constraints on a 2×2 bipartite correlation table."
+            },
+            {
+              "title": "Local Tomography",
+              "objective": "Derive the dimension-multiplication rule K_AB = K_A K_B from determining joint states via local measurements.",
+              "level": "Analyze",
+              "deliverable": "Verify K_AB = K_A K_B for two classical bits and for two qubits."
+            },
+            {
+              "title": "Correlations Beyond Products",
+              "objective": "Analyze the CHSH game and construct the PR-box correlation in Boxworld that reaches the algebraic bound 4.",
+              "level": "Analyze",
+              "deliverable": "Compute the CHSH score of a PR box and confirm it satisfies no-signaling."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reconstruction",
+      "title": "Principles & Reconstruction of Quantum Theory",
+      "colour": "--violet",
+      "outcome": "Separate quantum from classical theory via continuous reversibility, pin down the 3D Bloch ball and complex Hilbert space, and derive unitary dynamics from symmetry.",
+      "modules": [
+        {
+          "title": "Classical Theory and Its Limits",
+          "level": "Analyze",
+          "objective": "Characterize classical probability theory as a simplex with unique decompositions and discrete reversible permutations.",
+          "sections": [
+            {
+              "title": "The Simplex",
+              "objective": "Prove that every mixed state in a classical simplex decomposes uniquely into pure states.",
+              "level": "Analyze",
+              "deliverable": "Show that non-unique decomposition immediately rules out a classical simplex."
+            },
+            {
+              "title": "Reversibility in Classical Theory",
+              "objective": "Show that classical reversible transformations are finite permutations with no continuous path connecting distinct pure states.",
+              "level": "Analyze",
+              "deliverable": "List all reversible maps on a classical trit and verify the group is discrete."
+            },
+            {
+              "title": "Counting Parameters",
+              "objective": "Connect local tomography and subspace structure to Hardy’s relation K = N^r, isolating K = N (classical) and K = N² (quantum).",
+              "level": "Analyze",
+              "deliverable": "Check how K(N) = N^r behaves under composition K(N_A N_B) = K(N_A) K(N_B)."
+            }
+          ]
+        },
+        {
+          "title": "Continuous Reversibility",
+          "level": "Analyze",
+          "objective": "Introduce continuous reversible transformations between pure states and deduce intrinsic randomness and spherical bit geometry.",
+          "sections": [
+            {
+              "title": "The Principle",
+              "objective": "Formulate continuous reversibility as a connected Lie group of symmetries acting transitively on pure states.",
+              "level": "Recognize",
+              "deliverable": "Explain why continuous reversibility rules out both classical bits and square gbits."
+            },
+            {
+              "title": "Intrinsic Randomness",
+              "objective": "Show that continuous paths between distinguishable pure states force intermediate states with irreducible randomness.",
+              "level": "Analyze",
+              "deliverable": "Construct an intermediate pure state along a continuous path whose outcome probability is 1/2."
+            },
+            {
+              "title": "The Shape of a Bit",
+              "objective": "Use transitivity and compactness of the symmetry group to show that a continuously reversible bit must be a Euclidean ball.",
+              "level": "Analyze",
+              "deliverable": "Verify that a d-dimensional Euclidean ball has transitive orthogonal symmetry on its boundary."
+            }
+          ]
+        },
+        {
+          "title": "The Qubit",
+          "level": "Build",
+          "objective": "Pin down the 3-dimensional Bloch ball from parameter counting, map it to 2×2 density matrices, and derive the qubit Born rule.",
+          "sections": [
+            {
+              "title": "Which Ball?",
+              "objective": "Combine local tomography and two-bit parameter counting to isolate d = 3 (the 3D Bloch ball) among all d-balls.",
+              "level": "Analyze",
+              "deliverable": "Compare K_AB = (d + 1)² against two-bit symmetry degrees of freedom to see why d = 3 is singled out."
+            },
+            {
+              "title": "From the Ball to Matrices",
+              "objective": "Encode Bloch-ball vectors as 2×2 positive unit-trace Hermitian matrices ρ = ½(I + r·σ) and see why complex entries arise.",
+              "level": "Build",
+              "deliverable": "Convert a Bloch vector r = (0, 1, 0) into its 2×2 complex density matrix and check positivity."
+            },
+            {
+              "title": "The Probability Rule",
+              "objective": "Identify dual effects on the Bloch ball with positive operators and derive the Born rule p = Tr(Eρ) for a qubit.",
+              "level": "Build",
+              "deliverable": "Compute Tr(Eρ) for a Bloch vector at angle θ from the measurement axis and recover cos²(θ/2)."
+            }
+          ]
+        },
+        {
+          "title": "Larger Systems",
+          "level": "Analyze",
+          "objective": "Lift the qubit reconstruction to arbitrary finite dimension N, establishing K = N², complex Hilbert space, and general POVM effects.",
+          "sections": [
+            {
+              "title": "Equivalence of Subspaces",
+              "objective": "Use the subspace axiom to show that every two-outcome face of an N-level state space is isomorphic to a qubit.",
+              "level": "Analyze",
+              "deliverable": "Verify that restricting a qutrit density matrix to two orthogonal basis levels yields a qubit Bloch ball."
+            },
+            {
+              "title": "Hilbert Space",
+              "objective": "Derive K = N² and represent general states as positive unit-trace operators on C^N with pure states as unit rays.",
+              "level": "Build",
+              "deliverable": "Count the real parameters of an N×N Hermitian matrix of trace 1 and confirm K = N² − 1 (+1 normalization)."
+            },
+            {
+              "title": "All Measurements",
+              "objective": "Characterize all valid measurement outcomes as positive semidefinite operators 0 ≤ E ≤ I forming general POVMs.",
+              "level": "Apply",
+              "deliverable": "Check that a set of positive operators summing to I defines a valid probability distribution on every density matrix."
+            }
+          ]
+        },
+        {
+          "title": "Symmetry and Dynamics",
+          "level": "Build",
+          "objective": "Apply Wigner’s theorem and continuous one-parameter groups to derive unitary time evolution, Hamiltonians, and the Schrödinger equation.",
+          "sections": [
+            {
+              "title": "Wigner’s Theorem",
+              "objective": "Show that probability-preserving symmetries are implemented by unitary or antiunitary operators on Hilbert space.",
+              "level": "Analyze",
+              "deliverable": "Explain why continuous symmetries connected to the identity must be unitary rather than antiunitary."
+            },
+            {
+              "title": "Continuous Groups",
+              "objective": "Connect continuous one-parameter unitary groups U(t) = exp(−iHt/ℏ) to self-adjoint generators H.",
+              "level": "Build",
+              "deliverable": "Differentiate U†(t)U(t) = I at t = 0 to show the generator H is Hermitian."
+            },
+            {
+              "title": "The Schrödinger Equation",
+              "objective": "Derive the Schrödinger and Heisenberg equations from time-translation symmetry and identify the generator with energy.",
+              "level": "Build",
+              "deliverable": "Show that d⟨A⟩/dt = (i/ℏ)⟨[H, A]⟩ follows directly from U(t) = exp(−iHt/ℏ)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Structure, Contextuality & Open Systems",
+      "colour": "--topic-information",
+      "outcome": "Derive the major structural consequences of the reconstructed formalism: observables, Lüders update, contextuality, Bell nonlocality, identical particles, and open-system channels.",
+      "modules": [
+        {
+          "title": "Observables and Uncertainty",
+          "level": "Apply",
+          "objective": "Connect numerical observables to self-adjoint operators, characterize joint measurability via commutation, and prove the Robertson uncertainty relation.",
+          "sections": [
+            {
+              "title": "Observables",
+              "objective": "Associate real-valued measurements with self-adjoint operators and extract statistics from their spectral projections.",
+              "level": "Apply",
+              "deliverable": "Compute the spectral projections and expectation value of a 2×2 Hermitian observable."
+            },
+            {
+              "title": "Compatibility",
+              "objective": "Show that projective measurements are jointly measurable if and only if their observables commute.",
+              "level": "Analyze",
+              "deliverable": "Construct a joint measurement for two commuting 4×4 observables."
+            },
+            {
+              "title": "Uncertainty",
+              "objective": "Derive the Robertson uncertainty inequality ΔA·ΔB ≥ ½|⟨[A, B]⟩| and distinguish preparation from measurement uncertainty.",
+              "level": "Analyze",
+              "deliverable": "Evaluate the Robertson bound for Pauli X and Y on a general Bloch state."
+            }
+          ]
+        },
+        {
+          "title": "Measurement and State Update",
+          "level": "Analyze",
+          "objective": "Formalize state update via quantum instruments, derive the Lüders projection rule from repeatability, and quantify information–disturbance trade-offs.",
+          "sections": [
+            {
+              "title": "Instruments",
+              "objective": "Model measurements with post-measurement states as quantum instruments and show that probabilities alone do not fix the update rule.",
+              "level": "Recognize",
+              "deliverable": "Give two distinct instruments that produce the exact same Z-basis outcome probabilities."
+            },
+            {
+              "title": "The Lüders Rule",
+              "objective": "Derive the projective Lüders update rule from repeatability and minimal disturbance.",
+              "level": "Analyze",
+              "deliverable": "Compute the Lüders post-measurement state for a degenerate projector acting on a superposition."
+            },
+            {
+              "title": "Information and Disturbance",
+              "objective": "Prove that any measurement distinguishing non-orthogonal states must disturb at least one of them.",
+              "level": "Analyze",
+              "deliverable": "Show that a zero-disturbance instrument on two non-orthogonal states yields state-independent outcomes."
+            }
+          ]
+        },
+        {
+          "title": "Contextuality and the Born Rule",
+          "level": "Analyze",
+          "objective": "Prove the impossibility of noncontextual value assignments via Peres–Mermin and Kochen–Specker, and derive the Born rule from Gleason’s theorem.",
+          "sections": [
+            {
+              "title": "Noncontextual Values",
+              "objective": "Test noncontextual outcome assignments on the Peres–Mermin magic square and exhibit the parity contradiction.",
+              "level": "Analyze",
+              "deliverable": "Verify the product of every row and column in the 3×3 Peres–Mermin observable square."
+            },
+            {
+              "title": "Gleason’s Theorem",
+              "objective": "Define frame functions on orthonormal bases in d ≥ 3 and state how Gleason’s theorem forces the Born rule Tr(ρP).",
+              "level": "Analyze",
+              "deliverable": "Explain why Gleason’s theorem requires dimension d ≥ 3 and fails on a single qubit."
+            },
+            {
+              "title": "What Contextuality Excludes",
+              "objective": "Connect the Kochen–Specker theorem to contextual hidden-variable models and state precisely what is ruled out.",
+              "level": "Analyze",
+              "deliverable": "Distinguish noncontextual hidden-variable models from contextual models like Bohmian mechanics."
+            }
+          ]
+        },
+        {
+          "title": "Entanglement and Nonlocality",
+          "level": "Analyze",
+          "objective": "Derive the partial trace and Schmidt decomposition, prove the CHSH Bell inequality, and establish Tsirelson’s bound and no-cloning.",
+          "sections": [
+            {
+              "title": "Reduced States",
+              "objective": "Derive the partial trace uniquely from local measurement statistics and show pure joint states can have mixed marginals.",
+              "level": "Apply",
+              "deliverable": "Compute Tr_B(|Ψ⁻⟩⟨Ψ⁻|) and verify the local expectation value of every Pauli operator vanishes."
+            },
+            {
+              "title": "Entanglement",
+              "objective": "Distinguish product from entangled states and use the Schmidt decomposition to classify bipartite pure entanglement.",
+              "level": "Analyze",
+              "deliverable": "Find the Schmidt rank of a 2-qubit state from its 2×2 coefficient matrix."
+            },
+            {
+              "title": "Bell Inequalities",
+              "objective": "Prove the local-hidden-variable CHSH bound 2, derive the quantum violation 2√2 (Tsirelson’s bound), and contrast with no-signaling.",
+              "level": "Analyze",
+              "deliverable": "Compute the CHSH expectation value for the singlet state using optimal measurement angles."
+            }
+          ]
+        },
+        {
+          "title": "Indistinguishable Systems",
+          "level": "Analyze",
+          "objective": "Apply permutation symmetry to indistinguishable particles, derive bosonic and fermionic subspaces, and state the limits of non-relativistic arguments.",
+          "sections": [
+            {
+              "title": "Indistinguishability",
+              "objective": "Show why unobservable particle labels force physical states and observables to be invariant under exchange.",
+              "level": "Recognize",
+              "deliverable": "Check which two-particle observables commute with the swap operator SWAP."
+            },
+            {
+              "title": "Bosons and Fermions",
+              "objective": "Separate symmetric (bosonic) and antisymmetric (fermionic) subspaces and derive Pauli exclusion and bosonic bunching.",
+              "level": "Apply",
+              "deliverable": "Verify that two fermions cannot occupy the same single-particle state |ϕ⟩⊗|ϕ⟩."
+            },
+            {
+              "title": "Limits of the Argument",
+              "objective": "Explain why parastatistics is mathematically allowed for N ≥ 3 and why spin–statistics requires relativistic field theory.",
+              "level": "Analyze",
+              "deliverable": "State what additional physical assumptions are needed beyond permutation invariance to prove spin–statistics."
+            }
+          ]
+        },
+        {
+          "title": "Purification and Open Systems",
+          "level": "Build",
+          "objective": "Construct purifications of mixed states, derive Kraus channels and measurement dilations, and analyze decoherence.",
+          "sections": [
+            {
+              "title": "Purification",
+              "objective": "Prove that every mixed state is the marginal of a pure bipartite state, unique up to a local unitary on the purifying system.",
+              "level": "Build",
+              "deliverable": "Write down an explicit purification of ρ = 0.7|0⟩⟨0| + 0.3|1⟩⟨1|."
+            },
+            {
+              "title": "Channels",
+              "objective": "Derive Kraus representations and Naimark measurement dilations from unitary evolution on a dilated system + environment.",
+              "level": "Build",
+              "deliverable": "Extract the Kraus operators of a dephasing channel from a CNOT interaction with an environment qubit."
+            },
+            {
+              "title": "Decoherence and Measurement",
+              "objective": "Compute off-diagonal coherence decay under environment entanglement and distinguish decoherence from definite measurement outcomes.",
+              "level": "Analyze",
+              "deliverable": "Show how tracing out an environment that records the Z-basis turns |+⟩⟨+| into I/2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits-review",
+      "title": "Infinite Dimensions & Critical Review",
+      "colour": "--section-heading",
+      "outcome": "Understand what changes for unbounded position and momentum operators in infinite dimensions, compare competing reconstructions, and map open foundational questions.",
+      "modules": [
+        {
+          "title": "Infinite Dimensions",
+          "level": "Analyze",
+          "objective": "Show why [x, p] = iℏ requires infinite-dimensional Hilbert space, introduce continuous spectra and Stone’s theorem, and state Stone–von Neumann.",
+          "sections": [
+            {
+              "title": "Why Finite Dimensions Are Not Enough",
+              "objective": "Use the trace of a commutator to prove [x, p] = iℏ has no finite-dimensional matrix solution and requires unbounded operators.",
+              "level": "Analyze",
+              "deliverable": "Prove Tr(AB − BA) = 0 in finite dimensions and deduce why [x, p] = iℏ is impossible there."
+            },
+            {
+              "title": "Spectra and Groups",
+              "objective": "Distinguish continuous spectra from discrete eigenvalues and state Stone’s theorem linking strongly continuous unitary groups to self-adjoint generators.",
+              "level": "Recognize",
+              "deliverable": "Explain why position eigenstates are not normalizable vectors in L²(ℝ)."
+            },
+            {
+              "title": "Position and Momentum",
+              "objective": "Derive the canonical commutation relation from spatial translations and momentum boosts, and state the Stone–von Neumann uniqueness theorem.",
+              "level": "Analyze",
+              "deliverable": "Show how the Weyl exponential form avoids domain pitfalls of unbounded operators."
+            }
+          ]
+        },
+        {
+          "title": "What Was Assumed",
+          "level": "Analyze",
+          "objective": "Audit every principle against its foil and experimental tests, compare alternative reconstructions, and articulate the open problems beyond the course.",
+          "sections": [
+            {
+              "title": "The Principles Reviewed",
+              "objective": "Assemble the complete principle–foil table and match each principle to the experimental constraints that test it.",
+              "level": "Analyze",
+              "deliverable": "Pair each of the five core reconstruction principles with the foil theory that breaks it."
+            },
+            {
+              "title": "Other Reconstructions",
+              "objective": "Compare the operational reconstruction against purification-based, information-theoretic, and quantum-logic approaches.",
+              "level": "Recognize",
+              "deliverable": "Contrast how Chiribella–D’Ariano–Perinotti’s purification axiom differs from Hardy’s simplicity axiom."
+            },
+            {
+              "title": "Open Questions",
+              "objective": "Locate the boundary where operational principles stop—the measurement problem, quantum gravity, and post-quantum theories.",
+              "level": "Analyze",
+              "deliverable": "Explain why operational axioms predict probabilities without selecting a single interpretation of collapse."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

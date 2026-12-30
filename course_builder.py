@@ -18,6 +18,7 @@ import chapter_exercises
 import chapter_summary
 from course_map import render_chapter_map, render_course_map
 from course_landing_map import render_course_landing_map
+from course_objectives import load_objectives
 from page_template import fill
 from site_navigation import COURSE_NAV, course_bits
 from concept_asides import inject_concept_asides, upgrade_predictions
@@ -52,10 +53,59 @@ class Course:
     prepare: Callable = lambda: None  # Runs first; generates or verifies this course's assets.
 
 
+def _blueprint_index(course):
+    data = load_objectives(course.root)
+    by_stem = {}
+    if not data or 'parts' not in data:
+        return by_stem
+    idx = 0
+    for p_num, p in enumerate(data['parts'], 1):
+        for mod in p.get('modules', []):
+            if idx < len(course.chapters):
+                stem = course.chapters[idx]['stem']
+                by_stem[stem] = dict(
+                    part_num=p_num,
+                    part_id=p['id'],
+                    part_title=p['title'],
+                    colour=p.get('colour', '--blue'),
+                    module=mod,
+                )
+                idx += 1
+    return by_stem
+
+
+def _chapter_objective_card(info):
+    if not info:
+        return ''
+    mod = info['module']
+    items = ''.join(
+        f'<li><strong>{esc(s["title"])}:</strong> {esc(s["objective"])}'
+        + (f' <em>(Try it: {esc(s["deliverable"])})</em>' if s.get('deliverable') else '')
+        + '</li>'
+        for s in mod.get('sections', [])
+    )
+    return (
+        f'<div class="qp-ch-obj" style="--swatch:var({esc(info["colour"])})">'
+        f'<div class="qp-ch-obj-meta">'
+        f'<span>Part {info["part_num"]} · {esc(info["part_title"])}</span>'
+        f'<span class="qp-ch-obj-pill">{esc(mod.get("level", "Recognize"))}</span>'
+        f'</div>'
+        f'<p><strong>Chapter objective:</strong> {esc(mod.get("objective", ""))}</p>'
+        f'<ul>{items}</ul>'
+        f'</div>'
+    )
+
+
 def navigation(course, current):
  out=f'<a class="book-home" href="index.html">{esc(course.title)}<span>{esc(course.tagline)}</span></a><a class="nav-introduction" href="index.html">About this course</a>'
+ bp = getattr(course, '_blueprint', {})
+ last_part = None
  for i,c in enumerate(course.chapters,1):
   stem=c['stem'];active=' open' if stem==current else ''
+  info = bp.get(stem)
+  if info and info['part_id'] != last_part:
+   last_part = info['part_id']
+   out += f'<p class="nav-part" style="--swatch:var({esc(info["colour"])})">Part {info["part_num"]} · {esc(info["part_title"])}</p>'
   out+=f'<details class="nav-chapter"{active}><summary><span>{i:02}</span> {esc(c["title"])}</summary><a class="chapter-start" href="{stem}.html"'+(' aria-current="page"' if stem==current else '')+'>Chapter overview</a>'
   for sec in c['sections']:out+=f'<a href="{stem}.html#{sec["id"]}" data-topic="{sec["id"]}"><span>{sec["number"]}</span> {esc(sec["title"])}</a>'
   out+='</details>'
@@ -75,6 +125,7 @@ def build(course, *, prepare_manuscript=None):
  course.prepare()
  root=course.root
  chapters=course.chapters=json.loads((root/'chapters.json').read_text())
+ course._blueprint = _blueprint_index(course)
  exercises=chapter_exercises.load(root)
  summaries=chapter_summary.load(root,{c['stem'] for c in chapters})
  search=[]
@@ -103,7 +154,10 @@ def build(course, *, prepare_manuscript=None):
   notice=course.lesson_note if status=='draft' else 'This chapter is an outline; its lesson remains to be developed.'
   toc=''.join(f'<li><a href="#{sec["id"]}"><span>{sec["number"]}</span> {esc(sec["title"])}</a></li>' for sec in c['sections'])
   guide=''.join(f'<p><strong>{label}:</strong> {esc(c[key])}</p>' for label,key in course.guide)
-  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(course.title)} · Chapter {i:02}</p><h1>{esc(c["title"])}</h1>{chapter_banners.render(root,stem)}{render_chapter_map(c["title"],c)}'+(f'<p class="chapter-subtitle">{esc(c["question"])}</p>' if c.get("question") else '')+f'<details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections</summary><ol>{toc}</ol></details></header><details class="learning-guide"><summary>Reading guide · preparation and approach</summary>{guide}<p>{notice}</p></details>'+manuscript
+  part_info = course._blueprint.get(stem)
+  kicker = f'{course.title} · Part {part_info["part_num"]} · Chapter {i:02}' if part_info else f'{course.title} · Chapter {i:02}'
+  obj_card = '' if 'qp-ch-obj' in manuscript else _chapter_objective_card(part_info)
+  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(kicker)}</p><h1>{esc(c["title"])}</h1>{chapter_banners.render(root,stem)}{render_chapter_map(c["title"],c)}'+(f'<p class="chapter-subtitle">{esc(c["question"])}</p>' if c.get("question") and not part_info else '')+f'{obj_card}<details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections</summary><ol>{toc}</ol></details></header><details class="learning-guide"><summary>Reading guide · preparation and approach</summary>{guide}<p>{notice}</p></details>'+manuscript
   body+=chapter_summary.render(summaries.get(stem))+chapter_exercises.render(stem,c['title'],exercises.get(stem,[]),set(ids),search)
   prev=chapters[i-2] if i>1 else None;nxt=chapters[i] if i<len(chapters) else None
   links=(f'<a rel="prev" href="{prev["stem"]}.html"><small>Previous chapter</small>{esc(prev["title"])} ←</a>' if prev else '<a href="index.html"><small>Course overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt["stem"]}.html"><small>Next chapter</small>{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Course contents →</a>')

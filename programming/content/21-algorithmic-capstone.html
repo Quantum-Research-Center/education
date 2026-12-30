@@ -1,16 +1,20 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 6 · Projects &amp; Next Steps</span><span class="qp-ch-obj-pill">Apply</span></div><p><strong>Chapter objective:</strong> Implement and evaluate a complete algorithmic or quantum-simulation workflow from formulation to noisy Aer run.</p><ul><li><strong>Shor’s factoring or synthetic matter simulation:</strong> Build the circuit, verify ideal results with Statevector/Estimator, and test sensitivity under noise. <em>(Try it: Submit a reproducible notebook comparing ideal vs. noisy outcomes.)</em></li><li><strong>Quantum image encoding (FRQI):</strong> Encode classical pixel values into qubit amplitudes and reconstruct the image from sampled counts. <em>(Try it: Reconstruct a small test image from simulated shot counts.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/21-algorithmic-capstone.ipynb">21-algorithmic-capstone.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-21-1-heading" class="book-section" id="section-21-1"><h2 id="section-21-1-heading">21.1 Problem 1: Simulating Synthetic "Fractional" Matter</h2><p class="qp-intuition">Implement and evaluate a complete algorithmic or quantum-simulation workflow from formulation to noisy Aer run.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Algorithmic verification</h4><ul><li>Validate correctness on exact <code>Statevector</code> / ideal Aer first.</li><li>Check asymptotic scaling and parameter sensitivity.</li><li>Document theoretical expectations beside measured results.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Realistic evaluation</h4><ul><li>Re-run the same circuit under a noisy Aer model.</li><li>Measure fidelity drop and identify dominant error sources.</li><li>Package code, seeds, and plots reproducibly.</li></ul></div></div>
+<section aria-labelledby="section-21-1-heading" class="book-section" id="section-21-1">
+<h2 id="section-21-1-heading">21.1 Shor’s factoring or synthetic matter simulation</h2>
+<p class="qp-intuition">Implement and evaluate a complete algorithmic or quantum-simulation workflow from formulation to noisy Aer run.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Algorithmic verification</h4><ul><li>Validate correctness on exact <code>Statevector</code> / ideal Aer first.</li><li>Check asymptotic scaling and parameter sensitivity.</li><li>Document theoretical expectations beside measured results.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Realistic evaluation</h4><ul><li>Re-run the same circuit under a noisy Aer model.</li><li>Measure fidelity drop and identify dominant error sources.</li><li>Package code, seeds, and plots reproducibly.</li></ul></div></div>
+<h3>Synthetic fractional matter simulation</h3>
 <hr/>
-<h3 id="topic-21-1-1">1. Context: The Rules of the Universe</h3>
+<h4>1. Context: The Rules of the Universe</h4>
 <p>In our universe, nature follows a strict "menu" called the <strong>Periodic Table</strong>. Each element is defined by its <strong>Nuclear Charge (\(Z\))</strong>, which is always a whole number. For example, Hydrogen has a charge of <strong>+1</strong> (one proton), and Helium has a charge of <strong>+2</strong>.</p>
 <p>This charge acts like a magnet that pulls electrons toward the center. The strength of this pull determines the "glue" of our world: how big an atom is, how strongly it bonds to others, and whether a molecule is stable or falls apart. </p>
 <p>In a chemistry lab, you cannot create an atom with a charge of <strong>+0.5</strong>. However, in a <strong>Quantum Simulator</strong>, the physics of a molecule is defined by a mathematical operator called a <strong>Hamiltonian</strong>. Since you are the programmer, you can "hack" the laws of physics. You can build a synthetic universe where protons are only half as strong as ours and discover if "matter" could even exist there.</p>
 <hr/>
-<h3 id="topic-21-1-2">2. The Objective</h3>
+<h4>2. The Objective</h4>
 <p>Your goal is to use <strong>Qiskit</strong> to determine the <strong>Critical Stability Point</strong> of a synthetic diatomic molecule (a molecule made of two identical "custom" atoms). </p>
 <p>You will simulate a series of "Fractional Hydrogen" molecules where the nuclear charge \(Z\) is treated as a variable. You must find the <strong>minimum charge (\(Z_{crit}\))</strong> required to keep two atoms bonded together.</p>
 <hr/>
-<h3 id="topic-21-1-3">3. Your Tasks</h3>
+<h4>3. Your Tasks</h4>
 <ol>
 <li><strong>Construct the Synthetic Hamiltonian:</strong> Create a script that generates a molecular Hamiltonian where the nuclear charge \(Z\) is a floating-point variable (e.g., \(Z = 0.4, 0.7, 1.2\)).</li>
 <li><strong>Map the Energy Landscapes:</strong> For different values of \(Z\), calculate the ground state energy at various inter-atomic distances (from 0.5Å to 4.0Å) using the <strong>VQE (Variational Quantum Eigensolver)</strong> algorithm.</li>
@@ -23,14 +27,14 @@
 <li><strong>Analyze the "Bloat" Effect:</strong> Document how the equilibrium bond distance (the distance where the energy is lowest) changes as the charge \(Z\) weakens.</li>
 </ol>
 <hr/>
-<h3 id="topic-21-1-4">4. Technical Constraints</h3>
+<h4>4. Technical Constraints</h4>
 <ul>
 <li><strong>Software:</strong> Use <code>qiskit-nature</code> (v0.7+) and <code>qiskit-algorithms</code>.</li>
 <li><strong>Basis Set:</strong> To keep simulation times low, use the <strong>STO-3G</strong> basis set.</li>
 <li><strong>Reference:</strong> Start by successfully simulating a standard Hydrogen molecule (\(Z=1.0\)) to verify your VQE setup before moving to fractional charges.</li>
 </ul>
 <hr/>
-<h3 id="topic-21-1-5">5. Deliverables</h3>
+<h4>5. Deliverables</h4>
 <p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
 <ul>
 <li>A clear explanation (with code comments) of how you modified the Qiskit Hamiltonian to account for fractional nuclear charges.</li>
@@ -38,17 +42,22 @@
 <li>Your final estimate for \(Z_{crit}\) (the "Limit of Chemistry").</li>
 <li><strong>Discussion Question:</strong> If you were an inhabitant of a \(Z=0.6\) universe, would your "water" molecules be larger or smaller than ours? Explain your reasoning based on your simulation data.</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Build the circuit, verify ideal results with Statevector/Estimator, and test sensitivity under noise.</p></section>
-<section aria-labelledby="section-21-2-heading" class="book-section" id="section-21-2"><h2 id="section-21-2-heading">21.2 Problem 3: Flexible Representation of Quantum Images (FRQI)</h2>
+<h3>Shor’s factoring</h3>
+<p>Implement unitility scale Shor's factoring algorithm.</p>
+<p class="qp-takeaway"><strong>Takeaway</strong> Build the circuit, verify ideal results with Statevector/Estimator, and test sensitivity under noise.</p>
+<aside aria-label="Try it 21.1" class="qp-ch-obj"><p><strong>Try it (21.1):</strong> Submit a reproducible notebook comparing ideal vs. noisy outcomes.</p></aside>
+</section>
+<section aria-labelledby="section-21-2-heading" class="book-section" id="section-21-2">
+<h2 id="section-21-2-heading">21.2 Quantum image encoding (FRQI)</h2>
 <hr/>
-<h3 id="topic-21-2-1">1. Context: Pixels vs. Amplitudes</h3>
+<h4>1. Context: Pixels vs. Amplitudes</h4>
 <p>In a classical computer, an image is stored as a massive grid of numbers (RGB values). For a high-resolution photo, this requires millions of bits. In the quantum world, we can use a property called <strong>Superposition</strong> to store information much more densely.</p>
 <p>The <strong>FRQI (Flexible Representation of Quantum Images)</strong> method is a fundamental technique for encoding grayscale images into a quantum state. Instead of using one qubit per pixel, FRQI uses the <strong>probability amplitudes</strong> of a quantum state to represent the intensity (brightness) of pixels. This means you can theoretically store a 4-pixel image using only 2 "position" qubits and 1 "color" qubit.</p>
 <hr/>
-<h3 id="topic-21-2-2">2. The Objective</h3>
+<h4>2. The Objective</h4>
 <p>Your goal is to build a Quantum Image Encoder and Decoder. You will take a \(2 \times 2\) grayscale image (4 pixels), "compress" it into a 3-qubit quantum circuit, and then run a simulation to "retrieve" the image by measuring the quantum state.</p>
 <hr/>
-<h3 id="topic-21-2-3">3. Your Tasks</h3>
+<h4>3. Your Tasks</h4>
 <ol>
 <li><strong>Prepare the Image Data:</strong> Define a \(2 \times 2\) matrix where each value represents a grayscale intensity between 0 (black) and 1 (white).</li>
 <li><strong>Construct the Position State:</strong> Use \(H\) gates to put your "position" qubits into a uniform superposition so that all 4 pixel locations \((|00\rangle, |01\rangle, |10\rangle, |11\rangle)\) exist simultaneously.</li>
@@ -64,14 +73,14 @@
 </li>
 </ol>
 <hr/>
-<h3 id="topic-21-2-4">4. Technical Constraints</h3>
+<h4>4. Technical Constraints</h4>
 <ul>
 <li><strong>Software:</strong> Use <code>qiskit</code> (v1.0+) and <code>matplotlib</code> for visualization.</li>
 <li><strong>Math:</strong> Remember that in FRQI, with the colour qubit in \(\cos\theta|0\rangle + \sin\theta|1\rangle\), the probability of measuring \(|1\rangle\) is \(\sin^2(\theta)\). You will need to apply the inverse math to get your original pixel values back.</li>
 <li><strong>Accuracy:</strong> Compare your <strong>Original Image</strong> to your <strong>Reconstructed Image</strong>. Calculate the "Root Mean Square Error" (RMSE) to see how much information was lost due to finite sampling (shots).</li>
 </ul>
 <hr/>
-<h3 id="topic-21-2-5">5. Deliverables</h3>
+<h4>5. Deliverables</h4>
 <p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
 <ul>
 <li>The circuit diagram for your \(2 \times 2\) FRQI encoder.</li>
@@ -79,7 +88,6 @@
 <li>A plot showing how the reconstruction error (RMSE) decreases as you increase the number of <code>shots</code>.</li>
 <li><strong>Discussion Question:</strong> If you wanted to encode an \(8 \times 8\) image (64 pixels), how many total qubits would you need? Why is this considered "exponentially" more efficient than classical storage?</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Encode classical pixel values into qubit amplitudes and reconstruct the image from sampled counts.</p></section>
-<section aria-labelledby="section-21-3-heading" class="book-section" id="section-21-3"><h2 id="section-21-3-heading">21.3 Problem 6: Shor's factoring</h2>
-<p>Implement unitility scale Shor's factoring algorithm.</p>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Problem 6: Shor's factoring directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 21 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 21):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="22-hardware-capstone.html">Chapter 22: Hardware Optimization Capstone &amp; Next Steps</a>.</p><ul><li>Submit a reproducible notebook comparing ideal vs. noisy outcomes.</li><li>Reconstruct a small test image from simulated shot counts.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Encode classical pixel values into qubit amplitudes and reconstruct the image from sampled counts.</p>
+<aside aria-label="Try it 21.2" class="qp-ch-obj"><p><strong>Try it (21.2):</strong> Reconstruct a small test image from simulated shot counts. Next up: <a href="22-hardware-capstone.html">Chapter 22: Hardware Optimization Capstone &amp; Next Steps</a>.</p></aside>
+</section>

@@ -1,9 +1,7 @@
-<section class="book-part" id="section-6-1" data-title="Unitary Embeddings">
-<p>What exactly goes wrong when we try to apply a matrix that changes lengths? A two-by-two example shows the obstacle and suggests where the missing length could go. Adding one ancilla qubit makes that idea a definition, the block encoding. The price appears when we try to keep only the branch where the matrix acted: it succeeds only with some probability, which depends on the input.</p>
-</section>
-<article class="reading-topic" id="topic-6-1-1" data-title="Matrices that are not unitary" data-keywords="non-unitary matrix">
+<section class="book-part" data-title="Unitary Embeddings" id="section-6-1"><p class="qp-intuition">Quantum circuits are unitary, so applying a non-unitary matrix \(A\) means embedding \(A/\alpha\) in the top-left block of a larger unitary and tracking the resulting postselection probability.</p></section>
+<article class="reading-topic" data-keywords="non-unitary matrix" data-title="Matrices that are not unitary" id="topic-6-1-1">
 <p>Suppose we want to multiply a qubit’s amplitude vector by</p>
-<p>\[A=\begin{pmatrix}1&0\\0&\tfrac12\end{pmatrix}.\]</p>
+<p>\[A=\begin{pmatrix}1&amp;0\\0&amp;\tfrac12\end{pmatrix}.\]</p>
 <p>On \(\ket0\) it does nothing; on \(\ket1\) it halves the amplitude. A unitary preserves the length of every vector, but \(A\ket1=\frac12\ket1\) has length \(\frac12\). So no unitary on this qubit equals \(A\), even up to a phase: \(A\) is a non-unitary matrix. Worse, \(A\) shrinks different inputs by different amounts: \(A\ket+=\frac{1}{\sqrt2}(\ket0+\frac12\ket1)\) has squared length \(\frac58\). Normalizing the output afterwards does not make a linear operation.</p>
 <p>How much can a matrix stretch a vector? The <em>operator norm</em>, which we used to measure errors, answers this:</p>
 <p>\[\|A\|=\max_{\|\psi\|=1}\|A\ket\psi\|.\]</p>
@@ -11,28 +9,36 @@
 <figure data-figure="nonunitary-stretch"></figure>
 <p>The obstacle, then, is that we want to apply a linear map that changes lengths, using only length-preserving operations. The idea that resolves it is to let the missing length go somewhere else: into a branch of a larger system that we later discard or recycle.</p>
 <ol class="problems">
-<li><p>Find \(\|A\|\) for \(A=\mathrm{diag}(3,-5)\) and for \(A=\begin{pmatrix}0&2\\0&0\end{pmatrix}\).</p><div class="solution"><p>For the diagonal matrix, \(\|A\|=5\), on \(\ket1\). For the second, \(A\ket1=2\ket0\) and \(A\ket0=0\); for a general unit vector \(a\ket0+b\ket1\), \(\|A\psi\|=2|b|\le2\). So \(\|A\|=2\).</p></div></li>
+<li><p>Find \(\|A\|\) for \(A=\mathrm{diag}(3,-5)\) and for \(A=\begin{pmatrix}0&amp;2\\0&amp;0\end{pmatrix}\).</p><div class="solution"><p>For the diagonal matrix, \(\|A\|=5\), on \(\ket1\). For the second, \(A\ket1=2\ket0\) and \(A\ket0=0\); for a general unit vector \(a\ket0+b\ket1\), \(\|A\psi\|=2|b|\le2\). So \(\|A\|=2\).</p></div></li>
 <li><p>Show that if \(A\) is unitary then \(\|A\psi\|=\|\psi\|\) for every \(\psi\), and give a non-unitary \(A\) with \(\|A\|=1\).</p><div class="solution"><p>\(\|A\psi\|^2=\bra\psi A^\dagger A\ket\psi=\braket\psi\psi\). The diagonal \(\mathrm{diag}(1,\frac12)\) has \(\|A\|=1\) but is not unitary: it shrinks \(\ket1\). Norm one bounds stretching, not shrinking.</p></div></li>
 <li><p>A student proposes to “apply \(A\)” by applying a unitary \(U\) and then renormalizing. Why can no unitary \(U\) satisfy \(U\ket\psi\propto A\ket\psi\) for every \(\psi\), with \(A=\mathrm{diag}(1,\frac12)\)?</p><div class="solution"><p>Taking \(\psi=\ket0\) and \(\ket1\) forces \(U\ket0\propto\ket0\) and \(U\ket1\propto\ket1\), so \(U=\mathrm{diag}(e^{ia},e^{ib})\). Then \(U\ket+\propto\ket0+e^{i(b-a)}\ket1\), with equal magnitudes, while \(A\ket+\propto\ket0+\frac12\ket1\). No choice of phases matches. The relative weights of components are what \(A\) changes, and a diagonal unitary cannot.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-6-1-2" data-title="Block encodings" data-keywords="block encoding; subnormalization">
+<article class="reading-topic" data-keywords="block encoding; subnormalization" data-title="Block encodings" id="topic-6-1-2">
 <p>Can a larger unitary carry \(A\) as one of its parts? Add one ancilla qubit. Order the basis with the ancilla first, so a two-qubit matrix splits into four \(2\times2\) blocks according to the ancilla’s input and output values. Take</p>
-<p>\[U=\begin{pmatrix}A&B\\B&-A\end{pmatrix},\qquad A=\begin{pmatrix}1&0\\0&\tfrac12\end{pmatrix},\quad B=\begin{pmatrix}0&0\\0&\tfrac{\sqrt3}{2}\end{pmatrix}.\]</p>
-<p>Because \(A\) and \(B\) are diagonal they commute, and \(A^2+B^2=I\). Multiplying out, \[U^2=\begin{pmatrix}A^2+B^2&AB-BA\\BA-AB&B^2+A^2\end{pmatrix}=I.\] Since \(A\) and \(B\) are real and diagonal, \(U\) is real and symmetric, so \(U^\dagger=U\). Therefore \(U^\dagger U=U^2=I\): \(U\) is unitary, and its own inverse. On an input with the ancilla in \(\ket0\),</p>
+<p>\[U=\begin{pmatrix}A&amp;B\\B&amp;-A\end{pmatrix},\qquad A=\begin{pmatrix}1&amp;0\\0&amp;\tfrac12\end{pmatrix},\quad B=\begin{pmatrix}0&amp;0\\0&amp;\tfrac{\sqrt3}{2}\end{pmatrix}.\]</p>
+<p>Because \(A\) and \(B\) are diagonal they commute, and \(A^2+B^2=I\). Multiplying out, \[U^2=\begin{pmatrix}A^2+B^2&amp;AB-BA\\BA-AB&amp;B^2+A^2\end{pmatrix}=I.\] Since \(A\) and \(B\) are real and diagonal, \(U\) is real and symmetric, so \(U^\dagger=U\). Therefore \(U^\dagger U=U^2=I\): \(U\) is unitary, and its own inverse. On an input with the ancilla in \(\ket0\),</p>
 <p>\[U\,\ket0\ket\psi=\ket0\,A\ket\psi+\ket1\,B\ket\psi.\]</p>
 <p>The ancilla-\(0\) branch carries exactly \(A\ket\psi\). The length that \(A\) removed has gone into the ancilla-\(1\) branch, where \(B\ket\psi\) supplies it: \(\|A\psi\|^2+\|B\psi\|^2=1\).</p>
 <figure data-figure="block-encoding-circuit"></figure>
 <p>In general, a unitary \(U\) on \(a\) ancilla qubits and a system is a <em>block encoding</em> of a matrix \(A\) if</p>
 <p>\[(\bra{0^a}\otimes I)\,U\,(\ket{0^a}\otimes I)=\frac{A}{\alpha}.\]</p>
 <p>The top-left block of \(U\) is \(A/\alpha\). The number \(\alpha\ge\|A\|\) is the <em>subnormalization</em>: a block of a unitary cannot stretch any vector, so it must have norm at most \(1\), and a matrix with larger norm must be scaled down. If the block equals \(A/\alpha\) only to within \(\epsilon\) in operator norm, \(U\) is an \((\alpha,a,\epsilon)\)-block encoding. Every later algorithm that processes matrices assumes block encodings as input, so \(\alpha\), \(a\), \(\epsilon\), and the gate cost of \(U\) are the parameters a resource estimate must report.</p>
+
+<figure class="qa-demo" data-demo="ch6-block" id="demo-ch6-block">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive visualizer · Block encoding &amp; postselection</p><p class="qa-demo-title">Embedding \(A/\alpha\) inside a unitary \(U_A\) and tracking postselection success probability</p></div></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive visualizer · Block encoding &amp; postselection" class="qa-demo-svg" role="img"></svg></div>
+<div class="qa-demo-controls"><label>Operator norm \(\|A\|\) <input data-control="norm" max="3.0" min="0.5" step="0.5" type="range" value="1.5"/> <output data-val="norm">1.5</output></label><label>Subnormalization \(\alpha\) <input data-control="alpha" max="5.0" min="1.5" step="0.5" type="range" value="2.0"/> <output data-val="alpha">2.0</output></label></div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Choosing \(\alpha \ge \|A\|\) keeps \(\|A/\alpha\| \le 1\), while postselection on \(\ket{0^a}\) succeeds with probability \((\|A\ket{\psi}\|/\alpha)^2\).</figcaption>
+</figure>
 <ol class="problems">
 <li><p>Verify \(U\ket0\ket+\) for the example, and check that the two branches have total squared length one.</p><div class="solution"><p>The ancilla-\(0\) branch is \(A\ket+=\frac{1}{\sqrt2}(\ket0+\frac12\ket1)\), squared length \(\frac58\). The ancilla-\(1\) branch is \(B\ket+=\frac{1}{\sqrt2}\cdot\frac{\sqrt3}{2}\ket1\), squared length \(\frac38\). Total \(1\).</p></div></li>
-<li><p>Construct a one-ancilla block encoding of \(A=\mathrm{diag}(a_0,a_1)\) for any real \(|a_0|,|a_1|\le1\).</p><div class="solution"><p>Let \(b_j=\sqrt{1-a_j^2}\) and \(B=\mathrm{diag}(b_0,b_1)\). Then \(U=\begin{pmatrix}A&B\\B&-A\end{pmatrix}\) is unitary, by the same calculation. As a circuit, it is a rotation of the ancilla controlled by the system qubit, with angle depending on whether the system is \(0\) or \(1\).</p></div></li>
+<li><p>Construct a one-ancilla block encoding of \(A=\mathrm{diag}(a_0,a_1)\) for any real \(|a_0|,|a_1|\le1\).</p><div class="solution"><p>Let \(b_j=\sqrt{1-a_j^2}\) and \(B=\mathrm{diag}(b_0,b_1)\). Then \(U=\begin{pmatrix}A&amp;B\\B&amp;-A\end{pmatrix}\) is unitary, by the same calculation. As a circuit, it is a rotation of the ancilla controlled by the system qubit, with angle depending on whether the system is \(0\) or \(1\).</p></div></li>
 <li><p>Can \(A=2I\) on one qubit have a block encoding with \(\alpha=1\)? What is the smallest possible \(\alpha\)?</p><div class="solution"><p>No: the block would be \(2I\), which stretches every vector by \(2\), impossible inside a unitary. The smallest is \(\alpha=\|A\|=2\), with block \(I\) (for example \(U=I\) on the system with any ancilla).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-6-1-3" data-title="Postselection and success probability" data-keywords="postselection">
+<article class="reading-topic" data-keywords="postselection" data-title="Postselection and success probability" id="topic-6-1-3">
 <p>How do we get \(A\ket\psi\) out as a state of its own? A block encoding applies \(A/\alpha\) only on the ancilla-\(0\) branch. To obtain \(A\ket\psi\) as a state, measure the ancilla and keep the run if the outcome is \(0\). This is <em>postselection</em>. The probability of success is</p>
 <p>\[p_{\text{succ}}=\left\|\frac{A\ket\psi}{\alpha}\right\|^2,\]</p>
 <p>and on success the system holds the normalized state \(A\ket\psi/\|A\ket\psi\|\).</p>
@@ -45,11 +51,9 @@
 <li><p>“Postselection lets a quantum computer apply any linear map.” Explain why this is true but misleading.</p><div class="solution"><p>Any matrix has a block encoding after scaling, so postselection applies it. But the success probability can be exponentially small, for example when \(\alpha\) is large or \(A\) nearly annihilates the input, and the cost of repetition or amplification grows accordingly. Postselection with free success would make quantum computers implausibly powerful (it would solve problems in the class PP); the cost of success probability is what keeps the model honest.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-6-2" data-title="Linear Combinations of Unitaries">
-<p>How do we build a block encoding of a matrix we care about? Many matrices are naturally sums of unitaries: a Hamiltonian is often a sum of Pauli products, and a polynomial in a unitary is a sum of its powers. Can an ancilla choose the term coherently, so that the terms add as amplitudes? We build such a construction, check on a two-term sum that it really adds amplitudes rather than choosing at random, and then apply it to Hamiltonians, where its cost parameter, the 1-norm, appears.</p>
-</section>
-<article class="reading-topic" id="topic-6-2-1" data-title="PREPARE and SELECT" data-keywords="linear combination of unitaries; PREPARE; SELECT">
-<p>Let \(A=\sum_{j=0}^{L-1}a_jU_j\) with unitaries \(U_j\) and coefficients \(a_j>0\) (signs and phases can be absorbed into the \(U_j\)). Put \(\alpha=\sum_ja_j\). How can one circuit apply all the terms with the right weights? Let an ancilla register of \(\lceil\log_2L\rceil\) qubits hold a term label \(j\). One circuit, called <strong>PREPARE</strong>, loads the weights into its amplitudes:</p>
+<section class="book-part" data-title="Linear Combinations of Unitaries" id="section-6-2"><p class="qp-intuition">When an operator is a weighted sum of unitaries—such as a Pauli-string Hamiltonian—a PREPARE–SELECT–PREPARE\(^\dagger\) circuit builds its block encoding with subnormalization \(\alpha = \sum_j |c_j|\).</p></section>
+<article class="reading-topic" data-keywords="linear combination of unitaries; PREPARE; SELECT" data-title="PREPARE and SELECT" id="topic-6-2-1">
+<p>Let \(A=\sum_{j=0}^{L-1}a_jU_j\) with unitaries \(U_j\) and coefficients \(a_j&gt;0\) (signs and phases can be absorbed into the \(U_j\)). Put \(\alpha=\sum_ja_j\). How can one circuit apply all the terms with the right weights? Let an ancilla register of \(\lceil\log_2L\rceil\) qubits hold a term label \(j\). One circuit, called <strong>PREPARE</strong>, loads the weights into its amplitudes:</p>
 <p>\[\mathrm{PREP}\ket0=\sum_j\sqrt{a_j/\alpha}\,\ket j.\]</p>
 <p>A second circuit, called <strong>SELECT</strong>, applies the \(j\)th unitary on the branch where the label is \(j\):</p>
 <p>\[\mathrm{SEL}=\sum_j\ket j\bra j\otimes U_j.\]</p>
@@ -64,7 +68,7 @@
 <li><p>Two terms \(U_0=I\) and \(U_1=-I\) with \(a_0=a_1=\frac12\). What is \(A\), and what is the subnormalization?</p><div class="solution"><p>\(A=\frac12I-\frac12I=0\), but \(\alpha=1\). The block is zero: postselection always fails. Cancelling terms make \(\alpha\) much larger than \(\|A\|\), and the cost shows up as low success probability.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-6-2-2" data-title="A worked sum" data-keywords="coherent sum">
+<article class="reading-topic" data-keywords="coherent sum" data-title="A worked sum" id="topic-6-2-2">
 <p>Does the construction really add the terms as amplitudes? Take \(A=\frac12(I+X)\) on one system qubit, so \(a_0=a_1=\frac12\), \(\alpha=1\). PREPARE is a Hadamard gate on one ancilla. SELECT is a controlled-\(X\) from ancilla to system. The block encoding is Hadamard, CNOT, Hadamard on the ancilla.</p>
 <aside class="predict"><p>The figure shows the prepare–select–unprepare circuit implementing the linear combination of unitaries \(A=\frac12(I+X)\) with one ancilla qubit. Trace input \(\ket0\) through the three stages to find the ancilla-\(0\) postselection probability and the resulting system state.</p><div class="answer"><p>Probability \(\frac12\), leaving the system in \(\ket+\). Indeed \(A\ket0=\frac12(\ket0+\ket1)=\frac{1}{\sqrt2}\ket+\), with squared length \(\frac12\).</p></div></aside>
 <p>Track the state. The first Hadamard on the ancilla gives \(\frac{1}{\sqrt2}(\ket0+\ket1)\ket0\). CNOT gives \(\frac{1}{\sqrt2}(\ket0\ket0+\ket1\ket1)\). The second Hadamard gives \(\frac12\big(\ket0(\ket0+\ket1)+\ket1(\ket0-\ket1)\big)\). The ancilla-\(0\) branch is \(\frac12(\ket0+\ket1)=A\ket0\).</p>
@@ -76,7 +80,7 @@
 <li><p>A colleague implements “\(\frac12(I+X)\)” by flipping a classical coin to decide whether to apply \(X\), and reports that it matches LCU on computational-basis measurements. Why is the test insufficient?</p><div class="solution"><p>On \(\ket0\), both give outcomes \(0\) and \(1\) with probability \(\frac12\) in the computational basis (LCU after postselection gives \(\ket+\)). The difference appears only in the \(\pm\) basis, where LCU gives \(+\) deterministically and the coin gives a fair coin. Tests must include measurements sensitive to coherence.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-6-2-3" data-title="Hamiltonians as sums of Pauli strings" data-keywords="Pauli string; 1-norm">
+<article class="reading-topic" data-keywords="Pauli string; 1-norm" data-title="Hamiltonians as sums of Pauli strings" id="topic-6-2-3">
 <p>Which Hamiltonians can LCU encode? The most common case is a Hamiltonian written as a weighted sum of <em>Pauli strings</em>, tensor products of \(I,X,Y,Z\):</p>
 <p>\[H=\sum_jh_jP_j.\]</p>
 <p>Can every Hermitian matrix be written this way? Start with one qubit. The products of distinct matrices among \(I,X,Y,Z\) have zero trace, while each squares to \(I\), so \(\operatorname{Tr}(P_aP_b)=2\) if \(a=b\) and \(0\) otherwise. Four mutually orthogonal matrices in the four-dimensional space of \(2\times2\) matrices form a basis, so any \(M\) is \(\sum_ah_aP_a\) with \(h_a=\operatorname{Tr}(P_aM)/2\). If \(M\) is Hermitian, \(h_a^*=\operatorname{Tr}((P_aM)^\dagger)/2=\operatorname{Tr}(MP_a)/2=h_a\), so the coefficients are real. On \(n\) qubits the \(4^n\) Pauli strings satisfy \(\operatorname{Tr}(P_aP_b)=2^n\) or \(0\) in the same way, so the same argument applies. Physical Hamiltonians usually have only polynomially many nonzero terms. Each \(P_j\) is unitary and self-inverse. Write \(h_jP_j=|h_j|\cdot(\mathrm{sign}(h_j)P_j)\), absorbing the sign into the unitary. LCU gives a block encoding of \(H/\lambda\) with</p>
@@ -87,13 +91,11 @@
 <ol class="problems">
 <li><p>Find \(\lambda\) and \(\|H\|\) for \(H=Z\otimes I+I\otimes Z\).</p><div class="solution"><p>\(\lambda=2\). The eigenvalues are \(2,0,0,-2\) (on \(\ket{00},\ket{01},\ket{10},\ket{11}\)), so \(\|H\|=2\). Here the bound \(\lambda\ge\|H\|\) is tight.</p></div></li>
 <li><p>Find \(\lambda\) and \(\|H\|\) for \(H=X\otimes X+Y\otimes Y+Z\otimes Z\).</p><div class="solution"><p>\(\lambda=3\). This Hamiltonian has eigenvalue \(1\) on the three symmetric (triplet) states and \(-3\) on the singlet, so \(\|H\|=3\). Tight again. If instead \(H=X\otimes X+Y\otimes Y\), then \(\lambda=2\) and the eigenvalues are \(0,0,2,-2\), so also tight.</p></div></li>
-<li><p>Show that \(H=X+Z\) on one qubit has \(\lambda>\|H\|\), and generalize to a sum of \(k\) mutually anticommuting Pauli strings with equal coefficients.</p><div class="solution"><p>\(\lambda=2\). Since \(XZ=-ZX\), \(H^2=X^2+Z^2+XZ+ZX=2I\), so the eigenvalues are \(\pm\sqrt2\) and \(\|H\|=\sqrt2\). For \(k\) mutually anticommuting strings with coefficient \(h\), the cross terms cancel in the same way, \(H^2=kh^2I\), so \(\|H\|=\sqrt k\,|h|\) while \(\lambda=k|h|\): the 1-norm exceeds the norm by a factor \(\sqrt k\). Such sums arise for fermionic operators, and grouping them before building the block encoding can recover the smaller normalization.</p></div></li>
+<li><p>Show that \(H=X+Z\) on one qubit has \(\lambda&gt;\|H\|\), and generalize to a sum of \(k\) mutually anticommuting Pauli strings with equal coefficients.</p><div class="solution"><p>\(\lambda=2\). Since \(XZ=-ZX\), \(H^2=X^2+Z^2+XZ+ZX=2I\), so the eigenvalues are \(\pm\sqrt2\) and \(\|H\|=\sqrt2\). For \(k\) mutually anticommuting strings with coefficient \(h\), the cross terms cancel in the same way, \(H^2=kh^2I\), so \(\|H\|=\sqrt k\,|h|\) while \(\lambda=k|h|\): the 1-norm exceeds the norm by a factor \(\sqrt k\). Such sums arise for fermionic operators, and grouping them before building the block encoding can recover the smaller normalization.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-6-3" data-title="Composing Encodings">
-<p>Algorithms combine matrices, so we need block encodings to combine too. Does running two encodings in sequence encode the product? It does, provided each has its own ancillas. Approximate encodings then raise the question of how errors accumulate, and they add as they did for unitaries. Postselection still fails some of the time, and we find that when the encoded matrix is proportional to a unitary, its success probability can be raised to one without knowing the input.</p>
-</section>
-<article class="reading-topic" id="topic-6-3-1" data-title="Products of encoded matrices" data-keywords="product of block encodings">
+<section class="book-part" data-title="Composing Encodings" id="section-6-3"><p class="qp-intuition">Block encodings compose under multiplication and linear combination, while oblivious amplitude amplification restores success probability without knowing the input state.</p></section>
+<article class="reading-topic" data-keywords="product of block encodings" data-title="Products of encoded matrices" id="topic-6-3-1">
 <p>Suppose \(U_A\) is a block encoding of \(A/\alpha\) with \(a\) ancillas and \(U_B\) one of \(B/\beta\) with \(b\) ancillas. Apply \(U_B\), then \(U_A\), each with its own ancilla register. On the branch where both registers are \(0\) at the end,</p>
 <p>\[(\bra{0^a}\bra{0^b}\otimes I)\,U_AU_B\,(\ket{0^a}\ket{0^b}\otimes I)=\frac{A}{\alpha}\cdot\frac{B}{\beta}.\]</p>
 <p>The reason is that \(U_A\) does not touch the \(b\) register, so the projection onto \(\ket{0^b}\) can be moved past it and applied right after \(U_B\), and similarly for \(\ket{0^a}\). This is a <em>product of block encodings</em>, with subnormalization \(\alpha\beta\) and \(a+b\) ancillas.</p>
@@ -106,7 +108,7 @@
 <li><p>Encode \(A^{10}\) for \(A\) with subnormalization \(\alpha=1.5\) by repeated products. What is the resulting subnormalization, and why is that a problem?</p><div class="solution"><p>\(1.5^{10}\approx57.7\). Even if \(\|A^{10}\psi\|\) is of order one, the success probability is at most about \(1/57.7^2\approx3\times10^{-4}\). Polynomial transformations implement degree-10 polynomials of \(A/\alpha\) with one ancilla and no multiplication of subnormalizations.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-6-3-2" data-title="Error propagation" data-keywords="approximation error">
+<article class="reading-topic" data-keywords="approximation error" data-title="Error propagation" id="topic-6-3-2">
 <p>How do errors in the blocks affect a product? Real block encodings are approximate: rotation angles are synthesized to finite precision, and PREPARE states are loaded approximately. If the blocks are \(A/\alpha+E\) and \(B/\beta+F\) with \(\|E\|\le\epsilon\) and \(\|F\|\le\delta\), the product block is</p>
 <p>\[\Big(\frac A\alpha+E\Big)\Big(\frac B\beta+F\Big)=\frac{AB}{\alpha\beta}+\frac A\alpha F+E\frac B\beta+EF.\]</p>
 <p>Since \(\|A/\alpha\|,\|B/\beta\|\le1\), the <em>approximation error</em> is at most \(\delta+\epsilon+\epsilon\delta\). For small errors, errors add, just as they did for products of unitaries.</p>
@@ -118,7 +120,7 @@
 <li><p>Why does the bound \(\|(A/\alpha)F\|\le\|F\|\) require \(\|A/\alpha\|\le1\), and what happens to the argument for a product of a block with an un-normalized matrix?</p><div class="solution"><p>\(\|MF\|\le\|M\|\,\|F\|\), so the bound holds when \(\|M\|\le1\). If \(M\) had norm larger than one, errors would be amplified by \(\|M\|\). Blocks of unitaries always have norm at most one, which is what keeps error propagation additive.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-6-3-3" data-title="Oblivious amplitude amplification" data-keywords="oblivious amplitude amplification; truncated Taylor series">
+<article class="reading-topic" data-keywords="oblivious amplitude amplification; truncated Taylor series" data-title="Oblivious amplitude amplification" id="topic-6-3-3">
 <p>Postselection fails sometimes, and amplitude amplification fixes that only if we can reflect about the input state, which requires a preparation circuit for it. What if the input is an unknown state handed to us by an earlier part of the algorithm?</p>
 <p>When the encoded matrix is proportional to a unitary, there is a way out. Suppose the ancilla-\(0\) block of \(W\) is \(\sin\theta\,V\) for a unitary \(V\) and a fixed angle \(\theta\). Then for every input,</p>
 <p>\[W\ket{\Psi}=\sin\theta\,\ket{\Phi}+\cos\theta\,\ket{\Phi^\perp},\qquad\ket\Psi=\ket0\ket\psi,\quad\ket\Phi=\ket0V\ket\psi,\]</p>
@@ -137,10 +139,8 @@
 <li><p>The encoded matrix is \(\frac12(V+E)\) with \(V\) unitary and a small error \(\|E\|\le\epsilon\). What can be said about one round of oblivious amplification?</p><div class="solution"><p>The analysis is robust: the output differs from \(V\ket\psi\) by \(O(\epsilon)\). This is why it works for truncated Taylor series, where the truncation makes the sum only approximately unitary; the truncation error is chosen small enough that the accumulated error over all time steps stays within budget.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-6-4" data-title="Access Models">
-<p>A block encoding is an assumption about access to a matrix. What does it cost to supply one? That depends on how the matrix is given. When it is defined by a rule, its nonzero entries can be computed on demand and the encoding is cheap. When it is stored as an arbitrary table, the encoding must read memory coherently, and a fair comparison must then give a classical algorithm comparable access to the same data.</p>
-</section>
-<article class="reading-topic" id="topic-6-4-1" data-title="Sparse access" data-keywords="sparse access">
+<section class="book-part" data-title="Access Models" id="section-6-4"><p class="qp-intuition">An exponential speedup in linear algebra depends on how the matrix is accessed. Comparing sparse oracles against classical sampling shows when dequantization removes the quantum advantage.</p></section>
+<article class="reading-topic" data-keywords="sparse access" data-title="Sparse access" id="topic-6-4-1">
 <p>Suppose a matrix has few nonzero entries per row, and we can compute them. Can we encode it without storing it? A matrix is \(s\)-sparse if each row and column has at most \(s\) nonzero entries. <em>Sparse access</em> provides two oracles: one that, given a row \(i\) and an index \(k\le s\), returns the column of the \(k\)th nonzero entry in that row, and one that, given \(i,j\), returns the entry \(H_{ij}\) to some number of bits. For a matrix defined by a rule, such as a lattice Hamiltonian or a graph’s adjacency matrix, both oracles are efficient circuits.</p>
 <p>From these oracles a block encoding of \(H/(s\,\|H\|_{\max})\) can be built with a constant number of oracle calls, a quoted construction (<a href="https://arxiv.org/abs/1806.01838">Gilyén, Su, Low, and Wiebe, 2019</a>), where \(\|H\|_{\max}\) is the largest entry magnitude. The construction prepares, for each row, a uniform superposition over its \(s\) nonzero positions, and uses the entry oracle to rotate an ancilla by an angle encoding \(H_{ij}\). The subnormalization \(s\|H\|_{\max}\) is at least \(\|H\|\) and can exceed it by a factor up to \(s\), for example when each row has one large entry and many tiny ones.</p>
 <figure data-figure="access-models"></figure>
@@ -151,11 +151,24 @@
 <li><p>Why must the entry oracle be implemented reversibly, and what does that require when \(H_{ij}\) is given by a formula?</p><div class="solution"><p>It is queried on superpositions of \((i,j)\) inside the block-encoding circuit, so it must be a clean oracle: compute \(H_{ij}\) into a register, use it to rotate the ancilla, then uncompute. For a formula, this means a reversible arithmetic circuit evaluating it to the needed precision.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-6-4-2" data-title="Classical data and dequantization" data-keywords="QRAM; dequantization">
+<article class="reading-topic" data-keywords="QRAM; dequantization" data-title="Classical data and dequantization" id="topic-6-4-2">
 <p>What if the matrix is an arbitrary \(N\times N\) table of numbers stored classically? A block encoding needs coherent access to it: a circuit that, on a superposition of addresses, returns the stored values in superposition. Such a device is often called <em>QRAM</em>. Every stored value must be able to influence the output, so its circuit size grows at least linearly with the amount of data; known designs reach logarithmic depth (<a href="https://arxiv.org/abs/0708.1879">Giovannetti, Lloyd, and Maccone, 2008</a>). Either way, loading the data once costs order \(N^2\) for a dense matrix, which already matches or exceeds many classical algorithms on it.</p>
 <p>Claims of exponential speedup for problems on classical data, such as recommendation systems, principal component analysis, or regression, usually assume that the data is already available through a QRAM-like structure in which it can also be sampled efficiently. <a href="https://arxiv.org/abs/1807.04271">Tang (2018)</a> showed that when a classical algorithm is given the comparable sampling access to the same data, it can match the quantum recommendation algorithm up to polynomial factors. This <em>dequantization</em> program has since removed the exponential gap for several proposed quantum machine-learning algorithms with low-rank inputs, while leaving large polynomial gaps in some cases.</p>
 <figure data-figure="dequantization-table"></figure>
 <p>The lesson is the one we drew when we first specified access: a speedup is a comparison between methods with compatible access. A block encoding is a precise and powerful interface, and it makes clear what an algorithm consumes. Whether supplying that interface is cheap depends on the matrix.</p>
+<figure class="qa-demo" data-demo="ch6-practice" id="demo-ch6-practice">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Block-encoding &amp; LCU drill</p><p class="qa-demo-title">Random subnormalization \(\alpha\), LCU 1-norm, and postselection drill</p></div><p class="qa-practice-score" data-score="">Score: 0 / 0</p></div>
+<div class="qa-practice-box">
+<p class="qa-practice-prompt" data-prompt=""></p>
+<div class="qa-practice-choices" data-choices=""></div>
+</div>
+<div class="qa-demo-controls">
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="lcu">LCU 1-norm</option><option value="subnorm">Block subnormalization</option><option value="post">Postselection probability</option></select></label>
+<button data-action="next" type="button">New problem →</button>
+</div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Practice computing LCU normalization factors, minimum block-encoding \(\alpha\), and postselection success probabilities.</figcaption>
+</figure>
 <ol class="problems">
 <li><p>A quantum linear-systems algorithm runs in time polylogarithmic in \(N\) given a block encoding of a dense \(N\times N\) matrix. Why is the end-to-end cost from a classical file at least order \(N^2\)?</p><div class="solution"><p>The file has \(N^2\) entries, all of which can affect the answer. Any procedure that builds a block encoding of an arbitrary such matrix must read every entry at least once, costing order \(N^2\) operations, whatever happens afterwards.</p></div></li>
 <li><p>What sampling access did Tang’s classical algorithm assume, and why is it a fair comparison?</p><div class="solution"><p>The ability to sample a row index with probability proportional to the squared norm of the row, and an entry within a row proportional to its squared magnitude, and to query entries. The data structure that gives the quantum algorithm its state-preparation access also supports these classical samples at comparable cost, so granting them to the classical algorithm compares methods under the same preprocessing.</p></div></li>

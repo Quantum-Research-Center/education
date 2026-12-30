@@ -1,11 +1,14 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 5 · Errors</span><span class="qp-ch-obj-pill">Build</span></div><p><strong>Chapter objective:</strong> Use density matrices and partial trace to model mixed states and translate physical hardware errors into Aer noise models.</p><ul><li><strong>Density operators, partial trace &amp; purity:</strong> Compute \(\rho = \ket{\psi}\bra{\psi}\), reduced density matrices, trace, purity \(\mathrm{Tr}(\rho^2)\), and entanglement entropy. <em>(Try it: Verify a maximally entangled Bell qubit has purity 0.5 and entropy 1 bit.)</em></li><li><strong>Coherent vs. incoherent noise channels:</strong> Distinguish gate over-rotation, depolarizing noise, amplitude damping (\(T_1\)), and dephasing (\(T_2\)). <em>(Try it: Plot Bloch-vector shrinkage under \(T_1\)/\(T_2\) relaxation.)</em></li><li><strong>Composing NoiseModel in Aer:</strong> Attach single-qubit, two-qubit, and thermal-relaxation errors to AerSimulator. <em>(Try it: Run a GHZ circuit under a custom depolarizing + thermal NoiseModel.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/18-density-matrices-noise.ipynb">18-density-matrices-noise.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-18-1-heading" class="book-section" id="section-18-1"><h2 id="section-18-1-heading">18.1 Density operators and subsystems</h2><p class="qp-intuition">Use density matrices and partial trace to model mixed states and translate physical hardware errors into Aer noise models.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Pure statevector</h4><ul><li>Described by a ket \(\ket{\psi}\); purity \(\mathrm{Tr}(\rho^2) = 1\).</li><li>Captures coherent evolution of an isolated system.</li><li>Cannot represent classical uncertainty or noise channels.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Mixed density operator</h4><ul><li>Described by \(\rho = \sum_i p_i \ket{\psi_i}\bra{\psi_i}\); \(\mathrm{Tr}(\rho^2) &lt; 1\).</li><li>Obtained from partial trace of entangled qubits or noise.</li><li>Models depolarizing, amplitude-damping (\(T_1\)), and dephasing (\(T_2\)) errors.</li></ul></div></div>
+<section aria-labelledby="section-18-1-heading" class="book-section" id="section-18-1">
+<h2 id="section-18-1-heading">18.1 Density operators, partial trace &amp; purity</h2>
+<p class="qp-intuition">Use density matrices and partial trace to model mixed states and translate physical hardware errors into Aer noise models.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Pure statevector</h4><ul><li>Described by a ket \(\ket{\psi}\); purity \(\mathrm{Tr}(\rho^2) = 1\).</li><li>Captures coherent evolution of an isolated system.</li><li>Cannot represent classical uncertainty or noise channels.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Mixed density operator</h4><ul><li>Described by \(\rho = \sum_i p_i \ket{\psi_i}\bra{\psi_i}\); \(\mathrm{Tr}(\rho^2) &lt; 1\).</li><li>Obtained from partial trace of entangled qubits or noise.</li><li>Models depolarizing, amplitude-damping (\(T_1\)), and dephasing (\(T_2\)) errors.</li></ul></div></div>
 <ul>
 <li>If statevectors cannot be assigned to individual qubits of an entangled state, how can we describe them?</li>
 <li>This is done using <strong>density operators</strong>.</li>
 <li>We first define the density operator of a single qubit and its Pauli expansion, then compute the <strong>partial trace</strong> of a multi-qubit density operator to obtain the <strong>reduced density operator</strong> for each subsystem.</li>
 </ul>
-<h3 id="topic-18-1-1">Density operator of a qubit</h3>
+<h4>Density operator of a qubit</h4>
 <ul>
 <li>In addition to representing state of a qubit using a vector \(\ket{\psi}\), there is an equivalent representation as an outer product.</li>
 <li>This outer product is called density operator \(\rho\) given by
@@ -113,7 +116,7 @@ e^{i\varphi}\sin\frac{\theta}{2}\cos\frac{\theta}{2} &amp; \sin^2\frac{\theta}{2
 e^{i\varphi}\sin\theta &amp; 1-\cos\theta\end{bmatrix}\]</li>
 </ul>
 <details><summary>Solution</summary><p>Multiply \(\ket{\psi}\bra{\psi}\) directly using \(\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}\) and apply the half-angle identities \(\cos^2\frac{\theta}{2} = \frac{1+\cos\theta}{2}\), \(\sin^2\frac{\theta}{2} = \frac{1-\cos\theta}{2}\), and \(2\sin\frac{\theta}{2}\cos\frac{\theta}{2} = \sin\theta\).</p></details>
-<h3 id="topic-18-1-2">Density operator from statevector</h3>
+<h4>Density operator from statevector</h4>
 <ul>
 <li>Use <code>DensityMatrix</code> from <code>qiskit.quantum_info</code></li>
 </ul>
@@ -131,7 +134,7 @@ rho.draw('latex')</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
 \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \end{bmatrix}\]</div></div>
-<h3 id="topic-18-1-3">Pauli matrices</h3>
+<h4>Pauli matrices</h4>
 <p>\[\begin{aligned}
 \sigma_1 = \sigma_x &amp;= \begin{bmatrix}0 &amp; 1\\ 1 &amp; 0\end{bmatrix} = \vert 0\rangle\langle 1\vert  + \vert 1\rangle\langle 0\vert \\
 \sigma_2 = \sigma_y &amp;= \begin{bmatrix}0 &amp; -i\\ i &amp; 0\end{bmatrix} = -i\vert 0\rangle\langle 1\vert  + i\vert 1\rangle\langle 0\vert \\
@@ -237,7 +240,7 @@ rho.draw('latex')</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
   where \(\vec{r} = (r_x, r_y, r_z)\) are real with \(|\vec{r}| = 1\) and \(\vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)\).</li>
 </ul>
 <details><summary>Solution</summary><p>Compare \(\rho = \frac{1}{2}\begin{bmatrix}1+\cos\theta &amp; e^{-i\varphi}\sin\theta\\ e^{i\varphi}\sin\theta &amp; 1-\cos\theta\end{bmatrix}\) entry-by-entry with \(\frac{1}{2}(I + r_x\sigma_x + r_y\sigma_y + r_z\sigma_z) = \frac{1}{2}\begin{bmatrix}1+r_z &amp; r_x - ir_y\\ r_x + ir_y &amp; 1-r_z\end{bmatrix}\). Matching entries gives \(r_x = \sin\theta\cos\varphi\), \(r_y = \sin\theta\sin\varphi\), \(r_z = \cos\theta\), so \(r_x^2 + r_y^2 + r_z^2 = 1\).</p></details>
-<h3 id="topic-18-1-4">Trace</h3>
+<h4>Trace</h4>
 <ul>
 <li>Trace of a matrix is defined as the sum of diagonal entries.</li>
 <li>
@@ -305,7 +308,7 @@ ho) = 1\):<code class="qp-caption-code">np.trace(rho.data)  # 1.0 + 0j</code></f
 <li>Show that trace is a cyclic function, i.e. \(tr(AB) = tr(BA)\)</li>
 </ul>
 <details><summary>Solution</summary><p>Each Pauli matrix is traceless: \(\mathrm{Tr}(\sigma_x) = \mathrm{Tr}(\sigma_y) = \mathrm{Tr}(\sigma_z) = 0\). For cyclicity, \(\mathrm{Tr}(AB) = \sum_i (AB)_{ii} = \sum_{i,k} A_{ik}B_{ki} = \sum_k \sum_i B_{ki}A_{ik} = \sum_k (BA)_{kk} = \mathrm{Tr}(BA)\).</p></details>
-<h3 id="topic-18-1-5">Partial trace</h3>
+<h4>Partial trace</h4>
 <ul>
 <li>
 <p>Density operator for a two qubit system can be written as 
@@ -423,8 +426,17 @@ display(rho1.draw("latex"))
 \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \frac{1}{2} &amp;amp; \frac{1}{2}  \\
  \end{bmatrix}\]</div></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Compute \(\rho = \ket{\psi}\bra{\psi}\), reduced density matrices, trace, purity \(\mathrm{Tr}(\rho^2)\), and entanglement entropy.</p></section>
-<section aria-labelledby="section-18-2-heading" class="book-section" id="section-18-2"><h2 id="section-18-2-heading">18.2 Building noise models</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Compute ρ = |ψ⟩⟨ψ|, reduced density matrices, trace, purity Tr(ρ²), and entanglement entropy.</p>
+<aside aria-label="Try it 18.1" class="qp-ch-obj"><p><strong>Try it (18.1):</strong> Verify a maximally entangled Bell qubit has purity 0.5 and entropy 1 bit.</p></aside>
+</section>
+<section aria-labelledby="section-18-2-heading" class="book-section" id="section-18-2">
+<h2 id="section-18-2-heading">18.2 Coherent vs. incoherent noise channels</h2>
+<p><strong>Coherent errors</strong> (such as slight gate over-rotations) preserve purity and keep a qubit on the Bloch sphere surface. <strong>Incoherent noise channels</strong> (depolarizing noise, amplitude damping \(T_1\), and dephasing \(T_2\)) entangle the system with its environment, shrinking the Bloch vector inward and lowering purity \(\mathrm{Tr}(\rho^2) &lt; 1\).</p>
+<p class="qp-takeaway"><strong>Takeaway</strong> Distinguish gate over-rotation, depolarizing noise, amplitude damping (T₁), and dephasing (T₂).</p>
+<aside aria-label="Try it 18.2" class="qp-ch-obj"><p><strong>Try it (18.2):</strong> Plot Bloch-vector shrinkage under T₁/T₂ relaxation.</p></aside>
+</section>
+<section aria-labelledby="section-18-3-heading" class="book-section" id="section-18-3">
+<h2 id="section-18-3-heading">18.3 Composing NoiseModel in Aer</h2>
 <div class="nb-cell"><pre><code class="language-python">import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Kraus, SuperOp
@@ -441,7 +453,7 @@ from qiskit_aer.noise import (
     pauli_error,
     thermal_relaxation_error,
 )</code></pre></div>
-<h3 id="topic-18-2-1">Qiskit Aer Noise module</h3>
+<h4>Qiskit Aer Noise module</h4>
 <p>The Qiskit Aer noise module contains Python classes to build customized noise models for simulation. There are three key classes:</p>
 <ol>
 <li>The <code>NoiseModel</code> class which stores a noise model used for noisy simulation.</li>
@@ -452,7 +464,7 @@ from qiskit_aer.noise import (
 </li>
 <li>The <code>ReadoutError</code> class which describes classical readout errors.</li>
 </ol>
-<h3 id="topic-18-2-2">Quantum errors</h3>
+<h4>Quantum errors</h4>
 <ul>
 <li><code>kraus_error</code> : \[\mathcal{E}(\rho) = \sum_k E_k\rho E_k^\dagger\] such that \(\sum_k E_k^\dagger E_k = I\)</li>
 <li><code>depolarizing_error</code> : \[\mathcal{E}(\rho) = (1-\lambda)\rho + \lambda\frac{I}{2} = \left(1-\frac{3\lambda}{4}\right)\rho + \frac{\lambda}{4}(X\rho X + Y\rho Y + Z\rho Z)\]</li>
@@ -23476,7 +23488,7 @@ p1given0 = 0.05
 
 ReadoutError([[1 - p1given0, p1given0], [p0given1, 1 - p0given1]])</code></pre><pre class="nb-output"><code>ReadoutError([[0.95 0.05]
  [0.1  0.9 ]])</code></pre></div>
-<h3 id="topic-18-2-3">Add errors to a noise model</h3>
+<h4>Add errors to a noise model</h4>
 <p>When adding a quantum error to a noise model, we must specify the type of <em>instructions</em> that it acts on and what qubits to apply it to. There are two cases of quantum errors:</p>
 <ol>
 <li>All-qubit quantum error</li>
@@ -23575,4 +23587,6 @@ counts_bit_flip = result_bit_flip.get_counts(0)
 
 # Plot noisy output
 plot_histogram(counts_bit_flip)</code></pre><figure class="nb-figure"><img alt="Histogram produced by the code above" loading="lazy" src="assets/notebooks/18-density-matrices-noise-039-0.png"/></figure></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Distinguish gate over-rotation, depolarizing noise, amplitude damping (\(T_1\)), and dephasing (\(T_2\)).</p><aside aria-label="Chapter 18 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 18):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="19-readout-calibration.html">Chapter 19: Readout Errors, Calibration &amp; Fidelity Diagnostics</a>.</p><ul><li>Verify a maximally entangled Bell qubit has purity 0.5 and entropy 1 bit.</li><li>Plot Bloch-vector shrinkage under \(T_1\)/\(T_2\) relaxation.</li><li>Run a GHZ circuit under a custom depolarizing + thermal NoiseModel.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Attach single-qubit, two-qubit, and thermal-relaxation errors to AerSimulator.</p>
+<aside aria-label="Try it 18.3" class="qp-ch-obj"><p><strong>Try it (18.3):</strong> Run a GHZ circuit under a custom depolarizing + thermal NoiseModel. Next up: <a href="19-readout-calibration.html">Chapter 19: Readout Errors, Calibration &amp; Fidelity Diagnostics</a>.</p></aside>
+</section>

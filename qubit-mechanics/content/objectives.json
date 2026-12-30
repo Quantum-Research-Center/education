@@ -1,0 +1,291 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to work fluently with complex vector spaces, inner products, Dirac notation, linear operators, and the spectral theorem, and apply the postulates of finite-dimensional quantum mechanics to single-qubit states, projective and generalised measurements, unitary dynamics, entanglement, density operators, and noisy quantum channels.",
+    "note": "Four-part, 10-chapter progression: Complex Vector Spaces & Inner Products → Operators & Spectral Theory → Single-Qubit States, Measurement & Dynamics → Composite Systems, Mixed States & Open Dynamics.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "vector-spaces",
+      "title": "Complex Vector Spaces & Inner Products",
+      "colour": "--blue",
+      "outcome": "Build geometric and algebraic fluency with complex numbers, vector spaces, bases, complex inner products, orthonormalization, and Dirac bra–ket notation.",
+      "modules": [
+        {
+          "title": "Complex Numbers and Vectors",
+          "level": "Recognize",
+          "objective": "Interpret complex arithmetic geometrically in the plane and represent finite-dimensional vectors as coordinates in a chosen basis.",
+          "sections": [
+            {
+              "title": "Complex numbers",
+              "objective": "Convert between rectangular and polar forms, multiply by phase factors, and read complex conjugation geometrically.",
+              "level": "Recognize",
+              "deliverable": "Write 1 + i in polar form and compute (1 + i)⁴ using modulus and argument."
+            },
+            {
+              "title": "Vector spaces",
+              "objective": "Work with complex column vectors in Cⁿ, verify vector-space axioms, and test membership in a linear span.",
+              "level": "Apply",
+              "deliverable": "Determine whether a target vector in C² lies in the span of two given column vectors."
+            },
+            {
+              "title": "Bases and dimension",
+              "objective": "Test linear independence, compute coordinates relative to different bases, and determine subspace dimension.",
+              "level": "Apply",
+              "deliverable": "Express the standard basis vector (1, 0)ᵀ in the diagonal {|+⟩, |−⟩} basis."
+            }
+          ]
+        },
+        {
+          "title": "Inner Products and Dirac Notation",
+          "level": "Apply",
+          "objective": "Compute complex inner products and norms, construct orthonormal bases, and translate vector algebra into Dirac bra–ket and outer-product notation.",
+          "sections": [
+            {
+              "title": "The inner product",
+              "objective": "Evaluate conjugate-linear inner products and vector norms, and apply the Cauchy–Schwarz inequality.",
+              "level": "Apply",
+              "deliverable": "Compute ⟨u|v⟩, ⟨v|u⟩, and the norms of two complex vectors in C² and verify Cauchy–Schwarz."
+            },
+            {
+              "title": "Orthonormal bases",
+              "objective": "Extract coordinates directly from inner products and apply Gram–Schmidt to produce an orthonormal basis.",
+              "level": "Build",
+              "deliverable": "Orthonormalize two linearly independent vectors in C² using Gram–Schmidt."
+            },
+            {
+              "title": "Dirac notation",
+              "objective": "Distinguish kets |v⟩, bras ⟨v|, inner products ⟨u|v⟩, and outer products |u⟩⟨v|, and project onto unit vectors.",
+              "level": "Apply",
+              "deliverable": "Compute the outer-product matrix |+⟩⟨+| and verify it acts as a projector."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operators-spectral",
+      "title": "Operators & Spectral Theory",
+      "colour": "--violet",
+      "outcome": "Represent linear transformations as matrices and outer products, analyze adjoints and commutators, and decompose normal, Hermitian, and unitary operators spectrally.",
+      "modules": [
+        {
+          "title": "Linear Operators and Matrices",
+          "level": "Apply",
+          "objective": "Represent linear operators as matrices in a basis, manipulate operator algebra and commutators, and compute adjoints, traces, and basis changes.",
+          "sections": [
+            {
+              "title": "Linear maps",
+              "objective": "Construct the matrix of a linear map from its action on a basis and match operator composition to matrix multiplication.",
+              "level": "Apply",
+              "deliverable": "Write the 2×2 matrix of a linear map from its images on |0⟩ and |1⟩."
+            },
+            {
+              "title": "The algebra of operators",
+              "objective": "Expand operators in outer-product form, identify kernel and range, and evaluate commutators [A, B].",
+              "level": "Analyze",
+              "deliverable": "Compute the commutator [X, Z] of two Pauli matrices and check invertibility."
+            },
+            {
+              "title": "Adjoints, change of basis and trace",
+              "objective": "Compute conjugate transposes A†, transform matrices under change of basis, and verify cyclic invariance of trace.",
+              "level": "Apply",
+              "deliverable": "Transform the Pauli Z matrix into the {|+⟩, |−⟩} basis and confirm Tr(Z) is unchanged."
+            }
+          ]
+        },
+        {
+          "title": "Eigenvalues and the Spectral Theorem",
+          "level": "Analyze",
+          "objective": "Find eigenvalues and eigenvectors, classify Hermitian, unitary, and projection operators, and apply the spectral decomposition to operator functions.",
+          "sections": [
+            {
+              "title": "Eigenvalues and eigenvectors",
+              "objective": "Solve characteristic polynomials to locate invariant directions and compute the eigensystems of X, Y, and Z.",
+              "level": "Apply",
+              "deliverable": "Find the eigenvalues and normalized eigenvectors of the Pauli Y matrix."
+            },
+            {
+              "title": "Hermitian, unitary and projection operators",
+              "objective": "Prove real eigenvalues for Hermitian operators, unit-modulus eigenvalues for unitaries, and idempotence for projectors.",
+              "level": "Analyze",
+              "deliverable": "Verify that H = (X + Z)/√2 is simultaneously Hermitian and unitary."
+            },
+            {
+              "title": "The spectral decomposition",
+              "objective": "Write normal operators as weighted sums of eigenprojectors, define operator functions f(A), and diagnose simultaneous diagonalizability.",
+              "level": "Build",
+              "deliverable": "Use the spectral decomposition of Z to compute exp(−iθZ/2) explicitly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-qubit-qm",
+      "title": "Single-Qubit States, Measurement & Dynamics",
+      "colour": "--topic-information",
+      "outcome": "Apply the core postulates of quantum mechanics to a single qubit: Bloch-sphere geometry, Born-rule measurement, observables, uncertainty, and Hamiltonian evolution.",
+      "modules": [
+        {
+          "title": "Qubit States",
+          "level": "Apply",
+          "objective": "Represent pure qubit states as unit vectors up to global phase, map them onto the Bloch sphere, and relate them to the three Pauli bases.",
+          "sections": [
+            {
+              "title": "States as unit vectors",
+              "objective": "Apply the state postulate, build superpositions, and distinguish unobservable global phase from physical relative phase.",
+              "level": "Recognize",
+              "deliverable": "Show that e^(iφ)|ψ⟩ and |ψ⟩ yield identical inner-product magnitudes for every basis state."
+            },
+            {
+              "title": "The Bloch sphere",
+              "objective": "Parametrize pure qubit states by (θ, φ), compute Bloch coordinates, and verify that orthogonal states are antipodal.",
+              "level": "Apply",
+              "deliverable": "Compute the Bloch vector (x, y, z) for (|0⟩ + i|1⟩)/√2 and identify its antipodal state."
+            },
+            {
+              "title": "Pauli operators and the three bases",
+              "objective": "Use the Pauli multiplication algebra and recover the Bloch vector components from expectation values ⟨X⟩, ⟨Y⟩, ⟨Z⟩.",
+              "level": "Apply",
+              "deliverable": "Verify (⟨ψ|X|ψ⟩, ⟨ψ|Y|ψ⟩, ⟨ψ|Z|ψ⟩) equals the Bloch vector for a state at θ = 60°."
+            }
+          ]
+        },
+        {
+          "title": "Measurement",
+          "level": "Apply",
+          "objective": "Predict measurement outcome probabilities and post-measurement states using the Born rule, Hermitian observables, and uncertainty relations.",
+          "sections": [
+            {
+              "title": "The Born rule",
+              "objective": "Compute outcome probabilities |⟨b_k|ψ⟩|² in any orthonormal basis and determine the collapsed post-measurement state.",
+              "level": "Apply",
+              "deliverable": "Calculate Z-basis and X-basis outcome probabilities for cos(30°)|0⟩ + sin(30°)|1⟩."
+            },
+            {
+              "title": "Observables",
+              "objective": "Associate measurements with Hermitian operators and compute expectation values ⟨A⟩ and variances ΔA².",
+              "level": "Apply",
+              "deliverable": "Compute the expectation value and standard deviation of X in the state |0⟩."
+            },
+            {
+              "title": "Incompatible measurements",
+              "objective": "Connect non-commuting observables to the Robertson uncertainty bound and the impossibility of perfectly distinguishing non-orthogonal states.",
+              "level": "Analyze",
+              "deliverable": "Check the uncertainty product ΔX·ΔZ against ½|⟨[X, Z]⟩| for |+⟩."
+            }
+          ]
+        },
+        {
+          "title": "Dynamics",
+          "level": "Build",
+          "objective": "Model closed-system quantum evolution via unitary gates, Bloch-sphere rotations, and the Schrödinger equation for time-independent Hamiltonians.",
+          "sections": [
+            {
+              "title": "Unitary evolution",
+              "objective": "Connect probability conservation to unitarity and interpret single-qubit gates as 3D rotations of the Bloch sphere.",
+              "level": "Apply",
+              "deliverable": "Trace how R_y(π/2) and R_z(π/2) rotate |0⟩ on the Bloch sphere."
+            },
+            {
+              "title": "The Schrödinger equation",
+              "objective": "Solve iℏ d|ψ⟩/dt = H|ψ⟩ via spectral decomposition of H and distinguish stationary eigenstates from evolving superpositions.",
+              "level": "Build",
+              "deliverable": "Evolve |+⟩ under H = (ℏω/2)Z and find the period of revival."
+            },
+            {
+              "title": "Precession and Rabi oscillations",
+              "objective": "Analyze Larmor precession in a static field, derive Rabi’s oscillation formula, and relate Schrödinger and Heisenberg pictures.",
+              "level": "Analyze",
+              "deliverable": "Compute the maximum transition probability and oscillation frequency for detuned Rabi driving."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-open",
+      "title": "Composite Systems, Mixed States & Open Dynamics",
+      "colour": "--section-heading",
+      "outcome": "Extend quantum mechanics to multi-qubit entanglement, Schmidt decomposition, density operators inside the Bloch ball, POVMs, and noisy quantum channels.",
+      "modules": [
+        {
+          "title": "Composite Systems",
+          "level": "Analyze",
+          "objective": "Construct tensor-product state spaces, diagnose entanglement via amplitude-matrix rank and Schmidt decomposition, and analyze subsystem measurement.",
+          "sections": [
+            {
+              "title": "Tensor products",
+              "objective": "Build composite statevectors and Kronecker-product operators acting on individual subsystems.",
+              "level": "Apply",
+              "deliverable": "Compute (H ⊗ X)|01⟩ both by Kronecker product and factor-by-factor."
+            },
+            {
+              "title": "Entanglement",
+              "objective": "Test separability using the rank of the amplitude matrix and construct the four maximally entangled Bell states.",
+              "level": "Analyze",
+              "deliverable": "Check the determinant of the 2×2 amplitude matrix for two candidate two-qubit states."
+            },
+            {
+              "title": "The Schmidt decomposition",
+              "objective": "Decompose bipartite pure states via singular values, read off Schmidt rank, and predict outcomes of measuring one subsystem.",
+              "level": "Analyze",
+              "deliverable": "Find the Schmidt coefficients and rank of (|00⟩ + |01⟩ + |10⟩ − |11⟩)/2."
+            }
+          ]
+        },
+        {
+          "title": "Density Operators",
+          "level": "Analyze",
+          "objective": "Represent statistical ensembles and entangled subsystems using density operators, Bloch-ball geometry, purity, partial trace, and purification.",
+          "sections": [
+            {
+              "title": "Ensembles and density operators",
+              "objective": "Construct ρ = Σ p_i |ψ_i⟩⟨ψ_i|, verify unit trace and positivity, and show that distinct ensembles can share one density matrix.",
+              "level": "Apply",
+              "deliverable": "Verify that a 50/50 mixture of {|0⟩, |1⟩} equals a 50/50 mixture of {|+⟩, |−⟩}."
+            },
+            {
+              "title": "The Bloch ball",
+              "objective": "Map mixed qubit states to interior Bloch vectors |r| < 1, compute purity Tr(ρ²), and interpret eigenvalues as probabilities.",
+              "level": "Analyze",
+              "deliverable": "Calculate the Bloch vector length and purity Tr(ρ²) for ρ = 0.8|0⟩⟨0| + 0.2|1⟩⟨1|."
+            },
+            {
+              "title": "States of subsystems",
+              "objective": "Compute reduced density matrices via partial trace, verify maximally mixed marginals of Bell states, and construct purifications.",
+              "level": "Build",
+              "deliverable": "Take the partial trace Tr_B(|Φ⁺⟩⟨Φ⁺|) and show the reduced state is I/2."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Operations and Generalised Measurements",
+          "level": "Build",
+          "objective": "Formulate POVMs and CPTP quantum channels via Kraus operators and Stinespring interactions, and model physical noise on the Bloch ball.",
+          "sections": [
+            {
+              "title": "Generalised measurements",
+              "objective": "Verify POVM completeness Σ E_m = I, connect POVMs to projective measurements via Naimark’s dilation, and perform unambiguous state discrimination.",
+              "level": "Analyze",
+              "deliverable": "Check completeness for a 3-outcome trine POVM and compute its probabilities on |0⟩."
+            },
+            {
+              "title": "Quantum channels",
+              "objective": "Apply completely positive trace-preserving (CPTP) maps in Kraus form Σ K_i ρ K_i† and derive channels by tracing out an environment.",
+              "level": "Build",
+              "deliverable": "Verify the completeness relation Σ K_i† K_i = I for the bit-flip channel."
+            },
+            {
+              "title": "Noise on a qubit",
+              "objective": "Track how dephasing, depolarizing, and amplitude-damping channels deform the Bloch ball and connect to downstream quantum courses.",
+              "level": "Analyze",
+              "deliverable": "Compute how the Bloch vector (x, y, z) transforms under dephasing with probability p."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

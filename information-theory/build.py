@@ -27,6 +27,8 @@ COURSE = Course(book_key='qit',
     resources='<nav class="book-resources" aria-label="Related courses"><a href="../foundations/index.html">Quantum Foundations</a><a href="../information/index.html">Quantum Information</a></nav>',
     search_example='trace distance, channel capacity, or recovery',
     guide=METHOD_GUIDE,
+    styles=('../shared/minimal-reader.css',),
+    scripts=('../computing/assets/chapter-mindmap.js',),
 )
 
 if __name__ == '__main__':

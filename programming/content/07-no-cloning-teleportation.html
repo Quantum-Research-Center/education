@@ -1,5 +1,9 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 2 · Ideal Circuits</span><span class="qp-ch-obj-pill">Analyze</span></div><p><strong>Chapter objective:</strong> Prove the fundamental limit on copying quantum states and implement state transfer via entanglement.</p><ul><li><strong>No-cloning theorem &amp; implications:</strong> Show from linearity why unknown quantum states cannot be cloned and explain optimal cloning bounds. <em>(Try it: Demonstrate a CNOT copier fails on \(\ket{+}\) by comparing Statevector outputs.)</em></li><li><strong>Quantum teleportation protocol:</strong> Build and verify Alice’s Bell measurement and Bob’s conditional X/Z corrections in Qiskit. <em>(Try it: Teleport an arbitrary state and verify state fidelity equals 1.0.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/07-no-cloning-teleportation.ipynb">07-no-cloning-teleportation.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-7-1-heading" class="book-section" id="section-7-1"><h2 id="section-7-1-heading">7.1 Qubit copying gate</h2><p class="qp-intuition">Prove the fundamental limit on copying quantum states and implement state transfer via entanglement.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>No-cloning limit</h4><ul><li>No unitary satisfies \(U\ket{\psi}\ket{0} = \ket{\psi}\ket{\psi}\) for all \(\ket{\psi}\).</li><li>Basis states can be copied, but arbitrary superpositions cannot.</li><li>Prevents naive mid-circuit debugging by duplication.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Quantum teleportation</h4><ul><li>Moves an unknown state without physically sending the qubit.</li><li>Consumes 1 shared Bell pair and 2 classical bits.</li><li>Destroys Alice’s original copy—fully consistent with no-cloning.</li></ul></div></div>
+<section aria-labelledby="section-7-1-heading" class="book-section" id="section-7-1">
+<h2 id="section-7-1-heading">7.1 No-cloning theorem &amp; implications</h2>
+<p class="qp-intuition">Prove the fundamental limit on copying quantum states and implement state transfer via entanglement.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>No-cloning limit</h4><ul><li>No unitary satisfies \(U\ket{\psi}\ket{0} = \ket{\psi}\ket{\psi}\) for all \(\ket{\psi}\).</li><li>Basis states can be copied, but arbitrary superpositions cannot.</li><li>Prevents naive mid-circuit debugging by duplication.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Quantum teleportation</h4><ul><li>Moves an unknown state without physically sending the qubit.</li><li>Consumes 1 shared Bell pair and 2 classical bits.</li><li>Destroys Alice’s original copy—fully consistent with no-cloning.</li></ul></div></div>
+<h3>Testing a qubit-copying gate</h3>
 <ul>
 <li>Does there exist a unitary transformation such that \(|a\rangle|0\rangle\to|a\rangle|a\rangle\)?</li>
 <li>A first attempt: Use \(|a\rangle\) as control, i.e. use CNOT gate \[\begin{align*}|0\rangle|0\rangle&amp;\xrightarrow{CNOT}|0\rangle|0\rangle\\ |1\rangle|0\rangle&amp;\xrightarrow{CNOT}|1\rangle|1\rangle\end{align*}\]<ul>
@@ -12,8 +16,7 @@
 </ul>
 </li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Show from linearity why unknown quantum states cannot be cloned and explain optimal cloning bounds.</p></section>
-<section aria-labelledby="section-7-2-heading" class="book-section" id="section-7-2"><h2 id="section-7-2-heading">7.2 No-cloning theorem</h2>
+<h3>Proof of the no-cloning theorem</h3>
 <ul>
 <li><strong>Input</strong> : Unknown single qubit state \(|\psi\rangle\) and known ancilla qubits</li>
 <li><strong>Cloning Objective</strong> : Find a unitary transformation \(U\) such that \[|\psi\rangle\otimes |u\rangle\xrightarrow{U}|\psi\rangle\otimes|\psi\rangle\]</li>
@@ -35,7 +38,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="topic-7-2-1">How close can we come to cloning?</h3>
+<h4>How close can we come to cloning?</h4>
 <ul>
 <li>So \(\psi \to \psi\) cloning is not possible, try approximate cloning, i.e. \(\rho\to \sigma\) cloning where \(\sigma\) is as close to \(\rho\) as possible.</li>
 <li>Consider cloning unitary as follows: \[\begin{aligned}
@@ -47,7 +50,7 @@
 <li>The fidelity of this state is \[F = \langle \psi\vert \rho\vert \psi\rangle =\frac{5}{6}\]</li>
 <li><strong>Project</strong>: implement <a href="http://www.quantum.physics.sk/rcqi/mypapers/98fp521.pdf">Cloning circuit</a> in qiskit</li>
 </ul>
-<h3 id="topic-7-2-2">Implication</h3>
+<h4>Implication</h4>
 <ul>
 <li>Any algorithm that requires cloning or copying an intermediate state will not work in quantum computing.</li>
 </ul>
@@ -60,8 +63,11 @@
 </li>
 <li>It turns out universal swap works.</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Build and verify Alice’s Bell measurement and Bob’s conditional X/Z corrections in Qiskit.</p></section>
-<section aria-labelledby="section-7-3-heading" class="book-section" id="section-7-3"><h2 id="section-7-3-heading">7.3 Quantum teleportation</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Show from linearity why unknown quantum states cannot be cloned and explain optimal cloning bounds.</p>
+<aside aria-label="Try it 7.1" class="qp-ch-obj"><p><strong>Try it (7.1):</strong> Demonstrate a CNOT copier fails on |+⟩ by comparing Statevector outputs.</p></aside>
+</section>
+<section aria-labelledby="section-7-2-heading" class="book-section" id="section-7-2">
+<h2 id="section-7-2-heading">7.2 Quantum teleportation protocol</h2>
 <ul>
 <li><strong>Input</strong> : An unknown qubit state \(|\psi\rangle = a|0\rangle + b|1\rangle\) with Alice + Alice and Bob share entangled pair in state \(|\beta_{00}\rangle\)</li>
 <li><strong>Task</strong>  : Teleport the state \(|\psi\rangle\) to Bob</li>
@@ -145,4 +151,6 @@ showState(lab_ket_4, ket_4)
 showState(lab_ket_5, ket_5)
 
 </code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/07-no-cloning-teleportation-009-0.png"/></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(=  |000\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= 0.8775825619 |000\rangle+0.4794255386 |001\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(= 0.6205445806 |000\rangle+0.3390050494 |001\rangle+0.6205445806 |110\rangle+0.3390050494 |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_3\rangle\) \(= 0.4387912809 |000\rangle+0.4387912809 |001\rangle+0.2397127693 |010\rangle-0.2397127693 |011\rangle+0.2397127693 |100\rangle-0.2397127693 |101\rangle+0.4387912809 |110\rangle+0.4387912809 |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= 0.8775825619 |001\rangle-0.4794255386 |101\rangle\)</div><div class="nb-output nb-math">\(|\psi_5\rangle\) \(= 0.8775825619 |001\rangle+0.4794255386 |101\rangle\)</div></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Quantum teleportation directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 7 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 7):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="08-deutsch-jozsa.html">Chapter 8: Phase Kickback: Deutsch &amp; Deutsch–Jozsa</a>.</p><ul><li>Demonstrate a CNOT copier fails on \(\ket{+}\) by comparing Statevector outputs.</li><li>Teleport an arbitrary state and verify state fidelity equals 1.0.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Build and verify Alice’s Bell measurement and Bob’s conditional X/Z corrections in Qiskit.</p>
+<aside aria-label="Try it 7.2" class="qp-ch-obj"><p><strong>Try it (7.2):</strong> Teleport an arbitrary state and verify state fidelity equals 1.0. Next up: <a href="08-deutsch-jozsa.html">Chapter 8: Phase Kickback: Deutsch &amp; Deutsch–Jozsa</a>.</p></aside>
+</section>

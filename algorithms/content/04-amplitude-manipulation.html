@@ -1,7 +1,5 @@
-<section class="book-part" id="section-4-1" data-title="Reflections">
-<p>The state a procedure prepares lives in a space of dimension \(2^n\). How can we follow what reflections do to it without tracking every amplitude? We first split the state into a good part and a bad part, which picks out a plane. Then we show that the two reflections we can build act inside that plane and compose to a rotation. The angle of the rotation finally tells us how many times to apply it.</p>
-</section>
-<article class="reading-topic" id="topic-4-1-1" data-title="The good–bad plane" data-keywords="good subspace; success probability; preparation circuit">
+<section class="book-part" data-title="Reflections" id="section-4-1"><p class="qp-intuition">Without algebraic structure, an oracle still defines a two-dimensional plane spanned by marked and unmarked states. Two reflections in that plane compose into a fixed rotation toward the marked subspace.</p></section>
+<article class="reading-topic" data-keywords="good subspace; success probability; preparation circuit" data-title="The good–bad plane" id="topic-4-1-1">
 <p>What does a success probability look like geometrically? Let \(A\) be a preparation circuit on \(n\) qubits, and let a predicate \(\chi(x)\in\{0,1\}\) mark the good basis states. The predicate defines the <em>good subspace</em>, spanned by basis states with \(\chi(x)=1\), and the bad subspace, its orthogonal complement. Split the prepared state into its components in each:</p>
 <p>\[A\ket{0^n}=\ket\psi=\sin\theta\,\ket G+\cos\theta\,\ket B,\qquad0\le\theta\le\tfrac\pi2,\]</p>
 <p>where \(\ket G\) and \(\ket B\) are the normalized good and bad components. Measuring \(\ket\psi\) gives a good outcome with <em>success probability</em> \(p=\sin^2\theta\).</p>
@@ -14,25 +12,33 @@
 <li><p>Why is the plane spanned by \(\ket G\) and \(\ket B\) different for different preparations \(A\), even with the same predicate?</p><div class="solution"><p>\(\ket G\) is the normalized projection of \(A\ket{0^n}\) onto the good subspace, so it depends on the relative amplitudes \(A\) assigns to good states. Two preparations with the same predicate can have different \(\ket G\) and \(\ket B\), and therefore different planes and angles. Amplification never changes the relative weights within the good component; it rescales the good component as a whole.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-4-1-2" data-title="Two reflections make a rotation" data-keywords="amplitude amplification; Grover iterate; reflection">
+<article class="reading-topic" data-keywords="amplitude amplification; Grover iterate; reflection" data-title="Two reflections make a rotation" id="topic-4-1-2">
 <p>Which operations can move the state within the plane? We have two reflections available. The predicate gives a phase oracle, built cleanly by compute–copy–uncompute:</p>
 <p>\[S_G=I-2\Pi_G,\]</p>
 <p>which negates good states and leaves bad ones alone; \(\Pi_G\) is the projection onto the good subspace. In the plane, \(S_G\) reflects across the horizontal axis. The preparation gives the reflection about \(\ket\psi\), built from \(A\), its inverse and a zero-state reflection,</p>
 <p>\[R_\psi=A(2\ket{0^n}\bra{0^n}-I)A^\dagger=2\ket\psi\bra\psi-I,\]</p>
 <p>which needs both \(A\) and \(A^\dagger\). Composing two reflections across lines at angle \(\theta\) gives a rotation by \(2\theta\). Let us check this by multiplying matrices in the basis \((\ket G,\ket B)\):</p>
-<p>\[S_G=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad R_\psi=\begin{pmatrix}-\cos2\theta&\sin2\theta\\\sin2\theta&\cos2\theta\end{pmatrix},\quad Q=R_\psi S_G=\begin{pmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{pmatrix}.\]</p>
+<p>\[S_G=\begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix},\quad R_\psi=\begin{pmatrix}-\cos2\theta&amp;\sin2\theta\\\sin2\theta&amp;\cos2\theta\end{pmatrix},\quad Q=R_\psi S_G=\begin{pmatrix}\cos2\theta&amp;\sin2\theta\\-\sin2\theta&amp;\cos2\theta\end{pmatrix}.\]</p>
 <p>\(Q\) is the <em>Grover iterate</em>, a rotation by \(2\theta\) toward \(\ket G\). Applying it \(k\) times to \(\ket\psi\), which sits at angle \(\theta\),</p>
 <p>\[Q^k\ket\psi=\sin\big((2k+1)\theta\big)\ket G+\cos\big((2k+1)\theta\big)\ket B.\]</p>
 <figure data-figure="iteration-circuit"></figure>
 <p>This is <em>amplitude amplification</em>, due to <a href="https://arxiv.org/abs/quant-ph/0005055">Brassard, Høyer, Mosca, and Tapp (2002)</a>, generalizing <a href="https://arxiv.org/abs/quant-ph/9605043">Grover (1996)</a>. When \(p\) is small, \(\theta\approx\sqrt p\), and reaching angle near \(\pi/2\) takes about \(\frac{\pi}{4\sqrt p}\) iterations. Classical repetition of \(A\) with checking needs about \(1/p\) tries. The speedup is quadratic, in units of calls to \(A\) and the predicate.</p>
 <p>Each iteration costs one oracle call for \(S_G\), one \(A^\dagger\), one \(A\), and a zero-state reflection. If \(A\) is expensive, as it often is in applications, the count of \(A\)-calls dominates the cost, not the count of oracle queries.</p>
+
+<figure class="qa-demo" data-demo="ch4-grover" id="demo-ch4-grover">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive visualizer · Planar reflection geometry</p><p class="qa-demo-title">Two reflections rotate the state by \(2\theta\) toward \(\ket{\text{good}}\)—and overshoot past \(\pi/2\)</p></div></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive visualizer · Planar reflection geometry" class="qa-demo-svg" role="img"></svg></div>
+<div class="qa-demo-controls"><label>Marked fraction \(p\) <select data-control="p"><option value="0.25">1/4</option><option selected="" value="0.0625">1/16</option><option value="0.015625">1/64</option></select></label><label>Iterates \(k\) <input data-control="k" max="8" min="0" step="1" type="range" value="0"/> <output data-val="k">0</output></label></div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Step \(k\) forward to watch the vector approach \(\ket{\text{good}}\) and then rotate past it when \((2k+1)\theta &gt; \pi/2\).</figcaption>
+</figure>
 <ol class="problems">
 <li><p>For \(p=1/4\), compute the success probability after one iteration.</p><div class="solution"><p>\(\theta=\pi/6\), so after one iteration the angle is \(3\theta=\pi/2\) and the success probability is \(1\). This is the four-item search with one marked item.</p></div></li>
 <li><p>Verify the product \(R_\psi S_G\) by applying it to \(\ket G\).</p><div class="solution"><p>\(S_G\ket G=-\ket G\), with coordinates \((-1,0)\) in the basis \((\ket G,\ket B)\). \(R_\psi\) maps \((-1,0)\) to \((\cos2\theta,-\sin2\theta)\), the first column of \(Q\). Measured from the \(\ket B\) axis, \(\ket G\) sits at \(90^\circ\) and \(Q\ket G\) at \(90^\circ+2\theta\): a rotation by \(2\theta\) in the same direction that carries \(\ket\psi\) from \(\theta\) to \(3\theta\).</p></div></li>
 <li><p>A programmer implements \(S_GR_\psi\) instead of \(R_\psi S_G\). Does amplification still work?</p><div class="solution"><p>\(S_GR_\psi=(R_\psi S_G)^{-1}=Q^{-1}\), a rotation by \(2\theta\) in the opposite direction. Starting at angle \(\theta\), \(k\) iterations reach angle \(\theta-2k\theta\), so the success probability is \(\sin^2((2k-1)\theta)\). The first iteration only reflects \(\ket\psi\) to angle \(-\theta\) and gains nothing; after that the magnitude grows as before. The reversed order costs one wasted iteration, and an iteration count chosen for \(Q\) is off by one.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-4-1-3" data-title="Choosing the number of iterations" data-keywords="overshoot; exponential search">
+<article class="reading-topic" data-keywords="overshoot; exponential search" data-title="Choosing the number of iterations" id="topic-4-1-3">
 <p>The rotation does not stop at the good axis. Iterate too many times and the state swings past it, and the success probability falls again. With \(p\) known, choose</p>
 <p>\[k=\operatorname{round}\!\left(\frac{\pi}{4\theta}-\frac12\right),\]</p>
 <p>which puts \((2k+1)\theta\) within \(\theta\) of \(\pi/2\). The success probability is then at least \(\cos^2\theta=1-p\).</p>
@@ -46,10 +52,8 @@
 <li><p>Why does the average of \(\sin^2((2k+1)\theta)\) over \(k\in\{0,\ldots,K-1\}\) approach \(1/2\) for large \(K\)?</p><div class="solution"><p>\(\sin^2u=\frac12(1-\cos2u)\), and the average of \(\cos(2(2k+1)\theta)\) over many consecutive \(k\) is a sum of equally spaced points on the circle, which nearly cancels once \(K\cdot4\theta\) covers a full turn. Precisely, the average is \(\frac12-\frac{\sin(4K\theta)}{4K\sin2\theta}\), within \(\frac{1}{4K\sin2\theta}\) of \(\frac12\).</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-4-2" data-title="Phase Sequences">
-<p>The ordinary iterate rotates by a fixed angle, so it usually misses the good axis and can swing past it. Ordinary amplification uses phase flips of exactly \(-1\). Can other phases fix both problems? When \(p\) is known, a small change makes the rotation land exactly on the good axis. When \(p\) is unknown, phases of \(e^{i\pi/3}\) give a procedure that never overshoots, at a cost in speed. Choosing phases to shape a response will later become a general method, polynomial transformations.</p>
-</section>
-<article class="reading-topic" id="topic-4-2-1" data-title="Exact amplification" data-keywords="exact amplitude amplification">
+<section class="book-part" data-title="Phase Sequences" id="section-4-2"><p class="qp-intuition">Standard Grover steps rotate past the target if the marked fraction is unknown. Tuned phase sequences eliminate overshooting—yielding exact and fixed-point amplitude amplification.</p></section>
+<article class="reading-topic" data-keywords="exact amplitude amplification" data-title="Exact amplification" id="topic-4-2-1">
 <p>With the ordinary iterate, success probability \(1-p\) is guaranteed, but certainty generally is not: \((2k+1)\theta\) hits \(\pi/2\) exactly only for special \(\theta\). When \(p\) is known exactly, we can fix this.</p>
 <p>One clean method of exact amplitude amplification lowers the angle slightly so that it divides evenly. Choose \(k=\lceil\pi/(4\theta)-1/2\rceil\) and set \(\theta'=\pi/(4k+2)\). Then \((2k+1)\theta'=\pi/2\) exactly, and the choice of \(k\) guarantees \(\theta'\le\theta\). Now reduce the success probability from \(p=\sin^2\theta\) to \(p'=\sin^2\theta'\): add one flag qubit, rotate it to \(\sqrt{1-p'/p}\,\ket0+\sqrt{p'/p}\,\ket1\), and redefine success as “the original predicate holds <em>and</em> the flag is \(1\).” The new preparation \(A'=A\otimes R_{\text{flag}}\) succeeds with probability exactly \(p\cdot p'/p=p'\). Amplify \(A'\) for \(k\) iterations; the success probability is \(\sin^2((2k+1)\theta')=1\).</p>
 <figure data-figure="exact-amplification"></figure>
@@ -61,7 +65,7 @@
 <li><p>Suppose \(p\) is believed to be \(1/2\) but is actually \(0.45\). What success probability does the flag method designed for \(1/2\) give?</p><div class="solution"><p>The flag still halves the probability: \(p'=0.225\), \(\theta'=\arcsin\sqrt{0.225}\approx28.3^\circ\). One iteration gives \(\sin^2(84.9^\circ)\approx0.992\). The method degrades gracefully for small errors but is no longer exact.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-4-2-2" data-title="Fixed-point amplification" data-keywords="fixed-point amplification">
+<article class="reading-topic" data-keywords="fixed-point amplification" data-title="Fixed-point amplification" id="topic-4-2-2">
 <p>Overshoot comes from rotating by a fixed angle. Is there a way to move toward the good axis that never goes past it, whatever \(p\) is? Replace the two \(-1\) phases by \(e^{i\pi/3}\). Define</p>
 <p>\[R_0=I+(e^{i\pi/3}-1)\ket{0^n}\bra{0^n},\qquad R_G=I+(e^{i\pi/3}-1)\Pi_G,\]</p>
 <p>and the new preparation \(A_1=A\,R_0\,A^\dagger\,R_G\,A\). How likely is \(A_1\) to fail? Write \(\omega=e^{i\pi/3}\), \(\epsilon=1-p\), and \(\ket\psi=A\ket{0^n}=\sqrt p\ket G+\sqrt\epsilon\ket B\). Then \(AR_0A^\dagger=I+(\omega-1)\ket\psi\bra\psi\), so</p>
@@ -78,11 +82,9 @@
 <li><p>Why can no amplification method that uses a fixed number of calls be both overshoot-free for every \(p\in(0,1]\) and reach success \(1/2\) for arbitrarily small \(p\)?</p><div class="solution"><p>Any method making \(c\) calls to \(A\) has success probability that is a polynomial of degree about \(2c\) in the amplitude \(\sin\theta\) (a fact we prove when we study polynomial transformations), and so for \(p\) much smaller than \(1/c^2\) it can increase \(p\) only by a bounded factor of order \(c^2\). Reaching \(1/2\) from arbitrarily small \(p\) with fixed \(c\) is impossible. The number of calls must grow with \(1/\sqrt{p_{\min}}\).</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-4-3" data-title="Amplitude Estimation">
-<p>Sometimes we do not want a good answer; we want to know how likely one is. Estimating \(p\) by sampling costs order \(1/\epsilon^2\) runs. Can the rotation do better? The Grover iterate is a rotation by \(2\theta\), and a rotation’s angle is an eigenphase, which phase estimation reads with order \(1/\epsilon\) controlled operations. So we first find the eigenvalues of the iterate, then turn the phase precision into a precision for \(p\), and finally use the result to estimate averages.</p>
-</section>
-<article class="reading-topic" id="topic-4-3-1" data-title="Eigenvalues of the iterate" data-keywords="iterate eigenvalues">
-<p>What are the eigenvalues of the iterate? A rotation of the plane by \(2\theta\) has no real eigenvectors, but it has complex ones. For \[Q=\begin{pmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{pmatrix}\], try \(\ket{v_\pm}=\frac{1}{\sqrt2}(\ket G\pm i\ket B)\):</p>
+<section class="book-part" data-title="Amplitude Estimation" id="section-4-3"><p class="qp-intuition">The Grover iterate has eigenphases \(\pm 2\theta\) encoding the marked fraction \(\sin^2\theta\). Applying phase estimation to the iterate estimates probabilities and means in \(O(1/\epsilon)\) queries instead of \(O(1/\epsilon^2)\).</p></section>
+<article class="reading-topic" data-keywords="iterate eigenvalues" data-title="Eigenvalues of the iterate" id="topic-4-3-1">
+<p>What are the eigenvalues of the iterate? A rotation of the plane by \(2\theta\) has no real eigenvectors, but it has complex ones. For \[Q=\begin{pmatrix}\cos2\theta&amp;\sin2\theta\\-\sin2\theta&amp;\cos2\theta\end{pmatrix}\], try \(\ket{v_\pm}=\frac{1}{\sqrt2}(\ket G\pm i\ket B)\):</p>
 <p>\[Q\ket{v_\pm}=e^{\pm2i\theta}\ket{v_\pm}.\]</p>
 <p>(Check \(\ket{v_+}\): the first coordinate is \(\cos2\theta+i\sin2\theta=e^{2i\theta}\), the second is \(-\sin2\theta+i\cos2\theta=ie^{2i\theta}\).) These iterate eigenvalues are the whole story: in the plane, \(Q\) has eigenphases \(\pm2\theta\), or \(\pm\theta/\pi\) as fractions of a full turn.</p>
 <p>The prepared state is an equal-weight combination of the two eigenvectors:</p>
@@ -95,7 +97,7 @@
 <li><p>What happens to the eigenphases when \(p=0\) or \(p=1\)? Is phase estimation still informative?</p><div class="solution"><p>For \(p=0\), \(\theta=0\) and \(Q\) acts as the identity on \(\ket\psi=\ket B\): eigenphase \(0\). For \(p=1\), \(\theta=\pi/2\) and \(Q=-I\) on \(\ket\psi=\ket G\): eigenphase \(1/2\). The plane degenerates to a line, but phase estimation still returns exactly \(0\) or \(1/2\), giving \(p=0\) or \(p=1\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-4-3-2" data-title="Estimation by phase estimation" data-keywords="amplitude estimation">
+<article class="reading-topic" data-keywords="amplitude estimation" data-title="Estimation by phase estimation" id="topic-4-3-2">
 <p>How precisely does this determine \(p\), and at what cost? <em>Amplitude estimation</em> runs phase estimation with \(m\) control qubits on controlled powers of \(Q\), starting from \(A\ket{0^n}\). With \(M=2^m\), an outcome \(j\) gives \(\tilde\theta=\pi j/M\) and \(\tilde p=\sin^2\tilde\theta\). The phase is resolved to about \(\pi/M\) in \(\theta\). How does that translate into error in \(p\)?</p>
 <p>Since \(\frac{d}{d\theta}\sin^2\theta=\sin2\theta=2\sqrt{p(1-p)}\), an error \(\delta\) in \(\theta\) gives error about \(2\sqrt{p(1-p)}\,\delta\) in \(p\). The precise bound of Brassard, Høyer, Mosca, and Tapp says that with probability at least \(8/\pi^2\),</p>
 <p>\[|\tilde p-p|\le\frac{2\pi\sqrt{p(1-p)}}{M}+\frac{\pi^2}{M^2}.\]</p>
@@ -105,11 +107,11 @@
 <p>Three conditions make the comparison fair. Amplitude estimation needs coherent access to \(A\) and \(A^\dagger\), not just samples; it needs controlled-\(Q\), which in turn needs controlled \(A\) or a construction that avoids it; and its circuits are long and coherent, with depth of order \(1/\epsilon\), whereas sampling uses many short independent runs. On noisy hardware the long coherent circuit is the hard part. Variants that replace the Fourier transform by classical post-processing of several shorter amplification runs (for example <a href="https://arxiv.org/abs/1904.10246">Suzuki et al., 2020</a>) trade some of the coherence for more repetitions, keeping the \(1/\epsilon\) scaling under suitable assumptions.</p>
 <ol class="problems">
 <li><p>With \(m=8\) and \(p\approx0.3\), estimate the error bound in \(p\).</p><div class="solution"><p>\(M=256\). \(2\pi\sqrt{0.21}/256\approx2\pi\times0.458/256\approx0.0112\), plus \(\pi^2/65536\approx0.00015\). So \(|\tilde p-p|\lesssim0.011\) with probability at least \(0.81\), using \(255\) controlled-\(Q\) calls.</p></div></li>
-<li><p>How many classical samples give the same precision (\(0.011\)) at a similar confidence, using the Chebyshev bound with the actual variance?</p><div class="solution"><p>Chebyshev: \(\Pr[\text{error}>\epsilon]\le p(1-p)/(R\epsilon^2)\). For failure probability \(0.19\): \(R\ge0.21/(0.19\times0.011^2)\approx9{,}100\). Sharper (Chernoff) bounds reduce this to a few thousand, still an order of magnitude above 255.</p></div></li>
+<li><p>How many classical samples give the same precision (\(0.011\)) at a similar confidence, using the Chebyshev bound with the actual variance?</p><div class="solution"><p>Chebyshev: \(\Pr[\text{error}&gt;\epsilon]\le p(1-p)/(R\epsilon^2)\). For failure probability \(0.19\): \(R\ge0.21/(0.19\times0.011^2)\approx9{,}100\). Sharper (Chernoff) bounds reduce this to a few thousand, still an order of magnitude above 255.</p></div></li>
 <li><p>Why does the error bound depend on \(\sqrt{p(1-p)}\), and what does this mean for estimating very small probabilities?</p><div class="solution"><p>The factor is the derivative of \(\sin^2\theta\) with respect to \(\theta\) (divided by 2). For small \(p\), \(\sqrt{p}\) is small, so the absolute error is about \(2\pi\sqrt p/M\): relative error \(\approx2\pi/(M\sqrt p)\). Estimating \(p\) to constant relative error therefore costs \(M\approx1/\sqrt p\), the same as amplifying it, versus \(1/p\) samples classically.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-4-3-3" data-title="Mean estimation" data-keywords="Monte Carlo estimation; quadratic speedup">
+<article class="reading-topic" data-keywords="Monte Carlo estimation; quadratic speedup" data-title="Mean estimation" id="topic-4-3-3">
 <p>Where would a faster estimate of a probability matter? A common case is <em>Monte Carlo estimation</em>: computing the average of a function \(v(x)\in[0,1]\) over a distribution \(q(x)\), such as an expected payoff in finance or an integral in physics. Classically, sample \(x\) from \(q\), evaluate \(v\), and average; precision \(\epsilon\) needs order \(1/\epsilon^2\) samples.</p>
 <p>To use amplitude estimation, turn the mean into a success probability. Suppose a circuit \(P\) prepares \(\sum_x\sqrt{q(x)}\ket x\), and a clean circuit computes \(v(x)\) and rotates an extra qubit:</p>
 <p>\[\ket x\ket0\mapsto\ket x\big(\sqrt{1-v(x)}\ket0+\sqrt{v(x)}\ket1\big),\]</p>
@@ -124,10 +126,8 @@
 <li><p>A dataset of \(N=10^6\) records is given as a classical file, and we want the average of a field. Does amplitude estimation give a speedup?</p><div class="solution"><p>Not end to end. Preparing a state with amplitudes \(\sqrt{q(x)}\) over the records requires reading them, costing order \(N\), and a classical program computes the exact average in order \(N\) as well. Sampling a uniform record classically and averaging needs order \(1/\epsilon^2\) samples, independent of \(N\). The quantum speedup applies when the distribution is defined by a process that can be run coherently, not when it is defined by a list.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-4-4" data-title="Search Applications">
-<p>Amplification is a subroutine. What larger algorithms can classical control build from it, and how far can the speedup go? Repeated threshold searches find the minimum of a list in about \(\sqrt N\) queries. A lower bound then shows that no quantum algorithm searches an unstructured list faster, so any larger gain must come from structure.</p>
-</section>
-<article class="reading-topic" id="topic-4-4-1" data-title="Minimum finding" data-keywords="minimum finding; threshold search">
+<section class="book-part" data-title="Search Applications" id="section-4-4"><p class="qp-intuition">Amplitude amplification accelerates unstructured search and minimum finding quadratically, but the \(\Omega(\sqrt{N})\) query lower bound proves that no quantum algorithm can do better without structure.</p></section>
+<article class="reading-topic" data-keywords="minimum finding; threshold search" data-title="Minimum finding" id="topic-4-4-1">
 <p>Can amplification find the smallest entry of a list? Given \(N\) values \(T(0),\ldots,T(N-1)\), accessible through a clean oracle, we want an index of the minimum. Classically this needs \(N\) queries. A quantum algorithm for minimum finding (<a href="https://arxiv.org/abs/quant-ph/9607014">Dürr and Høyer, 1996</a>) uses amplification inside a classical loop:</p>
 <ol class="observations">
 <li>Pick a random index \(y\) as the current candidate.</li>
@@ -145,11 +145,24 @@
 <li><p>If the values have ties and we want <em>all</em> indices of the minimum, how does the cost change?</p><div class="solution"><p>After finding the minimum value \(T_{\min}\), search for indices with \(T(x)=T_{\min}\) repeatedly, removing each found index from the predicate. Finding all \(t\) of them costs \(\sum_{i=1}^{t}\sqrt{N/i}=O(\sqrt{Nt})\). Outputting \(t\) items costs at least \(t\), so for \(t\) close to \(N\) the advantage vanishes.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-4-4-2" data-title="Optimality and limits" data-keywords="query lower bound">
+<article class="reading-topic" data-keywords="query lower bound" data-title="Optimality and limits" id="topic-4-4-2">
 <p>Can a cleverer quantum algorithm search faster than \(O(\sqrt{N})\)? No, as a quoted theorem. <a href="https://arxiv.org/abs/quant-ph/9701001">Bennett, Bernstein, Brassard, and Vazirani (1997)</a> proved that any quantum algorithm finding a single marked item among \(N\) with bounded error needs \(\Omega(\sqrt N)\) queries, and Zalka later showed Grover’s algorithm is optimal even in its constant. This <em>query lower bound</em> holds for every algorithm that accesses the list only through the oracle, which is what “unstructured” means.</p>
 <figure data-figure="search-limits"></figure>
 <p>Three consequences follow. First, amplification cannot solve NP-complete problems in polynomial time by brute force: searching \(2^n\) assignments costs \(2^{n/2}\) queries, still exponential. Second, any further speedup must come from structure. Period finding is exponentially faster than search because periodicity is structure that the Fourier transform exploits; quantum walks exploit graph structure for problems like element distinctness. Third, the quadratic speedup over brute force may not beat the best classical algorithm, which usually uses structure too. For satisfiability, classical algorithms far better than \(2^n\) exist, and Grover-based speedups must be compared against them, often by amplifying a classical randomized algorithm’s success probability, which the good–bad plane allows for any preparation.</p>
 <p>Amplification rotates within a plane fixed by two reflections. If the reflections are instead determined by the local structure of a graph, they act on many planes at once, and the speed of each rotation depends on the graph.</p>
+<figure class="qa-demo" data-demo="ch4-practice" id="demo-ch4-practice">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Amplitude amplification drill</p><p class="qa-demo-title">Random Grover angle, optimal step count, and success probability drill</p></div><p class="qa-practice-score" data-score="">Score: 0 / 0</p></div>
+<div class="qa-practice-box">
+<p class="qa-practice-prompt" data-prompt=""></p>
+<div class="qa-practice-choices" data-choices=""></div>
+</div>
+<div class="qa-demo-controls">
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="steps">Optimal iterations</option><option value="prob">Success probability</option><option value="est">Amplitude estimation</option></select></label>
+<button data-action="next" type="button">New problem →</button>
+</div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Practice computing rotation angles \(\theta\), optimal reflection counts, and quadratic query speedups.</figcaption>
+</figure>
 <ol class="problems">
 <li><p>A satisfiability instance has \(n=60\) variables. How many queries does Grover search over all assignments need, and how does that compare with a classical algorithm running in time \(1.3^n\)?</p><div class="solution"><p>Grover: about \(\frac\pi4\cdot2^{30}\approx8.4\times10^8\) queries (with one solution). Classical \(1.3^{60}\approx6.9\times10^6\). The structured classical algorithm is far faster than unstructured quantum search. A fair quantum approach amplifies the classical algorithm’s success probability instead, gaining a square root of its cost.</p></div></li>
 <li><p>Does the \(\Omega(\sqrt N)\) lower bound imply that no quantum algorithm can solve some NP-complete problem in polynomial time?</p><div class="solution"><p>No. The bound covers algorithms that treat the problem as a black box. An algorithm that uses the structure of a specific problem’s description is outside the model. Whether NP-complete problems have efficient quantum algorithms is open; it is widely believed they do not, but the search lower bound is evidence, not proof.</p></div></li>

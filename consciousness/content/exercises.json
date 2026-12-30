@@ -95,8 +95,8 @@
     {
       "kind": "Worked problem",
       "question": "An agent wants to learn whether a qubit was prepared in \\(\\ket{0}\\) or \\(\\ket{+}\\), each with prior probability \\(1/2\\). What is the maximum probability of guessing correctly (Helstrom bound)?",
-      "hints": ["Use \\(P_{\\text{succ}} = \\frac{1}{2}\\bigl(1 + \\frac{1}{2}\\|\\rho_0 - \\rho_1\\|_1\\bigr)\\) with \\(|\\braket{0|+}| = 1/\\sqrt{2}\\)."],
-      "answer": "For pure states with overlap \\(|\\braket{\\psi_0|\\psi_1}| = \\cos\\theta = 1/\\sqrt{2}\\), \\(P_{\\text{succ}} = \\frac{1}{2}(1 + \\sin\\theta) = \\frac{1}{2}(1 + 1/\\sqrt{2}) \\approx 0.854\\).",
+      "hints": ["Use \\(P_{\\text{succ}} = \\frac{1}{2}\\bigl(1 + \\frac{1}{2}\\|\\rho_0 - \\rho_1\\|_1\\bigr)\\) with \\(|\\braket{0}{+}| = 1/\\sqrt{2}\\)."],
+      "answer": "For pure states with overlap \\(|\\braket{\\psi_0}{\\psi_1}| = \\cos\\theta = 1/\\sqrt{2}\\), \\(P_{\\text{succ}} = \\frac{1}{2}(1 + \\sin\\theta) = \\frac{1}{2}(1 + 1/\\sqrt{2}) \\approx 0.854\\).",
       "review": "section-5-1"
     },
     {
@@ -125,7 +125,7 @@
     {
       "kind": "Worked problem",
       "question": "In Wigner's friend, the friend measures \\((\\ket{0}+\\ket{1})/\\sqrt{2}\\) inside a sealed lab, yielding \\((\\ket{0,F_0}+\\ket{1,F_1})/\\sqrt{2}\\). If Wigner performs an interference measurement in the basis \\(|\\pm_L\\rangle = (\\ket{0,F_0}\\pm\\ket{1,F_1})/\\sqrt{2}\\), what are the probabilities?",
-      "hints": ["Compute \\(|\\braket{+_L|\\Psi}|^2\\)."],
+      "hints": ["Compute \\(|\\braket{+_L}{\\Psi}|^2\\)."],
       "answer": "Wigner obtains \\(|+_L\\rangle\\) with probability 1 and \\(|-_L\\rangle\\) with probability 0—demonstrating that coherent superpositions of the friend's memory remain physically distinguishable to a superobserver.",
       "review": "section-6-2"
     },

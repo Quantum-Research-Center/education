@@ -1,16 +1,20 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 4 · Hardware Optimization</span><span class="qp-ch-obj-pill">Apply</span></div><p><strong>Chapter objective:</strong> Transform ideal circuits into hardware-compliant circuits ready for a target processor.</p><ul><li><strong>Initialization &amp; basis translation:</strong> Unroll composite instructions and rewrite gates into the processor’s native basis. <em>(Try it: Compare gate counts before and after basis translation to [rz, sx, cx].)</em></li><li><strong>Automatic &amp; manual qubit layout:</strong> Assign virtual qubits to physical qubits using automatic strategies or explicit manual layouts. <em>(Try it: Inspect virtual-to-physical mapping with plot_circuit_layout().)</em></li><li><strong>Routing &amp; SWAP overhead:</strong> Insert SWAPs to satisfy connectivity and compare depth and two-qubit gate growth. <em>(Try it: Measure SWAP and CNOT overhead for a GHZ circuit on a linear vs. heavy-hex map.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/16-transpilation.ipynb">16-transpilation.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-16-1-heading" class="book-section" id="section-16-1"><h2 id="section-16-1-heading">16.1 Transpilation</h2><p class="qp-intuition">Transform ideal circuits into hardware-compliant circuits ready for a target processor.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Layout &amp; routing</h4><ul><li>Assigns virtual circuit qubits onto physical chip wires.</li><li>Inserts SWAPs when interacting qubits are not neighbors.</li><li>Dominates two-qubit gate count on sparse graphs.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Basis translation &amp; unrolling</h4><ul><li>Decomposes multi-qubit and custom gates into native instructions.</li><li>Expresses single-qubit rotations in the hardware basis.</li><li>Guarantees an ISA circuit executable on the target backend.</li></ul></div></div>
+<section aria-labelledby="section-16-1-heading" class="book-section" id="section-16-1">
+<h2 id="section-16-1-heading">16.1 Initialization &amp; basis translation</h2>
+<p class="qp-intuition">Transform ideal circuits into hardware-compliant circuits ready for a target processor.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Layout &amp; routing</h4><ul><li>Assigns virtual circuit qubits onto physical chip wires.</li><li>Inserts SWAPs when interacting qubits are not neighbors.</li><li>Dominates two-qubit gate count on sparse graphs.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Basis translation &amp; unrolling</h4><ul><li>Decomposes multi-qubit and custom gates into native instructions.</li><li>Expresses single-qubit rotations in the hardware basis.</li><li>Guarantees an ISA circuit executable on the target backend.</li></ul></div></div>
+<h3>Transpilation overview</h3>
 <p><img alt="Stages" src="assets/notebooks/transpiling_core_steps.avif" width="50%"/></p>
 <ul>
 <li>Transpilation is the process of rewriting a given input circuit to match the topology of a specific quantum device, and optimize the circuit instructions for execution on noisy quantum computers.</li>
 </ul>
-<h3 id="topic-16-1-1">Default transpilation</h3>
+<h4>Default transpilation</h4>
 <ul>
 <li>For default transpilation, we use <code>qiskit.compiler.transpile</code></li>
 </ul>
 <div class="nb-cell"><pre><code class="language-python">transpiled_circuit = transpile(circuit, backend)
 transpiled_circuit.draw('mpl', style="iqp")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-003-0.png"/></figure></div>
-<h3 id="topic-16-1-2">Transpiler stages</h3>
+<h4>Transpiler stages</h4>
 <p>Qiskit's prebuilt transpiler pipeline consists of six fundamental stages:</p>
 <ol>
 <li><code>init</code> - This pass runs any initial passes that are required before the circuit can be embedded. This typically involves unrolling custom instructions and converting the circuit to all single- and two-qubit gates. By default, this validates the circuit instructions and translates multi-qubit gates into single- and two-qubit gates.</li>
@@ -20,8 +24,7 @@ transpiled_circuit.draw('mpl', style="iqp")</code></pre><figure class="nb-figure
 <li><code>optimization</code> - This pass runs an optimization loop to find more efficient decompositions of the quantum circuit until a condition is met (such as a fixed depth).</li>
 <li><code>scheduling</code> - This stage is for any hardware-aware scheduling passes. If the user specifies a scheduling method, this stage accounts for all idle time in the circuit.</li>
 </ol>
-<p class="qp-takeaway"><strong>Takeaway</strong> Unroll composite instructions and rewrite gates into the processor’s native basis.</p></section>
-<section aria-labelledby="section-16-2-heading" class="book-section" id="section-16-2"><h2 id="section-16-2-heading">16.2 Initialization stage</h2>
+<h3>Initialization stage</h3>
 <ul>
 <li>
 <p>At optimization level 0, no abstract optimization is done. The default plugin simply “unrolls” operations with more than three qubits by accessing their hierarchical definition fields.</p>
@@ -88,13 +91,17 @@ Original depth:    16
 After init only:   15
 Original ops:      OrderedDict({'ry': 12, 'rz': 12, 'cx': 8, 'cz': 2, 'id': 2, 'h': 1, 'barrier': 1, 'reset': 1})
 After init ops:    OrderedDict({'ry': 12, 'rz': 12, 'cx': 8, 'cz': 2, 'h': 1, 'barrier': 1, 'reset': 1})</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Assign virtual qubits to physical qubits using automatic strategies or explicit manual layouts.</p></section>
-<section aria-labelledby="section-16-3-heading" class="book-section" id="section-16-3"><h2 id="section-16-3-heading">16.3 Layout stage</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Unroll composite instructions and rewrite gates into the processor’s native basis.</p>
+<aside aria-label="Try it 16.1" class="qp-ch-obj"><p><strong>Try it (16.1):</strong> Compare gate counts before and after basis translation to [rz, sx, cx].</p></aside>
+</section>
+<section aria-labelledby="section-16-2-heading" class="book-section" id="section-16-2">
+<h2 id="section-16-2-heading">16.2 Automatic &amp; manual qubit layout</h2>
+<h3>Automatic layout stage</h3>
 <ul>
 <li>At any given point in a circuit, we can identify a mapping between currently active “virtual” qubits of the input circuit to hardware qubits of the backend. A hardware qubit can only ever represent a single virtual qubit at a given point, but the mapping might vary over the course of the circuit. In principle, some virtual qubits might not be mapped at all points in the circuit execution, if the lifetime of a virtual qubit state can be shortened, though Qiskit’s built-in pipelines do not use this currently.</li>
 <li>The choice of initial layout is one of the most important factors that affects the quality of the output circuit. The layout stage is often the most computationally expensive stage in the default pipelines; the default plugin for layout even tries several different algorithms</li>
 </ul>
-<h3 id="topic-16-3-1">Built-in pluggins for layout</h3>
+<h4>Built-in pluggins for layout</h4>
 <ul>
 <li><code>default</code> : At the highest optimization levels, attempts to find a perfect layout, then tries a Sabre-based layout-and-routing combined pass.</li>
 <li><code>dense</code> : Finds the densest subgraph (in terms of qubit link degrees) of the backend to use as the initial qubits.</li>
@@ -173,8 +180,67 @@ TranspileLayout(initial_layout=Layout({
 19: &lt;Qubit register=(21, "ancilla"), index=19&gt;,
 20: &lt;Qubit register=(21, "ancilla"), index=20&gt;
 }), input_qubit_mapping={&lt;Qubit register=(6, "q"), index=0&gt;: 0, &lt;Qubit register=(6, "q"), index=1&gt;: 1, &lt;Qubit register=(6, "q"), index=2&gt;: 2, &lt;Qubit register=(6, "q"), index=3&gt;: 3, &lt;Qubit register=(6, "q"), index=4&gt;: 4, &lt;Qubit register=(6, "q"), index=5&gt;: 5, &lt;Qubit register=(21, "ancilla"), index=0&gt;: 6, &lt;Qubit register=(21, "ancilla"), index=1&gt;: 7, &lt;Qubit register=(21, "ancilla"), index=2&gt;: 8, &lt;Qubit register=(21, "ancilla"), index=3&gt;: 9, &lt;Qubit register=(21, "ancilla"), index=4&gt;: 10, &lt;Qubit register=(21, "ancilla"), index=5&gt;: 11, &lt;Qubit register=(21, "ancilla"), index=6&gt;: 12, &lt;Qubit register=(21, "ancilla"), index=7&gt;: 13, &lt;Qubit register=(21, "ancilla"), index=8&gt;: 14, &lt;Qubit register=(21, "ancilla"), index=9&gt;: 15, &lt;Qubit register=(21, "ancilla"), index=10&gt;: 16, &lt;Qubit register=(21, "ancilla"), index=11&gt;: 17, &lt;Qubit register=(21, "ancilla"), index=12&gt;: 18, &lt;Qubit register=(21, "ancilla"), index=13&gt;: 19, &lt;Qubit register=(21, "ancilla"), index=14&gt;: 20, &lt;Qubit register=(21, "ancilla"), index=15&gt;: 21, &lt;Qubit register=(21, "ancilla"), index=16&gt;: 22, &lt;Qubit register=(21, "ancilla"), index=17&gt;: 23, &lt;Qubit register=(21, "ancilla"), index=18&gt;: 24, &lt;Qubit register=(21, "ancilla"), index=19&gt;: 25, &lt;Qubit register=(21, "ancilla"), index=20&gt;: 26}, final_layout=None, _input_qubit_count=6, _output_qubit_list=[&lt;Qubit register=(27, "q"), index=0&gt;, &lt;Qubit register=(27, "q"), index=1&gt;, &lt;Qubit register=(27, "q"), index=2&gt;, &lt;Qubit register=(27, "q"), index=3&gt;, &lt;Qubit register=(27, "q"), index=4&gt;, &lt;Qubit register=(27, "q"), index=5&gt;, &lt;Qubit register=(27, "q"), index=6&gt;, &lt;Qubit register=(27, "q"), index=7&gt;, &lt;Qubit register=(27, "q"), index=8&gt;, &lt;Qubit register=(27, "q"), index=9&gt;, &lt;Qubit register=(27, "q"), index=10&gt;, &lt;Qubit register=(27, "q"), index=11&gt;, &lt;Qubit register=(27, "q"), index=12&gt;, &lt;Qubit register=(27, "q"), index=13&gt;, &lt;Qubit register=(27, "q"), index=14&gt;, &lt;Qubit register=(27, "q"), index=15&gt;, &lt;Qubit register=(27, "q"), index=16&gt;, &lt;Qubit register=(27, "q"), index=17&gt;, &lt;Qubit register=(27, "q"), index=18&gt;, &lt;Qubit register=(27, "q"), index=19&gt;, &lt;Qubit register=(27, "q"), index=20&gt;, &lt;Qubit register=(27, "q"), index=21&gt;, &lt;Qubit register=(27, "q"), index=22&gt;, &lt;Qubit register=(27, "q"), index=23&gt;, &lt;Qubit register=(27, "q"), index=24&gt;, &lt;Qubit register=(27, "q"), index=25&gt;, &lt;Qubit register=(27, "q"), index=26&gt;])</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Insert SWAPs to satisfy connectivity and compare depth and two-qubit gate growth.</p></section>
-<section aria-labelledby="section-16-4-heading" class="book-section" id="section-16-4"><h2 id="section-16-4-heading">16.4 Routing stage</h2>
+<h3>Manual qubit layout</h3>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+from qiskit.visualization import plot_circuit_layout
+
+# Your virtual circuit (2 qubits)
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+
+display(qc.draw("mpl"))
+backend = FakeKolkataV2()
+
+# Force Virtual q0 -&gt; Physical Q3 and Virtual q1 -&gt; Physical Q4
+my_layout = [3, 4] 
+
+pm = generate_preset_pass_manager(
+    optimization_level=3, 
+    backend=backend, 
+    initial_layout=my_layout
+)
+
+transpiled_qc = pm.run(qc)
+display(transpiled_qc.draw("mpl"))
+display(plot_circuit_layout(transpiled_qc, backend))
+# Verify the mapping
+print(f"Initial Layout: {transpiled_qc.layout.initial_layout}")</code></pre><figure class="nb-figure"><img alt="Device map drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-013-0.png"/></figure><figure class="nb-figure"><img alt="Device map drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-013-1.png"/></figure><figure class="nb-figure"><img alt="Device map drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-013-2.png"/></figure><pre class="nb-output"><code>Initial Layout: Layout({
+3: &lt;Qubit register=(2, "q"), index=0&gt;,
+4: &lt;Qubit register=(2, "q"), index=1&gt;,
+0: &lt;Qubit register=(25, "ancilla"), index=0&gt;,
+1: &lt;Qubit register=(25, "ancilla"), index=1&gt;,
+2: &lt;Qubit register=(25, "ancilla"), index=2&gt;,
+5: &lt;Qubit register=(25, "ancilla"), index=3&gt;,
+6: &lt;Qubit register=(25, "ancilla"), index=4&gt;,
+7: &lt;Qubit register=(25, "ancilla"), index=5&gt;,
+8: &lt;Qubit register=(25, "ancilla"), index=6&gt;,
+9: &lt;Qubit register=(25, "ancilla"), index=7&gt;,
+10: &lt;Qubit register=(25, "ancilla"), index=8&gt;,
+11: &lt;Qubit register=(25, "ancilla"), index=9&gt;,
+12: &lt;Qubit register=(25, "ancilla"), index=10&gt;,
+13: &lt;Qubit register=(25, "ancilla"), index=11&gt;,
+14: &lt;Qubit register=(25, "ancilla"), index=12&gt;,
+15: &lt;Qubit register=(25, "ancilla"), index=13&gt;,
+16: &lt;Qubit register=(25, "ancilla"), index=14&gt;,
+17: &lt;Qubit register=(25, "ancilla"), index=15&gt;,
+18: &lt;Qubit register=(25, "ancilla"), index=16&gt;,
+19: &lt;Qubit register=(25, "ancilla"), index=17&gt;,
+20: &lt;Qubit register=(25, "ancilla"), index=18&gt;,
+21: &lt;Qubit register=(25, "ancilla"), index=19&gt;,
+22: &lt;Qubit register=(25, "ancilla"), index=20&gt;,
+23: &lt;Qubit register=(25, "ancilla"), index=21&gt;,
+24: &lt;Qubit register=(25, "ancilla"), index=22&gt;,
+25: &lt;Qubit register=(25, "ancilla"), index=23&gt;,
+26: &lt;Qubit register=(25, "ancilla"), index=24&gt;
+})</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Assign virtual qubits to physical qubits using automatic strategies or explicit manual layouts.</p>
+<aside aria-label="Try it 16.2" class="qp-ch-obj"><p><strong>Try it (16.2):</strong> Inspect virtual-to-physical mapping with plot_circuit_layout().</p></aside>
+</section>
+<section aria-labelledby="section-16-3-heading" class="book-section" id="section-16-3">
+<h2 id="section-16-3-heading">16.3 Routing &amp; SWAP overhead</h2>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
     SabreSwap,                 # most common heuristic routing in 2.x presets
     CommutationAnalysis,       # often used before/after routing
@@ -231,61 +297,6 @@ Passes included in the routing stage (preset with routing_method='sabre'):
 
 Circuit after full pipeline (including routing):</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-011-1.png"/></figure><pre class="nb-output"><code>Depth after routing: 22
 Operations: OrderedDict({'ry': 12, 'rz': 12, 'cx': 8, 'swap': 5, 'cz': 2, 'h': 1, 'barrier': 1, 'reset': 1})</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Routing stage directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-16-5-heading" class="book-section" id="section-16-5"><h2 id="section-16-5-heading">16.5 Manual Layout</h2>
-<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
-from qiskit.transpiler import generate_preset_pass_manager
-from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
-from qiskit.visualization import plot_circuit_layout
-
-# Your virtual circuit (2 qubits)
-qc = QuantumCircuit(2)
-qc.h(0)
-qc.cx(0, 1)
-
-display(qc.draw("mpl"))
-backend = FakeKolkataV2()
-
-# Force Virtual q0 -&gt; Physical Q3 and Virtual q1 -&gt; Physical Q4
-my_layout = [3, 4] 
-
-pm = generate_preset_pass_manager(
-    optimization_level=3, 
-    backend=backend, 
-    initial_layout=my_layout
-)
-
-transpiled_qc = pm.run(qc)
-display(transpiled_qc.draw("mpl"))
-display(plot_circuit_layout(transpiled_qc, backend))
-# Verify the mapping
-print(f"Initial Layout: {transpiled_qc.layout.initial_layout}")</code></pre><figure class="nb-figure"><img alt="Device map drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-013-0.png"/></figure><figure class="nb-figure"><img alt="Device map drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-013-1.png"/></figure><figure class="nb-figure"><img alt="Device map drawn by the code above" loading="lazy" src="assets/notebooks/16-transpilation-013-2.png"/></figure><pre class="nb-output"><code>Initial Layout: Layout({
-3: &lt;Qubit register=(2, "q"), index=0&gt;,
-4: &lt;Qubit register=(2, "q"), index=1&gt;,
-0: &lt;Qubit register=(25, "ancilla"), index=0&gt;,
-1: &lt;Qubit register=(25, "ancilla"), index=1&gt;,
-2: &lt;Qubit register=(25, "ancilla"), index=2&gt;,
-5: &lt;Qubit register=(25, "ancilla"), index=3&gt;,
-6: &lt;Qubit register=(25, "ancilla"), index=4&gt;,
-7: &lt;Qubit register=(25, "ancilla"), index=5&gt;,
-8: &lt;Qubit register=(25, "ancilla"), index=6&gt;,
-9: &lt;Qubit register=(25, "ancilla"), index=7&gt;,
-10: &lt;Qubit register=(25, "ancilla"), index=8&gt;,
-11: &lt;Qubit register=(25, "ancilla"), index=9&gt;,
-12: &lt;Qubit register=(25, "ancilla"), index=10&gt;,
-13: &lt;Qubit register=(25, "ancilla"), index=11&gt;,
-14: &lt;Qubit register=(25, "ancilla"), index=12&gt;,
-15: &lt;Qubit register=(25, "ancilla"), index=13&gt;,
-16: &lt;Qubit register=(25, "ancilla"), index=14&gt;,
-17: &lt;Qubit register=(25, "ancilla"), index=15&gt;,
-18: &lt;Qubit register=(25, "ancilla"), index=16&gt;,
-19: &lt;Qubit register=(25, "ancilla"), index=17&gt;,
-20: &lt;Qubit register=(25, "ancilla"), index=18&gt;,
-21: &lt;Qubit register=(25, "ancilla"), index=19&gt;,
-22: &lt;Qubit register=(25, "ancilla"), index=20&gt;,
-23: &lt;Qubit register=(25, "ancilla"), index=21&gt;,
-24: &lt;Qubit register=(25, "ancilla"), index=22&gt;,
-25: &lt;Qubit register=(25, "ancilla"), index=23&gt;,
-26: &lt;Qubit register=(25, "ancilla"), index=24&gt;
-})</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Manual Layout directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 16 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 16):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="17-optimization-passes.html">Chapter 17: Optimization Levels, Custom Passes &amp; Scheduling</a>.</p><ul><li>Compare gate counts before and after basis translation to [rz, sx, cx].</li><li>Inspect virtual-to-physical mapping with plot_circuit_layout().</li><li>Measure SWAP and CNOT overhead for a GHZ circuit on a linear vs. heavy-hex map.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Insert SWAPs to satisfy connectivity and compare depth and two-qubit gate growth.</p>
+<aside aria-label="Try it 16.3" class="qp-ch-obj"><p><strong>Try it (16.3):</strong> Measure SWAP and CNOT overhead for a GHZ circuit on a linear vs. heavy-hex map. Next up: <a href="17-optimization-passes.html">Chapter 17: Optimization Levels, Custom Passes &amp; Scheduling</a>.</p></aside>
+</section>

@@ -399,12 +399,10 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "Phase encoding gave us two ways to read phases. The Hadamard test reads one phase as the bias of a coin, and a layer of Hadamards reads a whole pattern of signs \\((-1)^{s\\cdot x}\\) in one step. Simon’s problem showed how such reads, repeated and combined classically, uncover a hidden subgroup.",
-   "Many problems produce a richer pattern: phases that advance steadily with a number, \\(e^{2\\pi ixy/N}\\), like the hand of a clock. Periodic functions produce them, and so do controlled powers of a unitary acting on one of its eigenstates. Signs are the case \\(N=2\\). Which transform reads a clock pattern for general \\(N\\), and can we build it with few gates?",
-   "We find that transform, the quantum Fourier transform, from the requirement that clock patterns for different numbers be distinguishable, and build it with \\(O(n^2)\\) gates on \\(n\\) qubits. Feeding it the phases kicked back by controlled powers gives phase estimation, which reads the eigenvalues of a unitary to many digits. Modular multiplication has the order of a number as an eigenphase, so phase estimation finds orders, and continued fractions recover the order from an approximate sample. A short classical argument then turns orders into factors, which is Shor’s algorithm, and the same strategy solves a whole family of hidden subgroup problems.",
-   "Fourier sampling returns a useful outcome only with some probability, which raises the question of how to make a small probability large."
+   "In Phase Encoding, Hadamard interference extracted hidden linear structure over bits using signs ±1. When a hidden pattern is periodic over integers instead of bitstrings, signs are no longer enough—we need complex roots of unity spaced evenly around the unit circle.",
+   "The Quantum Fourier Transform turns periodic superpositions into sharp frequency peaks. Paired with controlled unitary powers, it yields phase estimation, order finding, and Shor’s factoring algorithm."
   ],
-  "intro": "The Fourier transform turns an unknown shift into an invisible phase and a hidden period into a visible frequency."
+  "intro": "Build the Quantum Fourier Transform, estimate unitary eigenphases, and reduce integer factoring to period finding."
  },
  {
   "stem": "04-amplitude-manipulation",
@@ -504,12 +502,10 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "In Quantum Computing we met Grover search: one marked item among \\(N\\), found with about \\(\\sqrt N\\) queries. Since then we have learned to build clean oracles, to reflect about any state we can prepare, and to read eigenphases with phase estimation.",
-   "Search is a special case of a broader situation. Suppose some procedure, a heuristic, a sampler, or a randomized algorithm made reversible, produces a good answer with small probability, and good answers can be recognized. Can we raise the success probability without already knowing a good answer? And if we only want to know how likely success is, can we learn that probability faster than by sampling?",
-   "We find that two reflections, one about the prepared state and one about the good answers, compose into a rotation in a plane, and the rotation moves the state toward success. Because a rotation can overshoot, we must decide how many times to apply it, and changing the phases of the reflections gives exact or overshoot-free versions. A rotation’s angle is an eigenphase, so phase estimation can measure it, which estimates probabilities with quadratically fewer calls than sampling. We then build a minimum-finding algorithm from these pieces and prove that no algorithm searches an unstructured list faster.",
-   "Amplification is one rotation fixed by two reflections; letting the reflections be chosen by a graph gives a quantum walk."
+   "Fourier methods exploit global algebraic structure such as periodicity. When a search space has no algebraic symmetry—only a clean oracle that recognizes valid solutions—we turn from frequency interference to geometry.",
+   "Two reflections in the two-dimensional good–bad plane compose into a fixed rotation toward the marked subspace. Repeating that rotation amplifies solution amplitudes quadratically faster than classical sampling, and estimating its rotation angle yields quadratic speedups for counting and mean estimation."
   ],
-  "intro": "Amplification and estimation are two uses of one rotation: apply it to raise a probability, or measure its angle to learn the probability."
+  "intro": "Turn pairs of reflections into planar rotations for search, fixed-point amplification, and amplitude estimation."
  },
  {
   "stem": "05-quantum-walks",
@@ -614,12 +610,10 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "Amplitude amplification composed two reflections into a rotation. The rotation moved a prepared state toward the good answers in about \\(1/\\sqrt p\\) steps, where classical repetition needs \\(1/p\\), and a lower bound showed that unstructured search can do no better.",
-   "Most search problems have structure. A classical algorithm often exploits it by a random walk: wander on a graph, step to random neighbours, and look at where you end up. Its cost is set by how quickly the walk spreads and mixes. What happens if the walker moves in superposition, so that routes to the same vertex carry amplitudes that can cancel or reinforce? Can such a walk find things faster than its classical counterpart?",
-   "We first try to make a random walk coherent and find that the walker must carry a coin, and the resulting walk spreads quadratically faster than a random one. To explain that speed we need a walk that flows continuously in time, which requires the exponential of a matrix, and its eigenvectors on a cycle are Fourier modes whose phases advance at fixed speeds. For a general graph the eigenvectors are unknown, so we build a walk from two reflections chosen by a classical Markov chain, as in amplification. Its rotation angles turn a classical spectral gap \\(\\delta\\) into a quantum gap of order \\(\\sqrt\\delta\\), and that gives quadratic speedups for search on graphs and an optimal algorithm for element distinctness.",
-   "The walk’s rotations come from a matrix of overlaps, and the same mechanism will act on any matrix once we can place it inside a unitary."
+   "Amplitude amplification treats a search space as an unstructured set where every state is one reflection away from every other. Real problems often live on graphs whose edges restrict how a state can move.",
+   "Quantum walks replace diffusive random steps with coherent amplitudes—either via coin-and-shift operators, continuous graph Hamiltonians, or Szegedy reflections—spreading ballistically across paths and achieving quadratic hitting-time speedups for graph search and element distinctness."
   ],
-  "intro": "A quantum walk is amplitude amplification with reflections chosen by a graph: a gap δ becomes √δ."
+  "intro": "Construct discrete, continuous, and reflection-based quantum walks and analyze their quadratic graph-search speedups."
  },
  {
   "stem": "06-operator-embedding",
@@ -724,12 +718,10 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "Every operation so far has been unitary. Kickback, the Fourier transform, reflections and walks all preserve the length of every state, and phase estimation reads the eigenvalues of unitaries.",
-   "Many of the problems we would like to solve are about matrices that are not unitary: a Hamiltonian whose eigenvalues we want, a system of linear equations to invert, a projector to apply. A quantum circuit preserves lengths, and these matrices change them. How can a circuit apply a matrix that does not preserve length?",
-   "We find that it can if the missing length is sent into another branch: the matrix becomes one block of a larger unitary, acting on the system together with ancilla qubits, and it takes effect when the ancillas return to zero. To build such block encodings we add unitaries coherently with an ancilla that chooses the term, which covers Hamiltonians written as sums of Pauli strings. Encodings of two matrices then multiply, their errors add, and when the encoded matrix is proportional to a unitary its success probability can be raised to one without knowing the input. Finally we ask what it costs to supply an encoding when the matrix is given by a rule or as stored data, which decides whether a claimed speedup survives.",
-   "A block encoding applies its matrix once, and most algorithms want a function of the matrix instead."
+   "Every quantum circuit is unitary, yet linear systems, Hamiltonians, and Markov transition matrices are rarely unitary. To process general matrices on a quantum computer, we embed a rescaled copy of A/α inside the top-left block of a larger unitary.",
+   "Block encodings and Linear Combinations of Unitaries (LCU) turn non-unitary linear algebra into composable unitary subroutines—while making the normalization cost α, ancilla overhead, and data-access assumptions completely explicit."
   ],
-  "intro": "A block encoding is the interface between matrices and circuits: it makes clear what an algorithm consumes, and what supplying that costs."
+  "intro": "Embed non-unitary operators into unitary circuits via block encodings and LCU, and audit their access models."
  },
  {
   "stem": "07-polynomial-transformations",
@@ -817,12 +809,10 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "A block encoding places a matrix inside a unitary. With linear combinations of unitaries we can build one for any Hamiltonian written as a sum of Pauli strings, and encodings multiply, so a sequence of them applies a product of matrices.",
-   "Most algorithms want a function of the matrix rather than the matrix itself: an inverse to solve equations, an exponential to simulate dynamics, a projector to isolate the ground state. Measuring the eigenvalues first and then acting would collapse the superposition the algorithm depends on, and multiplying encodings loses success probability with every factor. How can we apply a function to every eigenvalue at once, coherently and at modest cost?",
-   "We start with one qubit and one unknown number. Repeating a rotation that encodes the number, with chosen phase shifts in between, produces a response that is a polynomial in the number, and the conditions on reachable polynomials follow from the structure of the sequence. To act on a matrix we then need, for each eigenvalue, a rotation of the same kind, and qubitization turns any suitable block encoding into exactly that, one plane per eigenvalue; singular value transformation extends the idea to matrices that are not Hermitian. Algorithm design then becomes polynomial approximation, and the degree of the polynomial is the number of calls, which we work out for filters, matrix inversion and simulation.",
-   "Polynomial simulation is one way to build \\(e^{-iHt}\\); assembling it from short evolutions under the individual terms is the other."
+   "Once a matrix A is block-encoded inside a unitary, the next question is how to transform its spectrum—filtering out unwanted eigenstates, inverting A to solve linear systems, or exponentiating e^(−iAt) for dynamics.",
+   "Quantum Signal Processing (QSP) interleaves a single signal rotation with tunable Z-phases to synthesize bounded polynomials of definite parity. Qubitization and Quantum Singular Value Transformation (QSVT) lift that one-qubit trick directly to the eigenvalues and singular values of any block-encoded matrix."
   ],
-  "intro": "Choose a polynomial, and the phases that implement it act on every eigenvalue of an encoded matrix in parallel; degree is cost."
+  "intro": "Synthesize matrix polynomials via QSP, qubitization, and QSVT to unify filtering, matrix inversion, and simulation."
  },
  {
   "stem": "08-evolution-engineering",
@@ -915,12 +905,10 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "Polynomial transformations gave one way to build \\(e^{-iHt}\\): encode \\(H\\) in a block, qubitize it, and apply a polynomial approximation of the exponential, with degree close to \\(\\lambda t\\). Simulating quantum systems was the first reason anyone wanted a quantum computer, and it remains the application with the clearest case for an advantage. A classical computer tracking \\(n\\) qubits needs \\(2^n\\) numbers; a quantum computer needs \\(n\\) qubits and a circuit for \\(e^{-iHt}\\).",
-   "Block encodings cost ancillas and elaborate PREPARE and SELECT circuits. A Hamiltonian is usually a sum of simple terms, and each term on its own is easy to exponentiate. Can we build the whole evolution from short evolutions under the terms, and how large is the error when the terms do not commute?",
-   "We find that alternating short evolutions is exact for commuting terms and errs by an amount set by the commutator otherwise, which tells us how many steps a given accuracy needs. Making the alternation symmetric cancels the leading error, and recursion gives formulas of any even order. Each short evolution then becomes a small circuit, which lets us compare product formulas fairly with polynomial methods and list the errors that lie outside the circuit altogether. Finally we change the Hamiltonian itself, slowly, to carry an easy ground state into a useful one, and find that success depends on an energy gap that is rarely known.",
-   "When the gap is unknown, the remaining option is to give up guarantees and tune a short circuit by measurement."
+   "Simulating quantum time evolution e^(−iHt) is the original motivation for quantum computing and a core subroutine across chemistry and physics. Even when H is a sum of simple local terms, non-commuting pieces prevent us from exponentiating each term once.",
+   "This chapter develops Trotter–Suzuki product formulas, compiles Pauli exponentials into elementary gates, compares product formulas against LCU and QSVT across regimes, and analyzes adiabatic evolution controlled by the spectral gap."
   ],
-  "intro": "Evolution can be assembled from short steps whose error is set by commutators, or steered by slow change whose success is set by a gap."
+  "intro": "Engineer Hamiltonian time evolution with product formulas and adiabatic paths, and compare simulation regimes."
  },
  {
   "stem": "09-variational-methods",
@@ -1008,12 +996,10 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "Every algorithm so far came with a guarantee: a proof that it succeeds and a count of what it costs. Phase estimation reads energies to precision \\(\\epsilon\\) with about \\(1/\\epsilon\\) coherent steps, product formulas and polynomials build \\(e^{-iHt}\\) with bounded error, and slow evolution prepares ground states when the gap is large.",
-   "Each guarantee came with long, precise, coherent circuits, and adiabatic evolution needed a gap that is rarely known. Suppose we accept a short circuit with adjustable angles, measure how good its output is, and let a classical optimizer turn the knobs. What can such a bargain deliver, and what can we still prove about it?",
-   "We set up the bargain on an example small enough to solve exactly: a short circuit fixes the family of states we can reach, and the quantity to minimize is an expectation value estimated from measurements, whose cost in shots we count. Optimizing it needs gradients, which shifted circuits supply exactly, and noise from sampling and hardware then disturbs every step, while for many circuits the gradients vanish as the system grows. With these limits in view, we examine the variational eigensolver and the quantum approximate optimization algorithm for what can be proved, what can only be tested, and what evidence would establish an advantage.",
-   "Here measurement served only between circuits; next it acts inside them."
+   "Fault-tolerant algorithms like phase estimation and QSVT deliver provable asymptotic speedups but demand deep, error-corrected circuits. Near-term devices instead trade circuit depth for a classical feedback loop over a parameterized ansatz U(θ).",
+   "We examine variational algorithms—VQE and QAOA—honestly: how objectives are estimated from Pauli measurements, how parameter-shift gradients work, and where shot noise, hardware noise, and barren plateaus limit trainability."
   ],
-  "intro": "A variational algorithm is a heuristic: it can be useful, but only evidence of the right kind can show that it is."
+  "intro": "Build parameterized variational circuits, compute parameter-shift gradients, and evaluate trainability and shot budgets."
  },
  {
   "stem": "10-adaptive-measurement",
@@ -1101,11 +1087,9 @@
    "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
   },
   "opening": [
-   "So far a measurement has been the end of a computation, or a report sent to a classical optimizer between runs. Every technique before it, from kickback to qubitization, was coherent until the final readout.",
-   "A measurement outcome is a classical bit, available the moment it is obtained. Could it choose what happens next: which correction to apply, which basis to measure in, whether to try again? And if it can, what does that buy that coherent control cannot?",
-   "We first track computations that branch on mid-circuit outcomes and find that branching can often be traded for coherent control, and the reverse. The reverse trade rebuilds phase estimation with a single control qubit and classical feedback, which raises the question of the ultimate limit on estimating a phase. Finally measurement performs the computation itself: gates teleported through entangled states, whole computations driven by adaptive measurements, and the non-Clifford gates of fault-tolerant machines supplied by injected magic states.",
-   "With measurement inside the circuit, every stage of the design process we began with has a technique behind it."
+   "So far, measurement has appeared only at the end of a circuit to read out a final answer. Allowing mid-circuit measurements whose classical outcomes steer later gates unlocks a different set of trade-offs.",
+   "Classical feed-forward lets us compress multi-qubit phase estimation onto a single recycled ancilla, teleport non-Clifford gates via magic-state injection, and perform universal computation purely by adaptive measurements on entangled cluster states."
   ],
-  "intro": "A measurement outcome is information available mid-computation; used well, it saves qubits, removes randomness, and even applies gates."
+  "intro": "Use mid-circuit measurement and classical feed-forward for iterative phase estimation, gate teleportation, and MBQC."
  }
 ]

@@ -1,0 +1,441 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to distinguish, quantify, compress, transmit, protect, and secure information carried by quantum systems—returning repeatedly to nonorthogonal states, a Bell pair, and a noisy channel.",
+    "note": "Four-part, 16-chapter arc from distinguishability and pure states to quantum error correction, capacity, and cryptography.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "foundations",
+      "title": "Distinguishability & States",
+      "colour": "--blue",
+      "outcome": "Frame information through distinguishability, classical entropy, pure quantum states, composite systems, and density operators.",
+      "modules": [
+        {
+          "title": "Information and Distinguishability",
+          "level": "Recognize",
+          "objective": "Explain why information depends on both a physical encoding and a receiver’s ability to distinguish preparations using conditional probabilities.",
+          "sections": [
+            {
+              "title": "Messages and Encodings",
+              "objective": "Separate physical carriers, encodings, decoders, and state descriptions from what each party knows.",
+              "level": "Recognize",
+              "deliverable": "Write out the encoding, detector response, and decoding rule for a two-card lamp channel and identify whether the preparations are perfectly distinguishable."
+            },
+            {
+              "title": "Uncertainty",
+              "objective": "Combine prior probabilities with detector likelihoods to update beliefs by conditioning on an observation.",
+              "level": "Recognize",
+              "deliverable": "Given \\(p(A)=0.75\\), \\(p(R\\mid A)=0.2\\), and \\(p(R\\mid B)=0.8\\), compute \\(p(B\\mid R)\\) and contrast it with \\(p(R\\mid B)\\)."
+            },
+            {
+              "title": "Information Tasks",
+              "objective": "Distinguish learning, preserving, and transmitting as separate tasks with their own success criteria.",
+              "level": "Recognize",
+              "deliverable": "Evaluate the rule “red means B, dark means A” by computing its overall success probability and comparing it to guessing the prior alone."
+            }
+          ]
+        },
+        {
+          "title": "Classical Information",
+          "level": "Recognize",
+          "objective": "Quantify correlation, compression limits, and reliable communication rates for classical probability distributions and noisy channels.",
+          "sections": [
+            {
+              "title": "Probability and Correlation",
+              "objective": "Compute joint, marginal, and conditional probabilities and test whether two variables are independent or correlated.",
+              "level": "Recognize",
+              "deliverable": "Build a \\(2\\times 2\\) joint probability table for a correlated source and verify that \\(p(X,Y)\\neq p(X)p(Y)\\)."
+            },
+            {
+              "title": "Entropy and Compression",
+              "objective": "Calculate Shannon entropy and relate it to optimal prefix-free codeword lengths and typical sequences.",
+              "level": "Recognize",
+              "deliverable": "Compute \\(H(X)\\) for a biased coin with \\(p=0.25\\) and explain why block coding beats symbol-by-symbol coding."
+            },
+            {
+              "title": "Noisy Communication",
+              "objective": "Model a noisy classical channel with transition probabilities and compute its mutual information and decoding error.",
+              "level": "Recognize",
+              "deliverable": "Evaluate the error probability and mutual information of a binary symmetric channel with flip probability \\(q=0.1\\)."
+            }
+          ]
+        },
+        {
+          "title": "Quantum States",
+          "level": "Build",
+          "objective": "Represent pure qubit states with complex amplitudes, compute inner products and relative phases, and predict unitary evolution and projective measurement.",
+          "sections": [
+            {
+              "title": "Amplitudes",
+              "objective": "Distinguish global phase from relative phase and compute interference probabilities from complex amplitudes.",
+              "level": "Build",
+              "deliverable": "Show that \\(\\frac{1}{\\sqrt{2}}(\\lvert 0\\rangle + e^{i\\phi}\\lvert 1\\rangle)\\) gives identical \\(Z\\)-basis counts for all \\(\\phi\\) yet differs in the \\(X\\)-basis."
+            },
+            {
+              "title": "State Representations",
+              "objective": "Express states as normalized kets, compute overlaps \\(\\langle\\psi\\mid\\phi\\rangle\\), and connect orthogonality to distinguishability.",
+              "level": "Build",
+              "deliverable": "Calculate \\(\\lvert\\langle 0\\mid +\\rangle\\rvert^2\\) and explain why orthogonal kets correspond to perfectly distinguishable outcomes."
+            },
+            {
+              "title": "Evolution and Readout",
+              "objective": "Apply unitary transformations and compute Born-rule probabilities and post-measurement conditional states.",
+              "level": "Build",
+              "deliverable": "Apply a Hadamard gate to \\(\\lvert +\\rangle\\) and compute the probability and post-measurement state for a \\(Z\\)-basis readout."
+            }
+          ]
+        },
+        {
+          "title": "Composite Systems",
+          "level": "Build",
+          "objective": "Construct multi-qubit joint states using tensor products, distinguish product states from entangled Bell states, and compute marginal and conditional statistics.",
+          "sections": [
+            {
+              "title": "Joint States",
+              "objective": "Build joint basis states and local operations using tensor products \\(\\otimes\\) and matrix multiplication.",
+              "level": "Build",
+              "deliverable": "Compute \\((X\\otimes I)(\\lvert 0\\rangle\\otimes\\lvert +\\rangle)\\) and verify that the result remains a product state."
+            },
+            {
+              "title": "Entanglement",
+              "objective": "Construct the four Bell states and prove mathematically that a Bell state cannot be factored into a product state.",
+              "level": "Build",
+              "deliverable": "Prove by comparing coefficients \\(ad=bc\\) that \\(\\lvert\\Phi^+\\rangle=\\frac{1}{\\sqrt{2}}(\\lvert 00\\rangle+\\lvert 11\\rangle)\\) is not a product state."
+            },
+            {
+              "title": "Joint Measurement",
+              "objective": "Compute marginal and conditional probabilities for joint measurements and contrast quantum correlations with classical shared randomness.",
+              "level": "Build",
+              "deliverable": "Compare the \\(Z\\otimes Z\\) and \\(X\\otimes X\\) correlations of \\(\\lvert\\Phi^+\\rangle\\) against a classically correlated mixture of \\(\\lvert 00\\rangle\\) and \\(\\lvert 11\\rangle\\)."
+            }
+          ]
+        },
+        {
+          "title": "Mixed States",
+          "level": "Build",
+          "objective": "Represent uncertain preparations and subsystems of entangled states with density operators, partial traces, and purifications.",
+          "sections": [
+            {
+              "title": "Uncertain Preparations",
+              "objective": "Construct a density operator from a pure-state ensemble and verify normalization, positivity, and purity.",
+              "level": "Build",
+              "deliverable": "Compute \\(\\rho\\) for a 50/50 mixture of \\(\\lvert 0\\rangle\\) and \\(\\lvert +\\rangle\\), then check \\(\\operatorname{Tr}(\\rho)=1\\) and \\(\\operatorname{Tr}(\\rho^2)<1\\)."
+            },
+            {
+              "title": "Subsystems",
+              "objective": "Apply the partial trace to a composite pure state to obtain the reduced density operator of a single subsystem.",
+              "level": "Build",
+              "deliverable": "Take the partial trace \\(\\operatorname{Tr}_B(\\lvert\\Phi^+\\rangle\\langle\\Phi^+\\rvert)\\) and verify that the reduced state is \\(I/2\\)."
+            },
+            {
+              "title": "Equivalent Descriptions",
+              "objective": "Explain why distinct ensembles with the same density operator are operationally indistinguishable and construct a purification.",
+              "level": "Build",
+              "deliverable": "Show that equal mixtures of \\(\\{\\lvert 0\\rangle,\\lvert 1\\rangle\\}\\) and \\(\\{\\lvert +\\rangle,\\lvert -\\rangle\\}\\) yield the exact same density matrix \\(I/2\\)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "title": "Operations & Measurements",
+      "colour": "--teal",
+      "outcome": "Model open-system channels, general POVM measurements, state discrimination bounds, and fundamental no-go constraints.",
+      "modules": [
+        {
+          "title": "Quantum Operations",
+          "level": "Build",
+          "objective": "Describe open-system quantum evolution using Stinespring dilations, Kraus operator-sum representations, and common qubit noise channels.",
+          "sections": [
+            {
+              "title": "Physical Constructions",
+              "objective": "Construct an irreversible channel on a system by coupling it unitarily to an ancilla and tracing out the ancilla.",
+              "level": "Build",
+              "deliverable": "Apply a CNOT from a qubit to an environment initialized in \\(\\lvert 0\\rangle\\), trace out the environment, and identify the resulting channel."
+            },
+            {
+              "title": "Quantum Channels",
+              "objective": "Verify the completeness relation \\(\\sum_k K_k^\\dagger K_k = I\\) and explain why complete positivity is required for entangled inputs.",
+              "level": "Build",
+              "deliverable": "Check that the Kraus operators for the phase-flip channel satisfy \\(\\sum_k K_k^\\dagger K_k = I\\) and evaluate its action on \\(\\rho\\)."
+            },
+            {
+              "title": "Noise and Composition",
+              "objective": "Analyze depolarizing, dephasing, and amplitude-damping channels and track how composition reduces state distinguishability.",
+              "level": "Build",
+              "deliverable": "Compute the Bloch vector decay of \\(\\lvert +\\rangle\\) under a dephasing channel with probability \\(p\\) and compare it to amplitude damping."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Measurement",
+          "level": "Build",
+          "objective": "Generalize projective measurements to POVMs and quantum instruments, separating outcome statistics from post-measurement state updates.",
+          "sections": [
+            {
+              "title": "Measurement Procedures",
+              "objective": "Model a measurement as a unitary coupling to a meter system followed by a projective readout of the meter.",
+              "level": "Build",
+              "deliverable": "Write the joint system-meter state after a coupling interaction and derive the conditional system state for each meter outcome."
+            },
+            {
+              "title": "General Measurements",
+              "objective": "Verify POVM validity conditions and compute outcome probabilities \\(p(m)=\\operatorname{Tr}(E_m\\rho)\\).",
+              "level": "Build",
+              "deliverable": "Check that a three-outcome trine POVM sums to the identity \\(I\\) and compute its outcome probabilities on \\(\\lvert 0\\rangle\\)."
+            },
+            {
+              "title": "Information and Disturbance",
+              "objective": "Distinguish measurement statistics from state-update rules and show why non-commuting measurements disturb each other.",
+              "level": "Build",
+              "deliverable": "Compare the \\(Z\\)-basis distribution before and after an unrecorded \\(X\\)-basis measurement on \\(\\lvert 0\\rangle\\)."
+            }
+          ]
+        },
+        {
+          "title": "State Discrimination",
+          "level": "Analyze",
+          "objective": "Design optimal minimum-error and unambiguous strategies for discriminating known quantum states and bound accessible classical information.",
+          "sections": [
+            {
+              "title": "Discrimination Tasks",
+              "objective": "Formulate a discrimination task using priors, a decision rule, and error probability for orthogonal versus nonorthogonal states.",
+              "level": "Analyze",
+              "deliverable": "Compute the guessing error of a simple \\(Z\\)-basis measurement distinguishing \\(\\lvert 0\\rangle\\) and \\(\\lvert +\\rangle\\) with equal priors."
+            },
+            {
+              "title": "Optimal Strategies",
+              "objective": "Apply the Helstrom bound for minimum-error discrimination and derive the inconclusive probability for unambiguous discrimination.",
+              "level": "Analyze",
+              "deliverable": "Evaluate the Helstrom bound \\(p_{\\text{succ}}=\\frac{1}{2}(1+\\sqrt{1-\\lvert\\langle\\psi_0\\mid\\psi_1\\rangle\\rvert^2})\\) for \\(\\lvert 0\\rangle\\) and \\(\\lvert +\\rangle\\)."
+            },
+            {
+              "title": "Accessible Information",
+              "objective": "Connect measurement choices on an encoded ensemble to accessible information and the Holevo upper bound.",
+              "level": "Analyze",
+              "deliverable": "Compute the mutual information for a \\(Z\\)-basis measurement on \\(\\{\\lvert 0\\rangle,\\lvert +\\rangle\\}\\) and compare it to the Holevo quantity \\(\\chi\\)."
+            }
+          ]
+        },
+        {
+          "title": "Information Constraints",
+          "level": "Analyze",
+          "objective": "Prove and apply no-cloning, no-broadcasting, and no-signalling constraints, and distinguish what is forbidden from what remains allowed.",
+          "sections": [
+            {
+              "title": "Copying Restrictions",
+              "objective": "Derive the no-cloning theorem from unitarity/inner-product preservation and explain its extension to no-broadcasting.",
+              "level": "Analyze",
+              "deliverable": "Prove that no unitary \\(U\\) can clone both \\(\\lvert 0\\rangle\\) and \\(\\lvert +\\rangle\\) by comparing inner products before and after \\(U\\)."
+            },
+            {
+              "title": "Locality Constraints",
+              "objective": "Prove no-signalling by showing that a local channel or measurement on Alice’s subsystem leaves Bob’s reduced state unchanged.",
+              "level": "Analyze",
+              "deliverable": "Show that Bob’s marginal density matrix after Alice measures \\(\\lvert\\Phi^+\\rangle\\) in the \\(X\\)-basis is still \\(I/2\\)."
+            },
+            {
+              "title": "Scope of Impossibility",
+              "objective": "Clarify the scope of no-go theorems by constructing exact copiers for orthogonal inputs and approximate cloning bounds.",
+              "level": "Analyze",
+              "deliverable": "Verify that a CNOT with an ancilla \\(\\lvert 0\\rangle\\) perfectly copies \\(\\{\\lvert 0\\rangle,\\lvert 1\\rangle\\}\\) yet entangles \\(\\lvert +\\rangle\\)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protocols",
+      "title": "Protocols & Entropy",
+      "colour": "--purple",
+      "outcome": "Use shared entanglement in communication protocols and quantify quantum uncertainty, correlation, and compression limits.",
+      "modules": [
+        {
+          "title": "Entanglement Protocols",
+          "level": "Build",
+          "objective": "Trace teleportation, superdense coding, and entanglement swapping by tracking joint states, classical messages, and consumed resources.",
+          "sections": [
+            {
+              "title": "Teleportation",
+              "objective": "Trace all four measurement branches of quantum teleportation and verify the Pauli correction restores \\(\\lvert\\psi\\rangle\\).",
+              "level": "Build",
+              "deliverable": "Expand \\(\\lvert\\psi\\rangle_A\\lvert\\Phi^+\\rangle_{BC}\\) in the Bell basis on \\(AB\\) and confirm the correction needed when Alice measures \\(\\lvert\\Psi^-\\rangle\\)."
+            },
+            {
+              "title": "Dense Coding",
+              "objective": "Encode a two-bit message in one half of a Bell pair and verify that a joint Bell measurement decodes it with zero error.",
+              "level": "Build",
+              "deliverable": "Map the four messages \\(00, 01, 10, 11\\) to local Pauli gates on a Bell pair and show the resulting states are mutually orthogonal."
+            },
+            {
+              "title": "Entanglement Swapping",
+              "objective": "Track how a Bell measurement on two middle qubits entangles distant particles in entanglement swapping.",
+              "level": "Build",
+              "deliverable": "Compute the conditional state of outer qubits \\(A\\) and \\(D\\) when a Bell measurement on \\(BC\\) yields \\(\\lvert\\Phi^+\\rangle\\)."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Entropy",
+          "level": "Analyze",
+          "objective": "Compute von Neumann entropy, quantum mutual information, conditional entropy, and relative entropy, and interpret their operational meanings.",
+          "sections": [
+            {
+              "title": "State Entropy",
+              "objective": "Compute von Neumann entropy \\(S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho)\\) from the eigenvalues of \\(\\rho\\) and contrast pure and mixed states.",
+              "level": "Analyze",
+              "deliverable": "Compute \\(S(\\rho)\\) for a qubit density matrix with eigenvalues \\(0.8\\) and \\(0.2\\) and verify it equals the binary entropy \\(H_2(0.2)\\)."
+            },
+            {
+              "title": "Correlation Measures",
+              "objective": "Calculate quantum mutual information and conditional entropy and explain what a negative \\(S(A\\mid B)\\) signifies.",
+              "level": "Analyze",
+              "deliverable": "Compute \\(S(A)\\), \\(S(B)\\), \\(S(AB)\\), \\(I(A;B)\\), and \\(S(A\\mid B)\\) for the maximally entangled state \\(\\lvert\\Phi^+\\rangle\\)."
+            },
+            {
+              "title": "Information Inequalities",
+              "objective": "Interpret quantum relative entropy \\(S(\\rho\\Vert\\sigma)\\) as a distinguishability measure and state the data-processing inequality.",
+              "level": "Analyze",
+              "deliverable": "Explain why applying any CPTP noise channel \\(\\mathcal{E}\\) cannot increase \\(S(\\mathcal{E}(\\rho)\\Vert\\mathcal{E}(\\sigma))\\)."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Compression",
+          "level": "Analyze",
+          "objective": "Apply Schumacher’s noiseless coding theorem to determine when sequences of quantum states can be faithfully compressed into typical subspaces.",
+          "sections": [
+            {
+              "title": "Quantum Sources",
+              "objective": "Compute the average density operator of a quantum source ensemble and define faithful recovery using fidelity.",
+              "level": "Analyze",
+              "deliverable": "Calculate the average state \\(\\rho\\) and von Neumann entropy \\(S(\\rho)\\) for an equal-probability source emitting \\(\\lvert 0\\rangle\\) and \\(\\lvert +\\rangle\\)."
+            },
+            {
+              "title": "Typical Subspaces",
+              "objective": "Construct the typical subspace for repeated source emissions and describe the encode/decode projection protocol.",
+              "level": "Analyze",
+              "deliverable": "Determine the dominant typical subspace dimension for \\(n=100\\) copies of a source with \\(S(\\rho)\\approx 0.60\\)."
+            },
+            {
+              "title": "Compression Limits",
+              "objective": "Compare Schumacher compression rate \\(S(\\rho)\\) against classical Shannon entropy \\(H(p)\\) and state its asymptotic assumptions.",
+              "level": "Analyze",
+              "deliverable": "Explain why the source \\(\\{\\lvert 0\\rangle,\\lvert +\\rangle\\}\\) compresses further quantumly (\\(S(\\rho)\\approx 0.60\\)) than classically (\\(H=1\\))."
+            }
+          ]
+        },
+        {
+          "title": "Entanglement Transformations",
+          "level": "Analyze",
+          "objective": "Classify entanglement transformations under LOCC using Schmidt coefficients, majorization, concentration, dilution, and mixed-state distillation.",
+          "sections": [
+            {
+              "title": "Allowed Operations",
+              "objective": "Define LOCC operations and use Schmidt decomposition to test when one bipartite pure state can convert into another.",
+              "level": "Analyze",
+              "deliverable": "Write the Schmidt coefficients of \\(\\sqrt{0.8}\\lvert 00\\rangle+\\sqrt{0.2}\\lvert 11\\rangle\\) and check whether it can deterministically transform to \\(\\lvert\\Phi^+\\rangle\\)."
+            },
+            {
+              "title": "Pure-State Resources",
+              "objective": "Calculate asymptotic entanglement concentration and dilution rates for a pure bipartite source state.",
+              "level": "Analyze",
+              "deliverable": "Compute the entanglement entropy \\(E(\\psi)=S(\\rho_A)\\) of \\(\\sqrt{0.8}\\lvert 00\\rangle+\\sqrt{0.2}\\lvert 11\\rangle\\) in ebits per copy."
+            },
+            {
+              "title": "Mixed-State Resources",
+              "objective": "Distinguish distillable entanglement from entanglement of formation and explain why mixed-state entanglement is irreversible.",
+              "level": "Analyze",
+              "deliverable": "Contrast purifying many noisy Werner states into Bell pairs versus preparing noisy pairs from pure singlets."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protection",
+      "title": "Protection, Capacity & Security",
+      "colour": "--amber",
+      "outcome": "Protect quantum states against noise, determine channel communication rates, and ground cryptographic secrecy in observed statistics.",
+      "modules": [
+        {
+          "title": "Quantum Error Correction",
+          "level": "Build",
+          "objective": "Protect an unknown quantum state against bit- and phase-flip errors using entangled encodings, syndrome measurements, and the Knill–Laflamme conditions.",
+          "sections": [
+            {
+              "title": "Encoding",
+              "objective": "Encode a single logical qubit into multiple physical qubits without cloning and track how local errors affect the joint state.",
+              "level": "Build",
+              "deliverable": "Apply an \\(X_2\\) error to \\(\\alpha\\lvert 000\\rangle+\\beta\\lvert 111\\rangle\\) and verify that the logical superposition stays intact in a shifted subspace."
+            },
+            {
+              "title": "Detection and Recovery",
+              "objective": "Compute parity-check syndrome outcomes and apply conditional recovery unitaries without collapsing the logical state.",
+              "level": "Build",
+              "deliverable": "Determine the \\((Z_1Z_2, Z_2Z_3)\\) syndrome table for all single-qubit \\(X\\) errors on the 3-qubit bit-flip code."
+            },
+            {
+              "title": "Correction Conditions",
+              "objective": "Apply the Knill–Laflamme error-correction conditions to verify whether an error set is correctable by a code.",
+              "level": "Build",
+              "deliverable": "Check why the 3-qubit bit-flip code fails the correction condition for single-qubit \\(Z\\) errors."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Communication",
+          "level": "Evaluate",
+          "objective": "Distinguish classical, entanglement-assisted, and quantum channel capacities and interpret achievability, converse, and coherent information.",
+          "sections": [
+            {
+              "title": "Communication Tasks",
+              "objective": "Classify communication tasks by message type (classical vs. quantum) and available assistance (none vs. shared entanglement).",
+              "level": "Evaluate",
+              "deliverable": "State the resource accounting for unassisted classical, entanglement-assisted classical, and unassisted quantum communication."
+            },
+            {
+              "title": "Coding and Rates",
+              "objective": "Contrast achievability proofs with converse bounds and compare classical and entanglement-assisted capacities.",
+              "level": "Evaluate",
+              "deliverable": "Explain why \\(C_E(\\mathcal{E})\\) is given by a single-letter maximization whereas \\(C(\\mathcal{E})\\) generally requires regularization."
+            },
+            {
+              "title": "Quantum Transmission",
+              "objective": "Compute coherent information for a simple noisy channel and interpret the role of regularization and finite blocklengths.",
+              "level": "Evaluate",
+              "deliverable": "Evaluate the coherent information \\(I_c\\) of a qubit erasure channel with erasure probability \\(p\\) and identify where \\(Q=0\\)."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Cryptography",
+          "level": "Evaluate",
+          "objective": "Trace how quantum key distribution turns nonorthogonal basis choices and error estimation into a provably secret key under explicit assumptions.",
+          "sections": [
+            {
+              "title": "Key Distribution",
+              "objective": "Trace state preparation, basis sifting, and the equivalence between prepare-and-measure and entanglement-based BB84.",
+              "level": "Evaluate",
+              "deliverable": "Complete a 10-round BB84 sifting table and identify which rounds remain in the raw key."
+            },
+            {
+              "title": "From Data to a Key",
+              "objective": "Walk through parameter estimation, error correction, and privacy amplification to turn raw sifted bits into a final key.",
+              "level": "Evaluate",
+              "deliverable": "Estimate the QBER from a sample of sifted bits and explain how privacy amplification shrinks Eve’s remaining information."
+            },
+            {
+              "title": "Security Assumptions",
+              "objective": "Audit the real-world assumptions of QKD: eavesdropping models, classical authentication, device trust, and finite-key effects.",
+              "level": "Evaluate",
+              "deliverable": "List three failure modes (e.g., unauthenticated classical channel, detector mismatch, finite sample fluctuations) that break naive security claims."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

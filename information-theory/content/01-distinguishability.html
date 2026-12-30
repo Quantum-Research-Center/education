@@ -2,8 +2,8 @@
 <p>This sounds like a small problem. Yet it forces us to say what it means for two quantum states to be different <em>in a way we can use</em>. Writing down two unequal matrices is easy; designing an experiment that tells them apart is a distinct task. Quantum information theory connects the two by turning a mathematical difference into a statement about what an observer can accomplish.</p>
 <p>We will keep returning to this one experiment. First we will try a measurement whose behavior we can calculate immediately. Then we will ask whether a better measurement exists and prove when we have found the optimal one. That proof yields an operational measure of state distinguishability. Finally, we will ask what happens when the system passes through noise, or when one kind of wrong answer matters more than the other.</p>
 <aside class="prediction"><p><strong>Scenario to verify.</strong> This chapter develops minimum-error state discrimination, the Helstrom bound, trace distance \(T(\rho,\sigma)\), and Uhlmann fidelity \(F(\rho,\sigma)\). Check the inner product \(\braket{0|+}=1/\sqrt{2}\) to see why no quantum measurement can distinguish \(\ket{0}\) and \(\ket{+}\) without error.</p><details class="prediction-answer"><summary>Key mechanism</summary><p>Zero-error discrimination between two pure states requires orthogonality (\(\braket{\psi|\phi}=0\)). Because \(\braket{0|+}=1/\sqrt{2}\neq 0\), every POVM assigns nonzero overlap to both hypotheses; Section 1.1 derives the exact minimum error probability \((1-1/\sqrt{2})/2\approx 0.1464\).</p></details></aside>
-<section class="book-section" id="section-1-1" aria-labelledby="section-1-1-heading">
-<h2 id="section-1-1-heading">1.1 From matrices to decisions</h2>
+<section aria-labelledby="section-1-1-heading" class="book-section" id="section-1-1">
+<h2 id="section-1-1-heading">1.1 From matrices to decisions</h2><p class="qp-intuition">Translate matrix norms into optimal measurement success probabilities, fidelity bounds, and asymmetric hypothesis tests.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Trace distance</h4><ul><li>\(D(\rho,\sigma) = \frac{1}{2}\|\rho-\sigma\|_1\).</li><li>Directly sets Helstrom success probability: \(p_{\text{opt}} = \frac{1}{2}(1 + D)\).</li><li>Linear operational meaning for single-shot decisions.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Fidelity</h4><ul><li>Squared fidelity \(F(\rho,\sigma) = \left(\mathrm{Tr}\sqrt{\sqrt{\rho}\sigma\sqrt{\rho}}\right)^2\).</li><li>Matches overlap \(|\langle\psi|\phiangle|^2\) for pure states.</li><li>Tightly linked to trace distance via Fuchs–van de Graaf.</li></ul></div></div>
 <h3>1.1.1 The trace norm as a measurement advantage</h3>
 <p>Let us begin with a fair choice: each preparation occurs with probability \(1/2\). Measure in the computational basis \(\{\ket{0},\ket{1}\}\). If the preparation was \(\ket{0}\), you certainly observe \(0\). If it was \(\ket{+}\), you observe \(0\) or \(1\) with equal probability. Outcome \(1\) therefore identifies \(\ket{+}\) without ambiguity, whereas outcome \(0\) leaves both preparations possible.</p>
 <p>What should we guess when we see \(0\)? Across many trials, half of all runs start with \(\ket{0}\) and produce \(0\), while one quarter start with \(\ket{+}\) and produce \(0\). Conditional on outcome \(0\), \(\ket{0}\) is twice as likely as \(\ket{+}\). Our decision rule should therefore guess \(\ket{0}\) on outcome \(0\) and \(\ket{+}\) on outcome \(1\). Its overall success probability is</p>
@@ -39,12 +39,12 @@
 \[T(\rho,\sigma)=\frac1{\sqrt2},\qquad p_{\mathrm{guess}}=\frac{1+1/\sqrt2}{2}=\cos^2\!\left(\frac{\pi}{8}\right)\approx 0.853553.\]
 <p>Our initial \(75\%\) strategy was suboptimal. The positive eigenvector of \(D\) is \(\ket{m_\rho}=\cos(\pi/8)\ket{0}-\sin(\pi/8)\ket{1}\), paired with the orthogonal vector \(\ket{m_\sigma}=\sin(\pi/8)\ket{0}+\cos(\pi/8)\ket{1}\). Instead of aligning the measurement with \(\ket{0}\), the Helstrom basis straddles \(\ket{0}\) and \(\ket{+}\) symmetrically, tilting by \(\pi/8\) (\(22.5^\circ\)) away from each state so both conditional success probabilities equal \(\cos^2(\pi/8)\approx 85.4\%\).</p>
 <figure class="book-drawing" id="figure-helstrom-qubit">
-<div class="drawing-scroll" role="region" tabindex="0" aria-label="Comparison of computational-basis and Helstrom measurements in the qubit state-vector plane; scroll horizontally on small screens">
-<svg class="book-figure" id="helstrom-qubit-svg" viewBox="0 0 680 258" role="img" aria-labelledby="helstrom-qubit-title helstrom-qubit-desc" xmlns="http://www.w3.org/2000/svg">
+<div aria-label="Comparison of computational-basis and Helstrom measurements in the qubit state-vector plane; scroll horizontally on small screens" class="drawing-scroll" role="region" tabindex="0">
+<svg aria-labelledby="helstrom-qubit-title helstrom-qubit-desc" class="book-figure" id="helstrom-qubit-svg" role="img" viewbox="0 0 680 258" xmlns="http://www.w3.org/2000/svg">
 <title id="helstrom-qubit-title">Computational-basis measurement versus optimal Helstrom measurement for |0⟩ and |+⟩</title>
 <desc id="helstrom-qubit-desc">Two side-by-side real state-vector diagrams. On the left, measuring in {|0⟩, |1⟩} aligns with |0⟩ (angle 0) and leaves |+⟩ at angle pi/4, giving conditional success probabilities 1 and 1/2 (average 3/4 = 0.75). On the right, the Helstrom basis {|m_rho⟩, |m_sigma⟩} tilts by -pi/8 so both candidate states lie at angle pi/8 from their assigned measurement axes, equalizing conditional success at cos^2(pi/8) ≈ 0.854.</desc>
 <defs>
-<marker id="hq-arrow-state" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="context-stroke"/></marker>
+<marker id="hq-arrow-state" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0 1L9 5L0 9Z" fill="context-stroke"></path></marker>
 </defs>
 <style>
 #helstrom-qubit-svg text { font: 14px Georgia, serif; fill: var(--ink, #272c30); }
@@ -58,49 +58,48 @@ html[data-theme="dark"] #helstrom-qubit-svg .hq-state { stroke: #63c7c4; }
 html[data-theme="dark"] #helstrom-qubit-svg .hq-meas { stroke: #e39a68; }
 </style>
 <!-- Left panel: Computational basis -->
-<text class="hq-title" x="165" y="24" text-anchor="middle">Computational basis (75% success)</text>
-<circle class="hq-grid" cx="145" cy="158" r="96"/>
-<line class="hq-grid" x1="145" y1="158" x2="145" y2="54"/>
-<line class="hq-grid" x1="145" y1="158" x2="250" y2="158"/>
-<path class="hq-arc" d="M 187 158 A 42 42 0 0 0 174.7 128.3"/>
-<text x="196" y="143" data-tex="\pi/4" text-anchor="start">π/4</text>
-<line class="hq-state" x1="145" y1="158" x2="241" y2="158"/>
-<line class="hq-state" x1="145" y1="158" x2="212.9" y2="90.1"/>
-<line class="hq-meas" x1="145" y1="158" x2="145" y2="62"/>
-<text x="248" y="163" data-tex="\ket{0}" text-anchor="start">|0⟩</text>
-<text x="219" y="86" data-tex="\ket{+}" text-anchor="start">|+⟩</text>
-<text x="145" y="52" data-tex="\ket{1}" text-anchor="middle">|1⟩</text>
-<text class="hq-sub" x="165" y="238" text-anchor="middle" data-math="\(p_{\mathrm{success}} = \frac{1}{2}(1) + \frac{1}{2}(\frac{1}{2}) = 0.75\)">p_success = 0.75</text>
-
+<text class="hq-title" text-anchor="middle" x="165" y="24">Computational basis (75% success)</text>
+<circle class="hq-grid" cx="145" cy="158" r="96"></circle>
+<line class="hq-grid" x1="145" x2="145" y1="158" y2="54"></line>
+<line class="hq-grid" x1="145" x2="250" y1="158" y2="158"></line>
+<path class="hq-arc" d="M 187 158 A 42 42 0 0 0 174.7 128.3"></path>
+<text data-tex="\pi/4" text-anchor="start" x="196" y="143">π/4</text>
+<line class="hq-state" x1="145" x2="241" y1="158" y2="158"></line>
+<line class="hq-state" x1="145" x2="212.9" y1="158" y2="90.1"></line>
+<line class="hq-meas" x1="145" x2="145" y1="158" y2="62"></line>
+<text data-tex="\ket{0}" text-anchor="start" x="248" y="163">|0⟩</text>
+<text data-tex="\ket{+}" text-anchor="start" x="219" y="86">|+⟩</text>
+<text data-tex="\ket{1}" text-anchor="middle" x="145" y="52">|1⟩</text>
+<text class="hq-sub" data-math="\(p_{\mathrm{success}} = \frac{1}{2}(1) + \frac{1}{2}(\frac{1}{2}) = 0.75\)" text-anchor="middle" x="165" y="238">p_success = 0.75</text>
 <!-- Right panel: Helstrom basis -->
-<text class="hq-title" x="505" y="24" text-anchor="middle">Optimal Helstrom basis (85.4% success)</text>
-<circle class="hq-grid" cx="485" cy="158" r="96"/>
-<line class="hq-grid" x1="485" y1="158" x2="485" y2="54"/>
-<line class="hq-grid" x1="485" y1="158" x2="590" y2="158"/>
+<text class="hq-title" text-anchor="middle" x="505" y="24">Optimal Helstrom basis (85.4% success)</text>
+<circle class="hq-grid" cx="485" cy="158" r="96"></circle>
+<line class="hq-grid" x1="485" x2="485" y1="158" y2="54"></line>
+<line class="hq-grid" x1="485" x2="590" y1="158" y2="158"></line>
 <!-- Symmetric pi/8 arcs -->
-<path class="hq-arc" d="M 531 158 A 46 46 0 0 1 527.5 175.6"/>
-<text x="537" y="175" data-tex="\pi/8" text-anchor="start">π/8</text>
-<path class="hq-arc" d="M 517.5 125.5 A 46 46 0 0 0 502.6 115.5"/>
-<text x="515" y="112" data-tex="\pi/8" text-anchor="start">π/8</text>
+<path class="hq-arc" d="M 531 158 A 46 46 0 0 1 527.5 175.6"></path>
+<text data-tex="\pi/8" text-anchor="start" x="537" y="175">π/8</text>
+<path class="hq-arc" d="M 517.5 125.5 A 46 46 0 0 0 502.6 115.5"></path>
+<text data-tex="\pi/8" text-anchor="start" x="515" y="112">π/8</text>
 <!-- Candidate states -->
-<line class="hq-state" x1="485" y1="158" x2="581" y2="158"/>
-<line class="hq-state" x1="485" y1="158" x2="552.9" y2="90.1"/>
+<line class="hq-state" x1="485" x2="581" y1="158" y2="158"></line>
+<line class="hq-state" x1="485" x2="552.9" y1="158" y2="90.1"></line>
 <!-- Helstrom vectors at -22.5 deg and +67.5 deg -->
-<line class="hq-meas" x1="485" y1="158" x2="573.7" y2="194.7"/>
-<line class="hq-meas" x1="485" y1="158" x2="521.7" y2="69.3"/>
-<text x="588" y="162" data-tex="\ket{0}" text-anchor="start">|0⟩</text>
-<text x="559" y="87" data-tex="\ket{+}" text-anchor="start">|+⟩</text>
-<text x="580" y="203" data-tex="\ket{m_\rho}" text-anchor="start">|m_ρ⟩</text>
-<text x="524" y="61" data-tex="\ket{m_\sigma}" text-anchor="start">|m_σ⟩</text>
-<text class="hq-sub" x="505" y="238" text-anchor="middle" data-math="\(p_{\mathrm{guess}} = \cos^2(\pi/8) \approx 0.854\)">p_guess = cos²(π/8) ≈ 0.854</text>
+<line class="hq-meas" x1="485" x2="573.7" y1="158" y2="194.7"></line>
+<line class="hq-meas" x1="485" x2="521.7" y1="158" y2="69.3"></line>
+<text data-tex="\ket{0}" text-anchor="start" x="588" y="162">|0⟩</text>
+<text data-tex="\ket{+}" text-anchor="start" x="559" y="87">|+⟩</text>
+<text data-tex="\ket{m_\rho}" text-anchor="start" x="580" y="203">|m_ρ⟩</text>
+<text data-tex="\ket{m_\sigma}" text-anchor="start" x="524" y="61">|m_σ⟩</text>
+<text class="hq-sub" data-math="\(p_{\mathrm{guess}} = \cos^2(\pi/8) \approx 0.854\)" text-anchor="middle" x="505" y="238">p_guess = cos²(π/8) ≈ 0.854</text>
 </svg>
 </div>
 <figcaption>Straddling the two non-orthogonal states. Left: measuring in \(\{\ket{0},\ket{1}\}\) identifies \(\ket{0}\) with certainty on outcome \(0\) but leaves \(\ket{+}\) at \(45^\circ\) (\(\pi/4\)), succeeding \(75\%\) of the time overall. Right: the Helstrom eigenbasis \(\{\ket{m_\rho},\ket{m_\sigma}\}\) tilts by \(-\pi/8\) (\(-22.5^\circ\)) so that \(\ket{m_\rho}\) and \(\ket{m_\sigma}\) each lie at angle \(\pi/8\) from their target states \(\ket{0}\) and \(\ket{+}\), raising the success probability to \(\cos^2(\pi/8)\approx 0.854\).</figcaption>
 </figure>
 <p>The optimal measurement sacrifices certainty on \(\ket{0}\) to gain a larger improvement on \(\ket{+}\). Even so, the success probability remains strictly below \(1\). That residual error of \(\sin^2(\pi/8)\approx 0.146\) is fundamental: no physical measurement on a single copy can overcome the non-orthogonality of \(\ket{0}\) and \(\ket{+}\).</p>
 <div class="exercise"><p><strong>Worked check 1.1.</strong> Suppose the source instead prepares the exact same state \(\rho\) under both labels, but chooses the first label with prior probability \(p=0.8\). What is the optimal strategy, and what does the Helstrom bound give?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Because the state carries no information about the label, the best strategy is to ignore the system and always guess the more likely label (\(M=I\)), succeeding with probability \(0.8\). Algebraically, \(H=0.8\rho-0.2\rho=0.6\rho\). Since \(\rho\ge 0\) and \(\tr\rho=1\), we have \(\|H\|_1=0.6\), so \(p_{\mathrm{guess}}=(1+0.6)/2=0.8\). Unequal priors allow a high success rate even when the quantum states are indistinguishable.</p></details></div>
-</section>
-<section class="book-section" id="section-1-2" aria-labelledby="section-1-2-heading">
+<p class="qp-takeaway"><strong>Takeaway</strong> Relate trace distance D(ρ,σ) = ½‖ρ−σ‖₁ to the Helstrom optimal guessing probability for two states.</p><aside aria-label="Try it 1.1" class="qp-ch-obj"><p><strong>Try it (1.1):</strong> Compute trace distance and optimal guessing probability for two nonorthogonal pure states.</p></aside></section>
+<section aria-labelledby="section-1-2-heading" class="book-section" id="section-1-2">
 <h2 id="section-1-2-heading">1.2 Fidelity and physical processing</h2>
 <h3>1.2.1 Why discarding cannot improve a test</h3>
 <p>Suppose we pass the supplied state through a noisy device before trying to identify it. Could the device make the task easier? It might help a poorly chosen detector, but can it beat the <em>optimal</em> measurement on the original input?</p>
@@ -125,8 +124,8 @@ html[data-theme="dark"] #helstrom-qubit-svg .hq-meas { stroke: #e39a68; }
 <p>To see why the pure-state equality fails when even one state is mixed, compare \(\rho=\ketbra{0}{0}\) with the maximally mixed qubit \(\sigma=I/2\). Here \(F(\rho,\sigma)=\bra{0}(I/2)\ket{0}=1/2\), while \(\rho-\sigma=\frac12\operatorname{diag}(1,-1)\) has eigenvalues \(\pm 1/2\) and trace distance \(T=1/2&lt;\sqrt{1-F}=1/\sqrt2\).</p>
 <p>Like trace distance, fidelity obeys a data-processing inequality under every quantum channel \(\mathcal N\): \(F(\mathcal N(\rho),\mathcal N(\sigma))\ge F(\rho,\sigma)\). Noise can only erase distinctions and make states appear more alike.</p>
 <div class="exercise"><p><strong>Worked check 1.2.</strong> Compare \(\ket{+}\) and \(\ket{-}=(\ket{0}-\ket{1})/\sqrt2\) before and after complete dephasing in the computational basis (which sets off-diagonal matrix entries to zero).</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Before dephasing, \(\braket{+}{-}=0\), so \(F=0\) and \(T=1\); an \(X\)-basis measurement distinguishes \(\ket{+}\) and \(\ket{-}\) with certainty. Their computational-basis density matrices are \(\frac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\) and \(\frac12\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}\). Complete dephasing maps both matrices to \(I/2\), giving \(F=1\) and \(T=0\): no measurement can tell the outputs apart. Equal diagonal entries in one basis never imply that two quantum states are identical until their coherences have been destroyed.</p></details></div>
-</section>
-<section class="book-section" id="section-1-3" aria-labelledby="section-1-3-heading">
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Uhlmann’s theorem, Fuchs–van de Graaf inequalities, and contractivity under quantum channels.</p><aside aria-label="Try it 1.2" class="qp-ch-obj"><p><strong>Try it (1.2):</strong> Verify the Fuchs–van de Graaf lower and upper bounds on a pair of qubit states.</p></aside></section>
+<section aria-labelledby="section-1-3-heading" class="book-section" id="section-1-3">
 <h2 id="section-1-3-heading">1.3 Asymmetric tests</h2>
 <h3>1.3.1 Constraints instead of equal costs</h3>
 <p>Minimum-error discrimination treats every mistake according to its prior weight. In many experiments, however, the two hypotheses play asymmetric roles: \(\rho\) may represent a rare physical signal that we must not miss, while \(\sigma\) represents background noise. Missing a true signal and triggering a false alarm carry different operational costs.</p>
@@ -146,5 +145,5 @@ html[data-theme="dark"] #helstrom-qubit-svg .hq-meas { stroke: #e39a68; }
 <p>When \(\rho\) and \(\sigma\) do not commute, no shared eigenbasis reduces the problem to classical likelihood ratios. Even so, minimizing \(\tr(M\sigma)\) subject to \(0\le M\le I\) and \(\tr(M\rho)\ge 1-\epsilon\) is a <em>semidefinite program</em> (SDP): a linear objective minimized over the intersection of linear constraints with the cone of positive semidefinite matrices.</p>
 <p>Convexity plays a central operational role here. If two effects \(M_1\) and \(M_2\) both satisfy the miss constraint, then any convex combination \(tM_1+(1-t)M_2\) with \(0\le t\le 1\)—physically realized by flipping a biased coin to choose which test to run—is also feasible, and its error probabilities average linearly. Exhibiting a candidate effect \(M\) with \(\tr(M\sigma)=b\) proves the upper bound \(\beta_\epsilon\le b\); semidefinite programming duality provides the matching lower bound that certifies optimality.</p>
 <p>We have developed two single-copy paradigms for quantum hypothesis testing: symmetric minimum-error discrimination governed by \(\|\rho-\sigma\|_1\), and asymmetric constrained testing governed by semidefinite programming. When the source instead supplies \(n\) independent copies \(\rho^{\otimes n}\) or \(\sigma^{\otimes n}\), the optimal false-alarm rate \(\beta_\epsilon(n)\) decays exponentially in \(n\) at a rate set by the quantum relative entropy—the centerpiece of Chapter 3. First, Chapter 2 develops the mathematical theory of the quantum channels that transform states between preparation and measurement.</p>
-</section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Distinguish type-I and type-II error trade-offs in quantum hypothesis testing.</p><aside aria-label="Try it 1.3" class="qp-ch-obj"><p><strong>Try it (1.3):</strong> Formulate a projective test minimizing type-II error for a fixed type-I threshold.</p></aside></section>
 <p class="source-note">Further reading: <a href="https://jhwatrous.github.io/books-and-courses.html">John Watrous, <em>The Theory of Quantum Information</em>, Chapter 3</a>, develops state discrimination, the Fuchs–van de Graaf inequalities, and Uhlmann’s theorem in full detail.</p>

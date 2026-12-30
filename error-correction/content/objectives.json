@@ -1,0 +1,291 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to derive correctable-error conditions, build stabilizer, CSS, and surface codes, extract and decode noisy syndromes, execute fault-tolerant universal logical gates, and budget threshold and physical-qubit requirements for reliable quantum computation.",
+    "note": "Four-part, 10-chapter arc from protecting a single qubit to fault-tolerant thresholds and resource estimates.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "foundations",
+      "title": "Recovery Foundations",
+      "colour": "--blue",
+      "outcome": "Understand why quantum codes detect errors without measuring the message, and derive the Knill–Laflamme conditions.",
+      "modules": [
+        {
+          "title": "Protecting an Unknown Quantum State",
+          "level": "Recognize",
+          "objective": "See why naive copying fails, how parity checks reveal errors without revealing logical data, and how entanglement encodes protection.",
+          "sections": [
+            {
+              "title": "Why a spare copy does not solve it",
+              "objective": "Connect no-cloning and phase sensitivity to why classical repetition fails on arbitrary qubits.",
+              "level": "Recognize",
+              "deliverable": "Show that a 3-qubit bit-flip code fails to detect a single Z phase error."
+            },
+            {
+              "title": "Learning an error without reading a message",
+              "objective": "Use multi-qubit parity checks (Z₁Z₂, Z₂Z₃) to identify which qubit flipped without collapsing α|000⟩ + β|111⟩.",
+              "level": "Build",
+              "deliverable": "Compute the two-bit syndrome for each single-qubit X error on |ψ_L⟩."
+            },
+            {
+              "title": "What has actually been protected",
+              "objective": "Track logical error rate suppression p → 3p² − 2p³ and identify when coding beats an unencoded qubit (p < 0.5).",
+              "level": "Apply",
+              "deliverable": "Compare encoded vs. bare logical error probability at p = 0.01 and p = 0.1."
+            }
+          ]
+        },
+        {
+          "title": "Correctable Errors",
+          "level": "Apply",
+          "objective": "Formulate the exact Knill–Laflamme conditions and see why correcting a discrete Pauli basis corrects continuous noise.",
+          "sections": [
+            {
+              "title": "Where the environment gets information",
+              "objective": "Derive P E_i†E_j P = c_ij P from the requirement that errors reveal no information about the logical state.",
+              "level": "Analyze",
+              "deliverable": "Check whether {I, X₁, X₂, X₃} satisfies Knill–Laflamme on the repetition code."
+            },
+            {
+              "title": "Constructing a recovery",
+              "objective": "Diagonalize c_ij and apply polar decomposition to build the explicit trace-preserving recovery map.",
+              "level": "Apply",
+              "deliverable": "Map orthogonal error subspaces back to the code space using syndrome projectors."
+            },
+            {
+              "title": "From discrete errors to continuous noise",
+              "objective": "Use linearity and the Pauli basis to prove that fixing I, X, Y, Z automatically fixes arbitrary small rotations.",
+              "level": "Analyze",
+              "deliverable": "Expand a small coherent error exp(−iεX) into Pauli terms and trace syndrome collapse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codes-stabilizers",
+      "title": "Stabilizer & CSS Codes",
+      "colour": "--violet",
+      "outcome": "Define stabilizer codes algebraically, build CSS codes from classical parity matrices, and determine code distance.",
+      "modules": [
+        {
+          "title": "Stabilizer Codes",
+          "level": "Build",
+          "objective": "Define a [[n, k, d]] code as the +1 eigenspace of commuting Pauli generators and read syndromes via anticommutation.",
+          "sections": [
+            {
+              "title": "Checks as a definition of a subspace",
+              "objective": "Verify independence, commutation, and −I exclusion for a set of n − k stabilizer generators.",
+              "level": "Build",
+              "deliverable": "Check that the 4 generators of the [[5,1,3]] code mutually commute."
+            },
+            {
+              "title": "Reading an error through its commutators",
+              "objective": "Compute binary syndrome vectors directly from Pauli symplectic inner products with each generator.",
+              "level": "Apply",
+              "deliverable": "Generate the syndrome lookup table for a small stabilizer group."
+            },
+            {
+              "title": "A code that handles every single-qubit Pauli",
+              "objective": "Verify how the 5-qubit code (and Shor’s 9-qubit code) distinguishes all single-qubit X, Y, and Z errors.",
+              "level": "Build",
+              "deliverable": "Verify unique syndromes for X₁, Y₁, Z₁ on the [[5,1,3]] code."
+            }
+          ]
+        },
+        {
+          "title": "CSS Codes and Classical Coding Theory",
+          "level": "Build",
+          "objective": "Pair two classical linear codes satisfying H_X H_Z^T = 0 to construct X- and Z-type quantum parity checks.",
+          "sections": [
+            {
+              "title": "Classical parity checks",
+              "objective": "Use generator G and parity-check H matrices over GF(2) to encode bits and compute classical distance.",
+              "level": "Build",
+              "deliverable": "Write the parity-check matrix H and minimum distance for the [7,4,3] Hamming code."
+            },
+            {
+              "title": "Two kinds of parity",
+              "objective": "Enforce orthogonality H_X H_Z^T = 0 (mod 2) so all X and Z stabilizers commute.",
+              "level": "Build",
+              "deliverable": "Verify H_X H_Z^T = 0 for the [[7,1,3]] Steane code."
+            },
+            {
+              "title": "Constructing logical states",
+              "objective": "Build CSS logical basis states |0_L⟩ and |1_L⟩ as uniform superpositions over cosets of C₂ inside C₁.",
+              "level": "Apply",
+              "deliverable": "Write out the 8-term |0_L⟩ superposition for the Steane code."
+            }
+          ]
+        },
+        {
+          "title": "Logical Operators and Code Distance",
+          "level": "Analyze",
+          "objective": "Identify operators in the normalizer N(S)\\S, determine code distance d, and separate degenerate from non-degenerate codes.",
+          "sections": [
+            {
+              "title": "Invisible operations",
+              "objective": "Distinguish trivial stabilizers (act as I_L) from logical operators (commute with S but act nontrivially).",
+              "level": "Analyze",
+              "deliverable": "Verify that X_L = X^{⊗7} and Z_L = Z^{⊗7} anticommute on the Steane code."
+            },
+            {
+              "title": "Distance and correctable weight",
+              "objective": "Relate minimum weight d of N(S)\\S to guaranteed correctable error weight t = ⌊(d−1)/2⌋.",
+              "level": "Apply",
+              "deliverable": "Compute the correctable weight t for [[5,1,3]], [[7,1,3]], and a distance-5 surface code."
+            },
+            {
+              "title": "Finding a short logical operator",
+              "objective": "Recognize how two distinct errors can share a syndrome yet differ by a stabilizer (degeneracy).",
+              "level": "Analyze",
+              "deliverable": "Give an example of two weight-1 errors that differ by a stabilizer on Shor’s 9-qubit code."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decoding-surface",
+      "title": "Decoding & Surface Codes",
+      "colour": "--topic-information",
+      "outcome": "Extract syndromes using ancilla circuits, run decoding graphs, and build planar surface codes with local checks.",
+      "modules": [
+        {
+          "title": "Syndrome Extraction and Decoding",
+          "level": "Apply",
+          "objective": "Measure multi-qubit Pauli checks with ancilla qubits and turn noisy syndrome histories into recovery decisions.",
+          "sections": [
+            {
+              "title": "Building a parity measurement",
+              "objective": "Wire CNOTs and Hadamards between data qubits and a fresh ancilla to project onto ±1 stabilizer eigenspaces.",
+              "level": "Build",
+              "deliverable": "Trace the circuit measuring X₁X₂X₃X₄ on an ancilla initialized in |+⟩."
+            },
+            {
+              "title": "Decoding a syndrome",
+              "objective": "Contrast lookup-table decoding with minimum-weight matching and maximum-likelihood decoding.",
+              "level": "Apply",
+              "deliverable": "Decode a 2-defect syndrome on a 5-qubit repetition chain to minimize error weight."
+            },
+            {
+              "title": "When the record is noisy",
+              "objective": "Use repeated syndrome rounds and space-time matching graphs to separate measurement faults from data errors.",
+              "level": "Analyze",
+              "deliverable": "Distinguish a single measurement flip (timelike edge) from a data error (spacelike edge)."
+            }
+          ]
+        },
+        {
+          "title": "Surface Codes",
+          "level": "Build",
+          "objective": "Construct toric and planar surface codes from local 4-body plaquette and star checks and visualize errors as chains.",
+          "sections": [
+            {
+              "title": "A lattice of compatible checks",
+              "objective": "Verify that every X-vertex and Z-plaquette check shares 0 or 2 qubits and therefore commutes locally.",
+              "level": "Build",
+              "deliverable": "Verify commutation on a single overlapping vertex–plaquette pair."
+            },
+            {
+              "title": "Errors as paths",
+              "objective": "Represent Pauli error strings as chains whose endpoints create detectable syndrome defects.",
+              "level": "Apply",
+              "deliverable": "Identify the syndrome endpoints and a minimum-weight correction for a 2-qubit chain."
+            },
+            {
+              "title": "Opening the surface",
+              "objective": "Create rough and smooth boundaries to encode k = 1 logical qubit in a planar [[d², 1, d]] / rotated lattice.",
+              "level": "Analyze",
+              "deliverable": "Trace a logical X_L and Z_L string connecting opposite boundaries of a d = 3 patch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fault-tolerance",
+      "title": "Fault Tolerance & Resources",
+      "colour": "--warm",
+      "outcome": "Design fault-tolerant circuits, achieve universal logical gates via magic-state distillation, and budget realistic resource overheads.",
+      "modules": [
+        {
+          "title": "Fault-Tolerant Operations",
+          "level": "Analyze",
+          "objective": "Prevent single physical faults from cascading into uncorrectable correlated errors inside gates and readout.",
+          "sections": [
+            {
+              "title": "Following a fault through a gate",
+              "objective": "Propagate X and Z errors through CNOT gates (X: control→target; Z: target→control) and spot hook errors.",
+              "level": "Apply",
+              "deliverable": "Trace a single ancilla X fault propagating into a weight-2 data error."
+            },
+            {
+              "title": "Transversal gates",
+              "objective": "Explain why bitwise transversal operations automatically prevent error spread across qubits within one code block.",
+              "level": "Build",
+              "deliverable": "Verify which gates (H, S, CNOT) are transversal on the [[7,1,3]] Steane code."
+            },
+            {
+              "title": "Making syndrome extraction reliable",
+              "objective": "Use Shor/flag qubits and repeated rounds to catch dangerous multi-qubit hook errors during measurement.",
+              "level": "Analyze",
+              "deliverable": "Explain how a single flag qubit detects a weight-2 fault during a 4-body check."
+            }
+          ]
+        },
+        {
+          "title": "Universal Logical Computation",
+          "level": "Analyze",
+          "objective": "Overcome the Eastin–Knill theorem using magic-state injection and distillation to implement universal fault-tolerant logic.",
+          "sections": [
+            {
+              "title": "The protected gate set has limits",
+              "objective": "State the Eastin–Knill no-go theorem: no quantum code admits a universal set of transversal gates.",
+              "level": "Recognize",
+              "deliverable": "Identify which gate completes Clifford + T universality on the surface code."
+            },
+            {
+              "title": "Injecting a gate from a state",
+              "objective": "Implement a logical T gate via gate teleportation consuming a prepared |T⟩ magic state and Clifford feedback.",
+              "level": "Apply",
+              "deliverable": "Trace the teleported T-gate circuit for both measurement outcomes (0 and 1)."
+            },
+            {
+              "title": "Improving and budgeting resource states",
+              "objective": "Compute how 15-to-1 distillation suppresses magic-state error p → 35p³ and impacts factory footprint.",
+              "level": "Analyze",
+              "deliverable": "Evaluate output magic-state error for input p = 10⁻² and p = 10⁻³."
+            }
+          ]
+        },
+        {
+          "title": "Thresholds and Resource Estimates",
+          "level": "Analyze",
+          "objective": "Explain threshold scaling laws and estimate the physical qubits and runtime needed for a target algorithm.",
+          "sections": [
+            {
+              "title": "Why a threshold can exist",
+              "objective": "Relate exponential error suppression (p / p_th)^((d+1)/2) below threshold to competing physical error rates.",
+              "level": "Analyze",
+              "deliverable": "Compute the distance d needed to reach 10⁻¹⁰ logical error at p = 0.1 p_th."
+            },
+            {
+              "title": "Budgeting an entire computation",
+              "objective": "Combine logical qubit count, code distance d, T-count, and cycle time into a full physical resource estimate.",
+              "level": "Apply",
+              "deliverable": "Estimate physical qubits (2d² per patch) for a 100-logical-qubit d = 17 memory."
+            },
+            {
+              "title": "A reproducible resource study",
+              "objective": "Run the course numerical verifier and document assumptions, noise model scope, and sensitivity bounds.",
+              "level": "Analyze",
+              "deliverable": "Compare how halving physical gate error changes required code distance and footprint."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

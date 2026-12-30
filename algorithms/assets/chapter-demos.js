@@ -3453,6 +3453,1017 @@
     draw();
   }
 
+  // ================= RANDOMIZED CHAPTER PRACTICE ENGINE (Ch 00, Ch 02-10) =================
+  function initPracticeDrill(fig, generateProblem) {
+    const promptEl = fig.querySelector('[data-prompt]');
+    const choicesEl = fig.querySelector('[data-choices]');
+    const scoreEl = fig.querySelector('[data-score]');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const modeSel = fig.querySelector('[data-control="pmode"]');
+    const nextBtn = fig.querySelector('[data-action="next"]');
+    if (!promptEl || !choicesEl) return;
+
+    let total = 0, correct = 0, answered = false, current = null;
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const shuffle = arr => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    function typeset(nodes) {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise(nodes).catch(() => {});
+      }
+    }
+
+    function renderProblem() {
+      answered = false;
+      const mode = modeSel ? modeSel.value : 'mixed';
+      current = generateProblem(mode, { pick, randInt, shuffle });
+      promptEl.innerHTML = current.prompt;
+      choicesEl.innerHTML = '';
+      const opts = shuffle(current.choices);
+      opts.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = opt.label;
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          total += 1;
+          const ok = !!opt.ok;
+          if (ok) correct += 1;
+          if (scoreEl) scoreEl.textContent = `Score: ${correct} / ${total}`;
+          [...choicesEl.querySelectorAll('button')].forEach((b, idx) => {
+            b.disabled = true;
+            if (opts[idx].ok) b.classList.add('is-correct');
+            else if (b === btn) b.classList.add('is-wrong');
+          });
+          setReadout(readout, (ok ? '<strong>Correct.</strong> ' : '<strong>Not quite.</strong> ') + current.explain);
+        });
+        choicesEl.appendChild(btn);
+      });
+      setReadout(readout, 'Select an answer to check your reasoning and view the worked explanation.');
+      typeset([promptEl, choicesEl]);
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', renderProblem);
+    if (modeSel) modeSel.addEventListener('change', renderProblem);
+    renderProblem();
+  }
+
+  function genCh0(mode, { pick, randInt }) {
+    const t = mode === 'mixed' ? pick(['inner', 'gates', 'roots']) : mode;
+    if (t === 'inner') {
+      const a = pick([1, 2, 3]), b = pick([1, 2, 3, 4]);
+      const norm2 = a * a + b * b;
+      return {
+        prompt: `For the unnormalized state \\(\\ket{v} = ${a}\\ket{0} + ${b}i\\ket{1}\\), what is the probability \\(\\Pr[1]\\) after normalizing \\(\\ket{v}\\)?`,
+        choices: [
+          { label: `\\(${b * b}/${norm2}\\)`, ok: true },
+          { label: `\\(${a * a}/${norm2}\\)`, ok: false },
+          { label: `\\(${b}/${a + b}\\)`, ok: false },
+          { label: `\\(${b}/${norm2}\\)`, ok: false },
+        ],
+        explain: `The squared norm is \\(|${a}|^2 + |${b}i|^2 = ${a * a} + ${b * b} = ${norm2}\\), so \\(\\Pr[1] = |${b}i|^2/${norm2} = ${b * b}/${norm2}\\).`,
+      };
+    }
+    if (t === 'gates') {
+      const cases = [
+        { g: 'HZH', inS: '\\ket{0}', outS: '\\ket{1}', wrong: ['\\ket{0}', '\\ket{+}', '\\ket{-}'], exp: '\\(HZH = X\\), which flips \\(\\ket{0}\\) to \\(\\ket{1}\\).' },
+        { g: 'HXH', inS: '\\ket{1}', outS: '-\\ket{1}', wrong: ['\\ket{0}', '\\ket{1}', '\\ket{-}'], exp: '\\(HXH = Z\\), which leaves \\(\\ket{1}\\) with a \\(-1\\) phase: \\(-\\ket{1}\\).' },
+        { g: 'S^2', inS: '\\ket{+}', outS: '\\ket{-}', wrong: ['\\ket{+}', '\\ket{0}', 'i\\ket{-}'], exp: '\\(S^2 = Z\\), which flips the relative sign of \\(\\ket{+}\\) to produce \\(\\ket{-}\\).' },
+        { g: 'T^2', inS: '\\ket{1}', outS: 'i\\ket{1}', wrong: ['-\\ket{1}', '\\ket{1}', 'e^{i\\pi/4}\\ket{1}'], exp: '\\(T^2 = S = \\operatorname{diag}(1, i)\\), so \\(T^2\\ket{1} = i\\ket{1}\\).' },
+      ];
+      const c = pick(cases);
+      return {
+        prompt: `What state results from applying \\(${c.g}\\) to \\(${c.inS}\\)?`,
+        choices: [{ label: `\\(${c.outS}\\)`, ok: true }, ...c.wrong.map(w => ({ label: `\\(${w}\\)`, ok: false }))],
+        explain: c.exp,
+      };
+    }
+    const N = pick([4, 6, 8, 12]);
+    const isZero = Math.random() < 0.45;
+    const j = isZero ? pick([0, N]) : randInt(1, N - 1);
+    return {
+      prompt: `Evaluate the normalized roots-of-unity sum \\(\\frac{1}{${N}}\\sum_{k=0}^{${N - 1}} \\omega_{${N}}^{${j}k}\\) where \\(\\omega_{${N}} = e^{2\\pi i/${N}}\\).`,
+      choices: [
+        { label: isZero ? '\\(1\\)' : '\\(0\\)', ok: true },
+        { label: isZero ? '\\(0\\)' : '\\(1\\)', ok: false },
+        { label: `\\(1/${N}\\)`, ok: false },
+        { label: `\\(-1\\)`, ok: false },
+      ],
+      explain: isZero
+        ? `Because \\(${j} \\equiv 0 \\pmod{${N}}\\), every term equals \\(1\\), so the normalized average is \\(1\\).`
+        : `Because \\(${j} \\not\\equiv 0 \\pmod{${N}}\\), \\(\\omega_{${N}}^{${j}} \\neq 1\\) and the geometric sum cancels identically to \\(0\\).`,
+    };
+  }
+
+  function genCh2(mode, { pick, randInt }) {
+    const t = mode === 'mixed' ? pick(['bv', 'simon', 'kickback']) : mode;
+    const bits3 = ['001', '010', '011', '100', '101', '110', '111'];
+    const dot = (a, b) => (Number(a[0]) * Number(b[0]) + Number(a[1]) * Number(b[1]) + Number(a[2]) * Number(b[2])) % 2;
+    if (t === 'bv') {
+      const s = pick(bits3), x = pick(bits3);
+      const val = dot(s, x);
+      return {
+        prompt: `In Bernstein–Vazirani with hidden string \\(s = ${s}\\) and input \\(x = ${x}\\), what phase does the phase oracle \\(O_{f_s}\\) apply to \\(\\ket{${x}}\\)?`,
+        choices: [
+          { label: val === 0 ? '\\(+1\\)' : '\\(-1\\)', ok: true },
+          { label: val === 0 ? '\\(-1\\)' : '\\(+1\\)', ok: false },
+          { label: '\\(+i\\)', ok: false },
+          { label: '\\(0\\)', ok: false },
+        ],
+        explain: `The bitstring inner product is \\(s\\cdot x = ${s[0]}\\cdot${x[0]} + ${s[1]}\\cdot${x[1]} + ${s[2]}\\cdot${x[2]} \\equiv ${val} \\pmod 2\\), giving phase \\((-1)^{${val}} = ${val === 0 ? '+1' : '-1'}\\).`,
+      };
+    }
+    if (t === 'simon') {
+      const s = pick(bits3);
+      const ortho = bits3.filter(y => dot(y, s) === 0);
+      const nonOrtho = bits3.filter(y => dot(y, s) === 1);
+      const good = pick(ortho);
+      const bads = nonOrtho.slice(0, 3);
+      return {
+        prompt: `In Simon’s algorithm with hidden XOR period \\(s = ${s}\\), which nonzero bitstring \\(y\\) can be measured with nonzero probability?`,
+        choices: [
+          { label: `\\(y = ${good}\\)`, ok: true },
+          ...bads.map(b => ({ label: `\\(y = ${b}\\)`, ok: false })),
+        ],
+        explain: `Simon’s interference keeps only strings satisfying \\(y\\cdot s \\equiv 0 \\pmod 2\\). Here \\(${good}\\cdot ${s} \\equiv 0 \\pmod 2\\), while the other options have dot product \\(1\\).`,
+      };
+    }
+    const fVal = randInt(0, 1);
+    const target = pick(['\\ket{-}', '\\ket{0}']);
+    const isMinus = target === '\\ket{-}';
+    return {
+      prompt: `A clean bit oracle \\(U_f\\ket{x}\\ket{y} = \\ket{x}\\ket{y\\oplus f(x)}\\) acts on \\(\\ket{x}${target}\\) where \\(f(x) = ${fVal}\\). What is the output state?`,
+      choices: isMinus ? [
+        { label: fVal === 1 ? '\\(-\\ket{x}\\ket{-}\\)' : '\\(+\\ket{x}\\ket{-}\\)', ok: true },
+        { label: fVal === 1 ? '\\(+\\ket{x}\\ket{-}\\)' : '\\(-\\ket{x}\\ket{-}\\)', ok: false },
+        { label: `\\(\\ket{x}\\ket{${fVal}}\\)`, ok: false },
+        { label: '\\(\\ket{x}\\ket{+}\\)', ok: false },
+      ] : [
+        { label: `\\(\\ket{x}\\ket{${fVal}}\\)`, ok: true },
+        { label: fVal === 1 ? '\\(-\\ket{x}\\ket{0}\\)' : '\\(-\\ket{x}\\ket{1}\\)', ok: false },
+        { label: `\\(\\ket{x}\\ket{${1 - fVal}}\\)`, ok: false },
+        { label: '\\(\\ket{x}\\ket{-}\\)', ok: false },
+      ],
+      explain: isMinus
+        ? `Because \\(\\ket{-}\\) is a \\(-1\\) eigenstate of \\(X\\), \\(U_f\\ket{x}\\ket{-} = (-1)^{f(x)}\\ket{x}\\ket{-} = ${fVal === 1 ? '-' : '+'}\\ket{x}\\ket{-}\\).`
+        : `With target \\(\\ket{0}\\), no phase kicks back: the target simply records \\(\\ket{0\\oplus ${fVal}} = \\ket{${fVal}}\\).`,
+    };
+  }
+
+  function genCh3(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['qft', 'qpe', 'order']) : mode;
+    if (t === 'qft') {
+      const cfg = pick([
+        { N: 16, r: 4, peaks: '\\{0, 4, 8, 12\\}', wrong: ['\\{0, 2, 4, 6\\}', '\\{1, 5, 9, 13\\}', '\\{0, 8\\}'] },
+        { N: 16, r: 2, peaks: '\\{0, 8\\}', wrong: ['\\{0, 4, 8, 12\\}', '\\{2, 10\\}', '\\{0, 2, 4, 6\\}'] },
+        { N: 12, r: 3, peaks: '\\{0, 4, 8\\}', wrong: ['\\{0, 3, 6, 9\\}', '\\{1, 4, 7, 10\\}', '\\{0, 6\\}'] },
+        { N: 20, r: 5, peaks: '\\{0, 4, 8, 12, 16\\}', wrong: ['\\{0, 5, 10, 15\\}', '\\{0, 10\\}', '\\{1, 6, 11, 16\\}'] },
+      ]);
+      return {
+        prompt: `A periodic superposition on \\(N = ${cfg.N}\\) basis states has exact period \\(r = ${cfg.r}\\). At which frequency indices \\(k\\) does the QFT concentrate constructive peaks?`,
+        choices: [{ label: `\\(${cfg.peaks}\\)`, ok: true }, ...cfg.wrong.map(w => ({ label: `\\(${w}\\)`, ok: false }))],
+        explain: `Constructive peaks occur at integer multiples of \\(N/r = ${cfg.N}/${cfg.r} = ${cfg.N / cfg.r}\\), giving \\(${cfg.peaks}\\).`,
+      };
+    }
+    if (t === 'qpe') {
+      const m = 3;
+      const b = pick([1, 2, 3, 5, 6, 7]);
+      const bits = b.toString(2).padStart(m, '0');
+      const alt1 = ((b + 1) % 8).toString(2).padStart(m, '0');
+      const alt2 = ((b + 3) % 8).toString(2).padStart(m, '0');
+      const alt3 = (7 - b).toString(2).padStart(m, '0');
+      return {
+        prompt: `An eigenstate has exact eigenphase \\(\\varphi = ${b}/8\\). What \\(3\\)-bit outcome does ideal phase estimation measure with probability \\(1\\)?`,
+        choices: [
+          { label: `\\(${bits}\\)`, ok: true },
+          { label: `\\(${alt1}\\)`, ok: false },
+          { label: `\\(${alt2}\\)`, ok: false },
+          { label: `\\(${alt3}\\)`, ok: false },
+        ],
+        explain: `Multiplying \\(\\varphi = ${b}/8\\) by \\(2^3 = 8\\) gives integer \\(${b}\\), whose 3-bit binary expansion is \\(${bits}\\).`,
+      };
+    }
+    const orders = [
+      { a: 2, N: 15, r: 4, seq: '2, 4, 8, 1' },
+      { a: 7, N: 15, r: 4, seq: '7, 4, 13, 1' },
+      { a: 4, N: 15, r: 2, seq: '4, 1' },
+      { a: 3, N: 10, r: 4, seq: '3, 9, 7, 1' },
+      { a: 2, N: 7, r: 3, seq: '2, 4, 1' },
+      { a: 2, N: 9, r: 6, seq: '2, 4, 8, 7, 5, 1' },
+    ];
+    const o = pick(orders);
+    const others = [2, 3, 4, 5, 6, 8].filter(v => v !== o.r).slice(0, 3);
+    return {
+      prompt: `What is the multiplicative order \\(r\\) of \\(a = ${o.a}\\) modulo \\(N = ${o.N}\\) (the smallest \\(r \\ge 1\\) with \\(a^r \\equiv 1 \\pmod{N}\\))?`,
+      choices: [{ label: `\\(r = ${o.r}\\)`, ok: true }, ...others.map(v => ({ label: `\\(r = ${v}\\)`, ok: false }))],
+      explain: `Powers of \\(${o.a} \\pmod{${o.N}}\\) cycle through \\(${o.seq}\\), reaching \\(1\\) first at \\(r = ${o.r}\\).`,
+    };
+  }
+
+  function genCh4(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['steps', 'prob', 'est']) : mode;
+    if (t === 'steps') {
+      const cfg = pick([
+        { N: 64, M: 1, k: 6, wrong: [3, 12, 32] },
+        { N: 256, M: 1, k: 12, wrong: [6, 25, 128] },
+        { N: 64, M: 4, k: 3, wrong: [6, 8, 16] },
+        { N: 1024, M: 1, k: 25, wrong: [12, 50, 512] },
+      ]);
+      return {
+        prompt: `In Grover search over \\(N = ${cfg.N}\\) items with \\(M = ${cfg.M}\\) marked item${cfg.M > 1 ? 's' : ''}, approximately how many reflection iterates \\(k^* \\approx \\lfloor\\frac{\\pi}{4}\\sqrt{N/M}\\rfloor\\) maximize success probability?`,
+        choices: [{ label: `\\(k^* \\approx ${cfg.k}\\)`, ok: true }, ...cfg.wrong.map(w => ({ label: `\\(k^* \\approx ${w}\\)`, ok: false }))],
+        explain: `Here \\(\\sqrt{N/M} = \\sqrt{${cfg.N / cfg.M}} = ${Math.sqrt(cfg.N / cfg.M)}\\), so \\(\\lfloor \\frac{\\pi}{4} \\cdot ${Math.sqrt(cfg.N / cfg.M)} \\rfloor = ${cfg.k}\\).`,
+      };
+    }
+    if (t === 'prob') {
+      const k = pick([1, 2]);
+      const th = Math.asin(0.25); // p = 1/16
+      const pVal = Math.pow(Math.sin((2 * k + 1) * th), 2);
+      const ans = pVal.toFixed(3);
+      return {
+        prompt: `With marked fraction \\(p = 1/16\\) (so \\(\\sin\\theta = 1/4\\)), what is the success probability \\(\\sin^2((2k+1)\\theta)\\) after \\(k = ${k}\\) Grover iterate${k > 1 ? 's' : ''}?`,
+        choices: [
+          { label: `\\(\\approx ${ans}\\)`, ok: true },
+          { label: `\\(\\approx ${(k * 0.0625).toFixed(3)}\\)`, ok: false },
+          { label: `\\(\\approx ${(1 - pVal).toFixed(3)}\\)`, ok: false },
+          { label: `\\(\\approx ${(Math.sin(k * th) ** 2).toFixed(3)}\\)`, ok: false },
+        ],
+        explain: `Each iterate rotates by \\(2\\theta\\) from the initial angle \\(\\theta = \\arcsin(1/4) \\approx 0.253\\text{ rad}\\), giving \\(\\sin^2(${2 * k + 1}\\theta) \\approx ${ans}\\).`,
+      };
+    }
+    const eps = pick(['10^{-2}', '10^{-3}', '10^{-4}']);
+    const q = eps === '10^{-2}' ? '10^2' : (eps === '10^{-3}' ? '10^3' : '10^4');
+    const c = eps === '10^{-2}' ? '10^4' : (eps === '10^{-3}' ? '10^6' : '10^8');
+    return {
+      prompt: `To estimate an unknown probability \\(p\\) to additive error \\(\\epsilon = ${eps}\\), how does coherent amplitude estimation compare against classical Monte Carlo sampling?`,
+      choices: [
+        { label: `\\(O(${q})\\) quantum vs. \\(O(${c})\\) classical`, ok: true },
+        { label: `\\(O(${c})\\) quantum vs. \\(O(${q})\\) classical`, ok: false },
+        { label: `\\(O(\\log(${q}))\\) quantum vs. \\(O(${c})\\) classical`, ok: false },
+        { label: `\\(O(${q})\\) for both quantum and classical`, ok: false },
+      ],
+      explain: `Amplitude estimation scales as \\(O(1/\\epsilon) = O(${q})\\), a quadratic improvement over classical \\(O(1/\\epsilon^2) = O(${c})\\) sampling.`,
+    };
+  }
+
+  function genCh5(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['spread', 'gap', 'cost']) : mode;
+    if (t === 'spread') {
+      const steps = pick([100, 400, 900, 1600]);
+      const cl = Math.sqrt(steps);
+      return {
+        prompt: `After \\(t = ${steps}\\) steps on the 1D line, compare the typical spread (standard deviation) of a classical random walk vs. a discrete Hadamard quantum walk.`,
+        choices: [
+          { label: `Classical \\(\\Theta(${cl})\\) vs. Quantum \\(\\Theta(${steps})\\)`, ok: true },
+          { label: `Classical \\(\\Theta(${steps})\\) vs. Quantum \\(\\Theta(${cl})\\)`, ok: false },
+          { label: `Both spread as \\(\\Theta(${cl})\\)`, ok: false },
+          { label: `Classical \\(\\Theta(\\log ${steps})\\) vs. Quantum \\(\\Theta(${steps})\\)`, ok: false },
+        ],
+        explain: `A classical walk diffuses as \\(\\Theta(\\sqrt{t}) = \\Theta(${cl})\\), whereas a coherent quantum walk spreads ballistically as \\(\\Theta(t) = \\Theta(${steps})\\).`,
+      };
+    }
+    if (t === 'gap') {
+      const d = pick([
+        { delta: '1/16', sq: '1/4', w: ['1/16', '1/256', '1/8'] },
+        { delta: '1/100', sq: '1/10', w: ['1/100', '1/10000', '1/50'] },
+        { delta: '1/64', sq: '1/8', w: ['1/64', '1/4096', '1/32'] },
+      ]);
+      return {
+        prompt: `A reversible Markov chain has spectral gap \\(\\delta = ${d.delta}\\). What is the scaling of the corresponding Szegedy quantum walk phase gap \\(\\Delta\\)?`,
+        choices: [{ label: `\\(\\Delta = \\Theta(${d.sq})\\)`, ok: true }, ...d.w.map(x => ({ label: `\\(\\Delta = \\Theta(${x})\\)`, ok: false }))],
+        explain: `Szegedy’s reflection walk quadratically widens the spectral gap: \\(\\Delta = \\Omega(\\sqrt{\\delta}) = \\Omega(${d.sq})\\).`,
+      };
+    }
+    return {
+      prompt: `In Ambainis’s quantum walk for element distinctness on \\(N\\) items with subset size \\(r = N^{2/3}\\), what is the resulting optimal query complexity?`,
+      choices: [
+        { label: `\\(O(N^{2/3})\\)`, ok: true },
+        { label: `\\(O(\\sqrt{N})\\)`, ok: false },
+        { label: `\\(O(N)\\)`, ok: false },
+        { label: `\\(O(\\log N)\\)`, ok: false },
+      ],
+      explain: `Balancing setup cost \\(O(r)\\) against walk-update cost \\(O(\\sqrt{N/r}\\cdot\\sqrt{r})\\) at \\(r = N^{2/3}\\) yields \\(O(N^{2/3})\\) queries (which is tight).`,
+    };
+  }
+
+  function genCh6(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['lcu', 'subnorm', 'post']) : mode;
+    if (t === 'lcu') {
+      const c1 = pick([1, 2, 3]), c2 = pick([1, 2, 4]), c3 = pick([1, 2, 3]);
+      const sum = c1 + c2 + c3;
+      const l2 = Math.sqrt(c1 * c1 + c2 * c2 + c3 * c3).toFixed(2);
+      return {
+        prompt: `For the Pauli-sum Hamiltonian \\(H = ${c1}X - ${c2}Y + ${c3}Z\\), what is the LCU subnormalization factor \\(\\alpha\\)?`,
+        choices: [
+          { label: `\\(\\alpha = ${sum}\\)`, ok: true },
+          { label: `\\(\\alpha = ${Math.abs(c1 - c2 + c3)}\\)`, ok: false },
+          { label: `\\(\\alpha = ${l2}\\)`, ok: false },
+          { label: `\\(\\alpha = ${Math.max(c1, c2, c3)}\\)`, ok: false },
+        ],
+        explain: `LCU absorbs signs into the unitaries and sets \\(\\alpha = \\sum_j |c_j| = ${c1} + ${c2} + ${c3} = ${sum}\\).`,
+      };
+    }
+    if (t === 'subnorm') {
+      const s = pick([[0.4, 1.2, 2.5], [0.5, 1.5, 3.0], [0.2, 0.8, 1.8]]);
+      const mx = s[2];
+      return {
+        prompt: `A matrix \\(A\\) has singular values \\(\\{${s.join(', ')}\\}\\). What is the smallest valid block-encoding subnormalization \\(\\alpha\\)?`,
+        choices: [
+          { label: `\\(\\alpha = ${mx}\\)`, ok: true },
+          { label: `\\(\\alpha = ${s[0]}\\)`, ok: false },
+          { label: `\\(\\alpha = ${(s[0] + s[1] + s[2]).toFixed(1)}\\)`, ok: false },
+          { label: `\\(\\alpha = 1.0\\)`, ok: false },
+        ],
+        explain: `Because a unitary cannot stretch vectors, \\(\\|A/\\alpha\\| \\le 1\\), which requires \\(\\alpha \\ge \\|A\\| = \\max_j \\sigma_j = ${mx}\\).`,
+      };
+    }
+    const alpha = pick([2, 4, 5]);
+    const p = (1 / (alpha * alpha));
+    return {
+      prompt: `A block encoding of \\(A/\\alpha\\) with \\(\\alpha = ${alpha}\\) acts on a unit vector \\(\\ket{\\psi}\\) satisfying \\(\\|A\\ket{\\psi}\\| = 1\\). What is the postselection success probability on \\(\\ket{0^a}\\)?`,
+      choices: [
+        { label: `\\(1/${alpha * alpha} = ${p.toFixed(3)}\\)`, ok: true },
+        { label: `\\(1/${alpha} = ${(1 / alpha).toFixed(3)}\\)`, ok: false },
+        { label: `\\(1/2 = 0.500\\)`, ok: false },
+        { label: `\\(1 - 1/${alpha * alpha}\\)`, ok: false },
+      ],
+      explain: `Postselecting \\(\\ket{0^a}\\) projects onto \\((A/\\alpha)\\ket{\\psi}\\), which succeeds with probability \\(\\|A\\ket{\\psi}\\|^2/\\alpha^2 = 1/${alpha * alpha}\\).`,
+    };
+  }
+
+  function genCh7(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['parity', 'target']) : mode;
+    if (t === 'parity') {
+      const cases = [
+        { poly: 'P(x) = x^3 - \\tfrac{1}{2}x', ok: 'Valid (odd parity, \\(|P(x)|\\le 1\\) on \\([-1,1]\\))', wrong: ['Invalid: mixed parity', 'Invalid: exceeds \\(1\\) on \\([-1,1]\\)', 'Valid (even parity)'], exp: '\\(P(-x) = -P(x)\\) is purely odd and \\(|P(x)| \\le 0.5 \\le 1\\) on \\([-1,1]\\).' },
+        { poly: 'P(x) = \\tfrac{1}{2}x^2 + \\tfrac{1}{2}x', ok: 'Invalid: mixed parity', wrong: ['Valid (even parity)', 'Valid (odd parity)', 'Invalid: exceeds \\(1\\) on \\([-1,1]\\)'], exp: 'QSP/QSVT polynomials must have definite parity (all even or all odd powers); \\(x^2\\) and \\(x\\) mix even and odd.' },
+        { poly: 'P(x) = 2x^2 - 1', ok: 'Valid (even parity, \\(|P(x)|\\le 1\\) on \\([-1,1]\\))', wrong: ['Invalid: exceeds \\(1\\) on \\([-1,1]\\)', 'Invalid: mixed parity', 'Valid (odd parity)'], exp: '\\(2x^2 - 1 = T_2(x)\\) is the degree-2 Chebyshev polynomial: purely even and bounded in \\([-1,1]\\).' },
+        { poly: 'P(x) = 2x^3', ok: 'Invalid: exceeds \\(1\\) on \\([-1,1]\\)', wrong: ['Valid (odd parity, \\(|P(x)|\\le 1\\) on \\([-1,1]\\))', 'Invalid: mixed parity', 'Valid (even parity)'], exp: 'At \\(x = 1\\), \\(|P(1)| = 2 > 1\\), violating unitarity of the QSP signal unitary.' },
+      ];
+      const c = pick(cases);
+      return {
+        prompt: `Can a single QSP/QSVT phase sequence directly implement \\(${c.poly}\\) on \\([-1,1]\\)?`,
+        choices: [{ label: c.ok, ok: true }, ...c.wrong.map(w => ({ label: w, ok: false }))],
+        explain: c.exp,
+      };
+    }
+    const tasks = [
+      { task: 'Matrix inversion \\(A^{-1}\\) (condition number \\(\\kappa\\))', deg: '\\(O(\\kappa \\log(1/\\epsilon))\\)', wrong: ['\\(O(\\alpha t + \\log(1/\\epsilon))\\)', '\\(O(1/\\epsilon^2)\\)', '\\(O(\\log \\kappa)\\)'], exp: 'Approximating \\(1/(\\kappa x)\\) on \\([1/\\kappa, 1]\\) requires odd polynomial degree \\(O(\\kappa\\log(1/\\epsilon))\\).' },
+      { task: 'Hamiltonian simulation \\(e^{-iAt}\\) (subnormalization \\(\\alpha\\))', deg: '\\(O(\\alpha t + \\log(1/\\epsilon))\\)', wrong: ['\\(O((\\alpha t)^2/\\epsilon)\\)', '\\(O(\\kappa \\log(1/\\epsilon))\\)', '\\(O(1/\\epsilon)\\)'], exp: 'Jacobi–Anger Chebyshev expansion of \\(\\cos(\\alpha tx)\\) and \\(\\sin(\\alpha tx)\\) achieves optimal additive scaling \\(O(\\alpha t + \\log(1/\\epsilon))\\).' },
+      { task: 'Eigenstate threshold filter (gap \\(\\Delta\\))', deg: '\\(O(\\frac{1}{\\Delta}\\log(1/\\epsilon))\\)', wrong: ['\\(O(1/\\Delta^2)\\)', '\\(O(\\Delta\\log(1/\\epsilon))\\)', '\\(O(1/\\epsilon)\\)'], exp: 'A smooth polynomial step transition of width \\(\\Delta\\) requires degree \\(O(\\frac{1}{\\Delta}\\log(1/\\epsilon))\\).' },
+    ];
+    const q = pick(tasks);
+    return {
+      prompt: `What QSVT polynomial degree (and block-encoding query count) achieves precision \\(\\epsilon\\) for: <strong>${q.task}</strong>?`,
+      choices: [{ label: q.deg, ok: true }, ...q.wrong.map(w => ({ label: w, ok: false }))],
+      explain: q.exp,
+    };
+  }
+
+  function genCh8(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['comm', 'trotter', 'adiabatic']) : mode;
+    if (t === 'comm') {
+      const pairs = [
+        { a: 'X\\otimes X', b: 'Z\\otimes Z', comm: true, exp: 'They differ on two qubits, so \\((-1)^2 = +1\\): they commute and incur zero Trotter error.' },
+        { a: 'X\\otimes I', b: 'Z\\otimes Z', comm: false, exp: 'They anticommute on qubit 1 and commute on qubit 2, so \\([A, B] \\neq 0\\) and Trotterization is needed.' },
+        { a: 'X\\otimes Z', b: 'Z\\otimes X', comm: true, exp: 'They anticommute on both qubits, giving \\((-1)^2 = +1\\): they commute.' },
+        { a: 'Y\\otimes Z', b: 'Z\\otimes Z', comm: false, exp: 'They anticommute on qubit 1 (\\(YZ = -ZY\\)) and commute on qubit 2, so they do not commute.' },
+      ];
+      const p = pick(pairs);
+      return {
+        prompt: `Do the two Hamiltonian terms \\(A = ${p.a}\\) and \\(B = ${p.b}\\) commute (meaning \\(e^{-i(A+B)t} = e^{-iAt}e^{-iBt}\\) is exact)?`,
+        choices: [
+          { label: p.comm ? 'Yes — exact with \\(1\\) step' : 'No — non-zero commutator error', ok: true },
+          { label: p.comm ? 'No — non-zero commutator error' : 'Yes — exact with \\(1\\) step', ok: false },
+        ],
+        explain: p.exp,
+      };
+    }
+    if (t === 'trotter') {
+      const fac = pick([2, 3, 4]);
+      return {
+        prompt: `In first-order Trotter simulation (error \\(O(t^2/r)\\)), if you double the simulation time \\(t \\to 2t\\) at fixed error \\(\\epsilon\\), how must the step count \\(r\\) scale?`,
+        choices: [
+          { label: `\\(r \\to 4r\\) (scales as \\(t^2\\))`, ok: true },
+          { label: `\\(r \\to 2r\\) (scales as \\(t\\))`, ok: false },
+          { label: `\\(r \\to 8r\\) (scales as \\(t^3\\))`, ok: false },
+          { label: `\\(r\\) stays unchanged`, ok: false },
+        ],
+        explain: `First-order Trotter error per step is \\(O((t/r)^2)\\), so total error over \\(r\\) steps is \\(O(t^2/r)\\). Keeping error \\(\\le \\epsilon\\) requires \\(r = O(t^2/\\epsilon)\\), so \\(2t\\) needs \\(4r\\) steps.`,
+      };
+    }
+    const g = pick([10, 100]);
+    return {
+      prompt: `In adiabatic evolution, if the minimum spectral gap \\(\\Delta_{\\min}\\) shrinks by a factor of \\(${g}\\), how does the standard adiabatic runtime bound \\(T = O(1/\\Delta_{\\min}^2)\\) change?`,
+      choices: [
+        { label: `Increases by \\(${g * g}\\times\\)`, ok: true },
+        { label: `Increases by \\(${g}\\times\\)`, ok: false },
+        { label: `Increases by \\(\\sqrt{${g}}\\times\\)`, ok: false },
+        { label: `Decreases by \\(${g}\\times\\)`, ok: false },
+      ],
+      explain: `Because the runtime scales inversely with \\(\\Delta_{\\min}^2\\), shrinking the gap by \\(${g}\\times\\) multiplies the required evolution time by \\(${g}^2 = ${g * g}\\times\\).`,
+    };
+  }
+
+  function genCh9(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['exp', 'shift', 'shots']) : mode;
+    if (t === 'exp') {
+      const states = [
+        { s: '\\ket{0}', op: 'Z', v: '+1', w: ['-1', '0', '1/2'], exp: '\\(\\ket{0}\\) is the \\(+1\\) eigenstate of \\(Z\\), so \\(\\bra{0}Z\\ket{0} = +1\\).' },
+        { s: '\\ket{+}', op: 'Z', v: '0', w: ['+1', '-1', '1/\\sqrt{2}'], exp: '\\(\\ket{+}\\) has equal \\(50/50\\) probabilities for \\(+1\\) and \\(-1\\) in the \\(Z\\) basis, so \\(\\bra{+}Z\\ket{+} = 0\\).' },
+        { s: '\\ket{-}', op: 'X', v: '-1', w: ['+1', '0', '-1/2'], exp: '\\(\\ket{-}\\) is the \\(-1\\) eigenstate of \\(X\\), so \\(\\bra{-}X\\ket{-} = -1\\).' },
+        { s: '\\sqrt{3/4}\\ket{0} + \\frac{1}{2}\\ket{1}', op: 'Z', v: '+1/2', w: ['+1', '0', '-1/2'], exp: '\\(\\bra{\\psi}Z\\ket{\\psi} = |\\alpha|^2 - |\\beta|^2 = 3/4 - 1/4 = +1/2\\).' },
+      ];
+      const q = pick(states);
+      return {
+        prompt: `What is the expectation value \\(\\bra{\\psi}${q.op}\\ket{\\psi}\\) for \\(\\ket{\\psi} = ${q.s}\\)?`,
+        choices: [{ label: `\\(${q.v}\\)`, ok: true }, ...q.w.map(x => ({ label: `\\(${x}\\)`, ok: false }))],
+        explain: q.exp,
+      };
+    }
+    if (t === 'shift') {
+      const ep = pick([0.6, 0.8, 0.4]), em = pick([-0.2, 0.0, -0.4]);
+      const grad = ((ep - em) / 2).toFixed(2);
+      return {
+        prompt: `For a Pauli-generated rotation \\(R_y(\\theta)\\), you measure \\(E(\\theta + \\tfrac{\\pi}{2}) = ${ep.toFixed(1)}\\) and \\(E(\\theta - \\tfrac{\\pi}{2}) = ${em.toFixed(1)}\\). What is the exact parameter-shift derivative \\(\\partial_\\theta E(\\theta)\\)?`,
+        choices: [
+          { label: `\\(${grad}\\)`, ok: true },
+          { label: `\\(${(ep - em).toFixed(2)}\\)`, ok: false },
+          { label: `\\(${((ep + em) / 2).toFixed(2)}\\)`, ok: false },
+          { label: `\\(${(-(ep - em) / 2).toFixed(2)}\\)`, ok: false },
+        ],
+        explain: `The parameter-shift rule gives \\(\\partial_\\theta E(\\theta) = \\frac{1}{2}[E(\\theta+\\tfrac{\\pi}{2}) - E(\\theta-\\tfrac{\\pi}{2})] = \\frac{1}{2}(${ep.toFixed(1)} - (${em.toFixed(1)})) = ${grad}\\).`,
+      };
+    }
+    const factor = pick([5, 10]);
+    return {
+      prompt: `To tighten the statistical error \\(\\epsilon\\) on a variational expectation value by a factor of \\(${factor}\\times\\) using independent shots, how does the required shot count \\(R\\) change?`,
+      choices: [
+        { label: `Multiplies by \\(${factor * factor}\\times\\)`, ok: true },
+        { label: `Multiplies by \\(${factor}\\times\\)`, ok: false },
+        { label: `Multiplies by \\(\\log_2(${factor})\\times\\)`, ok: false },
+        { label: `Stays constant`, ok: false },
+      ],
+      explain: `Standard error scales as \\(1/\\sqrt{R}\\), so \\(R = O(1/\\epsilon^2)\\): cutting \\(\\epsilon\\) by \\(${factor}\\times\\) requires \\(${factor}^2 = ${factor * factor}\\times\\) as many shots.`,
+    };
+  }
+
+  function genCh10(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['corr', 'ipe']) : mode;
+    if (t === 'corr') {
+      const cases = [
+        { bits: 'm_1 = 0,\\; m_2 = 1', corr: 'X', wrong: ['I', 'Z', 'XZ'], exp: 'In standard teleportation, Bob applies \\(Z^{m_1}X^{m_2} = Z^0 X^1 = X\\).' },
+        { bits: 'm_1 = 1,\\; m_2 = 0', corr: 'Z', wrong: ['I', 'X', 'XZ'], exp: 'In standard teleportation, Bob applies \\(Z^{m_1}X^{m_2} = Z^1 X^0 = Z\\).' },
+        { bits: 'm_1 = 1,\\; m_2 = 1', corr: 'ZX', wrong: ['I', 'X', 'Z'], exp: 'In standard teleportation, Bob applies \\(Z^{m_1}X^{m_2} = ZX\\) (up to global phase).' },
+        { bits: 'm_1 = 0,\\; m_2 = 0', corr: 'I', wrong: ['X', 'Z', 'ZX'], exp: 'When \\(m_1 = m_2 = 0\\), Bob’s qubit is already in \\(\\ket{\\psi}\\), so no correction (\\(I\\)) is needed.' },
+      ];
+      const c = pick(cases);
+      return {
+        prompt: `In quantum teleportation, Alice’s Bell measurement yields \\(${c.bits}\\). Which Pauli correction recovers \\(\\ket{\\psi}\\) on Bob’s qubit?`,
+        choices: [{ label: `\\(${c.corr}\\)`, ok: true }, ...c.wrong.map(w => ({ label: `\\(${w}\\)`, ok: false }))],
+        explain: c.exp,
+      };
+    }
+    const cases = [
+      { prev: 'b_3 = 1', ang: '-\\pi/2', wrong: ['0', '-\\pi/4', '+\\pi'], exp: 'When the previously measured least-significant bit is \\(b_3 = 1\\), the next iterative QPE round subtracts phase \\(\\pi\\cdot (0.1)_2 = \\pi/2\\) before the Hadamard.' },
+      { prev: 'b_3 = 0', ang: '0', wrong: ['-\\pi/2', '-\\pi/4', '-\\pi'], exp: 'When \\(b_3 = 0\\), there is no lower-bit phase offset to cancel, so the feedback rotation angle is \\(0\\).' },
+      { prev: 'b_2 = 0,\\; b_3 = 1', ang: '-\\pi/4', wrong: ['0', '-\\pi/2', '-3\\pi/4'], exp: 'For \\((0.b_2 b_3)_2 = (0.01)_2 = 1/4\\), the feedback rotation cancels \\(2\\pi\\cdot (1/8) = \\pi/4\\), giving \\(-\\pi/4\\).' },
+    ];
+    const q = pick(cases);
+    return {
+      prompt: `In single-ancilla iterative phase estimation, earlier rounds measured \\(${q.prev}\\). What adaptive \\(R_z\\) feedback angle removes their phase contribution in the next bit’s round?`,
+      choices: [{ label: `\\(${q.ang}\\)`, ok: true }, ...q.wrong.map(w => ({ label: `\\(${w}\\)`, ok: false }))],
+      explain: q.exp,
+    };
+  }
+
+  // ================= CHAPTERS 3–10 INTERACTIVE MATHJAX VISUALIZERS =================
+
+  // --- Ch3: QFT Periodic Input -> Frequency Peaks ---
+  function initCh3Qft(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const rSel = fig.querySelector('[data-control="r"]');
+    const x0Sel = fig.querySelector('[data-control="x0"]');
+    const N = 16;
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const r = Number(rSel ? rSel.value : 4);
+      const x0 = Number(x0Sel ? x0Sel.value : 0) % r;
+      const m = N / r;
+
+      // Left: Position space periodic state
+      el('rect', { x: 14, y: 12, width: 338, height: 212, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 183, 32, `\\text{Input }\\ket{\\psi}\\text{ (period }r=${r},\\;x_0=${x0}\\text{)}`, { size: 12, color: C.blue });
+      const baseY = 184, maxH = 116;
+      el('line', { x1: 30, y1: baseY, x2: 336, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      for (let x = 0; x < N; x++) {
+        const bx = 34 + x * 18.8;
+        const on = (x % r) === x0;
+        const p = on ? 1 / m : 0;
+        const h = Math.min(maxH, p * maxH * 2.2);
+        if (on) el('rect', { x: bx, y: baseY - h, width: 13, height: h, rx: 3, fill: C.blue, 'fill-opacity': 0.85 }, svg);
+        if (x % 2 === 0) svgText(svg, bx + 6.5, baseY + 15, String(x), { 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)' });
+      }
+      svgMath(svg, 183, 212, `\\Pr[x] = 1/${m}\\text{ at }x \\equiv ${x0}\\pmod{${r}}`, { size: 11.5, color: 'var(--muted)' });
+
+      // Right: QFT frequency space peaks
+      el('rect', { x: 368, y: 12, width: 338, height: 212, rx: 8, fill: C.violet, 'fill-opacity': 0.04, stroke: C.violet, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 537, 32, `\\text{After }\\mathrm{QFT}_{16}\\text{ (peaks at multiples of }${m}\\text{)}`, { size: 12, color: C.violet });
+      el('line', { x1: 384, y1: baseY, x2: 690, y2: baseY, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      const peaks = [];
+      for (let k = 0; k < N; k++) {
+        const bx = 388 + k * 18.8;
+        const isPeak = (k % m) === 0;
+        if (isPeak) {
+          peaks.push(k);
+          const h = Math.min(maxH, (1 / r) * maxH * 2.2);
+          el('rect', { x: bx, y: baseY - h, width: 13, height: h, rx: 3, fill: C.violet, 'fill-opacity': 0.88 }, svg);
+        }
+        if (k % 2 === 0) svgText(svg, bx + 6.5, baseY + 15, String(k), { 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)' });
+      }
+      svgMath(svg, 537, 212, `\\Pr[k] = 1/${r}\\text{ at }k \\in \\{${peaks.join(', ')}\\}`, { size: 11.5, color: C.violet });
+
+      setReadout(readout, `<strong>Shift invariance:</strong> regardless of \\(x_0 = ${x0}\\), \\(\\mathrm{QFT}_{16}\\) concentrates \\(100\\%\\) of probability onto \\(k \\in \\{${peaks.join(', ')}\\}\\) (multiples of \\(N/r = ${m}\\)).`);
+    }
+    if (rSel) rSel.addEventListener('change', draw);
+    if (x0Sel) x0Sel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- Ch4: Grover Planar Rotation & Overshoot ---
+  function initCh4Grover(fig) {
+    const W = 720, H = 240;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const pSel = fig.querySelector('[data-control="p"]');
+    const kIn = fig.querySelector('[data-control="k"]');
+    const kOut = fig.querySelector('[data-val="k"]');
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const p = Number(pSel ? pSel.value : 0.0625);
+      const k = Number(kIn ? kIn.value : 0);
+      if (kOut) kOut.textContent = String(k);
+      const th = Math.asin(Math.sqrt(p));
+      const ang = (2 * k + 1) * th;
+      const prob = Math.pow(Math.sin(ang), 2);
+      const kOpt = Math.floor(Math.PI / (4 * th));
+      const over = ang > Math.PI / 2;
+
+      // Left: 2D good-bad plane
+      el('rect', { x: 14, y: 12, width: 274, height: 216, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.24 }, svg);
+      const ox = 74, oy = 186, R = 128;
+      el('line', { x1: ox, y1: oy, x2: ox + R + 16, y2: oy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+      el('line', { x1: ox, y1: oy, x2: ox, y2: oy - R - 16, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.3 }, svg);
+      svgMath(svg, ox + R + 22, oy + 4, '\\ket{\\text{bad}}', { size: 11.5, anchor: 'start', color: 'var(--muted)' });
+      svgMath(svg, ox, oy - R - 24, '\\ket{\\text{good}}', { size: 11.5, color: C.emerald });
+      el('path', { d: `M ${ox + R} ${oy} A ${R} ${R} 0 0 0 ${ox} ${oy - R}`, fill: 'none', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-dasharray': '3 3' }, svg);
+
+      // Initial state dashed
+      el('line', { x1: ox, y1: oy, x2: ox + R * Math.cos(th), y2: oy - R * Math.sin(th), stroke: 'var(--muted)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg);
+      // Current state vector
+      const vx = ox + R * Math.cos(ang), vy = oy - R * Math.sin(ang);
+      const col = over ? C.coral : C.emerald;
+      el('line', { x1: ox, y1: oy, x2: vx, y2: vy, stroke: col, 'stroke-width': 2.8 }, svg);
+      el('circle', { cx: vx, cy: vy, r: 5, fill: col, stroke: '#ffffff', 'stroke-width': 1.5 }, svg);
+      svgMath(svg, 151, 212, `(2k+1)\\theta = ${(ang * 180 / Math.PI).toFixed(1)}^\\circ`, { size: 11.5, color: col });
+
+      // Right: Success probability vs k curve
+      el('rect', { x: 304, y: 12, width: 402, height: 216, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgMath(svg, 505, 32, '\\Pr[\\text{good}] = \\sin^2\\!\\bigl((2k+1)\\theta\\bigr)', { size: 12.5, color: 'var(--ink)' });
+      const gx = 344, gy = 186, gw = 334, gh = 122;
+      el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      el('line', { x1: gx, y1: gy, x2: gx, y2: gy - gh, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+
+      const pts = [];
+      for (let i = 0; i <= 80; i++) {
+        const kk = (i / 80) * 8;
+        const pp = Math.pow(Math.sin((2 * kk + 1) * th), 2);
+        pts.push(`${(gx + (kk / 8) * gw).toFixed(1)},${(gy - pp * gh).toFixed(1)}`);
+      }
+      el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.blue, 'stroke-width': 2.2 }, svg);
+      for (let j = 0; j <= 8; j++) {
+        const px = gx + (j / 8) * gw;
+        const pp = Math.pow(Math.sin((2 * j + 1) * th), 2);
+        const py = gy - pp * gh;
+        el('circle', { cx: px, cy: py, r: j === k ? 6 : 3.5, fill: j === k ? col : C.blue, stroke: '#ffffff', 'stroke-width': 1.3 }, svg);
+        svgText(svg, px, gy + 16, String(j), { 'text-anchor': 'middle', 'font-size': 11, fill: j === k ? col : 'var(--muted)', 'font-weight': j === k ? 700 : 400 });
+      }
+      svgMath(svg, 505, 214, `k = ${k}:\\;\\Pr[\\text{good}] = ${(prob * 100).toFixed(1)}\\%\\;\\;(\\text{optimal }k^* = ${kOpt})`, { size: 11.5, color: col });
+
+      setReadout(readout, over
+        ? `<strong>Overshoot at \\(k=${k}\\):</strong> \\((2k+1)\\theta\\) rotated past \\(90^\\circ\\), dropping success probability to \\(${(prob * 100).toFixed(1)}\\%\\). Optimal count is \\(k^* = ${kOpt}\\).`
+        : `<strong>Step \\(k=${k}\\):</strong> angle \\((2k+1)\\theta = ${(ang * 180 / Math.PI).toFixed(1)}^\\circ\\), success probability \\(\\Pr[\\text{good}] = ${(prob * 100).toFixed(1)}\\%\\) (optimal \\(k^* = ${kOpt}\\)).`);
+    }
+    if (pSel) pSel.addEventListener('change', draw);
+    if (kIn) kIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // --- Ch5: Classical Random Walk vs. Hadamard Quantum Walk ---
+  function initCh5Walk(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const tIn = fig.querySelector('[data-control="t"]');
+    const tOut = fig.querySelector('[data-val="t"]');
+
+    function simulate(steps) {
+      const span = 2 * steps + 1, mid = steps;
+      // Classical binomial
+      let cl = new Array(span).fill(0);
+      cl[mid] = 1;
+      for (let s = 0; s < steps; s++) {
+        const nxt = new Array(span).fill(0);
+        for (let i = 0; i < span; i++) {
+          if (cl[i]) { if (i > 0) nxt[i - 1] += 0.5 * cl[i]; if (i + 1 < span) nxt[i + 1] += 0.5 * cl[i]; }
+        }
+        cl = nxt;
+      }
+      // Symmetric Hadamard walk starting at (|0> + i|1>)/sqrt(2)
+      const inv = 1 / Math.SQRT2;
+      let aR = new Array(span).fill(0), aI = new Array(span).fill(0);
+      let bR = new Array(span).fill(0), bI = new Array(span).fill(0);
+      aR[mid] = inv; bI[mid] = inv;
+      for (let s = 0; s < steps; s++) {
+        const naR = new Array(span).fill(0), naI = new Array(span).fill(0);
+        const nbR = new Array(span).fill(0), nbI = new Array(span).fill(0);
+        for (let i = 0; i < span; i++) {
+          const haR = (aR[i] + bR[i]) * inv, haI = (aI[i] + bI[i]) * inv;
+          const hbR = (aR[i] - bR[i]) * inv, hbI = (aI[i] - bI[i]) * inv;
+          if (i + 1 < span) { naR[i + 1] += haR; naI[i + 1] += haI; }
+          if (i > 0) { nbR[i - 1] += hbR; nbI[i - 1] += hbI; }
+        }
+        aR = naR; aI = naI; bR = nbR; bI = nbI;
+      }
+      const qw = aR.map((_, i) => aR[i] * aR[i] + aI[i] * aI[i] + bR[i] * bR[i] + bI[i] * bI[i]);
+      return { cl, qw, mid };
+    }
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const t = Number(tIn ? tIn.value : 8);
+      if (tOut) tOut.textContent = String(t);
+      const { cl, qw, mid } = simulate(t);
+      const clStd = Math.sqrt(t);
+      const qwVar = qw.reduce((acc, p, i) => acc + p * (i - mid) * (i - mid), 0);
+      const qwStd = Math.sqrt(qwVar);
+
+      el('rect', { x: 14, y: 12, width: 692, height: 212, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgMath(svg, 210, 32, `\\text{Classical }\\sigma_{\\text{cl}} = \\sqrt{${t}} \\approx ${clStd.toFixed(2)}`, { size: 12, color: C.amber });
+      svgMath(svg, 510, 32, `\\text{Quantum }\\sigma_{\\text{qw}} \\approx ${qwStd.toFixed(2)}`, { size: 12, color: C.blue });
+
+      const gx = 46, gy = 188, gw = 628, gh = 128;
+      el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      const maxP = Math.max(...cl, ...qw, 0.05);
+      const dx = gw / (2 * t);
+
+      const clPts = [], qwPts = [];
+      for (let i = 0; i < cl.length; i += 2) {
+        const px = gx + i * dx;
+        clPts.push(`${px.toFixed(1)},${(gy - (cl[i] / maxP) * gh).toFixed(1)}`);
+        qwPts.push(`${px.toFixed(1)},${(gy - (qw[i] / maxP) * gh).toFixed(1)}`);
+      }
+      el('polyline', { points: clPts.join(' '), fill: 'none', stroke: C.amber, 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }, svg);
+      el('polyline', { points: qwPts.join(' '), fill: 'none', stroke: C.blue, 'stroke-width': 2.6 }, svg);
+      svgText(svg, gx, gy + 18, `-${t}`, { 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' });
+      svgText(svg, gx + gw / 2, gy + 18, '0', { 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' });
+      svgText(svg, gx + gw, gy + 18, `+${t}`, { 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' });
+
+      setReadout(readout, `<strong>After \\(t=${t}\\) steps:</strong> classical walk stays clustered near \\(0\\) (\\(\\sigma \\approx ${clStd.toFixed(2)}\\)), while the quantum walk pushes amplitude outward to \\(\\pm t/\\sqrt{2}\\) (\\(\\sigma \\approx ${qwStd.toFixed(2)}\\)).`);
+    }
+    if (tIn) tIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // --- Ch6: Block Encoding & Subnormalization ---
+  function initCh6Block(fig) {
+    const W = 720, H = 224;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const nIn = fig.querySelector('[data-control="norm"]');
+    const aIn = fig.querySelector('[data-control="alpha"]');
+    const nOut = fig.querySelector('[data-val="norm"]');
+    const aOut = fig.querySelector('[data-val="alpha"]');
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const normA = Number(nIn ? nIn.value : 1.5);
+      let alpha = Number(aIn ? aIn.value : 2.0);
+      if (nOut) nOut.textContent = normA.toFixed(1);
+      if (aOut) aOut.textContent = alpha.toFixed(1);
+      const valid = alpha >= normA - 1e-9;
+      const col = valid ? C.emerald : C.coral;
+      const ratio = normA / alpha;
+      const pSucc = valid ? Math.min(1, ratio * ratio) : 0;
+
+      // Left: 2x2 block matrix layout
+      el('rect', { x: 18, y: 14, width: 300, height: 196, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.28 }, svg);
+      svgMath(svg, 168, 36, 'U_A = \\begin{pmatrix} A/\\alpha & * \\\\ * & * \\end{pmatrix}', { size: 15, color: 'var(--ink)' });
+      el('rect', { x: 56, y: 74, width: 108, height: 56, rx: 6, fill: col, 'fill-opacity': 0.16, stroke: col, 'stroke-width': 1.8 }, svg);
+      svgMath(svg, 110, 104, `A/${alpha.toFixed(1)}`, { size: 13, color: col });
+      el('rect', { x: 172, y: 74, width: 108, height: 56, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.08, stroke: 'var(--line-strong, var(--line, #c4d1dc))' }, svg);
+      svgMath(svg, 226, 104, '*', { size: 14, color: 'var(--muted)' });
+      el('rect', { x: 56, y: 136, width: 108, height: 56, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.08, stroke: 'var(--line-strong, var(--line, #c4d1dc))' }, svg);
+      svgMath(svg, 110, 166, '*', { size: 14, color: 'var(--muted)' });
+      el('rect', { x: 172, y: 136, width: 108, height: 56, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.08, stroke: 'var(--line-strong, var(--line, #c4d1dc))' }, svg);
+      svgMath(svg, 226, 166, '*', { size: 14, color: 'var(--muted)' });
+
+      // Right: Validity & postselection probability meter
+      el('rect', { x: 336, y: 14, width: 366, height: 196, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgMath(svg, 519, 44, `\\|A/\\alpha\\| = ${ratio.toFixed(2)} ${valid ? '\\le 1\\;(\\text{valid unitary})' : '> 1\\;(\\text{impossible!})'}`, { size: 13, color: col });
+      const bx = 372, by = 92, bw = 294, bh = 28;
+      el('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: 'var(--muted)', 'fill-opacity': 0.14 }, svg);
+      if (valid) el('rect', { x: bx, y: by, width: bw * pSucc, height: bh, rx: 6, fill: C.blue, 'fill-opacity': 0.88 }, svg);
+      svgMath(svg, 519, 150, valid ? `\\Pr[\\text{ancilla}=0^a] = (\\|A\\ket{\\psi}\\|/\\alpha)^2 \\le ${(pSucc * 100).toFixed(1)}\\%` : '\\text{Increase }\\alpha \\ge \\|A\\|\\text{ to embed unitarily}', { size: 12, color: valid ? C.blue : C.coral });
+      svgMath(svg, 519, 184, valid ? `\\text{Expected trials (without OAA): } \\approx ${(1 / Math.max(pSucc, 0.01)).toFixed(1)}` : '\\text{Unitaries cannot stretch vector norms}', { size: 11.5, color: 'var(--muted)' });
+
+      setReadout(readout, valid
+        ? `<strong>Valid block encoding:</strong> \\(\\|A/\\alpha\\| = ${ratio.toFixed(2)} \\le 1\\). Peak postselection probability is \\(${(pSucc * 100).toFixed(1)}\\%\\) (tightening \\(\\alpha\\) toward \\(\\|A\\|\\) minimizes repetitions).`
+        : `<strong>Invalid subnormalization:</strong> \\(\\|A/\\alpha\\| = ${ratio.toFixed(2)} &gt; 1\\) cannot sit inside a unitary block. Raise \\(\\alpha\\) to at least \\(${normA.toFixed(1)}\\).`);
+    }
+    if (nIn) nIn.addEventListener('input', draw);
+    if (aIn) aIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // --- Ch7: QSP / QSVT Polynomial Shaping ---
+  function initCh7Qsp(fig) {
+    const W = 720, H = 236;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const btns = [...fig.querySelectorAll('[data-qsp]')];
+    const dIn = fig.querySelector('[data-control="deg"]');
+    const dOut = fig.querySelector('[data-val="deg"]');
+    let mode = 'filter';
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const deg = Number(dIn ? dIn.value : 7);
+      if (dOut) dOut.textContent = String(deg);
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.qsp === mode)));
+
+      el('rect', { x: 14, y: 12, width: 692, height: 212, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      const gx = 76, gy = 118, gw = 580, gh = 78;
+      // Bounds y = +1 and y = -1
+      el('line', { x1: gx, y1: gy - gh, x2: gx + gw, y2: gy - gh, stroke: C.coral, 'stroke-width': 1.1, 'stroke-dasharray': '4 3', 'stroke-opacity': 0.6 }, svg);
+      el('line', { x1: gx, y1: gy + gh, x2: gx + gw, y2: gy + gh, stroke: C.coral, 'stroke-width': 1.1, 'stroke-dasharray': '4 3', 'stroke-opacity': 0.6 }, svg);
+      el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      el('line', { x1: gx + gw / 2, y1: gy - gh - 10, x2: gx + gw / 2, y2: gy + gh + 10, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      svgMath(svg, gx - 12, gy - gh + 4, '+1', { size: 11, anchor: 'end', color: C.coral });
+      svgMath(svg, gx - 12, gy + gh + 4, '-1', { size: 11, anchor: 'end', color: C.coral });
+      svgMath(svg, gx, gy + gh + 22, '-1', { size: 11, color: 'var(--muted)' });
+      svgMath(svg, gx + gw, gy + gh + 22, '+1', { size: 11, color: 'var(--muted)' });
+
+      // Target curve & polynomial approximation
+      const targetFn = x => mode === 'filter' ? (x >= 0 ? 0.9 : -0.9) : (mode === 'invert' ? (Math.abs(x) < 0.25 ? (x / 0.25) * 0.9 : 0.225 / x) : Math.cos(3.2 * x));
+      const polyFn = x => {
+        if (mode === 'filter') return Math.tanh((deg * 0.48) * x) * 0.92;
+        if (mode === 'invert') {
+          const s = (1 - Math.pow(1 - x * x, Math.ceil(deg / 2))) / (x || 1e-6);
+          return Math.max(-0.96, Math.min(0.96, 0.225 * s));
+        }
+        // Truncated Taylor/Chebyshev-like cosine (even degree d-1)
+        let sum = 0, term = 1, t = 3.2;
+        for (let k = 0; k <= Math.floor(deg / 2); k++) {
+          if (k > 0) term *= -(t * x) * (t * x) / ((2 * k - 1) * (2 * k));
+          sum += term;
+        }
+        return Math.max(-1, Math.min(1, sum));
+      };
+
+      const tPts = [], pPts = [];
+      for (let i = 0; i <= 100; i++) {
+        const x = -1 + (2 * i) / 100;
+        const px = gx + (i / 100) * gw;
+        tPts.push(`${px.toFixed(1)},${(gy - targetFn(x) * gh).toFixed(1)}`);
+        pPts.push(`${px.toFixed(1)},${(gy - polyFn(x) * gh).toFixed(1)}`);
+      }
+      el('polyline', { points: tPts.join(' '), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
+      el('polyline', { points: pPts.join(' '), fill: 'none', stroke: C.violet, 'stroke-width': 2.6 }, svg);
+
+      const titleTex = mode === 'filter' ? `\\text{Odd step filter (degree }d=${deg}\\text{)}` : (mode === 'invert' ? `\\text{Odd inversion }\\propto 1/x\\text{ (degree }d=${deg}\\text{)}` : `\\text{Even simulation }\\cos(tx)\\text{ (degree }${deg - 1}\\text{)}`);
+      svgMath(svg, 360, 28, titleTex, { size: 12.5, color: C.violet });
+
+      setReadout(readout, mode === 'filter'
+        ? `<strong>Threshold filter (degree \\(${deg}\\)):</strong> odd polynomial stays inside \\([-1,1]\\); increasing \\(d\\) sharpens the transition around \\(x=0\\).`
+        : mode === 'invert'
+          ? `<strong>Matrix inversion (degree \\(${deg}\\)):</strong> odd polynomial approximates \\(c/x\\) away from \\(0\\) while staying bounded near \\(x=0\\).`
+          : `<strong>Hamiltonian simulation (even degree \\(${deg - 1}\\)):</strong> even polynomial approximates \\(\\cos(tx)\\) on \\([-1,1]\\); combining with an odd \\(\\sin(tx)\\) gives \\(e^{-itx}\\).`);
+    }
+    btns.forEach(b => b.addEventListener('click', () => { mode = b.dataset.qsp; draw(); }));
+    if (dIn) dIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // --- Ch8: Trotter-Suzuki Error vs Step Count ---
+  function initCh8Trotter(fig) {
+    const W = 720, H = 232;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const tIn = fig.querySelector('[data-control="t"]');
+    const rIn = fig.querySelector('[data-control="r"]');
+    const tOut = fig.querySelector('[data-val="t"]');
+    const rOut = fig.querySelector('[data-val="r"]');
+
+    // Exact 2x2 SU(2) multiplication for H = X + Z
+    const mm = (A, B) => [
+      [A[0][0] * B[0][0] - A[0][1] * B[0][1] + A[1][0] * B[2][0] - A[1][1] * B[2][1], A[0][0] * B[0][1] + A[0][1] * B[0][0] + A[1][0] * B[2][1] + A[1][1] * B[2][0]],
+      [A[0][0] * B[1][0] - A[0][1] * B[1][1] + A[1][0] * B[3][0] - A[1][1] * B[3][1], A[0][0] * B[1][1] + A[0][1] * B[1][0] + A[1][0] * B[3][1] + A[1][1] * B[3][0]],
+      [A[2][0] * B[0][0] - A[2][1] * B[0][1] + A[3][0] * B[2][0] - A[3][1] * B[2][1], A[2][0] * B[0][1] + A[2][1] * B[0][0] + A[3][0] * B[2][1] + A[3][1] * B[2][0]],
+      [A[2][0] * B[1][0] - A[2][1] * B[1][1] + A[3][0] * B[3][0] - A[3][1] * B[3][1], A[2][0] * B[1][1] + A[2][1] * B[1][0] + A[3][0] * B[3][1] + A[3][1] * B[3][0]],
+    ];
+    const rx = a => [[Math.cos(a), 0], [0, -Math.sin(a)], [0, -Math.sin(a)], [Math.cos(a), 0]];
+    const rz = a => [[Math.cos(a), -Math.sin(a)], [0, 0], [0, 0], [Math.cos(a), Math.sin(a)]];
+    const mpow = (M, k) => { let res = [[1, 0], [0, 0], [0, 0], [1, 0]]; for (let i = 0; i < k; i++) res = mm(res, M); return res; };
+    const exactXZ = t => {
+      const n = Math.SQRT2, c = Math.cos(n * t), s = Math.sin(n * t) / n;
+      return [[c, -s], [0, -s], [0, -s], [c, s]];
+    };
+    const errNorm = (A, B) => {
+      let s = 0;
+      for (let i = 0; i < 4; i++) { const dr = A[i][0] - B[i][0], di = A[i][1] - B[i][1]; s += dr * dr + di * di; }
+      return Math.sqrt(s / 2);
+    };
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const t = Number(tIn ? tIn.value : 1.5);
+      const r = Number(rIn ? rIn.value : 4);
+      if (tOut) tOut.textContent = t.toFixed(1);
+      if (rOut) rOut.textContent = String(r);
+
+      const U = exactXZ(t);
+      const errs1 = [], errs2 = [];
+      for (let k = 1; k <= 12; k++) {
+        const dt = t / k;
+        const s1 = mpow(mm(rx(dt), rz(dt)), k);
+        const s2 = mpow(mm(mm(rz(dt / 2), rx(dt)), rz(dt / 2)), k);
+        errs1.push(errNorm(U, s1));
+        errs2.push(errNorm(U, s2));
+      }
+
+      el('rect', { x: 14, y: 12, width: 692, height: 208, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      svgMath(svg, 210, 32, '\\text{1st-order }S_1:\\;O(t^2/r)', { size: 12, color: C.amber });
+      svgMath(svg, 510, 32, '\\text{2nd-order }S_2:\\;O(t^3/r^2)', { size: 12, color: C.emerald });
+
+      const gx = 64, gy = 186, gw = 608, gh = 126;
+      el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      el('line', { x1: gx, y1: gy, x2: gx, y2: gy - gh, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      const maxE = Math.max(errs1[0], errs2[0], 0.1);
+
+      const toPts = arr => arr.map((e, i) => `${(gx + (i / 11) * gw).toFixed(1)},${(gy - (e / maxE) * gh).toFixed(1)}`).join(' ');
+      el('polyline', { points: toPts(errs1), fill: 'none', stroke: C.amber, 'stroke-width': 2.4 }, svg);
+      el('polyline', { points: toPts(errs2), fill: 'none', stroke: C.emerald, 'stroke-width': 2.6 }, svg);
+
+      const rxPos = gx + ((r - 1) / 11) * gw;
+      el('line', { x1: rxPos, y1: gy, x2: rxPos, y2: gy - gh, stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 1.1 }, svg);
+      el('circle', { cx: rxPos, cy: gy - (errs1[r - 1] / maxE) * gh, r: 5, fill: C.amber, stroke: '#ffffff', 'stroke-width': 1.4 }, svg);
+      el('circle', { cx: rxPos, cy: gy - (errs2[r - 1] / maxE) * gh, r: 5, fill: C.emerald, stroke: '#ffffff', 'stroke-width': 1.4 }, svg);
+      for (let k = 1; k <= 12; k++) {
+        svgText(svg, gx + ((k - 1) / 11) * gw, gy + 16, String(k), { 'text-anchor': 'middle', 'font-size': 10.5, fill: k === r ? 'var(--ink)' : 'var(--muted)', 'font-weight': k === r ? 700 : 400 });
+      }
+
+      setReadout(readout, `<strong>At \\(t=${t.toFixed(1)},\\; r=${r}\\):</strong> 1st-order error \\(\\approx ${errs1[r - 1].toFixed(4)}\\) vs. symmetric 2nd-order error \\(\\approx ${errs2[r - 1].toFixed(4)}\\) (\\(${(errs1[r - 1] / Math.max(errs2[r - 1], 1e-6)).toFixed(1)}\\times\\) more accurate).`);
+    }
+    if (tIn) tIn.addEventListener('input', draw);
+    if (rIn) rIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // --- Ch9: Variational Landscape, Parameter-Shift & Shot Noise ---
+  function initCh9Vqe(fig) {
+    const W = 720, H = 232;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const thIn = fig.querySelector('[data-control="th"]');
+    const thOut = fig.querySelector('[data-val="th"]');
+    const sSel = fig.querySelector('[data-control="shots"]');
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const deg = Number(thIn ? thIn.value : 60);
+      const shots = Number(sSel ? sSel.value : 100);
+      if (thOut) thOut.textContent = `${deg}°`;
+      const th = (deg * Math.PI) / 180;
+      const e0 = Math.cos(th);
+      const ep = Math.cos(th + Math.PI / 2), em = Math.cos(th - Math.PI / 2);
+      const grad = (ep - em) / 2;
+      const se = Math.sqrt(Math.max(0, 1 - e0 * e0) / shots);
+
+      el('rect', { x: 14, y: 12, width: 692, height: 208, rx: 8, fill: 'var(--paper)', stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-opacity': 0.6 }, svg);
+      const gx = 68, gy = 122, gw = 594, gh = 72;
+      el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      el('line', { x1: gx, y1: gy - gh - 10, x2: gx, y2: gy + gh + 10, stroke: 'var(--line-strong, var(--line, #c4d1dc))', 'stroke-width': 1.2 }, svg);
+      svgMath(svg, gx - 10, gy - gh + 4, '+1', { size: 11, anchor: 'end', color: 'var(--muted)' });
+      svgMath(svg, gx - 10, gy + gh + 4, '-1', { size: 11, anchor: 'end', color: 'var(--muted)' });
+
+      // Cosine landscape
+      const pts = [];
+      for (let i = 0; i <= 90; i++) {
+        const a = (i / 90) * 2 * Math.PI;
+        pts.push(`${(gx + (i / 90) * gw).toFixed(1)},${(gy - Math.cos(a) * gh).toFixed(1)}`);
+      }
+      el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.blue, 'stroke-width': 2.4 }, svg);
+
+      // Error bar for shot noise at theta
+      const px = gx + (deg / 360) * gw, py = gy - e0 * gh;
+      const errH = se * gh;
+      el('line', { x1: px, y1: py - errH, x2: px, y2: py + errH, stroke: C.amber, 'stroke-width': 3 }, svg);
+      // Tangent line
+      const dx = 42, dy = -grad * (dx / (gw / (2 * Math.PI))) * gh;
+      el('line', { x1: px - dx, y1: py - dy, x2: px + dx, y2: py + dy, stroke: C.emerald, 'stroke-width': 2.2 }, svg);
+      el('circle', { cx: px, cy: py, r: 5.5, fill: C.blue, stroke: '#ffffff', 'stroke-width': 1.4 }, svg);
+
+      // Shift points theta +/- pi/2
+      const pxP = gx + (((deg + 90) % 360) / 360) * gw, pyP = gy - ep * gh;
+      const pxM = gx + (((deg + 270) % 360) / 360) * gw, pyM = gy - em * gh;
+      el('circle', { cx: pxP, cy: pyP, r: 4.5, fill: C.violet, stroke: '#ffffff', 'stroke-width': 1.2 }, svg);
+      el('circle', { cx: pxM, cy: pyM, r: 4.5, fill: C.violet, stroke: '#ffffff', 'stroke-width': 1.2 }, svg);
+
+      svgMath(svg, 360, 30, `E(${deg}^\\circ) = ${e0.toFixed(2)} \\pm ${se.toFixed(2)}\\;\\;\\Big|\\;\\;\\partial_\\theta E = ${grad.toFixed(2)}`, { size: 12.5, color: 'var(--ink)' });
+
+      setReadout(readout, `<strong>Parameter-shift at \\(\\theta=${deg}^\\circ\\):</strong> \\(\\frac{1}{2}[E(\\theta+90^\\circ)-E(\\theta-90^\\circ)] = \\frac{1}{2}(${ep.toFixed(2)} - (${em.toFixed(2)})) = ${grad.toFixed(2)}\\), with shot noise \\(\\sigma \\approx ${se.toFixed(3)}\\) at \\(R=${shots}\\).`);
+    }
+    if (thIn) thIn.addEventListener('input', draw);
+    if (sSel) sSel.addEventListener('change', draw);
+    draw();
+  }
+
+  // --- Ch10: Single-Ancilla Iterative Phase Estimation ---
+  function initCh10Ipe(fig) {
+    const W = 720, H = 224;
+    const svg = fig.querySelector('svg.qa-demo-svg');
+    const readout = fig.querySelector('.qa-demo-readout');
+    const phiSel = fig.querySelector('[data-control="phi"]');
+    const rBtns = [...fig.querySelectorAll('[data-round]')];
+    let round = 1;
+
+    function draw() {
+      clearSvg(svg, W, H);
+      const b = Number(phiSel ? phiSel.value : 5);
+      const bits = b.toString(2).padStart(3, '0'); // b1 b2 b3
+      const b1 = Number(bits[0]), b2 = Number(bits[1]), b3 = Number(bits[2]);
+      rBtns.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.round) === round)));
+
+      const pow = round === 1 ? 4 : (round === 2 ? 2 : 1);
+      const fbTex = round === 1 ? '0' : (round === 2 ? (b3 ? '-\\pi/2' : '0') : `-${(b2 * 2 + b3)}\\pi/4`);
+      const outBit = round === 1 ? b3 : (round === 2 ? b2 : b1);
+      const outLabel = round === 1 ? 'b_3' : (round === 2 ? 'b_2' : 'b_1');
+
+      el('rect', { x: 14, y: 12, width: 692, height: 200, rx: 8, fill: C.blue, 'fill-opacity': 0.04, stroke: C.blue, 'stroke-opacity': 0.24 }, svg);
+      svgMath(svg, 360, 34, `\\text{Round }${round}\\text{ (measuring }${outLabel}\\text{ of }\\varphi = ${b}/8 = (0.${bits})_2\\text{)}`, { size: 12.5, color: C.blue });
+
+      // Two wires: single recycled ancilla + eigenstate
+      const y0 = 92, y1 = 152;
+      el('line', { x1: 78, y1: y0, x2: 650, y2: y0, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
+      el('line', { x1: 78, y1: y1, x2: 650, y2: y1, stroke: 'var(--ink)', 'stroke-width': 1.5 }, svg);
+      svgMath(svg, 64, y0 + 4, '\\ket{0}', { size: 12.5, anchor: 'end', color: C.blue });
+      svgMath(svg, 64, y1 + 4, '\\ket{u}', { size: 12.5, anchor: 'end', color: C.violet });
+
+      // Gate H
+      el('rect', { x: 112, y: y0 - 18, width: 38, height: 36, rx: 5, fill: 'var(--paper)', stroke: C.blue, 'stroke-width': 1.6 }, svg);
+      svgMath(svg, 131, y0 + 4, 'H', { size: 13, color: C.blue });
+
+      // Controlled U^{pow}
+      el('circle', { cx: 230, cy: y0, r: 5.5, fill: C.violet }, svg);
+      el('line', { x1: 230, y1: y0, x2: 230, y2: y1 - 20, stroke: C.violet, 'stroke-width': 1.6 }, svg);
+      el('rect', { x: 196, y: y1 - 20, width: 68, height: 40, rx: 6, fill: 'var(--paper)', stroke: C.violet, 'stroke-width': 1.7 }, svg);
+      svgMath(svg, 230, y1 + 4, `U^{${pow}}`, { size: 13, color: C.violet });
+
+      // Adaptive R_z feedback gate
+      el('rect', { x: 316, y: y0 - 20, width: 102, height: 40, rx: 6, fill: C.amber, 'fill-opacity': 0.12, stroke: C.amber, 'stroke-width': 1.7 }, svg);
+      svgMath(svg, 367, y0 + 4, `R_z(${fbTex})`, { size: 12, color: C.amber });
+
+      // Final H
+      el('rect', { x: 462, y: y0 - 18, width: 38, height: 36, rx: 5, fill: 'var(--paper)', stroke: C.blue, 'stroke-width': 1.6 }, svg);
+      svgMath(svg, 481, y0 + 4, 'H', { size: 13, color: C.blue });
+
+      // Measurement & bit outcome
+      el('rect', { x: 540, y: y0 - 18, width: 92, height: 36, rx: 6, fill: C.emerald, 'fill-opacity': 0.15, stroke: C.emerald, 'stroke-width': 1.7 }, svg);
+      svgMath(svg, 586, y0 + 4, `${outLabel} = ${outBit}`, { size: 13, color: C.emerald });
+
+      svgMath(svg, 360, 194, `\\text{Recovered bits so far: } ${round === 1 ? `b_3=${b3}` : (round === 2 ? `b_2=${b2},\\;b_3=${b3}` : `\\varphi = (0.${bits})_2 = ${b}/8`)}`, { size: 12, color: C.emerald });
+
+      setReadout(readout, `<strong>Round ${round} (\\(U^{${pow}}\\)):</strong> applying adaptive feedback \\(R_z(${fbTex})\\) removes lower-bit phases so the single ancilla measures \\(${outLabel} = ${outBit}\\) with certainty, then resets to \\(\\ket{0}\\).`);
+    }
+    if (phiSel) phiSel.addEventListener('change', draw);
+    rBtns.forEach(btn => btn.addEventListener('click', () => { round = Number(btn.dataset.round); draw(); }));
+    draw();
+  }
+
   hosts.forEach(fig => {
     const kind = fig.dataset.demo;
     if (kind === 'pipeline') initPipeline(fig);
@@ -3483,5 +4494,23 @@
     else if (kind === 'ch2-simon') initCh2Simon(fig);
     else if (kind === 'ch2-gf2') initCh2GF2(fig);
     else if (kind === 'ch2-phase-grad') initCh2PhaseGrad(fig);
+    else if (kind === 'ch3-qft') initCh3Qft(fig);
+    else if (kind === 'ch4-grover') initCh4Grover(fig);
+    else if (kind === 'ch5-walk') initCh5Walk(fig);
+    else if (kind === 'ch6-block') initCh6Block(fig);
+    else if (kind === 'ch7-qsp') initCh7Qsp(fig);
+    else if (kind === 'ch8-trotter') initCh8Trotter(fig);
+    else if (kind === 'ch9-vqe') initCh9Vqe(fig);
+    else if (kind === 'ch10-ipe') initCh10Ipe(fig);
+    else if (kind === 'ch0-practice') initPracticeDrill(fig, genCh0);
+    else if (kind === 'ch2-practice') initPracticeDrill(fig, genCh2);
+    else if (kind === 'ch3-practice') initPracticeDrill(fig, genCh3);
+    else if (kind === 'ch4-practice') initPracticeDrill(fig, genCh4);
+    else if (kind === 'ch5-practice') initPracticeDrill(fig, genCh5);
+    else if (kind === 'ch6-practice') initPracticeDrill(fig, genCh6);
+    else if (kind === 'ch7-practice') initPracticeDrill(fig, genCh7);
+    else if (kind === 'ch8-practice') initPracticeDrill(fig, genCh8);
+    else if (kind === 'ch9-practice') initPracticeDrill(fig, genCh9);
+    else if (kind === 'ch10-practice') initPracticeDrill(fig, genCh10);
   });
 })();

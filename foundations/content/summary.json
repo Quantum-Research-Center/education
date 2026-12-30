@@ -31,7 +31,7 @@
   ],
   "07-the-qubit": [
     "Combining continuous reversibility, local tomography (\\(K_{AB} = K_A K_B\\)), and composite gate existence selects the three-dimensional Bloch ball (\\(d = 3, K = 4\\)) over all other Euclidean spheres.",
-    "Points in the Bloch ball \\(\\mathbf{r} \\in B^3\\) correspond one-to-one with \\(2\\times 2\\) Hermitian density matrices \\(\\rho = \\frac{1}{2}(I + \\mathbf{r}\\cdot\\boldsymbol{\\sigma})\\) over the complex numbers.",
+    "Points in the Bloch ball \\(\\mathbf{r} \\in B^3\\) correspond one-to-one with \\(2\\times 2\\) Hermitian density matrices \\(\\rho = \\frac{1}{2}(I + \\mathbf{r}\\cdot\\vec{\\sigma})\\) over the complex numbers.",
     "The trace rule \\(P(k) = \\mathrm{Tr}(E_k \\rho)\\) emerges naturally as the inner product between state vectors and effect vectors on the Bloch sphere."
   ],
   "08-larger-systems": [

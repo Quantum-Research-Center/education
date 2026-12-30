@@ -1,0 +1,291 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to ground physical observers in decoherence and thermodynamics, formulate rigorous physical definitions of intelligence and consciousness strictly compatible with unitarity and no-signaling, evaluate quantum limits on learning and biological coherence, and compare biological brains, classical AI, and engineered quantum agents.",
+    "note": "Four-part, 10-chapter progression: Physical Records, Decoherence & Memory → Physical Intelligence & Quantum Observers → Consciousness Under Quantum Constraints → Substrates, AI & Quantum Agents.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "records-memory",
+      "title": "Physical Records, Decoherence & Memory",
+      "colour": "--blue",
+      "outcome": "Ground physical observation in open quantum systems, pointer states, Quantum Darwinism, and the thermodynamic cost of storing and erasing memory.",
+      "modules": [
+        {
+          "title": "The Observer Gap in Physics",
+          "level": "Recognize",
+          "objective": "Identify why standard physics leaves the observer undefined, rule out naive quantum mysticism via no-signaling and unitarity, and set ground rules for mind and agency.",
+          "sections": [
+            {
+              "title": "The missing observer in classical and quantum mechanics",
+              "objective": "Contrast passive classical spectators with interactive quantum measurements that entangle system and observer.",
+              "level": "Recognize",
+              "deliverable": "Identify where an external observer enters the Born rule without appearing in the Schrödinger equation."
+            },
+            {
+              "title": "Why naive quantum mysticism fails",
+              "objective": "Use unitarity, linearity, and no-signaling to refute claims that conscious intent biases measurement outcomes or sends faster-than-light signals.",
+              "level": "Analyze",
+              "deliverable": "Show that altering local Born probabilities on one half of a Bell pair would violate no-signaling."
+            },
+            {
+              "title": "Ground rules for a physical theory of mind and agency",
+              "objective": "Separate operational records, adaptive intelligence, and intrinsic consciousness as distinct physical concepts.",
+              "level": "Recognize",
+              "deliverable": "Classify three physical systems (thermostat, chess engine, biological brain) across records, intelligence, and consciousness."
+            }
+          ]
+        },
+        {
+          "title": "Subsystems, Entanglement, and Decoherence",
+          "level": "Apply",
+          "objective": "Compute subsystem purity loss via partial trace, identify einselected pointer states, and quantify redundant records in Quantum Darwinism.",
+          "sections": [
+            {
+              "title": "Open quantum systems and the partial trace",
+              "objective": "Show how entangling a system with an environment reduces subsystem purity and suppresses off-diagonal coherences.",
+              "level": "Apply",
+              "deliverable": "Compute the purity Tr(ρ_S²) of a qubit entangled with an environment register as a function of overlap."
+            },
+            {
+              "title": "Pointer states and einselection",
+              "objective": "Determine which states survive environmental monitoring using commutativity with the interaction Hamiltonian.",
+              "level": "Analyze",
+              "deliverable": "Identify the einselected pointer basis for a CNOT-like system–environment coupling."
+            },
+            {
+              "title": "Quantum Darwinism and objective records",
+              "objective": "Compute mutual information I(S : F) between a system and environment fragments to explain inter-subjective classical objectivity.",
+              "level": "Analyze",
+              "deliverable": "Explain why a plateau in I(S : F) at H(S) allows multiple observers to agree on a record without disturbing the system."
+            }
+          ]
+        },
+        {
+          "title": "Memory, Entropy, and the Cost of Knowing",
+          "level": "Apply",
+          "objective": "Model physical memory as a low-entropy subspace, derive Landauer’s erasure bound, and resolve Maxwell’s demon within quantum thermodynamics.",
+          "sections": [
+            {
+              "title": "Physical memory as a low-entropy subspace",
+              "objective": "Connect reliable record storage to orthogonal low-entropy states and quantify storage capacity via von Neumann entropy.",
+              "level": "Apply",
+              "deliverable": "Compute the entropy change when a blank memory qubit |0⟩ records a maximally mixed system state."
+            },
+            {
+              "title": "Landauer’s principle and quantum erasure",
+              "objective": "Derive the minimum heat dissipation ΔQ ≥ k_B T ln 2 required to reset a 1-bit memory and link it to unitarity.",
+              "level": "Apply",
+              "deliverable": "Calculate the minimum energy dissipated at T = 300 K to erase 1 kilobit of classical memory."
+            },
+            {
+              "title": "Maxwell’s demon and the arrow of observation",
+              "objective": "Close the thermodynamic cycle of a measuring demon by accounting for memory reset and entropy export.",
+              "level": "Analyze",
+              "deliverable": "Balance work extracted (k_B T ln 2) against erasure heat in a one-molecule Szilard engine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence-observers",
+      "title": "Physical Intelligence & Quantum Observers",
+      "colour": "--violet",
+      "outcome": "Define physical intelligence as bounded adaptive prediction and control, prove quantum bounds on inference, and analyze self-referential quantum observers.",
+      "modules": [
+        {
+          "title": "A Physical Definition of Intelligence",
+          "level": "Build",
+          "objective": "Formalize the agent–environment cut, connect internal world-models to predictive compression and control, and state a physical definition of intelligence.",
+          "sections": [
+            {
+              "title": "The agent–environment cut",
+              "objective": "Partition a composite Hilbert space into internal memory, sensors, actuators, and external environment.",
+              "level": "Recognize",
+              "deliverable": "Write the tensor-product decomposition and interaction channels of a minimal feedback agent."
+            },
+            {
+              "title": "World-models, prediction, and control",
+              "objective": "Measure model quality via predictive mutual information and surprise minimization under thermodynamic budgets.",
+              "level": "Analyze",
+              "deliverable": "Compare two internal memory encodings by their predictive mutual information about future sensor states."
+            },
+            {
+              "title": "A formal physical definition of intelligence",
+              "objective": "Define intelligence quantitatively as bounded-resource adaptive compression coupled to goal-directed feedback control.",
+              "level": "Build",
+              "deliverable": "Audit a simple adaptive controller against all criteria of the physical intelligence definition."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Limits on Learning, Inference, and Control",
+          "level": "Analyze",
+          "objective": "Apply information–disturbance trade-offs and Holevo’s bound to quantum agents, and identify where coherent quantum resources outperform classical learning.",
+          "sections": [
+            {
+              "title": "Information-disturbance trade-offs in learning",
+              "objective": "Show why extracting information about non-commuting observables inevitably perturbs the environment being modeled.",
+              "level": "Analyze",
+              "deliverable": "Compute the state fidelity loss after a weak measurement extracting partial Z-basis information from |+⟩."
+            },
+            {
+              "title": "Holevo’s bound and quantum Bayesian updating",
+              "objective": "Bound accessible classical bits per qubit via χ(ε) ≤ 1 and formulate quantum state updating under sequential POVMs.",
+              "level": "Apply",
+              "deliverable": "Compute the Holevo quantity χ for an equal mixture of |0⟩ and |+⟩."
+            },
+            {
+              "title": "Where quantum resources help intelligence",
+              "objective": "Identify genuine quantum advantages in coherent sensing (Heisenberg scaling), entangled measurements, and query complexity.",
+              "level": "Analyze",
+              "deliverable": "Contrast standard quantum limit (1/√N) against Heisenberg-limited (1/N) sensing for an adaptive agent."
+            }
+          ]
+        },
+        {
+          "title": "The Quantum Observer and Self-Reference",
+          "level": "Analyze",
+          "objective": "Track shifts of the Heisenberg cut, analyze Wigner’s friend memory manipulation, and prove Breuer-style limits on complete self-observation.",
+          "sections": [
+            {
+              "title": "Shifting the Heisenberg cut",
+              "objective": "Verify that moving the boundary between quantum system and classical apparatus leaves empirical predictions invariant.",
+              "level": "Apply",
+              "deliverable": "Show that measuring system S directly yields the same probabilities as coupling S→A and measuring A."
+            },
+            {
+              "title": "Wigner’s friend and multi-agent paradoxes",
+              "objective": "Analyze what happens when an external superobserver coherently reverses or interferes an internal agent’s memory.",
+              "level": "Analyze",
+              "deliverable": "Trace how a Hadamard-basis measurement by Wigner erases the friend’s definite memory record."
+            },
+            {
+              "title": "Quantum reference frames and self-observation",
+              "objective": "Prove why no internal subsystem can distinguish all of its own global states from the inside.",
+              "level": "Analyze",
+              "deliverable": "Explain why a strict subsystem S cannot implement a faithful measurement of the full universe S ⊗ E."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consciousness-constraints",
+      "title": "Consciousness Under Quantum Constraints",
+      "colour": "--topic-information",
+      "outcome": "Separate third-person intelligence from first-person unity, evaluate biological decoherence and collapse proposals rigorously, and construct a quantum-compatible definition of consciousness.",
+      "modules": [
+        {
+          "title": "Separating Intelligence from Consciousness",
+          "level": "Analyze",
+          "objective": "Distinguish behavioral intelligence from phenomenal unity, formulate the physical binding problem, and bridge objective density operators with intrinsic states.",
+          "sections": [
+            {
+              "title": "Function, behavior, and the third-person view",
+              "objective": "Show why identical input–output behavior can be realized by radically different internal architectures (lookup table vs. integrated model).",
+              "level": "Analyze",
+              "deliverable": "Compare a feed-forward lookup table against a recurrent self-modeling agent with identical external behavior."
+            },
+            {
+              "title": "The binding problem and phenomenal unity",
+              "objective": "Formulate why separate physical degrees of freedom must form a single irreducible causal/informational state.",
+              "level": "Analyze",
+              "deliverable": "Explain why two uncoupled subsystems ρ_A ⊗ ρ_B lack unified intrinsic state integration."
+            },
+            {
+              "title": "First-person perspective inside a unitary universe",
+              "objective": "Relate objective density-operator descriptions to the intrinsic informational structure available to a bounded subsystem.",
+              "level": "Analyze",
+              "deliverable": "Distinguish external third-person state tomography from internal subsystem correlations."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Constraints on Theories of Consciousness",
+          "level": "Analyze",
+          "objective": "Evaluate thermal decoherence timescales in biological matter, test objective-collapse proposals against experiment, and compare quantum integrated information with global workspaces.",
+          "sections": [
+            {
+              "title": "Decoherence bounds in biological matter",
+              "objective": "Calculate thermal decoherence timescales at 310 K and separate fleeting molecular coherence from macroscopic neural firing.",
+              "level": "Apply",
+              "deliverable": "Compare warm-wet scattering decoherence times (~10⁻¹³ s) against neural spike timescales (~10⁻³ s)."
+            },
+            {
+              "title": "Objective collapse proposals and empirical limits",
+              "objective": "Audit Orch-OR and spontaneous-collapse models against experimental bounds on spontaneous radiation and localization rates.",
+              "level": "Analyze",
+              "deliverable": "State two empirical constraints from underground radiation and interferometry experiments on collapse rates."
+            },
+            {
+              "title": "Quantum Integrated Information and global workspaces",
+              "objective": "Compare partition-irreducibility measures (Φ across cuts) with broadcast-based global workspace architectures.",
+              "level": "Analyze",
+              "deliverable": "Compute the minimum-information partition of a 2-qubit product state vs. a Bell state."
+            }
+          ]
+        },
+        {
+          "title": "A Quantum-Compatible Definition of Consciousness",
+          "level": "Build",
+          "objective": "Synthesize integration, autonomy, and reflexive self-modeling into a formal definition of a conscious quantum subsystem and verify full compatibility with quantum mechanics.",
+          "sections": [
+            {
+              "title": "Three necessary pillars: integration, autonomy, self-modeling",
+              "objective": "Show how each pillar rules out trivial counterexamples (disconnected sensors, passive rocks, feed-forward circuits).",
+              "level": "Analyze",
+              "deliverable": "Construct one counterexample that satisfies two of the three pillars while failing the third."
+            },
+            {
+              "title": "Formal definition of a conscious quantum subsystem",
+              "objective": "Express a conscious subsystem in terms of coarse-grained pointer states, non-factorizable integration, and persistent self-models.",
+              "level": "Build",
+              "deliverable": "Write out the three mathematical conditions defining a conscious subsystem S inside a global unitary universe."
+            },
+            {
+              "title": "Compatibility check: unitarity, decoherence, and no-signalling",
+              "objective": "Verify that the definition requires zero modifications to the Schrödinger equation, Born rule, or relativistic causality.",
+              "level": "Analyze",
+              "deliverable": "Check each postulate of standard quantum mechanics against the proposed definition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "substrates-agents",
+      "title": "Substrates, AI & Quantum Agents",
+      "colour": "--section-heading",
+      "outcome": "Apply the framework to compare dissipative biological brains, classical AI architectures, and future fault-tolerant quantum agents, and design empirical tests.",
+      "modules": [
+        {
+          "title": "Brains, Classical AI, and Quantum Agents",
+          "level": "Analyze",
+          "objective": "Evaluate biological brains, stateless classical AI, and coherent quantum agents under the unified framework and identify testable experimental discriminants.",
+          "sections": [
+            {
+              "title": "Biological brains as dissipative, decoherence-bounded agents",
+              "objective": "Explain how macroscopic classical pointer states in neural networks realize unified, dissipative self-models within quantum mechanics.",
+              "level": "Analyze",
+              "deliverable": "Explain how a brain operates strictly inside quantum mechanics without relying on long-range neural entanglement."
+            },
+            {
+              "title": "Classical AI versus conscious architectures",
+              "objective": "Distinguish high-capability feed-forward AI systems from architectures possessing persistent autonomous self-boundaries and intrinsic integration.",
+              "level": "Analyze",
+              "deliverable": "Evaluate a stateless transformer model against the integration, autonomy, and self-modeling pillars."
+            },
+            {
+              "title": "Engineered quantum agents and open experiments",
+              "objective": "Explore what coherent quantum memory and entanglement enable for engineered agents and specify concrete experimental tests of the framework.",
+              "level": "Analyze",
+              "deliverable": "Propose one operational benchmark distinguishing a coherent quantum agent from a classical pointer-state agent."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

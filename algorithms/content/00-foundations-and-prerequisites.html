@@ -1,19 +1,19 @@
-<section class="book-part" id="section-0-1" data-title="Linear Algebra and Dirac Notation">
+<section class="book-part" data-title="Linear Algebra and Dirac Notation" id="section-0-1">
 <p>Quantum algorithms manipulate complex probability amplitudes using linear algebra. This section fixes the notation—kets, bras, inner products, unitaries, and eigenvalues—used throughout the course.</p>
 </section>
-<article class="reading-topic" id="topic-0-1-1" data-title="Kets, bras, inner products, and normalization" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Kets, bras, inner products, and normalization" id="topic-0-1-1">
 <p><strong>States as unit vectors.</strong> A single qubit lives in \(\mathbb{C}^2\) with computational basis \(\ket{0}=\begin{pmatrix}1\\0\end{pmatrix}\) and \(\ket{1}=\begin{pmatrix}0\\1\end{pmatrix}\). Any pure state is a complex linear combination (superposition) \(\ket{\psi} = \alpha\ket{0} + \beta\ket{1}\) satisfying the normalization condition \(|\alpha|^2 + |\beta|^2 = 1\).</p>
 <p><strong>Bras, inner products, and phases.</strong> The dual row vector (<em>bra</em>) is the conjugate transpose \(\bra{\psi} = \ket{\psi}^\dagger = (\alpha^*, \beta^*)\). The inner product of \(\ket{\phi} = a\ket{0}+b\ket{1}\) and \(\ket{\psi} = \alpha\ket{0}+\beta\ket{1}\) is</p>
 <p>\[\braket{\phi}{\psi} = a^*\alpha + b^*\beta, \qquad \braket{\psi}{\psi} = |\alpha|^2 + |\beta|^2 = 1.\]</p>
 <p>Two states are orthogonal when \(\braket{\phi}{\psi}=0\). Multiplying an entire state by \(e^{i\gamma}\) (a global phase) changes no measurement probability, whereas changing the <em>relative phase</em> \(\phi\) in \(\cos(\theta/2)\ket{0} + e^{i\phi}\sin(\theta/2)\ket{1}\) produces a physically distinct state:</p>
 <figure class="qa-demo" data-demo="ch0-amplitudes" id="demo-ch0-amplitudes">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Qubit amplitudes &amp; relative phase</p><p class="qa-demo-title">How \((\theta, \phi)\) determine measurement probabilities in the \(Z\) and \(X\) bases</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive diagram showing a single-qubit state with adjustable angle and relative phase and its measurement probabilities in the computational and Hadamard bases"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive diagram showing a single-qubit state with adjustable angle and relative phase and its measurement probabilities in the computational and Hadamard bases" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Weight \(\theta\) <select data-control="c0-th"><option value="0">0 (|0⟩)</option><option value="1.0472">π/3</option><option value="1.5708" selected>π/2 (equal)</option><option value="2.0944">2π/3</option><option value="3.1416">π (|1⟩)</option></select></label>
-<label>Relative phase \(\phi\) <select data-control="c0-ph"><option value="0" selected>0 (+)</option><option value="1.5708">π/2 (+i)</option><option value="3.1416">π (−)</option><option value="4.7124">3π/2 (−i)</option></select></label>
+<label>Weight \(\theta\) <select data-control="c0-th"><option value="0">0 (|0⟩)</option><option value="1.0472">π/3</option><option selected="" value="1.5708">π/2 (equal)</option><option value="2.0944">2π/3</option><option value="3.1416">π (|1⟩)</option></select></label>
+<label>Relative phase \(\phi\) <select data-control="c0-ph"><option selected="" value="0">0 (+)</option><option value="1.5708">π/2 (+i)</option><option value="3.1416">π (−)</option><option value="4.7124">3π/2 (−i)</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Notice that changing \(\phi\) leaves \(\Pr[0]\) and \(\Pr[1]\) untouched in the computational basis, yet completely flips \(\Pr[+]\) and \(\Pr[-]\) after a Hadamard gate.</figcaption>
 </figure>
 <ol class="problems">
@@ -22,7 +22,7 @@
 <li><p>Show that \(\ket{\psi}\) and \(e^{i\gamma}\ket{\psi}\) yield identical probabilities for every projective measurement basis \(\{\ket{b_k}\}\).</p><div class="solution"><p>\(|\bra{b_k}(e^{i\gamma}\ket{\psi})|^2 = |e^{i\gamma}|^2|\braket{b_k}{\psi}|^2 = 1\cdot|\braket{b_k}{\psi}|^2\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-0-1-2" data-title="Unitary operators, Hermitian matrices, and eigenvalues" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Unitary operators, Hermitian matrices, and eigenvalues" id="topic-0-1-2">
 <p><strong>Unitary evolution.</strong> Closed quantum evolution is linear and norm-preserving: a matrix \(U\) is <em>unitary</em> if and only if \(U^\dagger U = U U^\dagger = I\). Unitarity guarantees that inner products are preserved (\(\bra{\phi}U^\dagger U\ket{\psi} = \braket{\phi}{\psi}\)), every gate is reversible with inverse \(U^{-1} = U^\dagger\), and every eigenvalue \(\lambda\) of \(U\) lies on the unit circle (\(|\lambda|=1\), so \(\lambda = e^{i\phi}\)).</p>
 <p><strong>Hermitian operators and spectral decomposition.</strong> Observables and Hamiltonians are <em>Hermitian</em> (\(H^\dagger = H\)). Every Hermitian matrix has real eigenvalues \(\lambda_j \in \mathbb{R}\) and an orthonormal eigenbasis \(\{\ket{v_j}\}\), yielding the spectral decomposition and matrix exponential:</p>
 <p>\[\begin{aligned}
@@ -36,10 +36,10 @@ e^{-iHt} &amp;= \sum_j e^{-i\lambda_j t}\ket{v_j}\bra{v_j}.
 <li><p>Using the spectral decomposition of Pauli \(Z = \ket{0}\bra{0} - \ket{1}\bra{1}\), write \(e^{-i Z t}\) as a \(2\times 2\) diagonal matrix.</p><div class="solution"><p>\(e^{-i Z t} = e^{-it}\ket{0}\bra{0} + e^{it}\ket{1}\bra{1} = \begin{pmatrix}e^{-it}&amp;0\\0&amp;e^{it}\end{pmatrix}\).</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-0-2" data-title="Multi-Qubit States and Entanglement">
+<section class="book-part" data-title="Multi-Qubit States and Entanglement" id="section-0-2">
 <p>Algorithms gain their representational power when multiple qubits combine via the tensor product—creating an exponentially large space of states, most of which are entangled.</p>
 </section>
-<article class="reading-topic" id="topic-0-2-1" data-title="Tensor products and exponential state space" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Tensor products and exponential state space" id="topic-0-2-1">
 <p><strong>Combining registers.</strong> Two independent qubits in states \(\ket{\psi} = \alpha\ket{0}+\beta\ket{1}\) and \(\ket{\phi} = \gamma\ket{0}+\delta\ket{1}\) form the composite four-dimensional state via the tensor product:</p>
 <p>\[\ket{\psi}\otimes\ket{\phi} = \alpha\gamma\ket{00} + \alpha\delta\ket{01} + \beta\gamma\ket{10} + \beta\delta\ket{11}.\]</p>
 <p>We often drop the \(\otimes\) symbol and write \(\ket{\psi}\ket{\phi}\) or \(\ket{01}\). For \(n\) qubits, the computational basis consists of all \(2^n\) bitstrings \(\ket{x}\) with \(x\in\{0,1\}^n\), so a general \(n\)-qubit state carries \(2^n\) complex amplitudes: \(\ket{\Psi} = \sum_{x\in\{0,1\}^n} \psi_x\ket{x}\) with \(\sum_x |\psi_x|^2 = 1\). Adding a single qubit doubles the dimension of the state space.</p>
@@ -52,19 +52,19 @@ e^{-iHt} &amp;= \sum_j e^{-i\lambda_j t}\ket{v_j}\bra{v_j}.
 <li><p>Apply \(X\otimes Z\) to \(\ket{0}\otimes\ket{+}\).</p><div class="solution"><p>\((X\ket{0})\otimes(Z\ket{+}) = \ket{1}\otimes\ket{-} = \frac{1}{\sqrt{2}}(\ket{10}-\ket{11})\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-0-2-2" data-title="Product states, entanglement, and measurement" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Product states, entanglement, and measurement" id="topic-0-2-2">
 <p><strong>Product vs. entangled states.</strong> A two-qubit state is a <em>product state</em> if it factors as \(\ket{a}\otimes\ket{b}\); otherwise it is <em>entangled</em>. For example, the Bell state \(\ket{\Phi^+} = \frac{1}{\sqrt{2}}(\ket{00}+\ket{11})\) cannot be factored because \(\alpha\gamma = 1/\sqrt{2}\) and \(\beta\delta = 1/\sqrt{2}\) would force \(\alpha\delta\neq 0\), contradicting the zero amplitude on \(\ket{01}\).</p>
 <p><strong>Born rule and partial measurement.</strong> Measuring all qubits of \(\sum_x \psi_x\ket{x}\) yields string \(x\) with probability \(|\psi_x|^2\). Measuring only the first register of \(\sum_{x,y} c_{xy}\ket{x}\ket{y}\) yields outcome \(x_0\) with probability \(p(x_0) = \sum_y |c_{x_0 y}|^2\) and collapses the remaining register to the renormalized conditional state \(\frac{1}{\sqrt{p(x_0)}}\sum_y c_{x_0 y}\ket{y}\):</p>
 <figure class="qa-demo" data-demo="ch0-entangle" id="demo-ch0-entangle">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Product vs. entangled measurement</p><p class="qa-demo-title">How measuring qubit 1 affects qubit 2 in \(\ket{+}\ket{+}\) versus \(\ket{\Phi^+}\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive comparison of partial measurement on a product state versus an entangled Bell state"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive comparison of partial measurement on a product state versus an entangled Bell state" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-estate="product" aria-pressed="true">Product \(\ket{+}\ket{+}\)</button>
-<button type="button" data-estate="bell" aria-pressed="false">Entangled \(\ket{\Phi^+}\)</button>
-<button type="button" data-eout="0" aria-pressed="true">Observe \(q_1 = 0\)</button>
-<button type="button" data-eout="1" aria-pressed="false">Observe \(q_1 = 1\)</button>
+<button aria-pressed="true" data-estate="product" type="button">Product \(\ket{+}\ket{+}\)</button>
+<button aria-pressed="false" data-estate="bell" type="button">Entangled \(\ket{\Phi^+}\)</button>
+<button aria-pressed="true" data-eout="0" type="button">Observe \(q_1 = 0\)</button>
+<button aria-pressed="false" data-eout="1" type="button">Observe \(q_1 = 1\)</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Compare the conditional state of qubit 2 after measuring qubit 1: independent in a product state, perfectly correlated in a Bell state.</figcaption>
 </figure>
 <ol class="problems">
@@ -73,25 +73,25 @@ e^{-iHt} &amp;= \sum_j e^{-i\lambda_j t}\ket{v_j}\bra{v_j}.
 <li><p>Why does entanglement between a data register and an unmeasured ancilla qubit prevent interference on the data register?</p><div class="solution"><p>Each distinct ancilla state labels an orthogonal subspace, so amplitudes attached to different ancilla values cannot add or cancel—a partial measurement (or simply ignoring the ancilla) leaves a classical mixture of branches.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-0-3" data-title="Quantum Circuits and Standard Gates">
+<section class="book-part" data-title="Quantum Circuits and Standard Gates" id="section-0-3">
 <p>Quantum algorithms are written as circuits of elementary gates. Here we fix the standard single-qubit and multi-qubit gate library and circuit-reading conventions.</p>
 </section>
-<article class="reading-topic" id="topic-0-3-1" data-title="Single-qubit gates and rotations" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Single-qubit gates and rotations" id="topic-0-3-1">
 <p><strong>Standard single-qubit library.</strong> The six workhorse single-qubit gates used in every chapter are the Pauli gates \(X, Y, Z\), Hadamard \(H\), phase gate \(S\), and \(\pi/8\) gate \(T\):</p>
 <p>\[X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad Z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\quad H=\frac{1}{\sqrt{2}}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix},\quad S=\begin{pmatrix}1&amp;0\\0&amp;i\end{pmatrix},\quad T=\begin{pmatrix}1&amp;0\\0&amp;e^{i\pi/4}\end{pmatrix}.\]</p>
 <p>Notice the key identities \(T^2 = S\), \(S^2 = Z\), \(HXH = Z\), and \(HZH = X\)—conjugating by \(H\) swaps bit flips and phase flips. Continuous rotations around the Bloch axes are \(R_x(\theta)=e^{-i\theta X/2}\), \(R_y(\theta)=e^{-i\theta Y/2}\), and \(R_z(\theta)=e^{-i\theta Z/2}\):</p>
 <figure class="qa-demo" data-demo="ch0-gates" id="demo-ch0-gates">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Single-qubit gate sandbox</p><p class="qa-demo-title">Apply \(X\), \(Z\), \(H\), \(S\), or \(T\) to \(\ket{0}\) and trace the evolving state</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive single-qubit gate simulator showing state vector amplitudes and measurement probabilities after applying X, Z, H, S, or T"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive single-qubit gate simulator showing state vector amplitudes and measurement probabilities after applying X, Z, H, S, or T" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-gapply="H">Apply \(H\)</button>
-<button type="button" data-gapply="X">Apply \(X\)</button>
-<button type="button" data-gapply="Z">Apply \(Z\)</button>
-<button type="button" data-gapply="S">Apply \(S\)</button>
-<button type="button" data-gapply="T">Apply \(T\)</button>
-<button type="button" data-gapply="reset">Reset \(\ket{0}\)</button>
+<button data-gapply="H" type="button">Apply \(H\)</button>
+<button data-gapply="X" type="button">Apply \(X\)</button>
+<button data-gapply="Z" type="button">Apply \(Z\)</button>
+<button data-gapply="S" type="button">Apply \(S\)</button>
+<button data-gapply="T" type="button">Apply \(T\)</button>
+<button data-gapply="reset" type="button">Reset \(\ket{0}\)</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Try sequences like \(H \to Z \to H\) (equivalent to \(X\)) or \(H \to S \to H\) to see how phase gates become rotations in the computational basis.</figcaption>
 </figure>
 <ol class="problems">
@@ -100,7 +100,7 @@ e^{-iHt} &amp;= \sum_j e^{-i\lambda_j t}\ket{v_j}\bra{v_j}.
 <li><p>Why does \(R_z(\theta) = \operatorname{diag}(e^{-i\theta/2}, e^{i\theta/2})\) agree with \(\operatorname{diag}(1, e^{i\theta})\) up to a global phase?</p><div class="solution"><p>\(\operatorname{diag}(e^{-i\theta/2}, e^{i\theta/2}) = e^{-i\theta/2}\operatorname{diag}(1, e^{i\theta})\), and the overall factor \(e^{-i\theta/2}\) is an unobservable global phase on an uncontrolled gate.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-0-3-2" data-title="Controlled gates and reversible logic" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Controlled gates and reversible logic" id="topic-0-3-2">
 <p><strong>Entangling gates and circuit order.</strong> Single-qubit gates alone can never create entanglement. Adding a two-qubit entangling gate—such as \(\text{CNOT}\ket{c,t}=\ket{c,t\oplus c}\) or \(\text{CZ}\ket{c,t}=(-1)^{ct}\ket{c,t}\)—generates entangled states (for example, \(\text{CNOT}(H\otimes I)\ket{00}=\ket{\Phi^+}\)):</p>
 <p>\[\text{CNOT}=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;1&amp;0\end{pmatrix},\qquad \text{CZ}=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;-1\end{pmatrix}.\]</p>
 <p>Remember the reading-order convention: circuits are read <em>left to right</em> in time, whereas matrix multiplication acts <em>right to left</em> (applying gate \(A\) followed by gate \(B\) produces \(BA\ket{\psi}\)).</p>
@@ -111,21 +111,21 @@ e^{-iHt} &amp;= \sum_j e^{-i\lambda_j t}\ket{v_j}\bra{v_j}.
 <li><p>Why is the map \(U_f\ket{x,y}=\ket{x,y\oplus f(x)}\) always its own inverse (\(U_f^2 = I\))?</p><div class="solution"><p>Applying \(U_f\) twice sends \(\ket{x,y}\mapsto\ket{x,y\oplus f(x)}\mapsto\ket{x,y\oplus f(x)\oplus f(x)}=\ket{x,y}\), since \(b\oplus b = 0\) for every bit \(b\).</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-0-4" data-title="Mathematical Toolkit for Algorithms">
+<section class="book-part" data-title="Mathematical Toolkit for Algorithms" id="section-0-4">
 <p>Beyond linear algebra, quantum algorithms rely on two compact mathematical tools: complex roots of unity for Fourier interference, and elementary probability and modular arithmetic for readout and factoring.</p>
 </section>
-<article class="reading-topic" id="topic-0-4-1" data-title="Complex roots of unity and geometric cancellation" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Complex roots of unity and geometric cancellation" id="topic-0-4-1">
 <p><strong>Euler’s formula and roots of unity.</strong> Any point on the complex unit circle is written \(e^{i\theta} = \cos\theta + i\sin\theta\). Dividing the circle into \(N\) equal steps defines the primitive \(N\)-th root of unity \(\omega_N = e^{2\pi i/N}\), satisfying \(\omega_N^N = 1\).</p>
 <p><strong>The geometric cancellation identity.</strong> Almost all Fourier interference in quantum algorithms rests on one geometric sum:</p>
 <p>\[\frac{1}{N}\sum_{k=0}^{N-1} \omega_N^{jk} = \begin{cases} 1 &amp; \text{if } j \equiv 0 \pmod N, \\ 0 &amp; \text{if } j \not\equiv 0 \pmod N. \end{cases}\]</p>
 <p>When \(j\equiv 0\pmod N\), every term equals \(1\) and all \(N\) arrows align constructively; otherwise \(\omega_N^j \neq 1\) and the geometric series \(\frac{1 - (\omega_N^j)^N}{1 - \omega_N^j} = \frac{1-1}{1-\omega_N^j} = 0\) closes into a symmetric polygon summing to zero:</p>
 <figure class="qa-demo" data-demo="ch0-roots" id="demo-ch0-roots">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Roots-of-unity cancellation</p><p class="qa-demo-title">Why \(\frac{1}{8}\sum_{k=0}^7 \omega_8^{jk}\) equals \(1\) for \(j=0\) and cancels to \(0\) for every \(j\neq 0\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive unit circle diagram showing 8th roots of unity aligning constructively for j=0 and cancelling to zero for nonzero j"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive unit circle diagram showing 8th roots of unity aligning constructively for j=0 and cancelling to zero for nonzero j" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Frequency \(j\) <select data-control="c0-j"><option value="0">j = 0 (aligned!)</option><option value="1" selected>j = 1 (cancels)</option><option value="2">j = 2 (cancels)</option><option value="3">j = 3 (cancels)</option><option value="4">j = 4 (cancels)</option><option value="5">j = 5 (cancels)</option><option value="6">j = 6 (cancels)</option><option value="7">j = 7 (cancels)</option></select></label>
+<label>Frequency \(j\) <select data-control="c0-j"><option value="0">j = 0 (aligned!)</option><option selected="" value="1">j = 1 (cancels)</option><option value="2">j = 2 (cancels)</option><option value="3">j = 3 (cancels)</option><option value="4">j = 4 (cancels)</option><option value="5">j = 5 (cancels)</option><option value="6">j = 6 (cancels)</option><option value="7">j = 7 (cancels)</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select \(j=0\) to see all \(8\) unit vectors point in the same direction (constructive sum \(=1\)); for any \(j\in\{1,\dots,7\}\), opposite vectors cancel symmetrically to \(0\).</figcaption>
 </figure>
 <ol class="problems">
@@ -134,9 +134,23 @@ e^{-iHt} &amp;= \sum_j e^{-i\lambda_j t}\ket{v_j}\bra{v_j}.
 <li><p>Why does the \(N=2\) case of the roots-of-unity identity reduce directly to the \(\pm 1\) Hadamard sign rule?</p><div class="solution"><p>For \(N=2\), \(\omega_2 = e^{i\pi} = -1\), so \(\omega_2^{jk} = (-1)^{jk}\), which is the exact sign factor of the single-qubit Hadamard gate.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-0-4-2" data-title="Probability, modular arithmetic, and binary notation" data-keywords="">
+<article class="reading-topic" data-keywords="" data-title="Probability, modular arithmetic, and binary notation" id="topic-0-4-2">
 <p><strong>Sampling statistics.</strong> Quantum measurement is probabilistic. If an independent run outputs \(1\) with unknown probability \(p\), the average \(\bar{p}\) of \(R\) runs has mean \(p\) and variance \(\frac{p(1-p)}{R}\le \frac{1}{4R}\), so standard error shrinks as \(O(1/\sqrt{R})\)—requiring \(R = O(1/\epsilon^2)\) independent shots to reach accuracy \(\epsilon\). For a decision routine succeeding with probability \(\frac{1}{2}+\gamma\), taking the majority of \(R\) runs drives failure probability down exponentially as \(e^{-2\gamma^2 R}\).</p>
 <p><strong>Binary XOR and modular arithmetic.</strong> Bitstrings \(x, y \in \{0,1\}^n\) add bitwise modulo \(2\) via XOR (\(x\oplus y\)), with inner product \(x\cdot y = \bigoplus_{j=1}^n x_j y_j\). For integer algorithms like Shor’s factoring, \(a \equiv b \pmod L\) means \(L\) divides \(a - b\). An integer \(a\) has a multiplicative inverse modulo \(L\) if and only if \(\gcd(a, L) = 1\), which Euclid’s algorithm computes classically in \(O(\log^2 L)\) steps.</p>
+
+<figure class="qa-demo" data-demo="ch0-practice" id="demo-ch0-practice">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Foundations drill</p><p class="qa-demo-title">Random Dirac notation, gates, and roots-of-unity drill</p></div><p class="qa-practice-score" data-score="">Score: 0 / 0</p></div>
+<div class="qa-practice-box">
+<p class="qa-practice-prompt" data-prompt=""></p>
+<div class="qa-practice-choices" data-choices=""></div>
+</div>
+<div class="qa-demo-controls">
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="inner">Inner products &amp; norms</option><option value="gates">Gate action</option><option value="roots">Roots of unity</option></select></label>
+<button data-action="next" type="button">New problem →</button>
+</div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Test normalization, inner products, single-qubit gate actions, and roots-of-unity sums on freshly generated instances.</figcaption>
+</figure>
 <ol class="problems">
 <li><p>Compute \(1011 \oplus 0110\) and the bitwise inner product \(1011 \cdot 0110 \pmod 2\).</p><div class="solution"><p>XOR: \(1101\). Bitwise AND is \(0010\), which has one \(1\), so \(1011\cdot 0110 = 1\pmod 2\).</p></div></li>
 <li><p>Find the multiplicative inverse of \(7\) modulo \(15\).</p><div class="solution"><p>Check \(7 \times 13 = 91 = 6\times 15 + 1 \equiv 1 \pmod{15}\), so \(7^{-1} \equiv 13 \pmod{15}\).</p></div></li>

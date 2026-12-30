@@ -1,3 +1,7 @@
+/* Sidebar part divider labels */
+#book-navigation .nav-part{margin:14px 12px 4px;padding:6px 0 3px;border-top:1px solid color-mix(in srgb,var(--line,#dce3ea) 75%,transparent);font:700 10.5px/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--swatch,var(--accent,#225c66))}
+#book-navigation .nav-part:first-of-type{margin-top:8px;border-top:0}
+
 /* Blueprint objective card at the top of each chapter. */
 .qp-ch-obj{margin:12px 0 18px;padding:12px 16px;border-radius:8px;background:var(--surface,#f7f9fa);border:1px solid var(--line,#dce3ea);border-left:3px solid var(--accent,#225c66);font:13.5px/1.55 var(--sans);color:var(--ink,#272c30)}
 .qp-ch-obj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;font:600 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5b6569)}

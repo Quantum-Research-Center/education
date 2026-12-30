@@ -26,8 +26,8 @@ COURSE = Course(
     search_example='BB84, entropy, or decoy states',
     guide=METHOD_GUIDE,
     credit='Quantum Research Center',
-    styles=('assets/course.css',),
-    scripts=('assets/explorer.js',),
+    styles=('../shared/minimal-reader.css', 'assets/course.css'),
+    scripts=('assets/explorer.js', '../computing/assets/chapter-mindmap.js'),
 )
 
 if __name__ == '__main__':

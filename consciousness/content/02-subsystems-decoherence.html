@@ -5,8 +5,8 @@
 <p>Real sensors, brains, and computers are never isolated. Any subsystem \(S\) interacts continuously with a vast environment \(E\) (photons, air molecules, phonons, thermal ions) inside a joint Hilbert space \(\mathcal{H}_S \otimes \mathcal{H}_E\). Suppose \(S\) begins in a pure superposition \(\alpha\ket{0} + \beta\ket{1}\) and couples to an environment initialized in \(\ket{E_0}\):</p>
 \[(\alpha\ket{0} + \beta\ket{1})\ket{E_0} \xrightarrow{U_{SE}} \alpha\ket{0}\ket{E_0'} + \beta\ket{1}\ket{E_1'}.\]
 <p>To predict any local measurement on \(S\) alone, we take the partial trace over \(E\):</p>
-\[\rho_S = \operatorname{Tr}_E\bigl(\ketbra{\Psi_{SE}}{\Psi_{SE}}\bigr) = |\alpha|^2\ketbra{0}{0} + |\beta|^2\ketbra{1}{1} + \alpha\beta^*\braket{E_1'|E_0'}\ketbra{0}{1} + \alpha^*\beta\braket{E_0'|E_1'}\ketbra{1}{0}.\]
-<p>The off-diagonal terms—which encode quantum interference between \(\ket{0}\) and \(\ket{1}\)—are multiplied by the environmental overlap \(\braket{E_1'|E_0'}\). As \(S\) scatters even a modest number of environmental particles, \(\braket{E_1'|E_0'} \to 0\) exponentially fast, leaving</p>
+\[\rho_S = \operatorname{Tr}_E\bigl(\ketbra{\Psi_{SE}}{\Psi_{SE}}\bigr) = |\alpha|^2\ketbra{0}{0} + |\beta|^2\ketbra{1}{1} + \alpha\beta^*\braket{E_1'}{E_0'}\ketbra{0}{1} + \alpha^*\beta\braket{E_0'}{E_1'}\ketbra{1}{0}.\]
+<p>The off-diagonal terms—which encode quantum interference between \(\ket{0}\) and \(\ket{1}\)—are multiplied by the environmental overlap \(\braket{E_1'}{E_0'}\). As \(S\) scatters even a modest number of environmental particles, \(\braket{E_1'}{E_0'} \to 0\) exponentially fast, leaving</p>
 \[\rho_S \approx |\alpha|^2\ketbra{0}{0} + |\beta|^2\ketbra{1}{1}.\]
 <figure class="book-drawing">
 <svg viewBox="0 0 580 190" width="580" height="190" role="img" aria-label="Exponential decay curve of off-diagonal coherence as environmental coupling N increases">
@@ -23,7 +23,7 @@
 <figcaption>Off-diagonal coherence decays exponentially as the system entangles with more environmental modes, turning the local state into an effective mixture.</figcaption>
 </figure>
 <p>Notice that no collapse postulate was added. Unitary evolution simply delocalized phase information into correlations across \(S\) and \(E\), rendering it inaccessible to local observers.</p>
-<div class="exercise"><p><strong>Worked check 2.1.</strong> If \(S\) couples identically to \(N\) independent environment qubits such that each qubit has overlap \(|\braket{e_1|e_0}| = \gamma &lt; 1\), how does the off-diagonal coherence scale with \(N\)?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The joint overlap is the product \(\braket{E_1'|E_0'} = \prod_{k=1}^N \braket{e_1|e_0}\), whose magnitude is \(\gamma^N = e^{-N|\ln\gamma|}\). Even for \(\gamma = 0.99\), \(N = 1000\) reduces coherence to \(\sim 4\times 10^{-5}\).</p></details></div>
+<div class="exercise"><p><strong>Worked check 2.1.</strong> If \(S\) couples identically to \(N\) independent environment qubits such that each qubit has overlap \(|\braket{e_1}{e_0}| = \gamma &lt; 1\), how does the off-diagonal coherence scale with \(N\)?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The joint overlap is the product \(\braket{E_1'}{E_0'} = \prod_{k=1}^N \braket{e_1}{e_0}\), whose magnitude is \(\gamma^N = e^{-N|\ln\gamma|}\). Even for \(\gamma = 0.99\), \(N = 1000\) reduces coherence to \(\sim 4\times 10^{-5}\).</p></details></div>
 </section>
 
 <section class="book-section" id="section-2-2" aria-labelledby="section-2-2-heading">

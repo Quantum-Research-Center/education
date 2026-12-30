@@ -1,7 +1,7 @@
-<section class="book-part" id="section-2-1" data-title="Clean Oracles and Controlled Phases">
+<section class="book-part" data-title="Clean Oracles and Controlled Phases" id="section-2-1">
 <p>Before interference can extract a hidden pattern, a quantum oracle must compute its function cleanly—leaving no scratch record behind—and convert its output into a measurable relative phase.</p>
 </section>
-<article class="reading-topic" id="topic-2-1-1" data-title="Clean uncomputation and phase oracles" data-keywords="clean oracle; dirty oracle; ancilla; workspace; garbage; Toffoli gate; uncomputation; compute–copy–uncompute; bit oracle; controlled version; global phase">
+<article class="reading-topic" data-keywords="clean oracle; dirty oracle; ancilla; workspace; garbage; Toffoli gate; uncomputation; compute–copy–uncompute; bit oracle; controlled version; global phase" data-title="Clean uncomputation and phase oracles" id="topic-2-1-1">
 <p><strong>The problem: workspace garbage entangles branches.</strong> Classical gates like AND are irreversible, so a quantum circuit evaluates a Boolean formula using reversible gates—NOT, CNOT, and the three-qubit <em>Toffoli gate</em>—writing intermediate values \(w(x)\) into fresh <em>ancilla</em> qubits called the <em>workspace</em>. On a superposition, leftover intermediate bits become <em>garbage</em>: a <em>dirty oracle</em> entangles input, workspace, and target so branches with different \(w(x)\) sit in orthogonal subspaces and cannot interfere.</p>
 <p><strong>The resolution: compute–copy–uncompute.</strong> Run the reversible circuit \(C\) forward, copy \(f(x)\) into the target with CNOT, and run \(C^\dagger\) backward (<em>uncomputation</em>) to reset every workspace qubit to \(\ket{0}\):</p>
 <p>\[\begin{aligned}
@@ -17,14 +17,14 @@
 \xrightarrow{I\otimes H} \ket{x}\ket{y\oplus f(x)}.\]</p>
 <figure class="qa-demo" data-demo="ch2-garbage-example" id="demo-ch2-garbage-example">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Problem &amp; resolution</p><p class="qa-demo-title">From entangled workspace garbage to clean bit and phase oracles</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive diagram showing a random 4-qubit reversible circuit progressing from dirty entangled workspace to clean compute-copy-uncompute and a clean phase oracle"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive diagram showing a random 4-qubit reversible circuit progressing from dirty entangled workspace to clean compute-copy-uncompute and a clean phase oracle" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-gmode="dirty" aria-pressed="true">1. Dirty (entangled)</button>
-<button type="button" data-gmode="clean" aria-pressed="false">2. Uncomputed (clean)</button>
-<button type="button" data-gmode="phase" aria-pressed="false">3. Phase oracle (\(\ket{-}\))</button>
-<button type="button" data-action="rand">New example →</button>
+<button aria-pressed="true" data-gmode="dirty" type="button">1. Dirty (entangled)</button>
+<button aria-pressed="false" data-gmode="clean" type="button">2. Uncomputed (clean)</button>
+<button aria-pressed="false" data-gmode="phase" type="button">3. Phase oracle (\(\ket{-}\))</button>
+<button data-action="rand" type="button">New example →</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Step from the dirty circuit to uncomputation and phase kickback—and click <em>New example</em> to test the same resolution on different Boolean formulas.</figcaption>
 </figure>
 <ol class="problems">
@@ -33,7 +33,7 @@
 <li><p>Why can an uncontrolled phase oracle \(O_f\) never distinguish \(f(x)\) from its complement \(1\oplus f(x)\)?</p><div class="solution"><p>Replacing \(f\) by \(1\oplus f\) multiplies every basis state by \((-1)^1 = -1\), which is a global phase on \(O_f\). Only a controlled version \(\text{c-}O_f\) turns that sign into a detectable relative phase between the control-\(\ket{0}\) and control-\(\ket{1}\) branches.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-2-1-2" data-title="Eigenstate kickback and the Hadamard test" data-keywords="eigenstate; eigenvalue; Hadamard test">
+<article class="reading-topic" data-keywords="eigenstate; eigenvalue; Hadamard test" data-title="Eigenstate kickback and the Hadamard test" id="topic-2-1-2">
 <p><strong>The general mechanism.</strong> Phase kickback is not unique to bit flips. For any unitary \(V\) and <em>eigenstate</em> \(V\ket{u}=e^{i\phi}\ket{u}\) (with unit-modulus <em>eigenvalue</em> \(e^{i\phi}\)), controlled-\(V\) on \(\ket{+}\ket{u}\) leaves \(\ket{u}\) untouched and moves \(e^{i\phi}\) from an unobservable global phase into a relative phase on the control: \(\frac{1}{\sqrt{2}}(\ket{0}+e^{i\phi}\ket{1})\otimes\ket{u}\).</p>
 <p><strong>Reading out the phase (the Hadamard test).</strong> Applying \(H\), controlled-\(V\), and a final \(H\) to the control qubit works for <em>any</em> state \(\ket{\psi}\), not only eigenstates:</p>
 <p>\[\begin{aligned}
@@ -45,13 +45,13 @@
 <p>Taking the squared norm of the \(\ket{0}\) branch gives the <em>Hadamard test</em> probability \(\Pr[0] = \frac{1}{4}\|\ket{\psi}+V\ket{\psi}\|^2 = \frac{1+\operatorname{Re}\bra{\psi}V\ket{\psi}}{2}\) (reducing to \(\frac{1+\cos\phi}{2}\) on an eigenstate). Inserting \(S^\dagger\) on the control before the final \(H\) multiplies the \(\ket{1}\) branch by \(-i\), measuring \(\frac{1+\operatorname{Im}\bra{\psi}V\ket{\psi}}{2}\) (or \(\frac{1+\sin\phi}{2}\)) instead—together pinning down \(\phi\) modulo \(2\pi\):</p>
 <figure class="qa-demo" data-demo="ch2-hadamard-test" id="demo-ch2-hadamard-test">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · The Hadamard test</p><p class="qa-demo-title">Converting an eigenphase \(\phi\) into a measurable coin bias \(\Pr[0]\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive Hadamard test showing circuit, eigenphase on the unit circle, and readout probability curve"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive Hadamard test showing circuit, eigenphase on the unit circle, and readout probability curve" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Eigenphase <select data-control="ht-phi"><option value="0">φ = 0</option><option value="0.7854">φ = π/4</option><option value="1.5708" selected>φ = π/2</option><option value="2.3562">φ = 3π/4</option><option value="3.1416">φ = π</option><option value="4.7124">φ = 3π/2</option></select></label>
-<button type="button" data-quad="re" aria-pressed="true">Real part (\(\cos\phi\))</button>
-<button type="button" data-quad="im" aria-pressed="false">Imaginary part (\(\sin\phi\))</button>
+<label>Eigenphase <select data-control="ht-phi"><option value="0">φ = 0</option><option value="0.7854">φ = π/4</option><option selected="" value="1.5708">φ = π/2</option><option value="2.3562">φ = 3π/4</option><option value="3.1416">φ = π</option><option value="4.7124">φ = 3π/2</option></select></label>
+<button aria-pressed="true" data-quad="re" type="button">Real part (\(\cos\phi\))</button>
+<button aria-pressed="false" data-quad="im" type="button">Imaginary part (\(\sin\phi\))</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select an eigenphase \(\phi\) and switch between the standard (Re) and \(S^\dagger\) (Im) Hadamard tests to see how both quadratures pin down \(\phi\) modulo \(2\pi\).</figcaption>
 </figure>
 <ol class="problems">
@@ -60,10 +60,10 @@
 <li><p>If \(V\ket{u}=e^{i\phi}\ket{u}\), what phase does controlled-\(V^k\) kick back onto the control qubit, and why is this useful?</p><div class="solution"><p>\(V^k\ket{u}=e^{ik\phi}\ket{u}\), kicking back \(e^{ik\phi}\). Multiplying \(\phi\) by powers of \(2\) amplifies tiny phase differences—the exact mechanism used later in Fourier phase estimation.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-2-2" data-title="Boolean Interference">
+<section class="book-part" data-title="Boolean Interference" id="section-2-2">
 <p>With clean phase oracles in hand, we now build our first full quantum algorithms on \(n\) qubits—turning global \(\pm 1\) sign patterns into deterministic measurement outcomes using a single layer of Hadamards.</p>
 </section>
-<article class="reading-topic" id="topic-2-2-1" data-title="The Hadamard transform on n qubits" data-keywords="Hadamard transform; bitwise inner product">
+<article class="reading-topic" data-keywords="Hadamard transform; bitwise inner product" data-title="The Hadamard transform on n qubits" id="topic-2-2-1">
 <p><strong>The interference engine on bits.</strong> On a single qubit, \(H\ket{x_j} = \frac{1}{\sqrt{2}}\sum_{z_j\in\{0,1\}}(-1)^{x_j z_j}\ket{z_j}\). Applying \(H\) to every qubit of an \(n\)-qubit basis state \(\ket{x}\) multiplies these factors across all \(n\) positions to form the <em>Hadamard transform</em>:</p>
 <p>\[H^{\otimes n}\ket{x} = \bigotimes_{j=1}^n \frac{1}{\sqrt{2}}\sum_{z_j\in\{0,1\}}(-1)^{x_j z_j}\ket{z_j} = \frac{1}{\sqrt{2^n}}\sum_{z\in\{0,1\}^n}(-1)^{x\cdot z}\ket{z},\]</p>
 <p>where \(x\cdot z = x_1 z_1 \oplus \cdots \oplus x_n z_n\) is the <em>bitwise inner product</em> modulo \(2\). Every algorithm in this chapter rests on one exact <strong>orthogonality identity</strong>:</p>
@@ -71,11 +71,11 @@
 <p>Why? When \(t \neq 0^n\), flipping any bit where \(t_j=1\) pairs every input \(x\) with an opposite-sign partner, so half the signs are \(+1\) and half are \(-1\). Because \(H^{\otimes n}\) is self-inverse, any superposition whose signs match row \((-1)^{s\cdot x}\) collapses directly onto \(\ket{s}\) while every \(z\neq s\) cancels to zero:</p>
 <figure class="qa-demo" data-demo="ch2-hadamard-signs" id="demo-ch2-hadamard-signs">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · n-qubit Hadamard sign patterns</p><p class="qa-demo-title">Each secret string \(s\) defines a unique orthogonal row of \(+\)/\(-\) signs</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive 3-qubit Hadamard sign table showing how any string s maps to an orthogonal sign pattern"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive 3-qubit Hadamard sign table showing how any string s maps to an orthogonal sign pattern" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Select row s <select data-control="h-row"><option value="0">000</option><option value="1">001</option><option value="2">010</option><option value="3">011</option><option value="4">100</option><option value="5" selected>101</option><option value="6">110</option><option value="7">111</option></select></label>
+<label>Select row s <select data-control="h-row"><option value="0">000</option><option value="1">001</option><option value="2">010</option><option value="3">011</option><option value="4">100</option><option selected="" value="5">101</option><option value="6">110</option><option value="7">111</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select any \(3\)-bit string \(s\) to inspect its sign pattern \((-1)^{s\cdot x}\) across all \(8\) inputs—every nonzero row has exactly four \(+\) and four \(-\) signs.</figcaption>
 </figure>
 <ol class="problems">
@@ -84,7 +84,7 @@
 <li><p>What is the amplitude of \(\ket{0^n}\) after \(H^{\otimes n} O_f H^{\otimes n}\ket{0^n}\) for an arbitrary Boolean function \(f\)?</p><div class="solution"><p>Because the \(0^n\) row has all \(+\) signs, the amplitude is \(\frac{1}{2^n}\sum_x (-1)^{f(x)}\)—the average sign of \(f\) across its entire domain.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-2-2-2" data-title="Bernstein–Vazirani: reading a hidden string" data-keywords="Bernstein–Vazirani algorithm; hidden string">
+<article class="reading-topic" data-keywords="Bernstein–Vazirani algorithm; hidden string" data-title="Bernstein–Vazirani: reading a hidden string" id="topic-2-2-2">
 <p><strong>The type of problem.</strong> An oracle computes the linear function \(f_s(x) = s\cdot x \pmod 2\) for an unknown \(n\)-bit <em>hidden string</em> \(s\). Classically, each query returns \(1\) bit, so any classical algorithm (even randomized) needs \(\Omega(n)\) queries to learn all \(n\) bits of \(s\).</p>
 <p><strong>The common strategy.</strong> The <a href="https://doi.org/10.1137/S0097539796300921"><em>Bernstein–Vazirani algorithm</em> (1997)</a> uses \(O(1)\) queries—just a single query! By the orthogonality identity, every outcome \(z\neq s\) cancels completely:</p>
 <p>\[\begin{aligned}
@@ -95,14 +95,14 @@
 \end{aligned}\]</p>
 <figure class="qa-demo" data-demo="ch2-bv" id="demo-ch2-bv">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Bernstein–Vazirani simulator</p><p class="qa-demo-title">Recovering an entire \(n\)-bit hidden string \(s\) in \(1\) quantum query vs. \(n\) classical queries</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive 3-qubit Bernstein-Vazirani simulator stepping from uniform superposition through phase encoding to exact measurement of the hidden string s"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive 3-qubit Bernstein-Vazirani simulator stepping from uniform superposition through phase encoding to exact measurement of the hidden string s" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Hidden string s <select data-control="bv-s"><option value="1">001</option><option value="3">011</option><option value="5" selected>101</option><option value="6">110</option><option value="7">111</option></select></label>
-<button type="button" data-bvstep="0" aria-pressed="false">1. Superposition</button>
-<button type="button" data-bvstep="1" aria-pressed="false">2. Phase query</button>
-<button type="button" data-bvstep="2" aria-pressed="true">3. \(H^{\otimes 3}\) &amp; Measure</button>
+<label>Hidden string s <select data-control="bv-s"><option value="1">001</option><option value="3">011</option><option selected="" value="5">101</option><option value="6">110</option><option value="7">111</option></select></label>
+<button aria-pressed="false" data-bvstep="0" type="button">1. Superposition</button>
+<button aria-pressed="false" data-bvstep="1" type="button">2. Phase query</button>
+<button aria-pressed="true" data-bvstep="2" type="button">3. \(H^{\otimes 3}\) &amp; Measure</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Pick any secret string \(s\) and step through the circuit: one phase query imprints row \(s\) of the Hadamard table, and \(H^{\otimes 3}\) maps it directly to \(\ket{s}\).</figcaption>
 </figure>
 <ol class="problems">
@@ -111,16 +111,16 @@
 <li><p>Suppose a buggy oracle fails to uncompute a workspace bit that records \(x_1\). What happens when \(s=000\)?</p><div class="solution"><p>The branches with \(x_1=0\) and \(x_1=1\) sit in orthogonal workspace states and cannot cancel under the first qubit’s Hadamard. Instead of returning \(000\) with certainty, the circuit outputs \(000\) or \(100\) with probability \(1/2\) each.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-2-2-3" data-title="Deutsch–Jozsa and promise boundaries" data-keywords="promise problem">
+<article class="reading-topic" data-keywords="promise problem" data-title="Deutsch–Jozsa and promise boundaries" id="topic-2-2-3">
 <p><strong>The type of problem.</strong> Run the exact same \(H^{\otimes n} O_f H^{\otimes n}\) circuit under a different promise: \(f:\{0,1\}^n\to\{0,1\}\) is guaranteed to be either constant (\(k=0\) or \(k=2^n\) ones) or balanced (\(k=2^{n-1}\) ones). Deciding between these two classes is a classic <em>promise problem</em>.</p>
 <p><strong>What happens inside and outside the promise.</strong> Because row \(z=0^n\) of \(H^{\otimes n}\) has all \(+\) signs, any \(f\) taking value \(1\) on \(k\) of the \(2^n\) inputs produces \(\ket{0^n}\)-amplitude \(\frac{1}{2^n}\sum_x (-1)^{f(x)} = \frac{(2^n - k) - k}{2^n} = 1 - \frac{2k}{2^n}\), giving \(\Pr[0^n] = \big(1 - \frac{2k}{2^n}\big)^2\). Under the promise, \(k=0,2^n\) give \(\Pr[0^n]=1\) and \(k=2^{n-1}\) gives \(\Pr[0^n]=0\)—an exact \(1\)-query quantum answer vs. \(2^{n-1}+1\) deterministic classical queries, though \(O(1)\) randomized classical queries close the gap under bounded error:</p>
 <figure class="qa-demo" data-demo="ch2-dj" id="demo-ch2-dj">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Deutsch–Jozsa promise explorer</p><p class="qa-demo-title">How \(\Pr[000] = (1 - 2k/8)^2\) behaves inside and outside the promise</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive Deutsch-Jozsa diagram showing the probability of outcome 000 as the number of marked inputs k varies from 0 to 8"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive Deutsch-Jozsa diagram showing the probability of outcome 000 as the number of marked inputs k varies from 0 to 8" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Number of 1-outputs (k of 8) <select data-control="dj-k"><option value="0">k = 0 (constant)</option><option value="1">k = 1 (outside promise)</option><option value="2">k = 2 (outside promise)</option><option value="3">k = 3 (outside promise)</option><option value="4" selected>k = 4 (balanced)</option><option value="6">k = 6 (outside promise)</option><option value="8">k = 8 (constant)</option></select></label>
+<label>Number of 1-outputs (k of 8) <select data-control="dj-k"><option value="0">k = 0 (constant)</option><option value="1">k = 1 (outside promise)</option><option value="2">k = 2 (outside promise)</option><option value="3">k = 3 (outside promise)</option><option selected="" value="4">k = 4 (balanced)</option><option value="6">k = 6 (outside promise)</option><option value="8">k = 8 (constant)</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Vary \(k\) to see why only \(k\in\{0,4,8\}\) guarantee certainty—and why functions outside the promise produce ambiguous probabilities.</figcaption>
 </figure>
 <ol class="problems">
@@ -129,10 +129,10 @@
 <li><p>Why does Bernstein–Vazirani give a more robust separation than Deutsch–Jozsa despite having a smaller query gap (\(1\) vs. \(n\) instead of \(1\) vs. \(2^{n-1}+1\))?</p><div class="solution"><p>Deutsch–Jozsa’s exponential gap collapses to \(1\) vs. \(O(1)\) once bounded error is allowed, whereas Bernstein–Vazirani’s \(1\) vs. \(\Omega(n)\) separation holds even against randomized classical algorithms.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-2-3" data-title="Hidden Periodicity Over Bits: Simon’s Algorithm">
+<section class="book-part" data-title="Hidden Periodicity Over Bits: Simon’s Algorithm" id="section-2-3">
 <p>Deutsch–Jozsa’s exponential gap vanished under randomization, and Bernstein–Vazirani’s gap was only linear. Can Boolean interference achieve an <em>exponential</em> speedup that survives bounded-error classical competition?</p>
 </section>
-<article class="reading-topic" id="topic-2-3-1" data-title="Simon’s problem and orthogonal sampling" data-keywords="Simon’s problem">
+<article class="reading-topic" data-keywords="Simon’s problem" data-title="Simon’s problem and orthogonal sampling" id="topic-2-3-1">
 <p><strong>The type of problem.</strong> In <a href="https://doi.org/10.1137/S0097539796298637"><em>Simon’s problem</em> (1997)</a>, a two-to-one function \(f:\{0,1\}^n\to\{0,1\}^n\) hides a nonzero \(n\)-bit period \(s\) under bitwise XOR: \(f(x)=f(y) \iff y=x \text{ or } y=x\oplus s\). Classically, finding \(s\) requires finding a collision \(f(x)=f(y)\), which takes \(\Omega(2^{n/2})\) queries even with randomization (birthday bound).</p>
 <p><strong>The common strategy.</strong> Prepare the uniform superposition, query \(U_f\) cleanly into an \(n\)-qubit output register, and apply \(H^{\otimes n}\) to the input register:</p>
 <p>\[\begin{aligned}
@@ -145,12 +145,12 @@
 <p>The interference factor \(1+(-1)^{s\cdot z}\) equals \(2\) when \(s\cdot z = 0\) and \(0\) when \(s\cdot z = 1\), while the random shift \(x_0\) enters only as a unit-modulus phase \((-1)^{x_0\cdot z}\) and disappears upon measurement. Every quantum run therefore emits a uniformly random string \(z\) satisfying \(s\cdot z = 0 \pmod 2\):</p>
 <figure class="qa-demo" data-demo="ch2-simon" id="demo-ch2-simon">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Simon’s orthogonal sampler</p><p class="qa-demo-title">Collision pairs \(\{x_0, x_0\oplus s\}\) interfere under \(H^{\otimes 3}\) to emit only \(z\) with \(s\cdot z = 0\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive Simon algorithm diagram showing collision pairs interfering under Hadamards to sample orthogonal strings z"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive Simon algorithm diagram showing collision pairs interfering under Hadamards to sample orthogonal strings z" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Hidden period s <select data-control="simon-s"><option value="6" selected>s = 110</option><option value="5">s = 101</option><option value="3">s = 011</option><option value="7">s = 111</option></select></label>
-<button type="button" data-action="sample">Run quantum sample →</button>
+<label>Hidden period s <select data-control="simon-s"><option selected="" value="6">s = 110</option><option value="5">s = 101</option><option value="3">s = 011</option><option value="7">s = 111</option></select></label>
+<button data-action="sample" type="button">Run quantum sample →</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Choose a hidden XOR period \(s\) and run samples: no matter which collision pair \(\{x_0, x_0\oplus s\}\) appears, only strings \(z\) orthogonal to \(s\) survive.</figcaption>
 </figure>
 <ol class="problems">
@@ -159,18 +159,18 @@
 <li><p>What distribution of \(z\) does Simon’s circuit produce if \(f\) is actually one-to-one (\(s = 0^n\))?</p><div class="solution"><p>Measuring \(f(x_0)\) collapses the input to a single state \(\ket{x_0}\), so \(H^{\otimes n}\) produces every \(z\in\{0,1\}^n\) uniformly with probability \(2^{-n}\); after ~\(n\) runs, the samples have full rank and rule out any nonzero \(s\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-2-3-2" data-title="Recovering the secret over GF(2)" data-keywords="linear algebra over GF(2); classical post-processing; group; abelian group; subgroup; coset">
+<article class="reading-topic" data-keywords="linear algebra over GF(2); classical post-processing; group; abelian group; subgroup; coset" data-title="Recovering the secret over GF(2)" id="topic-2-3-2">
 <p><strong>Classical post-processing.</strong> One run of Simon’s circuit yields one equation \(s\cdot z = 0\). Once \(k\) linearly independent samples are collected, they span \(2^k\) of the \(2^{n-1}\) orthogonal strings, so the next sample is independent with probability \(1 - 2^{k-(n-1)}\). Summing the expected waits gives \(\sum_{j=1}^{n-1}\frac{1}{1-2^{-j}} &lt; n+1\) expected runs, and <em>classical post-processing</em> via <em>linear algebra over GF(2)</em> (Gaussian elimination modulo \(2\), costing \(O(n^3)\) classical operations) uniquely recovers \(s\)—achieving \(O(n)\) quantum queries vs. \(\Omega(2^{n/2})\) classical queries.</p>
 <p><strong>The underlying algebraic structure.</strong> Bitstrings under \(\oplus\) form an <em>abelian group</em> (a <em>group</em> with closure, identity \(0^n\), inverses, and commutativity). The hidden period defines a two-element <em>subgroup</em> \(H=\{0^n, s\}\), and the collision pairs \(\{x, x\oplus s\}\) are its <em>coset</em>s. Replacing XOR with modular addition over \(\mathbb{Z}_N\) leads directly to the Quantum Fourier Transform and Shor’s factoring algorithm:</p>
 <figure class="qa-demo" data-demo="ch2-gf2" id="demo-ch2-gf2">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · GF(2) linear solver</p><p class="qa-demo-title">Combining \(n-1\) orthogonal quantum samples to solve for \(s\) modulo \(2\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive GF(2) linear algebra solver showing how two independent 3-bit orthogonal equations uniquely determine the hidden string s"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive GF(2) linear algebra solver showing how two independent 3-bit orthogonal equations uniquely determine the hidden string s" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Secret s <select data-control="gf2-s"><option value="6" selected>s = 110</option><option value="5">s = 101</option><option value="3">s = 011</option><option value="7">s = 111</option></select></label>
-<button type="button" data-gf2step="0" aria-pressed="false">1 sample (underdetermined)</button>
-<button type="button" data-gf2step="1" aria-pressed="true">2 independent samples \(\to\) unique \(s\)</button>
+<label>Secret s <select data-control="gf2-s"><option selected="" value="6">s = 110</option><option value="5">s = 101</option><option value="3">s = 011</option><option value="7">s = 111</option></select></label>
+<button aria-pressed="false" data-gf2step="0" type="button">1 sample (underdetermined)</button>
+<button aria-pressed="true" data-gf2step="1" type="button">2 independent samples \(\to\) unique \(s\)</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Watch how each independent equation \(z\cdot s=0\pmod 2\) cuts the candidate space in half until only \(0^n\) and the true secret \(s\) remain.</figcaption>
 </figure>
 <ol class="problems">
@@ -179,10 +179,10 @@
 <li><p>Why is Simon’s algorithm considered the conceptual bridge to Shor’s factoring algorithm?</p><div class="solution"><p>Both solve a hidden-subgroup problem over an abelian group: Simon finds a hidden period under bitwise XOR using \(H^{\otimes n}\) and GF(2) elimination, while Shor finds a hidden period under integer addition modulo \(N\) using the Quantum Fourier Transform and continued fractions.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-2-4" data-title="Continuous Phase Encoding">
+<section class="book-part" data-title="Continuous Phase Encoding" id="section-2-4">
 <p>So far we have encoded single Boolean bits into \(\pm 1\) signs. To prepare for the Quantum Fourier Transform and phase estimation, we generalize kickback from \(1\) bit to arbitrary \(m\)-bit numerical phases \(e^{2\pi i g(x)/2^m}\).</p>
 </section>
-<article class="reading-topic" id="topic-2-4-1" data-title="Phase arithmetic and precision" data-keywords="phase gate; binary fraction; Fourier state; phase-gradient trick; phase error; operator norm">
+<article class="reading-topic" data-keywords="phase gate; binary fraction; Fourier state; phase-gradient trick; phase error; operator norm" data-title="Phase arithmetic and precision" id="topic-2-4-1">
 <p><strong>From signs to arbitrary phases.</strong> Any \(m\)-bit integer \(g(x)\) defines a <em>binary fraction</em> \(\varphi(x) = g(x)/2^m \in [0,1)\). Applying a single-qubit <em>phase gate</em> \(R_k = \operatorname{diag}(1, e^{2\pi i / 2^k})\) to each bit of a computed register—or adding \(g(x)\) modulo \(2^m\) into an ancilla prepared in the <em>Fourier state</em> \(\ket{\psi_{\text{grad}}} = 2^{-m/2}\sum_{y=0}^{2^m-1} e^{-2\pi i y/2^m}\ket{y}\) (the <em>phase-gradient trick</em>)—kicks back the exact phase via a simple index shift \(y' = y + g(x) \bmod 2^m\):</p>
 <p>\[\begin{aligned}
 \ket{x}\ket{\psi_{\text{grad}}}
@@ -193,14 +193,28 @@
 <p><strong>Precision and error accumulation.</strong> Rounding a continuous angle \(\theta\) to \(m\) bits introduces a <em>phase error</em> \(|\delta\theta| \le \pi/2^m\), giving a per-gate <em>operator norm</em> error \(\|U - \tilde{U}\| \le |\delta\theta|\). Because operator-norm errors add at most linearly across \(L\) gates, \(m = O(\log(L/\epsilon))\) bits of phase precision keep total circuit error below \(\epsilon\):</p>
 <figure class="qa-demo" data-demo="ch2-phase-grad" id="demo-ch2-phase-grad">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Continuous phase kickback</p><p class="qa-demo-title">Encoding an \(m\)-bit value \(g(x)\) into a unit-circle phase \(e^{2\pi i g(x)/2^m}\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive unit circle diagram showing how a 3-bit integer g(x) maps to a binary fraction phase on the unit circle via modular addition into a Fourier state"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive unit circle diagram showing how a 3-bit integer g(x) maps to a binary fraction phase on the unit circle via modular addition into a Fourier state" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Computed value g(x) <select data-control="pg-val"><option value="0">0 (000)</option><option value="1">1 (001)</option><option value="2">2 (010)</option><option value="3" selected>3 (011)</option><option value="4">4 (100)</option><option value="5">5 (101)</option><option value="6">6 (110)</option><option value="7">7 (111)</option></select></label>
+<label>Computed value g(x) <select data-control="pg-val"><option value="0">0 (000)</option><option value="1">1 (001)</option><option value="2">2 (010)</option><option selected="" value="3">3 (011)</option><option value="4">4 (100)</option><option value="5">5 (101)</option><option value="6">6 (110)</option><option value="7">7 (111)</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select a \(3\)-bit integer \(g(x)\in\{0,\dots,7\}\) to see its binary fraction \(g(x)/8\) and exact phase angle \(2\pi g(x)/8\) kicked back onto the unit circle.</figcaption>
 </figure>
 <p>Boolean Hadamards read \(\pm 1\) signs; reading continuous phases \(e^{2\pi i \varphi}\) and hidden integer periods requires the Quantum Fourier Transform, developed next in Fourier Methods.</p>
+
+<figure class="qa-demo" data-demo="ch2-practice" id="demo-ch2-practice">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Phase &amp; Boolean interference drill</p><p class="qa-demo-title">Random kickback, Bernstein–Vazirani, and Simon GF(2) drill</p></div><p class="qa-practice-score" data-score="">Score: 0 / 0</p></div>
+<div class="qa-practice-box">
+<p class="qa-practice-prompt" data-prompt=""></p>
+<div class="qa-practice-choices" data-choices=""></div>
+</div>
+<div class="qa-demo-controls">
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="bv">Bernstein–Vazirani</option><option value="simon">Simon orthogonality</option><option value="kickback">Phase kickback</option></select></label>
+<button data-action="next" type="button">New problem →</button>
+</div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Practice computing bitstring dot products, phase-kickback signs, and orthogonal subspaces over \(\mathbb{F}_2\).</figcaption>
+</figure>
 <ol class="problems">
 <li><p>For \(m=3\) and \(g(x)=5\) (binary \(101\)), write the binary fraction \(g(x)/8\) and the kicked-back phase \(e^{2\pi i g(x)/8}\).</p><div class="solution"><p>\(g(x)/8 = 5/8 = 0.625 = 1/2 + 0/4 + 1/8\), giving phase \(e^{2\pi i (5/8)} = e^{5\pi i/4} = (-1 - i)/\sqrt{2}\).</p></div></li>
 <li><p>Why does the phase-gradient trick leave the \(m\)-qubit Fourier state \(\ket{\psi_{\text{grad}}}\) reusable across multiple phase-kickback calls?</p><div class="solution"><p>\(\ket{\psi_{\text{grad}}}\) is an eigenstate of modular addition by \(g(x)\) with eigenvalue \(e^{2\pi i g(x)/2^m}\). Because it factors out unchanged, it remains unentangled and ready for the next call.</p></div></li>

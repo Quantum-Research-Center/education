@@ -457,3 +457,115 @@ html[data-theme="dark"] .ebook .qp-takeaway strong {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Enhanced reading pleasure & visual hierarchy across all chapters (00–10)
+   ========================================================================== */
+
+/* Airy section & topic rhythm */
+.ebook section.book-part {
+  margin-top: 3.1rem;
+  padding-top: 1.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--line, #dce3ea) 80%, transparent);
+}
+.ebook section.book-part:first-of-type {
+  margin-top: 1.2rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.ebook section.book-part > p {
+  margin: 0.35rem 0 1.35rem;
+  max-width: 64ch;
+  font: 400 1.07rem/1.64 Georgia, 'Times New Roman', serif;
+  color: var(--heading, #1e2a30);
+}
+html[data-theme="dark"] .ebook section.book-part > p {
+  color: #e4edf2;
+}
+
+.ebook section.reading-topic {
+  margin-top: 2.1rem;
+  padding-top: 1.35rem;
+  border-top: 1px dashed color-mix(in srgb, var(--line, #dce3ea) 75%, transparent);
+}
+.ebook section.book-part + section.reading-topic {
+  margin-top: 1rem;
+  padding-top: 0.4rem;
+  border-top: 0;
+}
+
+/* Comfortable reading measure and relaxed vertical rhythm */
+.ebook .book-exposition > p,
+.ebook .book-exposition > ul,
+.ebook .book-exposition > ol {
+  max-width: 67ch;
+  line-height: 1.76;
+  margin-bottom: 1.05rem;
+}
+.ebook .book-exposition > ul li,
+.ebook .book-exposition > ol li {
+  margin: 0.42rem 0;
+}
+
+/* Calm, high-clarity principle callouts */
+.ebook .book-exposition p.principle {
+  margin: 1.5rem 0 1.7rem;
+  padding: 12px 18px;
+  max-width: 66ch;
+  border: 0;
+  border-left: 3px solid var(--accent, #246593);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--accent, #246593) 6%, var(--surface, #f7f9fa));
+  font: 400 14.5px/1.66 var(--sans);
+  color: var(--heading, #1e2a30);
+}
+html[data-theme="dark"] .ebook .book-exposition p.principle {
+  background: color-mix(in srgb, #63c7c4 9%, var(--surface, #161d22));
+  border-left-color: #63c7c4;
+  color: #e6eef2;
+}
+
+/* Quieter, scannable keywords strip */
+.ebook .reading-topic > p.keywords {
+  margin: 0.25rem 0 1.15rem;
+  font: 400 12.5px/1.55 var(--sans);
+  color: var(--muted, #5b6569);
+}
+
+/* Softer subsection problem disclosures */
+.ebook details.probing-question {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid color-mix(in srgb, var(--line, #dce3ea) 85%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface, #f8fafa) 55%, transparent);
+}
+.ebook details.probing-question > summary {
+  padding: 10px 15px;
+  font: 600 13px/1.4 var(--sans);
+  letter-spacing: 0.02em;
+  color: var(--accent, #246593);
+  cursor: pointer;
+}
+html[data-theme="dark"] .ebook details.probing-question {
+  background: color-mix(in srgb, var(--surface, #182026) 70%, transparent);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"] .ebook details.probing-question > summary {
+  color: #63c7c4;
+}
+
+/* Companion hands-on Qiskit pill inside objective card */
+.ebook .qp-ch-obj .qa-qiskit-bridge {
+  margin: 10px 0 2px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--line, #dce3ea) 70%, transparent);
+  font: 500 12.8px/1.45 var(--sans);
+  color: var(--muted, #5b6569);
+}
+.ebook .qp-ch-obj .qa-qiskit-bridge a {
+  font-weight: 600;
+  color: var(--accent, #246593);
+}
+html[data-theme="dark"] .ebook .qp-ch-obj .qa-qiskit-bridge a {
+  color: #63c7c4;
+}

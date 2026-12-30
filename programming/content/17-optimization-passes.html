@@ -1,304 +1,10 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 4 · Hardware Optimization</span><span class="qp-ch-obj-pill">Build</span></div><p><strong>Chapter objective:</strong> Minimize circuit depth and extend Qiskit’s transpiler with custom DAG passes and timing alignment.</p><ul><li><strong>Preset optimization levels (0–3):</strong> Configure generate_preset_pass_manager and benchmark gate cancellation and depth reduction. <em>(Try it: Build a table comparing depth and 2-qubit gates across opt levels 0–3.)</em></li><li><strong>DAGCircuit &amp; custom transpiler passes:</strong> Distinguish analysis vs. transformation passes and author custom passes inside a PassManager. <em>(Try it: Write a custom analysis pass that reports two-qubit gate depth.)</em></li><li><strong>Scheduling &amp; timing alignment:</strong> Insert delays and schedule gates respecting device timing constraints. <em>(Try it: Schedule a compiled circuit and inspect total duration in dt.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/17-optimization-passes.ipynb">17-optimization-passes.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-17-1-heading" class="book-section" id="section-17-1"><h2 id="section-17-1-heading">17.1 Pass Managers</h2><p class="qp-intuition">Minimize circuit depth and extend Qiskit’s transpiler with custom DAG passes and timing alignment.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Preset pass managers</h4><ul><li><code>optimization_level=0..3</code> trades compile time for lower depth.</li><li>Handles routine cancellation, fusion, and routing automatically.</li><li>Recommended starting point for almost every workflow.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Custom passes &amp; scheduling</h4><ul><li>Inspect and transform <code>DAGCircuit</code> nodes directly.</li><li>Enforce hardware-specific rules or custom gate decompositions.</li><li>Align gate start times and insert idle delays respecting device timing.</li></ul></div></div>
-<ul>
-<li>A Pass is a single, specific transformation or analysis performed on your quantum circuit. In Qiskit, each pass has one job—it either changes the circuit or gathers information about it.</li>
-<li>There are two main types of passes:<ul>
-<li>Transformation Passes: These actually modify the circuit. (e.g., swapping a \(Hadamard\) gate for \(RZ\) and \(SX\) gates).</li>
-<li>Analysis Passes: These just "look" at the circuit to collect data (e.g., counting how many \(CNOT\) gates are present) to help future passes make better decisions.</li>
-</ul>
-</li>
-<li>Common examples of passes:<ul>
-<li><code>Unroll3QOrMore</code>: Breaks down 3-qubit gates (like Toffoli) into 2-qubit gates.</li>
-<li><code>BasicSwap</code>: Inserts SWAP gates so the circuit fits the hardware's connectivity map.</li>
-<li><code>Optimize1qGates</code>: Look for adjacent single-qubit gates and merges them into one to reduce noise.</li>
-</ul>
-</li>
-<li>The Pass Manager is a container that holds a list of passes and determines the order in which they run. This is crucial because the order matters: you can't optimize a circuit for a specific hardware's basis gates until you've first "unrolled" your complex gates into those basis gates.</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
-
-backend = FakeKolkataV2()
-
-# Let's look at Level 3 (the most aggressive)
-pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
-
-# To see every single pass in the pipeline:
-for i, task in enumerate(pm.to_flow_controller().tasks):
-    print(f"Step {i}: {task}")</code></pre><pre class="nb-output"><code>Step 0: &lt;qiskit.transpiler.passes.utils.contains_instruction.ContainsInstruction object at 0x7d233810de00&gt;
-Step 1: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d233817ce50&gt;
-Step 2: &lt;qiskit.transpiler.passes.synthesis.unitary_synthesis.UnitarySynthesis object at 0x7d2339dcd370&gt;
-Step 3: &lt;qiskit.transpiler.passes.synthesis.high_level_synthesis.HighLevelSynthesis object at 0x7d2339dcd260&gt;
-Step 4: &lt;qiskit.transpiler.passes.basis.basis_translator.BasisTranslator object at 0x7d233818d370&gt;
-Step 5: &lt;qiskit.transpiler.passes.optimization.elide_permutations.ElidePermutations object at 0x7d23382db890&gt;
-Step 6: &lt;qiskit.transpiler.passes.optimization.remove_diagonal_gates_before_measure.RemoveDiagonalGatesBeforeMeasure object at 0x7d23382db9d0&gt;
-Step 7: &lt;qiskit.transpiler.passes.optimization.remove_identity_equiv.RemoveIdentityEquivalent object at 0x7d233810df30&gt;
-Step 8: &lt;qiskit.transpiler.passes.optimization.inverse_cancellation.InverseCancellation object at 0x7d23382dbb10&gt;
-Step 9: &lt;qiskit.transpiler.passes.optimization.contract_idle_wires_in_control_flow.ContractIdleWiresInControlFlow object at 0x7d233810e060&gt;
-Step 10: &lt;qiskit.transpiler.passes.optimization.commutative_cancellation.CommutativeCancellation object at 0x7d233810e190&gt;
-Step 11: &lt;qiskit.transpiler.passes.optimization.consolidate_blocks.ConsolidateBlocks object at 0x7d23382dbc50&gt;
-Step 12: &lt;qiskit.transpiler.passes.optimization.split_2q_unitaries.Split2QUnitaries object at 0x7d23382dbed0&gt;
-Step 13: &lt;qiskit.transpiler.passes.layout.set_layout.SetLayout object at 0x7d23381d4050&gt;
-Step 14: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23383a37e0&gt;
-Step 15: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23383a3930&gt;
-Step 16: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d8290&gt;
-Step 17: &lt;qiskit.transpiler.passes.utils.check_map.CheckMap object at 0x7d23382db250&gt;
-Step 18: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d2351e398b0&gt;
-Step 19: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d2350149a30&gt;
-Step 20: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d233817cb50&gt;
-Step 21: &lt;qiskit.transpiler.passes.utils.filter_op_nodes.FilterOpNodes object at 0x7d23382db4d0&gt;
-Step 22: &lt;qiskit.transpiler.passes.synthesis.unitary_synthesis.UnitarySynthesis object at 0x7d233818d590&gt;
-Step 23: &lt;qiskit.transpiler.passes.synthesis.high_level_synthesis.HighLevelSynthesis object at 0x7d233818d6a0&gt;
-Step 24: &lt;qiskit.transpiler.passes.basis.basis_translator.BasisTranslator object at 0x7d23382ab350&gt;
-Step 25: &lt;qiskit.transpiler.passes.analysis.size.Size object at 0x7d23381d4910&gt;
-Step 26: &lt;qiskit.transpiler.passes.analysis.depth.Depth object at 0x7d23381d4a50&gt;
-Step 27: &lt;qiskit.transpiler.passes.utils.minimum_point.MinimumPoint object at 0x7d2339c74440&gt;
-Step 28: &lt;qiskit.passmanager.flow_controllers.DoWhileController object at 0x7d23381d4cd0&gt;
-Step 29: &lt;qiskit.transpiler.passes.layout.vf2_post_layout.VF2PostLayout object at 0x7d233810e2c0&gt;
-Step 30: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d82f0&gt;
-Step 31: &lt;qiskit.transpiler.passes.utils.contains_instruction.ContainsInstruction object at 0x7d23381b8170&gt;
-Step 32: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d8470&gt;
-Step 33: &lt;qiskit.transpiler.passes.scheduling.alignments.check_durations.InstructionDurationCheck object at 0x7d23381d4f50&gt;
-Step 34: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d84d0&gt;</code></pre></div>
-<ul>
-<li>After a pass manager has been created, we can transpile the circuit using the pass manager.</li>
-<li>Note that automatic transpilation can happen using <code>transpile(circuit, backend)</code>.</li>
-<li>Pass manager provides better control.</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit import QuantumCircuit
-from qiskit.transpiler import generate_preset_pass_manager
-from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
- 
-# Get a fake backend from the fake provider
-backend = FakeKolkataV2()
- 
-# Any abstract circuit you want:
-abstract = QuantumCircuit(2)
-abstract.h(0)
-abstract.cx(0, 1)
- 
-# Create the pass manager for the transpilation ...
-pm = generate_preset_pass_manager(backend=backend)
-# ... and use it (as many times as you like).
-physical = pm.run(abstract)
-physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-005-0.png"/></figure></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Configure generate_preset_pass_manager and benchmark gate cancellation and depth reduction.</p></section>
-<section aria-labelledby="section-17-2-heading" class="book-section" id="section-17-2"><h2 id="section-17-2-heading">17.2 Passes</h2>
-<h3 id="topic-17-2-1">1. Layout Selection (Placement)</h3>
-<p><em>Determines how virtual qubits from your circuit are mapped to physical hardware qubits.</em></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pass</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>SetLayout</code></strong></td>
-<td style="text-align: left;">Sets the <code>layout</code> property to a specific, user-defined layout.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>TrivialLayout</code></strong></td>
-<td style="text-align: left;">Maps virtual qubit \(i\) to physical qubit \(i\) (no optimization).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>DenseLayout</code></strong></td>
-<td style="text-align: left;">Finds the most connected subset of qubits to minimize gate distances.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>SabreLayout</code></strong></td>
-<td style="text-align: left;">Uses a heuristic, bidirectional search to find a high-performance layout.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>CSPLayout</code></strong></td>
-<td style="text-align: left;">Solves layout as a Constraint Satisfaction Problem (backtracking).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>VF2Layout</code></strong></td>
-<td style="text-align: left;">Uses the VF2++ algorithm to find a perfect subgraph isomorphism if it exists.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>ApplyLayout</code></strong></td>
-<td style="text-align: left;">Physically updates the circuit DAG based on a selected layout.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>Layout2qDistance</code></strong></td>
-<td style="text-align: left;"><strong>(Analysis)</strong> Evaluates how "good" a layout is based on qubit distances.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="topic-17-2-2">2. Routing</h3>
-<p><em>Inserts SWAP gates to move quantum states across the chip to satisfy connectivity constraints.</em></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pass</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>BasicSwap</code></strong></td>
-<td style="text-align: left;">Simple, greedy insertion of SWAPs to satisfy the coupling map.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>SabreSwap</code></strong></td>
-<td style="text-align: left;">A look-ahead heuristic that significantly reduces the number of SWAPs needed.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>LookaheadSwap</code></strong></td>
-<td style="text-align: left;">Uses a search algorithm to predict the cost of future gates.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>Commuting2qGateRouter</code></strong></td>
-<td style="text-align: left;">Specialized routing for blocks of gates that commute.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>LayoutTransformation</code></strong></td>
-<td style="text-align: left;">Applies a specific permutation to the qubits via SWAP circuits.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="topic-17-2-3">3. Basis Change</h3>
-<p><em>Translates abstract gates into the native gates (Basis Gates) of the target backend.</em></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pass</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>BasisTranslator</code></strong></td>
-<td style="text-align: left;">Maps gates to the target basis using the <code>EquivalenceLibrary</code>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>Decompose</code></strong></td>
-<td style="text-align: left;">Expands complex gates into their fundamental definitions.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>Unroll3qOrMore</code></strong></td>
-<td style="text-align: left;">Recursively breaks gates with \(\geq 3\) qubits into 1 and 2-qubit gates.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>UnrollCustomDefinitions</code></strong></td>
-<td style="text-align: left;">Expands user-defined gate instructions.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>TranslateParameterizedGates</code></strong></td>
-<td style="text-align: left;">Handles the translation of gates containing symbolic variables.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="topic-17-2-4">4. Optimizations</h3>
-<p><em>Reduces gate count and circuit depth to improve performance and fight noise.</em></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pass</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>Optimize1qGatesDecomposition</code></strong></td>
-<td style="text-align: left;">Collapses sequences of single-qubit gates into a single rotation.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>CommutativeCancellation</code></strong></td>
-<td style="text-align: left;">Cancels redundant gates using commutation rules (e.g., \(X \cdot X = I\)).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>InverseCancellation</code></strong></td>
-<td style="text-align: left;">Deletes pairs of back-to-back gates that are mathematical inverses.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>OptimizeSwapBeforeMeasure</code></strong></td>
-<td style="text-align: left;">Re-routes the circuit to eliminate SWAPs occurring right before measurement.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>RemoveIdentityEquivalent</code></strong></td>
-<td style="text-align: left;">Removes gates that have no effect (rotation angle \(\approx 0\)).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>ConsolidateBlocks</code></strong></td>
-<td style="text-align: left;">Groups multiple gates into a single Unitary for re-synthesis.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>RemoveDiagonalGatesBeforeMeasure</code></strong></td>
-<td style="text-align: left;">Deletes diagonal gates that don't change the \(Z\)-basis outcome.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="topic-17-2-5">5. Scheduling &amp; Noise Mitigation</h3>
-<p><em>Manages the timing of gates to minimize decoherence and errors.</em></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pass</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>ALAPScheduleAnalysis</code></strong></td>
-<td style="text-align: left;">Schedules gates "As Late As Possible" to minimize idle time.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>ASAPScheduleAnalysis</code></strong></td>
-<td style="text-align: left;">Schedules gates "As Early As Possible."</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>PadDelay</code></strong></td>
-<td style="text-align: left;">Inserts explicit <code>Delay</code> instructions into idle qubit time-slots.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>PadDynamicalDecoupling</code></strong></td>
-<td style="text-align: left;">Inserts pulse sequences (like \(X-Y-X-Y\)) to preserve qubit state.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>ConstrainedReschedule</code></strong></td>
-<td style="text-align: left;">Adjusts timing to fit hardware pulse alignment constraints.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="topic-17-2-6">6. Circuit Analysis</h3>
-<p><em>Non-destructive passes that gather data about the circuit's complexity.</em></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pass</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>Depth</code></strong></td>
-<td style="text-align: left;">Calculates the maximum number of sequential gates in the circuit.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>Size</code></strong></td>
-<td style="text-align: left;">Returns the total number of gates.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>Width</code></strong></td>
-<td style="text-align: left;">Returns the number of qubits (wires).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>CountOps</code></strong></td>
-<td style="text-align: left;">Generates a dictionary of gate counts (e.g., <code>{'cx': 10, 'rz': 5}</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>DAGLongestPath</code></strong></td>
-<td style="text-align: left;">Identifies the critical path of gates through the circuit.</td>
-</tr>
-</tbody>
-</table>
-<p class="qp-takeaway"><strong>Takeaway</strong> Distinguish analysis vs. transformation passes and author custom passes inside a PassManager.</p></section>
-<section aria-labelledby="section-17-3-heading" class="book-section" id="section-17-3"><h2 id="section-17-3-heading">17.3 generate_preset_pass_manager</h2>
-<h3 id="topic-17-3-1">Parameters</h3>
+<section aria-labelledby="section-17-1-heading" class="book-section" id="section-17-1">
+<h2 id="section-17-1-heading">17.1 Preset optimization levels (0–3)</h2>
+<p class="qp-intuition">Minimize circuit depth and extend Qiskit’s transpiler with custom DAG passes and timing alignment.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Preset pass managers</h4><ul><li><code>optimization_level=0..3</code> trades compile time for lower depth.</li><li>Handles routine cancellation, fusion, and routing automatically.</li><li>Recommended starting point for almost every workflow.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Custom passes &amp; scheduling</h4><ul><li>Inspect and transform <code>DAGCircuit</code> nodes directly.</li><li>Enforce hardware-specific rules or custom gate decompositions.</li><li>Align gate start times and insert idle delays respecting device timing.</li></ul></div></div>
+<h3>Preset pass manager</h3>
+<h4>Parameters</h4>
 <ul>
 <li><code>optimization_level</code> (<code>int</code>) – The optimization level to generate a StagedPassManager for. By default optimization level 2 is used if this is not specified. This can be 0, 1, 2, or 3. Higher levels generate potentially more optimized circuits, at the expense of longer transpilation time:<ul>
 <li>0: no optimization</li>
@@ -445,8 +151,442 @@ Virtual Qubit 2 -&gt; Physical Qubit 25
 Virtual Qubit 3 -&gt; Physical Qubit 24
 Virtual Qubit 4 -&gt; Physical Qubit 23
 Virtual Qubit 5 -&gt; Physical Qubit 21</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Insert delays and schedule gates respecting device timing constraints.</p></section>
-<section aria-labelledby="section-17-4-heading" class="book-section" id="section-17-4"><h2 id="section-17-4-heading">17.4 Custom Pass Managers</h2>
+<h3>Translation &amp; optimization stages</h3>
+<ul>
+<li>The translation stage is responsible for rewriting all gates in the circuit into ones that are supported by the target ISA. For example, if a <code>cx</code> is requested on hardware qubits 0 and 1, but the ISA only contains a <code>cz</code> operation on those qubits, the translation stage must find a way of representing the <code>cx</code> gate using the <code>cz</code> and available one-qubit gates.</li>
+</ul>
+<h4>Built-in pluggins for translation</h4>
+<ul>
+<li><code>default</code> :   Use a Qiskit-chosen default translation method.</li>
+<li><code>translator</code> :    Symbolic translation of gates to the target basis using known equivalences.</li>
+<li><code>synthesis</code> : Collect each run of one- and two-qubit gates into a matrix representation, and resynthesize from there.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
+    HighLevelSynthesis,          # often first in translation — synthesizes high-level objects
+    BasisTranslator,             # core translation pass (uses equivalence rules)
+    UnitarySynthesis,            # alternative/more aggressive synthesis (used in some modes)
+)
+# === Create translation stage — two main options ===
+
+# Option A: Explicit / custom translation stage (common in "translator" method)
+translation_passes_explicit = [
+    BasisTranslator(                   # main symbolic translation to target basis
+        equivalence_library=sel,       # SessionEquivalenceLibrary (from earlier)
+        target=backend.target, 
+        target_basis=backend.operation_names        # or basis_gates=backend.operation_names
+    ),
+    # Optional extras depending on needs:
+    # Optimize1qGatesSimpleCommutation(),  # sometimes placed here in custom flows
+    # UnitarySynthesis(                    # if you want unitary-level resynthesis
+    #     basis_gates=backend.operation_names,
+    #     approximation_degree=1.0,
+    # ),
+]
+
+custom_translation_stage = PassManager(translation_passes_explicit)
+
+
+# Option B: Reuse built-in translation stage (recommended — matches preset behavior)
+ref_pm = generate_preset_pass_manager(
+    optimization_level=2,              # 1–3 usually give representative translation
+    backend=backend,
+    translation_method="translator",   # or "synthesis" / "default"
+    # approximation_degree=0.99,       # optional: if you want approximate synthesis
+)
+
+built_in_translation_stage = ref_pm.translation
+pm_custom.translation = custom_translation_stage
+print("\nPasses included in the translation stage:")
+print(built_in_translation_stage)
+# === Run and inspect ===
+qc_after_init_layout_translation = pm_custom.run(qc)
+
+print("\nCircuit after init + layout + translation stages:")
+display(qc_after_init_layout_translation.draw("mpl"))
+
+# Quick check: all gates should now be in backend's basis (except measure/reset/barriers)
+print("\nOperations after translation:")
+print(qc_after_init_layout_translation.count_ops())</code></pre><pre class="nb-output"><code>
+Passes included in the translation stage:
+&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d22e3550350&gt;
+
+Circuit after init + layout + translation stages:</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-026-1.png"/></figure><pre class="nb-output"><code>
+Operations after translation:
+OrderedDict({'rz': 58, 'sx': 29, 'cx': 25, 'barrier': 1, 'reset': 1})</code></pre></div>
+<ul>
+<li>
+<p>At optimization level 0, the stage is empty.</p>
+</li>
+<li>
+<p>At optimization level 1, the stage does matrix-based resynthesis of runs of single-qubit gates, and very simple symbolic inverse cancellation of two-qubit gates, if they appear consecutively. This runs in a loop until the size and depth of the circuit are fixed.</p>
+</li>
+<li>
+<p>At optimization level 2, in addition the optimizations of level 1, the loop contains commutation analysis of sets of gates to widen the range of gates that can be considered for cancellation. Before the loop, runs of both one- and two-qubit gates undergo a single matrix-based resynthesis.</p>
+</li>
+<li>
+<p>At optimization level 3, the two-qubit matrix-based resynthesis runs inside the optimization loop. The optimization loop condition also tries multiple runs and chooses the minimum point in the case of fluctuating output; this is necessary because matrix-based resynthesis is relatively unstable in terms of concrete gates.</p>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
+    Optimize1qGates,                    # merges / simplifies 1q gate chains
+    Optimize1qGatesSimpleCommutation,   # lighter 1q optimization (often early)
+    CommutativeCancellation,            # cancels self-inverse gates via commutation
+    InverseCancellation,                     # cancels consecutive CX gates (level 1 style)
+    RemoveResetInZeroState,             # removes useless resets
+    # Optional / more advanced (common in level 2–3):
+    Collect2qBlocks,
+    ConsolidateBlocks,
+    CommutationAnalysis,                # prerequisite for many cancellation passes
+)
+# === Create optimization stage — two main options ===
+
+# Option A: Explicit / custom optimization stage (typical for level 2)
+optimization_passes_explicit = [
+    CommutationAnalysis(),                  # analyze what commutes (needed for CommutativeCancellation)
+    CommutativeCancellation(),              # cancel non-adjacent self-inverse gates
+    Optimize1qGates(),                      # merge/simplify chains of 1q gates
+    InverseCancellation(),                       # cancel consecutive CX gates
+    RemoveResetInZeroState(),               # clean useless resets
+    # You can add more blocks for deeper optimization (level 3 style):
+    # Collect2qBlocks(),
+    # ConsolidateBlocks(),
+    # Optimize1qGates(),  # run again after block consolidation
+]
+
+custom_optimization_stage = PassManager(optimization_passes_explicit)
+
+
+# Option B: Reuse built-in optimization stage (recommended — closest to preset behavior)
+ref_pm = generate_preset_pass_manager(
+    optimization_level=2,              # try 1, 2 or 3 — changes passes significantly
+    backend=backend,
+    # translation_method="translator", # optional — influences if extra opts appear
+)
+
+built_in_optimization_stage = ref_pm.optimization
+
+print("\nPasses included in the optimization stage (preset level=2):")
+print(built_in_optimization_stage)
+
+pm_custom.optimization = custom_optimization_stage
+qc_after_opt = pm_custom.run(qc)
+
+print("\nCircuit after init + layout + translation + optimization stages:")
+display(qc_after_opt.draw("mpl"))
+
+print("\nOperations count comparison:")
+print("Original:          ", qc.count_ops())
+print("After optimization:", qc_after_opt.count_ops())
+print("Depth comparison:  ", qc.depth(), "→", qc_after_opt.depth())</code></pre><pre class="nb-output"><code>
+Passes included in the optimization stage (preset level=2):
+&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d22fc1ccef0&gt;
+
+Circuit after init + layout + translation + optimization stages:</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-028-1.png"/></figure><pre class="nb-output"><code>
+Operations count comparison:
+Original:           OrderedDict({'ry': 12, 'rz': 12, 'cx': 8, 'cz': 2, 'id': 2, 'h': 1, 'barrier': 1, 'reset': 1})
+After optimization: OrderedDict({'rz': 55, 'sx': 29, 'cx': 28, 'barrier': 1, 'reset': 1})
+Depth comparison:   16 → 61</code></pre></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Configure generate_preset_pass_manager and benchmark gate cancellation and depth reduction.</p>
+<aside aria-label="Try it 17.1" class="qp-ch-obj"><p><strong>Try it (17.1):</strong> Build a table comparing depth and 2-qubit gates across opt levels 0–3.</p></aside>
+</section>
+<section aria-labelledby="section-17-2-heading" class="book-section" id="section-17-2">
+<h2 id="section-17-2-heading">17.2 DAGCircuit &amp; custom transpiler passes</h2>
+<h3>Pass managers &amp; passes</h3>
+<ul>
+<li>A Pass is a single, specific transformation or analysis performed on your quantum circuit. In Qiskit, each pass has one job—it either changes the circuit or gathers information about it.</li>
+<li>There are two main types of passes:<ul>
+<li>Transformation Passes: These actually modify the circuit. (e.g., swapping a \(Hadamard\) gate for \(RZ\) and \(SX\) gates).</li>
+<li>Analysis Passes: These just "look" at the circuit to collect data (e.g., counting how many \(CNOT\) gates are present) to help future passes make better decisions.</li>
+</ul>
+</li>
+<li>Common examples of passes:<ul>
+<li><code>Unroll3QOrMore</code>: Breaks down 3-qubit gates (like Toffoli) into 2-qubit gates.</li>
+<li><code>BasicSwap</code>: Inserts SWAP gates so the circuit fits the hardware's connectivity map.</li>
+<li><code>Optimize1qGates</code>: Look for adjacent single-qubit gates and merges them into one to reduce noise.</li>
+</ul>
+</li>
+<li>The Pass Manager is a container that holds a list of passes and determines the order in which they run. This is crucial because the order matters: you can't optimize a circuit for a specific hardware's basis gates until you've first "unrolled" your complex gates into those basis gates.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+
+backend = FakeKolkataV2()
+
+# Let's look at Level 3 (the most aggressive)
+pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
+
+# To see every single pass in the pipeline:
+for i, task in enumerate(pm.to_flow_controller().tasks):
+    print(f"Step {i}: {task}")</code></pre><pre class="nb-output"><code>Step 0: &lt;qiskit.transpiler.passes.utils.contains_instruction.ContainsInstruction object at 0x7d233810de00&gt;
+Step 1: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d233817ce50&gt;
+Step 2: &lt;qiskit.transpiler.passes.synthesis.unitary_synthesis.UnitarySynthesis object at 0x7d2339dcd370&gt;
+Step 3: &lt;qiskit.transpiler.passes.synthesis.high_level_synthesis.HighLevelSynthesis object at 0x7d2339dcd260&gt;
+Step 4: &lt;qiskit.transpiler.passes.basis.basis_translator.BasisTranslator object at 0x7d233818d370&gt;
+Step 5: &lt;qiskit.transpiler.passes.optimization.elide_permutations.ElidePermutations object at 0x7d23382db890&gt;
+Step 6: &lt;qiskit.transpiler.passes.optimization.remove_diagonal_gates_before_measure.RemoveDiagonalGatesBeforeMeasure object at 0x7d23382db9d0&gt;
+Step 7: &lt;qiskit.transpiler.passes.optimization.remove_identity_equiv.RemoveIdentityEquivalent object at 0x7d233810df30&gt;
+Step 8: &lt;qiskit.transpiler.passes.optimization.inverse_cancellation.InverseCancellation object at 0x7d23382dbb10&gt;
+Step 9: &lt;qiskit.transpiler.passes.optimization.contract_idle_wires_in_control_flow.ContractIdleWiresInControlFlow object at 0x7d233810e060&gt;
+Step 10: &lt;qiskit.transpiler.passes.optimization.commutative_cancellation.CommutativeCancellation object at 0x7d233810e190&gt;
+Step 11: &lt;qiskit.transpiler.passes.optimization.consolidate_blocks.ConsolidateBlocks object at 0x7d23382dbc50&gt;
+Step 12: &lt;qiskit.transpiler.passes.optimization.split_2q_unitaries.Split2QUnitaries object at 0x7d23382dbed0&gt;
+Step 13: &lt;qiskit.transpiler.passes.layout.set_layout.SetLayout object at 0x7d23381d4050&gt;
+Step 14: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23383a37e0&gt;
+Step 15: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23383a3930&gt;
+Step 16: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d8290&gt;
+Step 17: &lt;qiskit.transpiler.passes.utils.check_map.CheckMap object at 0x7d23382db250&gt;
+Step 18: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d2351e398b0&gt;
+Step 19: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d2350149a30&gt;
+Step 20: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d233817cb50&gt;
+Step 21: &lt;qiskit.transpiler.passes.utils.filter_op_nodes.FilterOpNodes object at 0x7d23382db4d0&gt;
+Step 22: &lt;qiskit.transpiler.passes.synthesis.unitary_synthesis.UnitarySynthesis object at 0x7d233818d590&gt;
+Step 23: &lt;qiskit.transpiler.passes.synthesis.high_level_synthesis.HighLevelSynthesis object at 0x7d233818d6a0&gt;
+Step 24: &lt;qiskit.transpiler.passes.basis.basis_translator.BasisTranslator object at 0x7d23382ab350&gt;
+Step 25: &lt;qiskit.transpiler.passes.analysis.size.Size object at 0x7d23381d4910&gt;
+Step 26: &lt;qiskit.transpiler.passes.analysis.depth.Depth object at 0x7d23381d4a50&gt;
+Step 27: &lt;qiskit.transpiler.passes.utils.minimum_point.MinimumPoint object at 0x7d2339c74440&gt;
+Step 28: &lt;qiskit.passmanager.flow_controllers.DoWhileController object at 0x7d23381d4cd0&gt;
+Step 29: &lt;qiskit.transpiler.passes.layout.vf2_post_layout.VF2PostLayout object at 0x7d233810e2c0&gt;
+Step 30: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d82f0&gt;
+Step 31: &lt;qiskit.transpiler.passes.utils.contains_instruction.ContainsInstruction object at 0x7d23381b8170&gt;
+Step 32: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d8470&gt;
+Step 33: &lt;qiskit.transpiler.passes.scheduling.alignments.check_durations.InstructionDurationCheck object at 0x7d23381d4f50&gt;
+Step 34: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d84d0&gt;</code></pre></div>
+<ul>
+<li>After a pass manager has been created, we can transpile the circuit using the pass manager.</li>
+<li>Note that automatic transpilation can happen using <code>transpile(circuit, backend)</code>.</li>
+<li>Pass manager provides better control.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit import QuantumCircuit
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+ 
+# Get a fake backend from the fake provider
+backend = FakeKolkataV2()
+ 
+# Any abstract circuit you want:
+abstract = QuantumCircuit(2)
+abstract.h(0)
+abstract.cx(0, 1)
+ 
+# Create the pass manager for the transpilation ...
+pm = generate_preset_pass_manager(backend=backend)
+# ... and use it (as many times as you like).
+physical = pm.run(abstract)
+physical.draw("mpl")</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-005-0.png"/></figure></div>
+<h4>1. Layout Selection (Placement)</h4>
+<p><em>Determines how virtual qubits from your circuit are mapped to physical hardware qubits.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>SetLayout</code></strong></td>
+<td style="text-align: left;">Sets the <code>layout</code> property to a specific, user-defined layout.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>TrivialLayout</code></strong></td>
+<td style="text-align: left;">Maps virtual qubit \(i\) to physical qubit \(i\) (no optimization).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>DenseLayout</code></strong></td>
+<td style="text-align: left;">Finds the most connected subset of qubits to minimize gate distances.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SabreLayout</code></strong></td>
+<td style="text-align: left;">Uses a heuristic, bidirectional search to find a high-performance layout.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CSPLayout</code></strong></td>
+<td style="text-align: left;">Solves layout as a Constraint Satisfaction Problem (backtracking).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>VF2Layout</code></strong></td>
+<td style="text-align: left;">Uses the VF2++ algorithm to find a perfect subgraph isomorphism if it exists.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ApplyLayout</code></strong></td>
+<td style="text-align: left;">Physically updates the circuit DAG based on a selected layout.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Layout2qDistance</code></strong></td>
+<td style="text-align: left;"><strong>(Analysis)</strong> Evaluates how "good" a layout is based on qubit distances.</td>
+</tr>
+</tbody>
+</table>
+<h4>2. Routing</h4>
+<p><em>Inserts SWAP gates to move quantum states across the chip to satisfy connectivity constraints.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>BasicSwap</code></strong></td>
+<td style="text-align: left;">Simple, greedy insertion of SWAPs to satisfy the coupling map.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SabreSwap</code></strong></td>
+<td style="text-align: left;">A look-ahead heuristic that significantly reduces the number of SWAPs needed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LookaheadSwap</code></strong></td>
+<td style="text-align: left;">Uses a search algorithm to predict the cost of future gates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Commuting2qGateRouter</code></strong></td>
+<td style="text-align: left;">Specialized routing for blocks of gates that commute.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LayoutTransformation</code></strong></td>
+<td style="text-align: left;">Applies a specific permutation to the qubits via SWAP circuits.</td>
+</tr>
+</tbody>
+</table>
+<h4>3. Basis Change</h4>
+<p><em>Translates abstract gates into the native gates (Basis Gates) of the target backend.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>BasisTranslator</code></strong></td>
+<td style="text-align: left;">Maps gates to the target basis using the <code>EquivalenceLibrary</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Decompose</code></strong></td>
+<td style="text-align: left;">Expands complex gates into their fundamental definitions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Unroll3qOrMore</code></strong></td>
+<td style="text-align: left;">Recursively breaks gates with \(\geq 3\) qubits into 1 and 2-qubit gates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>UnrollCustomDefinitions</code></strong></td>
+<td style="text-align: left;">Expands user-defined gate instructions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>TranslateParameterizedGates</code></strong></td>
+<td style="text-align: left;">Handles the translation of gates containing symbolic variables.</td>
+</tr>
+</tbody>
+</table>
+<h4>4. Optimizations</h4>
+<p><em>Reduces gate count and circuit depth to improve performance and fight noise.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>Optimize1qGatesDecomposition</code></strong></td>
+<td style="text-align: left;">Collapses sequences of single-qubit gates into a single rotation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CommutativeCancellation</code></strong></td>
+<td style="text-align: left;">Cancels redundant gates using commutation rules (e.g., \(X \cdot X = I\)).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>InverseCancellation</code></strong></td>
+<td style="text-align: left;">Deletes pairs of back-to-back gates that are mathematical inverses.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>OptimizeSwapBeforeMeasure</code></strong></td>
+<td style="text-align: left;">Re-routes the circuit to eliminate SWAPs occurring right before measurement.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>RemoveIdentityEquivalent</code></strong></td>
+<td style="text-align: left;">Removes gates that have no effect (rotation angle \(\approx 0\)).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ConsolidateBlocks</code></strong></td>
+<td style="text-align: left;">Groups multiple gates into a single Unitary for re-synthesis.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>RemoveDiagonalGatesBeforeMeasure</code></strong></td>
+<td style="text-align: left;">Deletes diagonal gates that don't change the \(Z\)-basis outcome.</td>
+</tr>
+</tbody>
+</table>
+<h4>5. Scheduling &amp; Noise Mitigation</h4>
+<p><em>Manages the timing of gates to minimize decoherence and errors.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>ALAPScheduleAnalysis</code></strong></td>
+<td style="text-align: left;">Schedules gates "As Late As Possible" to minimize idle time.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ASAPScheduleAnalysis</code></strong></td>
+<td style="text-align: left;">Schedules gates "As Early As Possible."</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>PadDelay</code></strong></td>
+<td style="text-align: left;">Inserts explicit <code>Delay</code> instructions into idle qubit time-slots.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>PadDynamicalDecoupling</code></strong></td>
+<td style="text-align: left;">Inserts pulse sequences (like \(X-Y-X-Y\)) to preserve qubit state.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ConstrainedReschedule</code></strong></td>
+<td style="text-align: left;">Adjusts timing to fit hardware pulse alignment constraints.</td>
+</tr>
+</tbody>
+</table>
+<h4>6. Circuit Analysis</h4>
+<p><em>Non-destructive passes that gather data about the circuit's complexity.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>Depth</code></strong></td>
+<td style="text-align: left;">Calculates the maximum number of sequential gates in the circuit.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Size</code></strong></td>
+<td style="text-align: left;">Returns the total number of gates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Width</code></strong></td>
+<td style="text-align: left;">Returns the number of qubits (wires).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CountOps</code></strong></td>
+<td style="text-align: left;">Generates a dictionary of gate counts (e.g., <code>{'cx': 10, 'rz': 5}</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>DAGLongestPath</code></strong></td>
+<td style="text-align: left;">Identifies the critical path of gates through the circuit.</td>
+</tr>
+</tbody>
+</table>
+<h3>Custom pass managers &amp; DAG internals</h3>
 <div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
     UnitarySynthesis,
     Collect2qBlocks,
@@ -469,9 +609,7 @@ translate = PassManager(
 staged_pm = StagedPassManager(
     stages=["init", "translation"], init=init, translation=translate
 )</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Custom Pass Managers directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-17-5-heading" class="book-section" id="section-17-5"><h2 id="section-17-5-heading">17.5 Low level details</h2>
-<h3 id="topic-17-5-1">Target</h3>
+<h4>Target</h4>
 <ul>
 <li><code>Target</code> is the chip description of the QPU.</li>
 </ul>
@@ -777,7 +915,7 @@ cx(25, 22): 2.8444444444444443e-07 s
 cx(25, 24): 3.6266666666666663e-07 s
 cx(25, 26): 3.093333333333333e-07 s
 cx(26, 25): 2.382222222222222e-07 s</code></pre></div>
-<h3 id="topic-17-5-2">CouplingMap</h3>
+<h4>CouplingMap</h4>
 <ul>
 <li>
 <p>Directed graph specifying fixed coupling.</p>
@@ -900,8 +1038,7 @@ display(plot_circuit_layout(passed_qc, backend))</code></pre><figure class="nb-f
 <ul>
 <li>Notice that using SWAP the role of qubits is changed mid circuit.</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Low level details directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-17-6-heading" class="book-section" id="section-17-6"><h2 id="section-17-6-heading">17.6 Custom passes</h2>
+<h3>Writing custom passes</h3>
 <div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
 from qiskit.transpiler import PassManager, StagedPassManager
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
@@ -950,153 +1087,20 @@ ref_pm = generate_preset_pass_manager(
     backend=backend,
 )
 </code></pre><pre class="nb-output"><code>Original circuit:</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-023-1.png"/></figure></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Custom passes directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-17-7-heading" class="book-section" id="section-17-7"><h2 id="section-17-7-heading">17.7 Translation stage</h2>
-<ul>
-<li>The translation stage is responsible for rewriting all gates in the circuit into ones that are supported by the target ISA. For example, if a <code>cx</code> is requested on hardware qubits 0 and 1, but the ISA only contains a <code>cz</code> operation on those qubits, the translation stage must find a way of representing the <code>cx</code> gate using the <code>cz</code> and available one-qubit gates.</li>
-</ul>
-<h3 id="topic-17-7-1">Built-in pluggins for translation</h3>
-<ul>
-<li><code>default</code> :   Use a Qiskit-chosen default translation method.</li>
-<li><code>translator</code> :    Symbolic translation of gates to the target basis using known equivalences.</li>
-<li><code>synthesis</code> : Collect each run of one- and two-qubit gates into a matrix representation, and resynthesize from there.</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
-    HighLevelSynthesis,          # often first in translation — synthesizes high-level objects
-    BasisTranslator,             # core translation pass (uses equivalence rules)
-    UnitarySynthesis,            # alternative/more aggressive synthesis (used in some modes)
-)
-# === Create translation stage — two main options ===
-
-# Option A: Explicit / custom translation stage (common in "translator" method)
-translation_passes_explicit = [
-    BasisTranslator(                   # main symbolic translation to target basis
-        equivalence_library=sel,       # SessionEquivalenceLibrary (from earlier)
-        target=backend.target, 
-        target_basis=backend.operation_names        # or basis_gates=backend.operation_names
-    ),
-    # Optional extras depending on needs:
-    # Optimize1qGatesSimpleCommutation(),  # sometimes placed here in custom flows
-    # UnitarySynthesis(                    # if you want unitary-level resynthesis
-    #     basis_gates=backend.operation_names,
-    #     approximation_degree=1.0,
-    # ),
-]
-
-custom_translation_stage = PassManager(translation_passes_explicit)
-
-
-# Option B: Reuse built-in translation stage (recommended — matches preset behavior)
-ref_pm = generate_preset_pass_manager(
-    optimization_level=2,              # 1–3 usually give representative translation
-    backend=backend,
-    translation_method="translator",   # or "synthesis" / "default"
-    # approximation_degree=0.99,       # optional: if you want approximate synthesis
-)
-
-built_in_translation_stage = ref_pm.translation
-pm_custom.translation = custom_translation_stage
-print("\nPasses included in the translation stage:")
-print(built_in_translation_stage)
-# === Run and inspect ===
-qc_after_init_layout_translation = pm_custom.run(qc)
-
-print("\nCircuit after init + layout + translation stages:")
-display(qc_after_init_layout_translation.draw("mpl"))
-
-# Quick check: all gates should now be in backend's basis (except measure/reset/barriers)
-print("\nOperations after translation:")
-print(qc_after_init_layout_translation.count_ops())</code></pre><pre class="nb-output"><code>
-Passes included in the translation stage:
-&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d22e3550350&gt;
-
-Circuit after init + layout + translation stages:</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-026-1.png"/></figure><pre class="nb-output"><code>
-Operations after translation:
-OrderedDict({'rz': 58, 'sx': 29, 'cx': 25, 'barrier': 1, 'reset': 1})</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Translation stage directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-17-8-heading" class="book-section" id="section-17-8"><h2 id="section-17-8-heading">17.8 Optimization stage</h2>
-<ul>
-<li>
-<p>At optimization level 0, the stage is empty.</p>
-</li>
-<li>
-<p>At optimization level 1, the stage does matrix-based resynthesis of runs of single-qubit gates, and very simple symbolic inverse cancellation of two-qubit gates, if they appear consecutively. This runs in a loop until the size and depth of the circuit are fixed.</p>
-</li>
-<li>
-<p>At optimization level 2, in addition the optimizations of level 1, the loop contains commutation analysis of sets of gates to widen the range of gates that can be considered for cancellation. Before the loop, runs of both one- and two-qubit gates undergo a single matrix-based resynthesis.</p>
-</li>
-<li>
-<p>At optimization level 3, the two-qubit matrix-based resynthesis runs inside the optimization loop. The optimization loop condition also tries multiple runs and chooses the minimum point in the case of fluctuating output; this is necessary because matrix-based resynthesis is relatively unstable in terms of concrete gates.</p>
-</li>
-</ul>
-<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
-    Optimize1qGates,                    # merges / simplifies 1q gate chains
-    Optimize1qGatesSimpleCommutation,   # lighter 1q optimization (often early)
-    CommutativeCancellation,            # cancels self-inverse gates via commutation
-    InverseCancellation,                     # cancels consecutive CX gates (level 1 style)
-    RemoveResetInZeroState,             # removes useless resets
-    # Optional / more advanced (common in level 2–3):
-    Collect2qBlocks,
-    ConsolidateBlocks,
-    CommutationAnalysis,                # prerequisite for many cancellation passes
-)
-# === Create optimization stage — two main options ===
-
-# Option A: Explicit / custom optimization stage (typical for level 2)
-optimization_passes_explicit = [
-    CommutationAnalysis(),                  # analyze what commutes (needed for CommutativeCancellation)
-    CommutativeCancellation(),              # cancel non-adjacent self-inverse gates
-    Optimize1qGates(),                      # merge/simplify chains of 1q gates
-    InverseCancellation(),                       # cancel consecutive CX gates
-    RemoveResetInZeroState(),               # clean useless resets
-    # You can add more blocks for deeper optimization (level 3 style):
-    # Collect2qBlocks(),
-    # ConsolidateBlocks(),
-    # Optimize1qGates(),  # run again after block consolidation
-]
-
-custom_optimization_stage = PassManager(optimization_passes_explicit)
-
-
-# Option B: Reuse built-in optimization stage (recommended — closest to preset behavior)
-ref_pm = generate_preset_pass_manager(
-    optimization_level=2,              # try 1, 2 or 3 — changes passes significantly
-    backend=backend,
-    # translation_method="translator", # optional — influences if extra opts appear
-)
-
-built_in_optimization_stage = ref_pm.optimization
-
-print("\nPasses included in the optimization stage (preset level=2):")
-print(built_in_optimization_stage)
-
-pm_custom.optimization = custom_optimization_stage
-qc_after_opt = pm_custom.run(qc)
-
-print("\nCircuit after init + layout + translation + optimization stages:")
-display(qc_after_opt.draw("mpl"))
-
-print("\nOperations count comparison:")
-print("Original:          ", qc.count_ops())
-print("After optimization:", qc_after_opt.count_ops())
-print("Depth comparison:  ", qc.depth(), "→", qc_after_opt.depth())</code></pre><pre class="nb-output"><code>
-Passes included in the optimization stage (preset level=2):
-&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d22fc1ccef0&gt;
-
-Circuit after init + layout + translation + optimization stages:</code></pre><figure class="nb-figure"><img alt="Circuit drawn by the code above" loading="lazy" src="assets/notebooks/17-optimization-passes-028-1.png"/></figure><pre class="nb-output"><code>
-Operations count comparison:
-Original:           OrderedDict({'ry': 12, 'rz': 12, 'cx': 8, 'cz': 2, 'id': 2, 'h': 1, 'barrier': 1, 'reset': 1})
-After optimization: OrderedDict({'rz': 55, 'sx': 29, 'cx': 28, 'barrier': 1, 'reset': 1})
-Depth comparison:   16 → 61</code></pre></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Optimization stage directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-17-9-heading" class="book-section" id="section-17-9"><h2 id="section-17-9-heading">17.9 Scheduling stage</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Distinguish analysis vs. transformation passes and author custom passes inside a PassManager.</p>
+<aside aria-label="Try it 17.2" class="qp-ch-obj"><p><strong>Try it (17.2):</strong> Write a custom analysis pass that reports two-qubit gate depth.</p></aside>
+</section>
+<section aria-labelledby="section-17-3-heading" class="book-section" id="section-17-3">
+<h2 id="section-17-3-heading">17.3 Scheduling &amp; timing alignment</h2>
 <ul>
 <li>The scheduling stage, if requested, is responsible for inserting explicit Delay instructions to make idle periods of qubits explicit. Plugins may optionally choose to do walltime-sensitive transformations, such as inserting dynamical decoupling sequences.</li>
 </ul>
-<h3 id="topic-17-9-1">Built-in pluggins for scheduling</h3>
+<h4>Built-in pluggins for scheduling</h4>
 <ul>
 <li><code>default</code> :   Attempt to satisfy timing alignment constraints without otherwise scheduling.</li>
 <li><code>alap</code> :  Schedule the circuit, preferring operations to be as late as possible.</li>
 <li><code>asap</code> :  Schedule the circuit, preferring operations to be as soon as possible.</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Scheduling stage directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 17 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 17):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="18-density-matrices-noise.html">Chapter 18: Density Matrices, Mixed States &amp; Physical Noise</a>.</p><ul><li>Build a table comparing depth and 2-qubit gates across opt levels 0–3.</li><li>Write a custom analysis pass that reports two-qubit gate depth.</li><li>Schedule a compiled circuit and inspect total duration in dt.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Insert delays and schedule gates respecting device timing constraints.</p>
+<aside aria-label="Try it 17.3" class="qp-ch-obj"><p><strong>Try it (17.3):</strong> Schedule a compiled circuit and inspect total duration in dt. Next up: <a href="18-density-matrices-noise.html">Chapter 18: Density Matrices, Mixed States &amp; Physical Noise</a>.</p></aside>
+</section>

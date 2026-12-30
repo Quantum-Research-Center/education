@@ -1,0 +1,524 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to connect abstract quantum circuits to physical device physics—analyzing energy-level encodings, coherent control, entangling interactions, readout, decoherence, and calibration across superconducting, trapped-ion, neutral-atom, spin, defect, photonic, bosonic, and topological platforms—and evaluate processor architectures against fault-tolerant hardware requirements.",
+    "note": "Five-part, 19-chapter progression: Physical Qubit Foundations → Noise, Calibration & Characterization → Matter & Optical Qubit Platforms → Protected & Encoded Qubits → Systems, Fault Tolerance & Evaluation.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "physical-foundations",
+      "title": "Physical Qubit Foundations",
+      "colour": "--blue",
+      "outcome": "Translate abstract qubits, single- and two-qubit gates, and measurement into energy-level encodings, driven Hamiltonians, entangling couplings, and physical readout signals.",
+      "modules": [
+        {
+          "title": "Physical Quantum Computation",
+          "level": "Recognize",
+          "objective": "Map DiVincenzo-style physical requirements and device-level specifications onto qubits, gates, connectivity, and error budgets.",
+          "sections": [
+            {
+              "title": "Physical Requirements",
+              "objective": "Identify the five core operational criteria—encoding, initialization, coherent control, coupling, and measurement.",
+              "level": "Recognize",
+              "deliverable": "List the physical requirements a candidate two-level system must satisfy to run a quantum circuit."
+            },
+            {
+              "title": "Computational Resources",
+              "objective": "Distinguish physical from logical qubits and relate coherence time, gate duration, connectivity, and error rate.",
+              "level": "Apply",
+              "deliverable": "Estimate the maximum coherent gate depth from a device’s gate time and coherence time."
+            },
+            {
+              "title": "Implementation Models",
+              "objective": "Compare digital gate-based control against analog Hamiltonian evolution using a concrete device specification.",
+              "level": "Recognize",
+              "deliverable": "Classify three hardware benchmarks as digital gate-model or analog-simulation workloads."
+            }
+          ]
+        },
+        {
+          "title": "Physical Qubits",
+          "level": "Apply",
+          "objective": "Isolate a two-level computational subspace inside a multi-level physical spectrum, analyze leakage, and transform into a rotating frame.",
+          "sections": [
+            {
+              "title": "Energy Levels",
+              "objective": "Relate stationary energy eigenstates to transition frequencies and identify when the two-level approximation holds.",
+              "level": "Apply",
+              "deliverable": "Compute the transition frequency ν₀₁ = (E₁ − E₀)/h and anharmonicity α of a 3-level ladder."
+            },
+            {
+              "title": "Qubit Encodings",
+              "objective": "Define computational subspaces and explain how anharmonicity and selection rules suppress leakage to non-computational levels.",
+              "level": "Analyze",
+              "deliverable": "Explain why a harmonic oscillator with equal level spacings cannot be driven selectively as a qubit."
+            },
+            {
+              "title": "Effective Dynamics",
+              "objective": "Move into the rotating frame to separate fast carrier precession from slow control envelopes and test the rotating-wave approximation.",
+              "level": "Apply",
+              "deliverable": "Transform a driven two-level Hamiltonian into the frame rotating at the drive frequency."
+            }
+          ]
+        },
+        {
+          "title": "Coherent Control",
+          "level": "Apply",
+          "objective": "Design resonant Rabi pulses for arbitrary single-qubit rotations, diagnose detuning and leakage errors, and calibrate virtual Z phases.",
+          "sections": [
+            {
+              "title": "Driven Transitions",
+              "objective": "Relate pulse area ∫Ω(t)dt to rotation angle and drive phase ϕ to rotation axis in the Bloch equatorial plane.",
+              "level": "Apply",
+              "deliverable": "Calculate the π-pulse duration required for a Rabi frequency of Ω/2π = 25 MHz."
+            },
+            {
+              "title": "Control Errors",
+              "objective": "Quantify infidelity from frequency detuning and amplitude miscalibration, and use pulse shaping (e.g., DRAG) to suppress leakage.",
+              "level": "Analyze",
+              "deliverable": "Compute the state infidelity of a π-pulse with a 2% amplitude over-rotation error."
+            },
+            {
+              "title": "Gate Calibration",
+              "objective": "Amplify small rotation errors with repeated-pulse sequences and implement zero-duration virtual Z gates via frame updates.",
+              "level": "Apply",
+              "deliverable": "Show how shifting subsequent drive phases by −θ implements R_z(θ) without physical pulses."
+            }
+          ]
+        },
+        {
+          "title": "Qubit Interactions",
+          "level": "Apply",
+          "objective": "Synthesize two-qubit entangling gates from conditional ZZ energies and exchange couplings while bounding residual crosstalk.",
+          "sections": [
+            {
+              "title": "Interaction Models",
+              "objective": "Contrast diagonal conditional-energy (ZZ) couplings with transverse exchange (XX + YY) interactions.",
+              "level": "Apply",
+              "deliverable": "Find the evolution time required for H = (g/2)(X⊗X + Y⊗Y) to implement an iSWAP gate."
+            },
+            {
+              "title": "Entangling Gates",
+              "objective": "Generate CZ and controlled-phase gates directly or through a mediated resonator/bus mode.",
+              "level": "Build",
+              "deliverable": "Determine the interaction time t needed for H = (J/4)Z⊗Z to accumulate a π conditional phase."
+            },
+            {
+              "title": "Gate Performance",
+              "objective": "Analyze residual ZZ crosstalk and the trade-off between faster entangling gates and always-on spectator errors.",
+              "level": "Analyze",
+              "deliverable": "Calculate the unwanted phase accumulated by an idle spectator qubit under residual ZZ coupling."
+            }
+          ]
+        },
+        {
+          "title": "Initialization and Readout",
+          "level": "Apply",
+          "objective": "Prepare pure initial states via thermal cooling or active reset, and discriminate noisy measurement signals with minimal backaction.",
+          "sections": [
+            {
+              "title": "Initialization",
+              "objective": "Compare passive Boltzmann thermalization against active measurement-based or dissipative reset.",
+              "level": "Apply",
+              "deliverable": "Compute the thermal excited-state population p₁ = 1/(1 + exp(hν/k_B T)) at 5 GHz and 20 mK."
+            },
+            {
+              "title": "Measurement Signals",
+              "objective": "Connect state-dependent physical responses to assignment fidelity and distinguish QND readout from destructive backaction.",
+              "level": "Analyze",
+              "deliverable": "Explain why a QND measurement Hamiltonian must commute with the measured qubit observable."
+            },
+            {
+              "title": "Readout Design",
+              "objective": "Optimize signal integration windows against T₁ decay during readout and evaluate mid-circuit qubit reuse.",
+              "level": "Analyze",
+              "deliverable": "Balance SNR growth (∝ √τ) against relaxation error (1 − exp(−τ/T₁)) for a readout pulse of length τ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise-calibration",
+      "title": "Noise, Calibration & Characterization",
+      "colour": "--violet",
+      "outcome": "Model energy relaxation, dephasing, and correlated leakage errors, then diagnose real devices with spectroscopy, Ramsey/echo scans, tomography, and randomized benchmarking.",
+      "modules": [
+        {
+          "title": "Noise and Decoherence",
+          "level": "Analyze",
+          "objective": "Quantify T₁ relaxation, T₂ dephasing, spin-echo refocusing, and non-Markovian or correlated leakage error channels.",
+          "sections": [
+            {
+              "title": "Relaxation",
+              "objective": "Model spontaneous emission (T₁) and finite-temperature excitation as amplitude-damping channels.",
+              "level": "Apply",
+              "deliverable": "Compute the survival probability of |1⟩ after a duration t = 0.1 T₁."
+            },
+            {
+              "title": "Dephasing",
+              "objective": "Relate pure dephasing T_φ and total coherence 1/T₂ = 1/(2T₁) + 1/T_φ to frequency noise spectra and Hahn echo refocusing.",
+              "level": "Analyze",
+              "deliverable": "Verify the limit T₂ ≤ 2T₁ and compute T_φ from measured T₁ and T₂ values."
+            },
+            {
+              "title": "Error Models",
+              "objective": "Extend single-qubit Pauli models to include leakage, coherent drift, and spatial crosstalk, and predict circuit failure rates.",
+              "level": "Analyze",
+              "deliverable": "Explain why leakage errors are not captured by standard single-qubit depolarizing channels."
+            }
+          ]
+        },
+        {
+          "title": "Calibration and Characterization",
+          "level": "Build",
+          "objective": "Design spectroscopy, Rabi, Ramsey, and randomized benchmarking protocols while separating gate errors from SPAM and drift.",
+          "sections": [
+            {
+              "title": "Calibration Experiments",
+              "objective": "Sequence qubit spectroscopy, Rabi amplitude scans, Ramsey detuning checks, and echo decays to tune a qubit.",
+              "level": "Build",
+              "deliverable": "Extract a qubit’s frequency detuning Δ from the oscillation period of a Ramsey fringe."
+            },
+            {
+              "title": "Process Characterization",
+              "objective": "Contrast exponential-cost state/process tomography against scalable Clifford randomized benchmarking (RB).",
+              "level": "Analyze",
+              "deliverable": "Fit an exponential decay curve p^m to extract average Clifford error per gate."
+            },
+            {
+              "title": "Measurement Limits",
+              "objective": "Separate state-preparation and measurement (SPAM) errors from gate infidelity and track parameter drift over time.",
+              "level": "Analyze",
+              "deliverable": "Show why RB’s decay constant p is insensitive to SPAM errors while its intercept A absorbs them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platforms",
+      "title": "Matter & Optical Qubit Platforms",
+      "colour": "--topic-information",
+      "outcome": "Analyze and compare the six principal physical qubit platforms—superconducting, trapped-ion, neutral-atom, semiconductor-spin, defect-center, and photonic—on a unified device framework.",
+      "modules": [
+        {
+          "title": "Superconducting Circuits",
+          "level": "Apply",
+          "objective": "Derive the Josephson transmon regime, microwave and resonator-mediated gates, dispersive readout, and wiring/crosstalk limits.",
+          "sections": [
+            {
+              "title": "Circuit Qubits",
+              "objective": "Show how a Josephson junction adds anharmonicity to an LC oscillator and why E_J/E_C ≫ 1 suppresses charge noise in a transmon.",
+              "level": "Apply",
+              "deliverable": "Estimate transmon frequency √(8E_J E_C)/h and anharmonicity −E_C/h from E_J and E_C."
+            },
+            {
+              "title": "Control and Coupling",
+              "objective": "Explain microwave single-qubit drives and resonator-mediated entangling gates (cross-resonance, tunable couplers).",
+              "level": "Analyze",
+              "deliverable": "Compare fixed-frequency cross-resonance gates against flux-tunable coupler CZ gates."
+            },
+            {
+              "title": "Readout and Scaling",
+              "objective": "Use the dispersive shift χZ a†a for QND readout and identify materials loss, frequency crowding, and cryogenic wiring limits.",
+              "level": "Analyze",
+              "deliverable": "Explain how a qubit-state-dependent resonator shift enables multiplexed microwave readout."
+            }
+          ]
+        },
+        {
+          "title": "Trapped Ions",
+          "level": "Apply",
+          "objective": "Analyze RF Paul traps, hyperfine/optical encodings, carrier and motional sideband gates, fluorescence readout, and QCCD shuttling.",
+          "sections": [
+            {
+              "title": "Atomic Qubits",
+              "objective": "Describe ion trapping, hyperfine vs. optical qubit encodings, Doppler/sideband cooling, and optical pumping initialization.",
+              "level": "Recognize",
+              "deliverable": "Contrast the coherence time and optical requirements of hyperfine vs. optical trapped-ion qubits."
+            },
+            {
+              "title": "Coherent Gates",
+              "objective": "Distinguish carrier from red/blue motional sideband transitions and explain Mølmer–Sørensen motion-mediated entanglement.",
+              "level": "Apply",
+              "deliverable": "Explain why a Mølmer–Sørensen gate works even when the shared motional mode is not in its exact ground state."
+            },
+            {
+              "title": "Measurement and Architecture",
+              "objective": "Explain state-dependent fluorescence readout and compare ion shuttling (QCCD) with photonic interconnects for scaling.",
+              "level": "Analyze",
+              "deliverable": "Identify why spectral crowding of motional modes limits single-chain ion count."
+            }
+          ]
+        },
+        {
+          "title": "Neutral Atoms",
+          "level": "Apply",
+          "objective": "Model optical tweezer arrays, Rydberg blockade conditional-phase gates, fluorescence imaging, and reconfigurable parallel control.",
+          "sections": [
+            {
+              "title": "Atom Arrays",
+              "objective": "Explain optical tweezer trapping, rearrangement into defect-free arrays, and hyperfine/clock-state encodings.",
+              "level": "Recognize",
+              "deliverable": "Describe how optical tweezer shuttling yields dynamic, non-local qubit connectivity."
+            },
+            {
+              "title": "Rydberg Gates",
+              "objective": "Derive the Rydberg blockade condition V(R) ≫ Ω and trace how blockade produces a conditional CZ phase.",
+              "level": "Apply",
+              "deliverable": "Compute the blockade radius R_b = (C₆/ℏΩ)^(1/6) for a given van der Waals coefficient C₆ and Rabi frequency Ω."
+            },
+            {
+              "title": "Readout and Scaling",
+              "objective": "Analyze atom-loss errors, imaging times, and finite Rydberg lifetimes alongside global parallel gate execution.",
+              "level": "Analyze",
+              "deliverable": "Explain how atom loss acts as a detectable erasure error when properly monitored."
+            }
+          ]
+        },
+        {
+          "title": "Semiconductor Spins",
+          "level": "Apply",
+          "objective": "Analyze quantum-dot confinement, Zeeman spin encodings, electrical EDSR and exchange gates, Pauli spin blockade, and CMOS scaling.",
+          "sections": [
+            {
+              "title": "Spin Qubits",
+              "objective": "Describe electrostatic quantum dots, Zeeman splitting, and single-spin vs. singlet–triplet encodings in silicon.",
+              "level": "Recognize",
+              "deliverable": "Explain why isotopically purified ²⁸Si dramatically extends spin T₂* coherence."
+            },
+            {
+              "title": "Electrical Control",
+              "objective": "Explain electric-dipole spin resonance (EDSR) via micromagnets and voltage-tuned Heisenberg exchange two-qubit gates.",
+              "level": "Apply",
+              "deliverable": "Compute the √SWAP gate duration from an exchange coupling strength J."
+            },
+            {
+              "title": "Readout and Integration",
+              "objective": "Explain spin-to-charge conversion (Elzerman and Pauli spin blockade) and evaluate charge disorder and nanoscale wiring pitch.",
+              "level": "Analyze",
+              "deliverable": "Trace how Pauli spin blockade maps a two-electron singlet vs. triplet state onto a charge sensor signal."
+            }
+          ]
+        },
+        {
+          "title": "Defect Centers",
+          "level": "Apply",
+          "objective": "Analyze solid-state NV-center spin levels, nuclear-spin memory registers, and heralded optical entanglement for quantum networking.",
+          "sections": [
+            {
+              "title": "Localized States",
+              "objective": "Describe the NV⁻ ground-state triplet, optical spin-polarizing initialization, and microwave spin control.",
+              "level": "Recognize",
+              "deliverable": "Explain how intersystem crossing optically polarizes an NV center into m_s = 0 at room temperature."
+            },
+            {
+              "title": "Spin Registers",
+              "objective": "Use hyperfine coupling to nearby ¹³C nuclear spins as long-lived quantum memories controlled by the central electron spin.",
+              "level": "Apply",
+              "deliverable": "Contrast electron-spin coherence times with ¹³C nuclear-spin memory lifetimes."
+            },
+            {
+              "title": "Optical Interfaces",
+              "objective": "Analyze spin–photon entanglement, heralded Bell-state swapping, and photon collection-efficiency bottlenecks.",
+              "level": "Analyze",
+              "deliverable": "Compute how zero-phonon-line branching ratio and collection efficiency govern entanglement generation rate."
+            }
+          ]
+        },
+        {
+          "title": "Photonic Computation",
+          "level": "Apply",
+          "objective": "Model dual-rail optical qubits, linear-optical interference, Hong–Ou–Mandel bunching, heralded gates, and fusion-based architectures.",
+          "sections": [
+            {
+              "title": "Optical Qubits",
+              "objective": "Represent dual-rail and polarization qubits, single-photon sources, and linear-optical interferometers.",
+              "level": "Apply",
+              "deliverable": "Write the 2×2 beam-splitter unitary acting on a dual-rail photonic qubit."
+            },
+            {
+              "title": "Photonic Gates",
+              "objective": "Derive Hong–Ou–Mandel two-photon interference and explain why measurement-induced nonlinearity enables entangling gates.",
+              "level": "Analyze",
+              "deliverable": "Show that two indistinguishable photons entering a 50:50 beam splitter cancel the coincidence |1,1⟩ amplitude."
+            },
+            {
+              "title": "Detection and Architecture",
+              "objective": "Account for photon loss, detector efficiency, multiplexing, and measurement-based / fusion-based resource states.",
+              "level": "Analyze",
+              "deliverable": "Calculate the end-to-end survival probability of a 4-photon state under 5% per-photon optical loss."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protected-encodings",
+      "title": "Protected & Encoded Qubits",
+      "colour": "--section-heading",
+      "outcome": "Understand hardware-level error protection using continuous-variable bosonic oscillator codes and non-local topological encodings.",
+      "modules": [
+        {
+          "title": "Bosonic Encodings",
+          "level": "Analyze",
+          "objective": "Encode logical qubits inside a single harmonic oscillator mode using cat and GKP states, and analyze auxiliary-mediated control and photon loss.",
+          "sections": [
+            {
+              "title": "Oscillator States",
+              "objective": "Relate Fock number states and coherent states |α⟩ and explain how infinite-dimensional mode space provides redundancy.",
+              "level": "Apply",
+              "deliverable": "Verify the overlap |⟨α|−α⟩|² = exp(−4|α|²) between opposite coherent states."
+            },
+            {
+              "title": "Protected Information",
+              "objective": "Contrast photon-parity cat codes (biased-noise suppression) with grid-state (GKP) codes protecting against small phase-space shifts.",
+              "level": "Analyze",
+              "deliverable": "Show how a single-photon loss flips cat-state parity while leaving the encoded logical bit detectable."
+            },
+            {
+              "title": "Control and Recovery",
+              "objective": "Analyze ancilla-mediated gates, finite-energy squeezing limits, and how ancilla faults propagate into the oscillator.",
+              "level": "Analyze",
+              "deliverable": "Identify the primary error channel that limits a finite-energy GKP state."
+            }
+          ]
+        },
+        {
+          "title": "Topological Approaches",
+          "level": "Analyze",
+          "objective": "Evaluate nonlocal topological degeneracy, Majorana parity encodings, braiding statistics, and physical gap and quasiparticle-poisoning limits.",
+          "sections": [
+            {
+              "title": "Nonlocal Encoding",
+              "objective": "Explain how degenerate ground states separated spatially resist local perturbations exponentially in system size.",
+              "level": "Recognize",
+              "deliverable": "Explain why a local operator cannot distinguish two topologically degenerate parity sectors."
+            },
+            {
+              "title": "Topological Operations",
+              "objective": "Describe non-Abelian anyon braiding, parity readout, and why Majorana braiding alone requires magic-state injection for universality.",
+              "level": "Analyze",
+              "deliverable": "Identify which gates Majorana braiding implements natively (Clifford) and what is missing for universality."
+            },
+            {
+              "title": "Physical Requirements",
+              "objective": "Assess topological energy gaps, quasiparticle poisoning, finite-size splitting, and experimental signatures vs. trivial mimics.",
+              "level": "Analyze",
+              "deliverable": "List two non-topological effects that can mimic a zero-bias conductance peak in nanowire devices."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-ftqc",
+      "title": "Systems, Fault Tolerance & Evaluation",
+      "colour": "--warm",
+      "outcome": "Budget cryogenic, optical, and classical control infrastructure, design scalable modular architectures, connect hardware errors to fault-tolerant thresholds, and run matched resource evaluations.",
+      "modules": [
+        {
+          "title": "Control Infrastructure",
+          "level": "Analyze",
+          "objective": "Engineer cryogenic/vacuum environments, synchronized waveform electronics, real-time decoding feedback, and thermal/wiring budgets.",
+          "sections": [
+            {
+              "title": "Operating Conditions",
+              "objective": "Relate dilution-refrigerator cooling power, UHV pressure, and microwave/optical delivery to qubit thermal noise and loss.",
+              "level": "Apply",
+              "deliverable": "Check how many coaxial lines fit within a 20 μW mixing-chamber cooling budget at a fixed per-line heat load."
+            },
+            {
+              "title": "Classical Control",
+              "objective": "Analyze AWG waveform generation, sub-nanosecond synchronization, and low-latency FPGA/ASIC feedback loops.",
+              "level": "Analyze",
+              "deliverable": "Compute the feedback latency budget required to decode a syndrome cycle before the next round finishes."
+            },
+            {
+              "title": "System Budgets",
+              "objective": "Balance heat load, control bandwidth, wiring density, and automated recalibration across large qubit arrays.",
+              "level": "Analyze",
+              "deliverable": "Identify which infrastructure constraint (heat, wiring, or calibration drift) dominates at 1,000 physical qubits."
+            }
+          ]
+        },
+        {
+          "title": "Processor Architecture",
+          "level": "Analyze",
+          "objective": "Evaluate qubit connectivity graphs, routing/scheduling overhead, modular photonic interconnects, fabrication yield, and architecture-aware resource counts.",
+          "sections": [
+            {
+              "title": "Connectivity",
+              "objective": "Compare 2D nearest-neighbor grids against all-to-all and shuttling topologies in terms of SWAP routing and circuit depth.",
+              "level": "Analyze",
+              "deliverable": "Estimate the SWAP overhead of a 2D nearest-neighbor lattice vs. a reconfigurable atom array."
+            },
+            {
+              "title": "Modular Systems",
+              "objective": "Analyze optical/microwave inter-module links, entanglement distillation rates, and quantum memory buffering.",
+              "level": "Analyze",
+              "deliverable": "Compare intra-chip two-qubit gate speed against inter-module heralded entanglement rate."
+            },
+            {
+              "title": "Scaling Design",
+              "objective": "Account for fabrication yield, defective qubits, and architecture-specific overhead in realistic resource estimates.",
+              "level": "Apply",
+              "deliverable": "Explain how a single dead qubit in a 2D lattice affects surface-code routing and code distance."
+            }
+          ]
+        },
+        {
+          "title": "Fault-Tolerant Hardware",
+          "level": "Build",
+          "objective": "Connect physical parity-check circuits, measurement faults, code distance, and real-time decoding latency to fault-tolerant thresholds and overhead.",
+          "sections": [
+            {
+              "title": "Syndrome Extraction",
+              "objective": "Trace physical parity-check circuits and explain why noisy measurements require d rounds of repeated syndrome extraction.",
+              "level": "Build",
+              "deliverable": "Trace how a single ancilla CNOT fault propagates into a hook error during stabilizer extraction."
+            },
+            {
+              "title": "Logical Operations",
+              "objective": "Relate code distance d to logical error suppression (p/p_th)^((d+1)/2) and account for magic-state distillation factories.",
+              "level": "Apply",
+              "deliverable": "Estimate the code distance d needed for a target logical error rate given physical error p = 0.1 p_th."
+            },
+            {
+              "title": "Hardware Requirements",
+              "objective": "Evaluate how leakage, correlated cosmic-ray/crosstalk bursts, and decoder backlog impact fault-tolerant thresholds.",
+              "level": "Analyze",
+              "deliverable": "Explain why a decoder slower than the syndrome cycle rate causes an exponential backlog."
+            }
+          ]
+        },
+        {
+          "title": "Hardware Evaluation",
+          "level": "Analyze",
+          "objective": "Benchmark physical and logical performance fairly using matched resource models, compilation costs, and statistical uncertainty.",
+          "sections": [
+            {
+              "title": "Performance Measures",
+              "objective": "Distinguish component-level physical metrics (T₁, 2Q fidelity, CLOPS) from system-level logical error and runtime metrics.",
+              "level": "Analyze",
+              "deliverable": "Explain why high isolated two-qubit fidelity can still yield poor circuit-level performance."
+            },
+            {
+              "title": "Workload Evaluation",
+              "objective": "Include transpilation/routing overhead, shot budgets, and confidence intervals when reporting hardware benchmarks.",
+              "level": "Apply",
+              "deliverable": "Compare two platforms on the same compiled workload by counting native entangling gates and wall-clock runtime."
+            },
+            {
+              "title": "Comparative Assessment",
+              "objective": "Construct a matched end-to-end implementation study comparing two hardware platforms for a target fault-tolerant algorithm.",
+              "level": "Analyze",
+              "deliverable": "Produce a matched qubit-count, cycle-time, and wall-clock estimate comparing a fast superconducting vs. slow high-fidelity ion/atom processor."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

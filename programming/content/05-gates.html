@@ -1,5 +1,8 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 2 · Ideal Circuits</span><span class="qp-ch-obj-pill">Apply</span></div><p><strong>Chapter objective:</strong> Formulate single- and multi-qubit gates as unitary linear operators and trace their action on states.</p><ul><li><strong>Linear operators &amp; adjoints:</strong> Express quantum gates in outer-product form and verify unitarity using \(U^\dagger U = I\). <em>(Try it: Verify unitarity of Pauli and Hadamard matrices with NumPy/Operator.)</em></li><li><strong>Single-qubit gates &amp; decompositions:</strong> Apply Pauli, Hadamard, phase, and rotation gates and inspect their matrix action in Qiskit. <em>(Try it: Show H = \(R_y(\pi/2)Z\) (up to global phase) using Operator.equiv().)</em></li><li><strong>Controlled gates, CNOT &amp; universality:</strong> Apply CNOT, SWAP, and controlled-U gates and explain how a small universal set builds any unitary. <em>(Try it: Construct a 4×4 CNOT matrix from outer products and check its action.)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/05-gates.ipynb">05-gates.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-5-1-heading" class="book-section" id="section-5-1"><h2 id="section-5-1-heading">5.1 Linear transformations</h2><p class="qp-intuition">Formulate single- and multi-qubit gates as unitary linear operators and trace their action on states.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Classical logic gate</h4><ul><li>Many gates (AND, OR) are irreversible and lose inputs.</li><li>Acts on definite bit values <code>0</code> and <code>1</code>.</li><li>Can copy intermediate signals freely (fan-out).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Quantum unitary gate</h4><ul><li>Always reversible: \(U^\dagger U = I\) (preserves norm).</li><li>Acts linearly on superpositions and relative phases.</li><li>Controlled gates (CNOT, CZ) create entanglement.</li></ul></div></div>
+<section aria-labelledby="section-5-1-heading" class="book-section" id="section-5-1">
+<h2 id="section-5-1-heading">5.1 Linear operators &amp; adjoints</h2>
+<p class="qp-intuition">Formulate single- and multi-qubit gates as unitary linear operators and trace their action on states.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Classical logic gate</h4><ul><li>Many gates (AND, OR) are irreversible and lose inputs.</li><li>Acts on definite bit values <code>0</code> and <code>1</code>.</li><li>Can copy intermediate signals freely (fan-out).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Quantum unitary gate</h4><ul><li>Always reversible: \(U^\dagger U = I\) (preserves norm).</li><li>Acts linearly on superpositions and relative phases.</li><li>Controlled gates (CNOT, CZ) create entanglement.</li></ul></div></div>
 <ul>
 <li>A transformation \(T : V\to V\) is linear if 
         \[T(a\ket{\psi} + b\ket{\phi}) = aT(\ket{\psi}) + bT(\ket{\phi})\]</li>
@@ -17,7 +20,7 @@
 <li>In quantum mechanics, transformations are called <strong>operators</strong>.</li>
 <li>We often write \(T(\ket{\psi})\) as \(T\ket{\psi}\) and say that operator \(T\) is acting on ket \(\ket{\psi}\).</li>
 </ul>
-<h3 id="topic-5-1-1">Writing an operator in outer product notation</h3>
+<h4>Writing an operator in outer product notation</h4>
 <ul>
 <li>Suppose an operator acts on a basis as follows \[\begin{aligned}
         T\ket{0} &amp;= \ket{\psi_0} \\
@@ -38,7 +41,7 @@ T &amp;= a\vert 0\rangle\langle 0\vert  + b\vert 0\rangle\langle 1\vert  + c\ver
       \end{bmatrix}
 \end{aligned}\]</li>
 </ul>
-<h3 id="topic-5-1-2">Adjoint of an operator \(T^\dagger\)</h3>
+<h4>Adjoint of an operator \(T^\dagger\)</h4>
 <ul>
 <li>Recall dual of a ket is bra \(\bra{\psi} = \ket{\psi}^\dagger\) (column \(\to\) row with conjugation)</li>
 <li>Similarly, we can define dual (called adjoint) of an operator.</li>
@@ -51,7 +54,7 @@ T &amp;= a\vert 0\rangle\langle 0\vert  + b\vert 0\rangle\langle 1\vert  + c\ver
 <li>\(T^\dagger\) is complex conjugate transpose of \(T\).</li>
 <li>Adjoint of an operator is also an operator.</li>
 </ul>
-<h3 id="topic-5-1-3">\(TT^\dagger \neq T^\dagger T\)</h3>
+<h4>\(TT^\dagger \neq T^\dagger T\)</h4>
 <ul>
 <li>\[\begin{aligned}TT^\dagger = (|a|^2+|b|^2)\vert 0\rangle\langle 0\vert  &amp;+ (ac^*+bd^*)\vert 0\rangle\langle 1\vert \\ + (|c|^2+|d|^2)\vert 1\rangle\langle 1\vert  &amp;+ (a^*c+b^*d)\vert 1\rangle\langle 0\vert  \end{aligned}\]</li>
 <li>\[\begin{aligned}T^\dagger T = (|a|^2+|c|^2)\vert 0\rangle\langle 0\vert  &amp;+ (a^*b+c^*d)\vert 0\rangle\langle 1\vert \\ + (|b|^2+|d|^2)\vert 1\rangle\langle 1\vert  &amp;+ (ab^*+cd^*)\vert 1\rangle\langle 0\vert  \end{aligned}\]</li>
@@ -67,8 +70,12 @@ T &amp;= a\vert 0\rangle\langle 0\vert  + b\vert 0\rangle\langle 1\vert  + c\ver
 </ul>
 </li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Express quantum gates in outer-product form and verify unitarity using \(U^\dagger U = I\).</p></section>
-<section aria-labelledby="section-5-2-heading" class="book-section" id="section-5-2"><h2 id="section-5-2-heading">5.2 State evolution</h2>
+<p class="qp-takeaway"><strong>Takeaway</strong> Express quantum gates in outer-product form and verify unitarity using U†U = I.</p>
+<aside aria-label="Try it 5.1" class="qp-ch-obj"><p><strong>Try it (5.1):</strong> Verify unitarity of Pauli and Hadamard matrices with NumPy/Operator.</p></aside>
+</section>
+<section aria-labelledby="section-5-2-heading" class="book-section" id="section-5-2">
+<h2 id="section-5-2-heading">5.2 Single-qubit gates &amp; decompositions</h2>
+<h3>State evolution &amp; single-qubit unitaries</h3>
 <ul>
 <li>Since state is a vector, its change is achieved via transformations.</li>
 <li>Such transformations must be linear.</li>
@@ -77,7 +84,7 @@ T &amp;= a\vert 0\rangle\langle 0\vert  + b\vert 0\rangle\langle 1\vert  + c\ver
 <li>All these assumptions imply that \(U\) must be unitary. \[UU^\dagger = U^\dagger U = I\]</li>
 <li>In quantum computing, unitary operators are called <strong>gates</strong>. \(\ket{\psi} = U\ket{\phi}\)</li>
 </ul>
-<h3 id="topic-5-2-1">Single qubit Unitary operators</h3>
+<h4>Single qubit Unitary operators</h4>
 <ul>
 <li>As a single qubit state can be written as \(\ket{\psi} = a \ket{0} + b\ket{1}\), action of single qubit gate can be seen as either modifying the coefficients \(a\) and \(b\) or states \(\ket{0}\) and \(\ket{1}\).</li>
 </ul>
@@ -151,7 +158,7 @@ display(array_to_latex(RV.to_matrix()))</code></pre><div class="nb-output nb-mat
 0.6478593449 - 0.4398023303 i &amp;amp; -0.4398023303 - 0.4398023303 i  \\
  0.4398023303 - 0.4398023303 i &amp;amp; 0.6478593449 + 0.4398023303 i  \\
  \end{bmatrix}\]</div></div>
-<h3 id="topic-5-2-2">Unitary gate decompositions</h3>
+<h4>Unitary gate decompositions</h4>
 <ul>
 <li><strong>Z-Y-Z decomposition</strong> \[U = e^{i\alpha}R_z(\varphi)R_y(\theta)R_z(\lambda)\]<ul>
 <li>In qiskit, \[U(\theta,\varphi,\lambda)=\begin{bmatrix}\cos\frac{\theta}{2} &amp; -e^{i\lambda}\sin\frac{\theta}{2}\\e^{i\varphi}\sin\frac{\theta}{2} &amp; e^{i(\varphi+\lambda)}\cos\frac{\theta}{2}\end{bmatrix}\]</li>
@@ -176,8 +183,30 @@ qc.h(0) # Hadamard gate
 
 # This will generate an interactive animation widget
 visualize_transition(qc)</code></pre><p class="nb-note">Not run on this page: in Jupyter this cell shows an animation of the state on the Bloch sphere.</p></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Pauli, Hadamard, phase, and rotation gates and inspect their matrix action in Qiskit.</p></section>
-<section aria-labelledby="section-5-3-heading" class="book-section" id="section-5-3"><h2 id="section-5-3-heading">5.3 Multiple qubit gates</h2>
+<h3>Mapping inputs &amp; utilizing superposition</h3>
+<ul>
+<li><strong>Number</strong> : convert to binary to quantum state
+    \[17 \to 10001 \to \ket{10001}\]</li>
+<li><strong>String</strong> : convert characters to numbers and then to states
+    \["ABC" \to 65~66~67\to 1000001~1000010~1000011\to \ket{1000001~1000010~100011}\]</li>
+<li><strong>List</strong> : fix number of bits for each element and then to states</li>
+<li><strong>Graph</strong> : number vertices, vertex pair for edges</li>
+<li><strong>Functions</strong> : create a unitary gate such that \[U_f\ket{x}\ket{y} = \ket{x}\ket{y\oplus f(x)}\]</li>
+</ul>
+<ul>
+<li>Create superposition of all possible inputs \[\frac{1}{\sqrt{N}}\sum_x\ket{x}\]</li>
+<li>Apply \(U_f\) on superposition \[U_f(\frac{1}{\sqrt{N}}\sum_x\ket{x})\ket{0} = \frac{1}{\sqrt{N}}\sum_x\ket{x}\ket{f(x)}\]<ul>
+<li>\(f\) has been evaluated on all inputs in one application of \(U_f\) only!!</li>
+<li>This is <strong>quantum parallelism</strong>.</li>
+</ul>
+</li>
+</ul>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply Pauli, Hadamard, phase, and rotation gates and inspect their matrix action in Qiskit.</p>
+<aside aria-label="Try it 5.2" class="qp-ch-obj"><p><strong>Try it (5.2):</strong> Show H = R_y(π/2)Z (up to global phase) using Operator.equiv().</p></aside>
+</section>
+<section aria-labelledby="section-5-3-heading" class="book-section" id="section-5-3">
+<h2 id="section-5-3-heading">5.3 Controlled gates, CNOT &amp; universality</h2>
+<h3>Multi-qubit controlled gates</h3>
 <ul>
 <li>Tensor product of gates is used to apply single qubit gates to each qubit. \[X\otimes Z (\ket{q_1}\otimes\ket{q_0}) = (X\ket{q_1})\otimes(Z\ket{q_0})\]</li>
 <li>
@@ -189,7 +218,7 @@ visualize_transition(qc)</code></pre><p class="nb-note">Not run on this page: in
 </li>
 <li>The outer products \[\vert i\rangle\langle j\vert \otimes\vert l\rangle\langle m\vert\] form basis for all operators.</li>
 </ul>
-<h3 id="topic-5-3-1">CNOT gate</h3>
+<h4>CNOT gate</h4>
 <ul>
 <li>Controlled-NOT gate acts on two qubits such that first qubit controls whether NOT gate is applied to the second qubit<ul>
 <li>When the first qubit is in \(|0\rangle\), the second qubit remains unchanged.</li>
@@ -232,7 +261,7 @@ array_to_latex(gate.to_matrix())</code></pre><div class="nb-output nb-math">\[\b
  1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
  0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
  \end{bmatrix}\]</div></div>
-<h3 id="topic-5-3-2">Controlled Gate</h3>
+<h4>Controlled Gate</h4>
 <ul>
 <li>
 <p>For any gate \(U\), its controlled version is given by
@@ -265,7 +294,7 @@ array_to_latex(CH_op.data)</code></pre><div class="nb-output nb-math">\[\begin{b
  0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
  0 &amp;amp; 0 &amp;amp; 0 &amp;amp; \frac{\sqrt{2}}{2} &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; - \frac{\sqrt{2}}{2}  \\
  \end{bmatrix}\]</div></div>
-<h3 id="topic-5-3-3">SWAP gate</h3>
+<h4>SWAP gate</h4>
 <ul>
 <li>This is a two qubit gate and it is swaps the states of the qubits \[|a\rangle|b\rangle\to|b\rangle|a\rangle\]</li>
 </ul>
@@ -279,32 +308,12 @@ array_to_latex(swp.to_matrix())</code></pre><div class="nb-output nb-math">\[\be
  0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
  0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1  \\
  \end{bmatrix}\]</div></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply CNOT, SWAP, and controlled-U gates and explain how a small universal set builds any unitary.</p></section>
-<section aria-labelledby="section-5-4-heading" class="book-section" id="section-5-4"><h2 id="section-5-4-heading">5.4 Universality</h2>
+<h3>Universality</h3>
 <ul>
 <li>Every unitary operator can be decomposed in terms of CNOT and single qubit gates.</li>
 <li>Every gate \(U\) can be expressed as \[U = S_nC_nS_{n-1}C_{n-1}\cdots S_0C_0\]
     where \(S_i\) are product of single qubit gates and \(C_i\) are CNOT applied to chosen two qubits.</li>
 </ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Universality directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-5-5-heading" class="book-section" id="section-5-5"><h2 id="section-5-5-heading">5.5 Mapping input to states</h2>
-<ul>
-<li><strong>Number</strong> : convert to binary to quantum state
-    \[17 \to 10001 \to \ket{10001}\]</li>
-<li><strong>String</strong> : convert characters to numbers and then to states
-    \["ABC" \to 65~66~67\to 1000001~1000010~1000011\to \ket{1000001~1000010~100011}\]</li>
-<li><strong>List</strong> : fix number of bits for each element and then to states</li>
-<li><strong>Graph</strong> : number vertices, vertex pair for edges</li>
-<li><strong>Functions</strong> : create a unitary gate such that \[U_f\ket{x}\ket{y} = \ket{x}\ket{y\oplus f(x)}\]</li>
-</ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Mapping input to states directly in Qiskit and compare against the expected state or measurement output.</p></section>
-<section aria-labelledby="section-5-6-heading" class="book-section" id="section-5-6"><h2 id="section-5-6-heading">5.6 Utilizing superposition</h2>
-<ul>
-<li>Create superposition of all possible inputs \[\frac{1}{\sqrt{N}}\sum_x\ket{x}\]</li>
-<li>Apply \(U_f\) on superposition \[U_f(\frac{1}{\sqrt{N}}\sum_x\ket{x})\ket{0} = \frac{1}{\sqrt{N}}\sum_x\ket{x}\ket{f(x)}\]<ul>
-<li>\(f\) has been evaluated on all inputs in one application of \(U_f\) only!!</li>
-<li>This is <strong>quantum parallelism</strong>.</li>
-</ul>
-</li>
-</ul>
-<p class="qp-takeaway"><strong>Takeaway</strong> Apply Utilizing superposition directly in Qiskit and compare against the expected state or measurement output.</p><aside aria-label="Chapter 5 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 5):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="06-circuits.html">Chapter 6: Multi-Qubit Circuits &amp; Composition</a>.</p><ul><li>Verify unitarity of Pauli and Hadamard matrices with NumPy/Operator.</li><li>Show H = \(R_y(\pi/2)Z\) (up to global phase) using Operator.equiv().</li><li>Construct a 4×4 CNOT matrix from outer products and check its action.</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Apply CNOT, SWAP, and controlled-U gates and explain how a small universal set builds any unitary.</p>
+<aside aria-label="Try it 5.3" class="qp-ch-obj"><p><strong>Try it (5.3):</strong> Construct a 4×4 CNOT matrix from outer products and check its action. Next up: <a href="06-circuits.html">Chapter 6: Multi-Qubit Circuits &amp; Composition</a>.</p></aside>
+</section>

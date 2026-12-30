@@ -1,0 +1,291 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to formulate the measurement problem mathematically, analyze decoherence, Bell, and contextuality constraints, compare operational, histories, Everettian, Bohmian, objective-collapse, relational, and QBist accounts on shared mathematical benchmarks, and audit interpretive claims using the PBR theorem and Wigner’s friend thought experiments.",
+    "note": "Four-part, 10-chapter progression: The Problem & Mathematical Constraints → Unitary, Operational & Histories Accounts → Hidden Variables, Collapse & Relational Views → Ontology, Quantum Observers & Synthesis.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "problem-constraints",
+      "title": "The Problem & Mathematical Constraints",
+      "colour": "--blue",
+      "outcome": "State the measurement problem precisely, quantify what decoherence achieves and leaves open, and prove the Bell and contextuality bounds every interpretation must respect.",
+      "modules": [
+        {
+          "title": "What Needs Interpreting?",
+          "level": "Recognize",
+          "objective": "Formulate Maudlin’s trilemma for a quantum measurement interaction and separate the mathematical formalism from competing physical accounts.",
+          "sections": [
+            {
+              "title": "A detector is a quantum system",
+              "objective": "Evolve a system–apparatus pair unitarily and show why linear dynamics produces an entangled superposition of macroscopic records.",
+              "level": "Apply",
+              "deliverable": "Write the post-interaction state of a qubit and pointer coupled by a CNOT measurement gate."
+            },
+            {
+              "title": "Three claims in tension",
+              "objective": "State the three mutually inconsistent assumptions (completeness of ψ, universal unitary dynamics, unique outcomes) and locate where each interpretation breaks the trilemma.",
+              "level": "Analyze",
+              "deliverable": "Map four major interpretations to the exact assumption of Maudlin’s trilemma each rejects."
+            },
+            {
+              "title": "Predictions and physical accounts",
+              "objective": "Distinguish empirically equivalent accounts of standard quantum mechanics from empirically distinct dynamical modifications.",
+              "level": "Recognize",
+              "deliverable": "Classify a list of interpretive proposals as standard-formalism readings vs. modified dynamics."
+            }
+          ]
+        },
+        {
+          "title": "Decoherence and the Classical Record",
+          "level": "Analyze",
+          "objective": "Compute reduced density matrices under environment coupling, identify pointer bases, and separate local diagonalization from a definite single outcome.",
+          "sections": [
+            {
+              "title": "Losing access to a phase",
+              "objective": "Trace out an environmental register to show off-diagonal interference terms decay proportionally to environment state overlap.",
+              "level": "Apply",
+              "deliverable": "Compute the reduced qubit state ρ_S after coupling to an environment with overlap ⟨E₀|E₁⟩ = ε."
+            },
+            {
+              "title": "Why some records persist",
+              "objective": "Determine the pointer basis selected by the system–environment interaction Hamiltonian.",
+              "level": "Analyze",
+              "deliverable": "Identify the pointer basis for an interaction Hamiltonian H_int = g Z_S ⊗ Z_E."
+            },
+            {
+              "title": "Mixtures and reversibility",
+              "objective": "Distinguish improper mixtures obtained by partial trace from proper epistemic mixtures and explain why decoherence alone does not select one branch.",
+              "level": "Analyze",
+              "deliverable": "Explain why two identical reduced density matrices can correspond to different global pure vs. mixed states."
+            }
+          ]
+        },
+        {
+          "title": "Bell, Contextuality, and the Limits of Classical Accounts",
+          "level": "Analyze",
+          "objective": "Derive the CHSH local-causality bound, separate Bell factorization from no-signaling, and prove the algebraic obstruction to noncontextual values.",
+          "sections": [
+            {
+              "title": "A precise locality condition",
+              "objective": "Formulate Bell’s local causality (factorizability + measurement independence) and derive the CHSH inequality |S| ≤ 2.",
+              "level": "Analyze",
+              "deliverable": "Derive the bound |S| ≤ 2 for deterministic local response functions A(a,λ), B(b,λ) ∈ {±1}."
+            },
+            {
+              "title": "Quantum correlations without messages",
+              "objective": "Contrast Bell factorization with operational no-signaling and verify that quantum CHSH violations preserve no-signaling.",
+              "level": "Analyze",
+              "deliverable": "Check that marginal probabilities on Alice’s side are independent of Bob’s measurement angle."
+            },
+            {
+              "title": "Contextual values",
+              "objective": "Demonstrate the algebraic contradiction in noncontextual value assignments using the Peres–Mermin square.",
+              "level": "Analyze",
+              "deliverable": "Show why the product of row parities (+1) contradicts the product of column parities (−1) in the Peres–Mermin square."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unitary-histories",
+      "title": "Unitary, Operational & Histories Accounts",
+      "colour": "--violet",
+      "outcome": "Evaluate accounts that keep standard unitary Hilbert-space dynamics intact—operational minimalism, consistent histories, and Everettian relative states.",
+      "modules": [
+        {
+          "title": "Operational Accounts and Consistent Histories",
+          "level": "Analyze",
+          "objective": "Compute decoherence functionals for multi-time quantum histories and identify where classical probability additivity holds or fails.",
+          "sections": [
+            {
+              "title": "What a measurement prescription supplies",
+              "objective": "Formulate operational conditioning within a fixed experimental context and identify what operational accounts intentionally refuse to assert.",
+              "level": "Recognize",
+              "deliverable": "State the exact inputs and outputs of a minimal operational prescription for a two-step experiment."
+            },
+            {
+              "title": "Histories as quantum alternatives",
+              "objective": "Construct history chain operators and compute the decoherence functional D(α, β) for a sequence of projectors.",
+              "level": "Apply",
+              "deliverable": "Compute D(α, β) for a two-time qubit history and test the consistency condition Re D(α, β) = 0."
+            },
+            {
+              "title": "One framework at a time",
+              "objective": "Identify incompatible frameworks and show where combining truths from distinct frameworks leads to contradiction.",
+              "level": "Analyze",
+              "deliverable": "Exhibit two individually consistent history frameworks for a single qubit that cannot be jointly combined."
+            }
+          ]
+        },
+        {
+          "title": "Everett and Relative States",
+          "level": "Analyze",
+          "objective": "Analyze universal unitary evolution through relative states, decoherence-defined branches, and the probability problem.",
+          "sections": [
+            {
+              "title": "Relative states",
+              "objective": "Express a bipartite entangled state in relative-state form without applying a collapse postulate.",
+              "level": "Apply",
+              "deliverable": "Write the relative state of an apparatus conditioned on each eigenstate of a measured qubit."
+            },
+            {
+              "title": "Branches and stable records",
+              "objective": "Explain how environmental decoherence defines emergent, effectively non-interfering branches rather than an arbitrary basis choice.",
+              "level": "Analyze",
+              "deliverable": "Compute the branch interference cross-term when environmental records have overlap δ ≪ 1."
+            },
+            {
+              "title": "Probability in a unitary world",
+              "objective": "Examine how branch weights relate to the Born rule and identify the decision-theoretic or symmetry assumptions required.",
+              "level": "Analyze",
+              "deliverable": "Distinguish branch counting from Born-rule squared-amplitude weighting on an unequal superposition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden-collapse-relational",
+      "title": "Hidden Variables, Collapse & Relational Views",
+      "colour": "--topic-information",
+      "outcome": "Analyze pilot-wave trajectories, testable stochastic collapse models, and perspectival accounts (Relational Quantum Mechanics and QBism).",
+      "modules": [
+        {
+          "title": "Bohmian Mechanics",
+          "level": "Build",
+          "objective": "Derive the Bohmian guiding equation from the probability current, prove equivariance of |ψ|², and trace nonlocal measurement records.",
+          "sections": [
+            {
+              "title": "State and guiding law",
+              "objective": "Derive the velocity field v = J/|ψ|² from the Schrödinger probability current and integrate simple trajectories.",
+              "level": "Build",
+              "deliverable": "Compute the Bohmian velocity field for a 1D plane wave ψ(x) = A exp(ikx)."
+            },
+            {
+              "title": "Quantum equilibrium",
+              "objective": "Show from the continuity equation that an initial |ψ|² configuration distribution remains |ψ(t)|² at all later times.",
+              "level": "Analyze",
+              "deliverable": "Verify equivariance using ∂ρ/∂t + ∇·(ρv) = 0 with ρ = |ψ|²."
+            },
+            {
+              "title": "Measurement and nonlocality",
+              "objective": "Trace how empty wave packets separate in configuration space and explain why two-particle guiding velocities are explicitly nonlocal.",
+              "level": "Analyze",
+              "deliverable": "Show how a measurement on particle 1 changes the velocity of particle 2 for an entangled two-particle wave function."
+            }
+          ]
+        },
+        {
+          "title": "Objective Collapse and Experimental Alternatives",
+          "level": "Analyze",
+          "objective": "Formulate spontaneous-localization jump laws, compute ensemble master equations, and separate collapse signatures from environmental noise.",
+          "sections": [
+            {
+              "title": "Changing the dynamics",
+              "objective": "Specify a GRW-style localization jump operator and its nonlinear state-dependent jump probability density.",
+              "level": "Apply",
+              "deliverable": "Compute the post-jump state and jump probability for a two-branch spatial superposition under a Gaussian localization operator."
+            },
+            {
+              "title": "Amplification and ensemble evolution",
+              "objective": "Derive the N-particle amplification of collapse rate and show that averaging over jumps yields a Lindblad master equation.",
+              "level": "Analyze",
+              "deliverable": "Compare the localization rate of a single nucleon (λ) against a macroscopic pointer of N = 10²³ nucleons."
+            },
+            {
+              "title": "A testable proposal",
+              "objective": "Identify experimental bounds on collapse parameters (λ, r_C) from interferometry and spontaneous heating.",
+              "level": "Analyze",
+              "deliverable": "Explain how an interferometry visibility test distinguishes objective collapse from ordinary thermal decoherence."
+            }
+          ]
+        },
+        {
+          "title": "Relational Quantum Mechanics and QBism",
+          "level": "Analyze",
+          "objective": "Analyze observer-relative facts in RQM and subjective agent probabilities in QBism, and track how both handle inter-agent agreement.",
+          "sections": [
+            {
+              "title": "Relational events",
+              "objective": "Index quantum states and measurement facts explicitly to a reference system S rather than an absolute observer-independent state.",
+              "level": "Recognize",
+              "deliverable": "Write the contrasting state descriptions of a measured qubit relative to an apparatus vs. an external friend."
+            },
+            {
+              "title": "Agents and probability assignments",
+              "objective": "Formulate the QBist view of quantum states as personalist probability assignments constrained normatively by the Born rule.",
+              "level": "Analyze",
+              "deliverable": "Express the Born rule in SIC-POVM form as a consistency relation between agent probabilities."
+            },
+            {
+              "title": "Agreement and comparison",
+              "objective": "Show how relational and QBist accounts explain inter-agent agreement through physical interaction without invoking global states.",
+              "level": "Analyze",
+              "deliverable": "Identify the hidden assumption violated when two agents combine unshared conditional probabilities."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ontology-observers",
+      "title": "Ontology, Quantum Observers & Synthesis",
+      "colour": "--section-heading",
+      "outcome": "Audit what the PBR theorem proves about ψ-ontic vs. ψ-epistemic models, analyze extended Wigner’s friend scenarios, and benchmark all interpretations rigorously.",
+      "modules": [
+        {
+          "title": "Quantum-State Ontology and the PBR Argument",
+          "level": "Analyze",
+          "objective": "Distinguish ψ-ontic from ψ-epistemic ontological models, construct the two-copy PBR exclusion measurement, and audit its assumptions.",
+          "sections": [
+            {
+              "title": "An ontological-model vocabulary",
+              "objective": "Define ontic states λ, preparation distributions μ_ψ(λ), and the overlap criterion separating ψ-ontic from ψ-epistemic models.",
+              "level": "Recognize",
+              "deliverable": "State mathematically what it means for two non-orthogonal states |0⟩ and |+⟩ to share an ontic state λ."
+            },
+            {
+              "title": "Preparation independence",
+              "objective": "Construct the 4-outcome entangled PBR measurement on |00⟩, |0+⟩, |+0⟩, |++⟩ and verify each outcome excludes one preparation.",
+              "level": "Build",
+              "deliverable": "Verify that ⟨ξ_k|ψ_k⟩ = 0 for all four PBR measurement basis states."
+            },
+            {
+              "title": "What the contradiction establishes",
+              "objective": "Trace how preparation independence forces μ₀ and μ_+ to have disjoint supports, and identify which accounts escape by rejecting an assumption.",
+              "level": "Analyze",
+              "deliverable": "Explain how QBism or a preparation-correlated model avoids the PBR ψ-ontic conclusion."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Observers and Comparing Interpretations",
+          "level": "Analyze",
+          "objective": "Analyze Wigner’s friend and Frauchiger–Renner cross-agent inferences, and execute a comparative benchmark across all major interpretations.",
+          "sections": [
+            {
+              "title": "Wigner’s friend as an experiment",
+              "objective": "Model the friend’s lab unitarily from Wigner’s perspective and specify the superobserver interference measurement.",
+              "level": "Apply",
+              "deliverable": "Compute the probability Wigner obtains an interference outcome on the friend+system composite."
+            },
+            {
+              "title": "Cross-agent inference",
+              "objective": "Trace how chaining certainty claims across agents in Frauchiger–Renner yields a contradiction and identify which assumption each interpretation drops.",
+              "level": "Analyze",
+              "deliverable": "Pinpoint which of the Q, C, or S assumptions is rejected by Everett, Bohmian mechanics, collapse, and QBism."
+            },
+            {
+              "title": "A comparative research practicum",
+              "objective": "Benchmark all seven accounts on an assumption ledger covering ontology, dynamics, locality, probability, and Wigner’s friend.",
+              "level": "Analyze",
+              "deliverable": "Complete a structured comparison ledger evaluating two interpretations on one shared experiment."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

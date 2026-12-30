@@ -1,0 +1,283 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to quantify state distinguishability, represent and compare quantum channels, apply entropic data-processing inequalities, derive compression and communication capacities, evaluate recovery maps, and conduct bounded finite-dimensional investigations.",
+    "note": "Three-part, 10-chapter arc from distinguishability and channels to recovery and research practicum.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "mathematical-tools",
+      "title": "Mathematical Tools",
+      "colour": "--blue",
+      "outcome": "Establish trace distance, fidelity, completely positive channel dilations, and entropic data-processing inequalities.",
+      "modules": [
+        {
+          "title": "Distinguishability and Testing",
+          "level": "Build",
+          "objective": "Translate matrix norms into optimal measurement success probabilities, fidelity bounds, and asymmetric hypothesis tests.",
+          "sections": [
+            {
+              "title": "From matrices to decisions",
+              "objective": "Relate trace distance D(ρ,σ) = ½‖ρ−σ‖₁ to the Helstrom optimal guessing probability for two states.",
+              "level": "Build",
+              "deliverable": "Compute trace distance and optimal guessing probability for two nonorthogonal pure states."
+            },
+            {
+              "title": "Fidelity and physical processing",
+              "objective": "Apply Uhlmann’s theorem, Fuchs–van de Graaf inequalities, and contractivity under quantum channels.",
+              "level": "Apply",
+              "deliverable": "Verify the Fuchs–van de Graaf lower and upper bounds on a pair of qubit states."
+            },
+            {
+              "title": "Asymmetric tests",
+              "objective": "Distinguish type-I and type-II error trade-offs in quantum hypothesis testing.",
+              "level": "Analyze",
+              "deliverable": "Formulate a projective test minimizing type-II error for a fixed type-I threshold."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Channels and Dilations",
+          "level": "Build",
+          "objective": "Characterize physical evolutions as CPTP maps via Choi matrices, Kraus operators, and Stinespring dilations.",
+          "sections": [
+            {
+              "title": "Complete positivity",
+              "objective": "Test positivity vs. complete positivity using the transpose map and the Choi–Jamiołkowski isomorphism.",
+              "level": "Build",
+              "deliverable": "Compute the Choi matrix of the transpose map and identify its negative eigenvalue."
+            },
+            {
+              "title": "Kraus operators and environments",
+              "objective": "Convert between Stinespring isometries and Kraus operator-sum representations Σ K_i†K_i = I.",
+              "level": "Build",
+              "deliverable": "Write Kraus operators for a qubit depolarizing channel and verify trace preservation."
+            },
+            {
+              "title": "Comparing devices",
+              "objective": "Quantify worst-case channel distinguishability using the diamond norm with reference entanglement.",
+              "level": "Analyze",
+              "deliverable": "Explain why entanglement with a reference system can sharpen channel discrimination."
+            }
+          ]
+        },
+        {
+          "title": "Entropy and Data Processing",
+          "level": "Apply",
+          "objective": "Use von Neumann entropy, quantum relative entropy, and data processing to bound correlations and asymptotic testing.",
+          "sections": [
+            {
+              "title": "Entropy and relative entropy",
+              "objective": "Compute S(ρ) and D(ρ‖σ) and apply Klein’s inequality and monotonicity under CPTP maps.",
+              "level": "Apply",
+              "deliverable": "Compute S(ρ) and D(ρ‖σ) for two qubit density matrices and check Klein’s inequality."
+            },
+            {
+              "title": "Correlations and conditioning",
+              "objective": "Interpret conditional entropy S(A|B) (which can be negative for entangled states) and quantum mutual information I(A:B).",
+              "level": "Analyze",
+              "deliverable": "Evaluate S(A|B) and I(A:B) for a Bell pair and compare with a classical correlated bit."
+            },
+            {
+              "title": "Many-copy testing",
+              "objective": "Connect relative entropy D(ρ‖σ) to the optimal error exponent in quantum Stein’s lemma.",
+              "level": "Analyze",
+              "deliverable": "Compute the asymptotic decay exponent for distinguishing two qubit states over n copies."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication-resources",
+      "title": "Entanglement, Compression & Communication",
+      "colour": "--violet",
+      "outcome": "Prove operational bounds on LOCC entanglement conversion, Schumacher compression, and classical/quantum channel capacities.",
+      "modules": [
+        {
+          "title": "Entanglement as a Resource",
+          "level": "Apply",
+          "objective": "Analyze pure- and mixed-state entanglement transformations allowed under local operations and classical communication (LOCC).",
+          "sections": [
+            {
+              "title": "The allowed operations",
+              "objective": "Define separable and LOCC maps and verify that entanglement cannot be created locally.",
+              "level": "Recognize",
+              "deliverable": "Identify whether a given two-party protocol lies inside LOCC."
+            },
+            {
+              "title": "Majorization",
+              "objective": "Apply Nielsen’s theorem to decide when one bipartite pure state converts deterministically to another via LOCC.",
+              "level": "Apply",
+              "deliverable": "Check the majorization inequalities on two candidate Schmidt coefficient vectors."
+            },
+            {
+              "title": "Many copies and mixed states",
+              "objective": "Contrast asymptotic distillation and dilution rates for pure states with bound entanglement in mixed states.",
+              "level": "Analyze",
+              "deliverable": "Evaluate the entanglement entropy rate for n copies of a non-maximally entangled state."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Compression",
+          "level": "Apply",
+          "objective": "Derive Schumacher’s noiseless coding theorem showing quantum sources compress to their von Neumann entropy.",
+          "sections": [
+            {
+              "title": "Typical sequences",
+              "objective": "Define the ε-typical subspace of an i.i.d. source and verify its high probability and size ~ 2^{nS(ρ)}.",
+              "level": "Build",
+              "deliverable": "Bound the dimension and probability mass of a binary typical set."
+            },
+            {
+              "title": "Coherent encoding",
+              "objective": "Replace classical readout with an isometric compression onto the typical subspace to preserve coherence.",
+              "level": "Apply",
+              "deliverable": "Explain why measuring the source directly destroys entanglement with a reference."
+            },
+            {
+              "title": "The coding theorem and finite blocks",
+              "objective": "Contrast asymptotic rate S(ρ) with finite-block fidelity trade-offs.",
+              "level": "Analyze",
+              "deliverable": "Compare compressed qubit count vs. entanglement fidelity for a small block size n."
+            }
+          ]
+        },
+        {
+          "title": "Classical Communication over Quantum Channels",
+          "level": "Apply",
+          "objective": "Compute the Holevo information χ and analyze classical capacity bounds on quantum channels.",
+          "sections": [
+            {
+              "title": "An ensemble is a communication model",
+              "objective": "Represent classical-to-quantum encoding as an ensemble {p_x, ρ_x} and compute its Holevo quantity χ.",
+              "level": "Build",
+              "deliverable": "Compute χ for a binary ensemble of nonorthogonal pure qubit states."
+            },
+            {
+              "title": "Coding over independent uses",
+              "objective": "State the Holevo–Schumacher–Westmoreland (HSW) theorem and distinguish single-letter vs. regularized capacity.",
+              "level": "Analyze",
+              "deliverable": "Explain why joint entangled measurements can outperform product decoding."
+            },
+            {
+              "title": "The erasure channel",
+              "objective": "Derive the exact classical capacity C = 1 − p of the qubit erasure channel.",
+              "level": "Apply",
+              "deliverable": "Evaluate capacity and plot C(p) across erasure probabilities p ∈ [0, 1]."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Communication and Decoupling",
+          "level": "Analyze",
+          "objective": "Characterize coherent information, environment decoupling, and quantum capacity bounds.",
+          "sections": [
+            {
+              "title": "Coherent information",
+              "objective": "Compute I_c(A⟩B) = S(B) − S(AB) and relate it to the complementary channel to the environment.",
+              "level": "Apply",
+              "deliverable": "Calculate coherent information of a qubit erasure channel and find where it vanishes (p = 0.5)."
+            },
+            {
+              "title": "Decoupling",
+              "objective": "Connect reliable quantum transmission to decoupling the reference system R from the channel environment E.",
+              "level": "Analyze",
+              "deliverable": "State the decoupling criterion ‖ρ_{RE} − ρ_R ⊗ ρ_E‖₁ ≈ 0 in words and symbols."
+            },
+            {
+              "title": "Erasure and assistance",
+              "objective": "Compare unassisted quantum capacity Q = max(0, 1 − 2p) with entanglement-assisted capacity C_E.",
+              "level": "Analyze",
+              "deliverable": "Contrast Q, C, and C_E on the qubit erasure channel at p = 0.25."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery-practicum",
+      "title": "Recovery, Resources & Research",
+      "colour": "--warm",
+      "outcome": "Turn quantum information conditions into recovery maps, abstract resource theories, and reproducible finite-dimensional studies.",
+      "modules": [
+        {
+          "title": "Recovery and Quantum Error Correction",
+          "level": "Analyze",
+          "objective": "Link decoupling and zero relative-entropy loss to exact and approximate quantum recovery maps.",
+          "sections": [
+            {
+              "title": "Exact correction",
+              "objective": "Check the Knill–Laflamme error-correction conditions on Kraus operators for a code subspace.",
+              "level": "Apply",
+              "deliverable": "Verify exact recoverability for a single-qubit bit-flip error on the 3-qubit repetition code."
+            },
+            {
+              "title": "A limited but exact code",
+              "objective": "Trace encoding, syndrome detection, and recovery for a concrete small error-correcting code.",
+              "level": "Build",
+              "deliverable": "Compute all syndrome outcomes and matching correction unitaries."
+            },
+            {
+              "title": "Recovering a family of states",
+              "objective": "Interpret approximate recoverability through the Petz recovery map and data-processing equality conditions.",
+              "level": "Analyze",
+              "deliverable": "Explain what small drop in relative entropy D(ρ‖σ) − D(N(ρ)‖N(σ)) implies for recovery."
+            }
+          ]
+        },
+        {
+          "title": "Quantum Resource Theories",
+          "level": "Analyze",
+          "objective": "Generalize entanglement theory to arbitrary choices of free states, free operations, and relative-entropy monotones.",
+          "sections": [
+            {
+              "title": "Choosing a resource theory",
+              "objective": "Specify free states and free operations for entanglement, coherence, or athermality.",
+              "level": "Recognize",
+              "deliverable": "Define the free set and maximal resource state for coherence in the Z basis."
+            },
+            {
+              "title": "Relative-entropy monotones",
+              "objective": "Prove that distance to the free set measured by D(ρ‖σ) never increases under free operations.",
+              "level": "Apply",
+              "deliverable": "Evaluate the relative entropy of coherence for |+⟩ and a dephased state."
+            },
+            {
+              "title": "Conversion bounds and their limits",
+              "objective": "Derive necessary rate bounds using monotones and recognize when they fail to be sufficient.",
+              "level": "Analyze",
+              "deliverable": "Upper-bound conversion rate from the ratio of two resource monotones."
+            }
+          ]
+        },
+        {
+          "title": "Research Practicum",
+          "level": "Analyze",
+          "objective": "Design, verify, and report bounded finite-dimensional quantum information investigations.",
+          "sections": [
+            {
+              "title": "Project A: certify a measurement",
+              "objective": "Verify an optimal state-discrimination measurement against the Helstrom bound numerically.",
+              "level": "Apply",
+              "deliverable": "Compare theoretical Helstrom success probability with numerical optimization."
+            },
+            {
+              "title": "Project B: finite-block memory",
+              "objective": "Benchmark finite-block Schumacher compression fidelity vs. code dimension.",
+              "level": "Apply",
+              "deliverable": "Produce a fidelity-vs-rate curve for a small block size."
+            },
+            {
+              "title": "Project C: specify the noise",
+              "objective": "Compare physical channel models using Choi eigenvalues, trace distance, and diamond-norm bounds.",
+              "level": "Analyze",
+              "deliverable": "Document model assumptions and what the finite calculation does and does not prove."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

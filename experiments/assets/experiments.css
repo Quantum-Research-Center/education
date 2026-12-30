@@ -8,3 +8,62 @@
 html[data-theme=dark] .qe-lab,html[data-theme=dark] .qe-scene{--lab-blue:#7ac6e2;--lab-gold:#f2bb76;--lab-violet:#c8abf1}
 @media(max-width:600px){.qe-controls{grid-template-columns:1fr;padding:16px}.qe-lab header{padding:18px 16px 8px}.qe-readout{padding:0 16px;grid-template-columns:1fr 1fr}.qe-model-note,.qe-scroll-hint,.qe-live{padding-left:16px;padding-right:16px}.qe-data{margin-inline:16px}.qe-lab figcaption{padding:16px}.qe-chapters strong{font-size:18px}.qe-chapters a{gap:8px}.qe-actions button{flex:1 0 auto}}
 @media print{.qe-controls,.qe-live,.qe-scroll-hint{display:none!important}.qe-scroll{overflow:visible}.qe-apparatus,.qe-chart{min-width:0;width:100%}.qe-lab{break-inside:auto}.qe-data{display:block}.qe-lab figcaption{color:#333}}
+
+
+/* Minimalist, relaxing reading hierarchy & SVG mind map (aligned with Quantum Programming). */
+@media screen {
+  .ebook .chapter-header { padding-bottom: 1.6rem; margin-bottom: 2.2rem; border-bottom: 1px solid color-mix(in srgb, var(--line, #dce3ea) 80%, transparent); }
+  .ebook .chapter-subtitle { font-size: 1.08em; line-height: 1.68; max-width: 64ch; color: var(--ink-soft); }
+  .ebook .book-section { margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid color-mix(in srgb, var(--line, #dce3ea) 75%, transparent); }
+  .ebook .book-section:first-of-type { margin-top: 1rem; padding-top: 0; border-top: 0; }
+  .ebook .book-section > p,
+  .ebook .book-section > ul,
+  .ebook .book-section > ol { max-width: 68ch; line-height: 1.74; margin-bottom: 1.05rem; }
+  .ebook .qe-lab, .ebook .qe-scene {
+    margin: 1.8rem 0 2rem; padding: 18px 18px 14px;
+    border: 1px solid color-mix(in srgb, var(--line, #dce3ea) 80%, transparent);
+    border-radius: 10px; background: color-mix(in srgb, var(--card, #ffffff) 92%, var(--paper, #fafbfb));
+  }
+  .ebook .qe-lab > figcaption, .ebook .qe-scene > figcaption {
+    margin: 12px 0 0; padding: 8px 2px 0;
+    border-top: 1px solid color-mix(in srgb, var(--line, #dce3ea) 65%, transparent);
+    font: 400 13px/1.6 var(--sans); color: var(--muted, #5b6569);
+  }
+  html[data-theme=dark] .ebook .qe-lab,
+  html[data-theme=dark] .ebook .qe-scene {
+    background: color-mix(in srgb, var(--surface, #161d22) 85%, transparent);
+    border-color: rgba(255, 255, 255, .1);
+  }
+}
+
+/* Minimalist SVG flowchart tree chapter mind map (shared with Quantum Programming). */
+.ebook .chapter-topic-map.is-obsidian { position: relative; padding: 6px 0 4px; border: 0; margin: 1.2rem 0 1.8rem; }
+.ebook .chapter-topic-map.is-obsidian .topic-map-root,
+.ebook .chapter-topic-map.is-obsidian .topic-map-branches { display: none; }
+.qp-graph-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.qp-graph-edge { fill: none; stroke: var(--line-strong, #c5cfd2); stroke-width: 1.25; transition: opacity .18s ease, stroke .18s ease, stroke-width .18s ease; }
+.qp-graph-edge.is-dim { opacity: .2; }
+.qp-graph-edge.is-lit { stroke: var(--blue-strong, var(--accent, #225c66)); stroke-width: 1.8; opacity: 1; }
+.qp-graph-node { cursor: pointer; outline: none; transition: opacity .18s ease; }
+.qp-graph-node:focus, .qp-graph-node:focus-visible { outline: none; }
+.qp-graph-node.is-dim { opacity: .28; }
+.qp-graph-node .qp-node-hit { fill: transparent; transition: fill .15s ease; }
+.qp-graph-node:hover .qp-node-hit, .qp-graph-node:focus-visible .qp-node-hit { fill: rgba(34, 92, 102, .07); }
+html[data-theme=dark] .qp-graph-node:hover .qp-node-hit, html[data-theme=dark] .qp-graph-node:focus-visible .qp-node-hit { fill: rgba(99, 199, 196, .1); }
+.qp-graph-node.is-root .qp-node-box { fill: var(--card, #ffffff); stroke: var(--blue-strong, var(--accent, #225c66)); stroke-width: 1.25; }
+html[data-theme=dark] .qp-graph-node.is-root .qp-node-box { fill: var(--surface, #182026); stroke: #63c7c4; }
+.qp-graph-node .qp-node-dot { fill: var(--blue-strong, var(--accent, #225c66)); transition: r .15s ease; }
+.qp-graph-node.is-topic .qp-node-dot { fill: var(--muted, #8a9599); }
+.qp-graph-node.is-topic.is-lit .qp-node-dot, .qp-graph-node.is-topic:hover .qp-node-dot { fill: var(--blue-strong, var(--accent, #225c66)); }
+html[data-theme=dark] .qp-graph-node .qp-node-dot { fill: #63c7c4; }
+html[data-theme=dark] .qp-graph-node.is-topic .qp-node-dot { fill: #7f8e96; }
+.qp-graph-label { font: 500 12px/1.2 var(--sans); fill: var(--ink, #272c30); transition: fill .15s ease; }
+html[data-theme=dark] .qp-graph-label { fill: #dce4e9; }
+.qp-graph-node.is-root .qp-graph-label { font: 600 13px/1.2 var(--reading-font, var(--sans)); fill: var(--blue-strong, var(--accent, #225c66)); }
+html[data-theme=dark] .qp-graph-node.is-root .qp-graph-label { fill: #63c7c4; }
+.qp-graph-node.is-section:hover .qp-graph-label, .qp-graph-node.is-section.is-lit .qp-graph-label { fill: var(--blue-strong, var(--accent, #225c66)); }
+.qp-graph-node.is-topic .qp-graph-label { font: 400 11.2px/1.2 var(--sans); fill: var(--muted, #5e686c); }
+.qp-graph-node.is-topic:hover .qp-graph-label, .qp-graph-node.is-topic.is-lit .qp-graph-label { fill: var(--ink, #272c30); }
+html[data-theme=dark] .qp-graph-node.is-topic .qp-graph-label { fill: #9aaab3; }
+html[data-theme=dark] .qp-graph-node.is-topic:hover .qp-graph-label, html[data-theme=dark] .qp-graph-node.is-topic.is-lit .qp-graph-label { fill: #eef3f6; }
+@media print { .qp-graph-svg { display: none !important; } .ebook .chapter-topic-map.is-obsidian .topic-map-root { display: block !important; } .ebook .chapter-topic-map.is-obsidian .topic-map-branches { display: grid !important; } }

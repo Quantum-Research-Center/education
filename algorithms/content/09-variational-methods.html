@@ -1,7 +1,5 @@
-<section class="book-part" id="section-9-1" data-title="Parameterized Circuits">
-<p>What do we need before a classical optimizer can tune a quantum circuit? A family of states, given by a circuit with adjustable angles. A number that says how good each state is, which we must estimate from measurements. And a count of the measurements that estimate requires. A two-qubit example small enough to solve exactly shows all three before we rely on the method.</p>
-</section>
-<article class="reading-topic" id="topic-9-1-1" data-title="Trial states and expressiveness" data-keywords="parameterized circuit; ansatz; expressiveness">
+<section class="book-part" data-title="Parameterized Circuits" id="section-9-1"><p class="qp-intuition">Variational circuits prepare a parameterized trial state \(\ket{\psi(\vec{\theta})}\) and estimate an objective as a sum of Pauli expectation values—making measurement shot budgets a primary cost.</p></section>
+<article class="reading-topic" data-keywords="parameterized circuit; ansatz; expressiveness" data-title="Trial states and expressiveness" id="topic-9-1-1">
 <p>What is the cheapest family of states whose output we can tune? Take a <em>parameterized circuit</em> \(U(\theta)\): a fixed gate sequence in which some rotation angles \(\theta=(\theta_1,\ldots,\theta_m)\) are adjustable. Applied to a simple input, it produces a family of trial states \(\ket{\psi(\theta)}=U(\theta)\ket{0^n}\). The choice of circuit structure is called an <em>ansatz</em>, a German word for an educated guess about the form of the answer.</p>
 <p>Here is the running example. Apply \(R_y(\theta)=e^{-i\theta Y/2}\) to the first of two qubits in \(\ket{00}\), then a CNOT:</p>
 <p>\[\ket{\psi(\theta)}=\cos\tfrac\theta2\,\ket{00}+\sin\tfrac\theta2\,\ket{11}.\]</p>
@@ -14,7 +12,7 @@
 <li><p>An ansatz on \(n\) qubits has \(m\) real parameters. Why can it not reach every \(n\)-qubit state if \(m&lt;2^{n+1}-2\)?</p><div class="solution"><p>A normalized \(n\)-qubit state, up to global phase, is described by \(2^{n+1}-2\) real numbers. A smooth map from \(m\) parameters covers at most an \(m\)-dimensional set, which has no volume in a space of higher dimension. So any ansatz with polynomially many parameters reaches only a tiny fraction of states; its usefulness depends on the answer lying in that fraction.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-9-1-2" data-title="Objectives as expectation values" data-keywords="cost function; expectation value; measurement basis change">
+<article class="reading-topic" data-keywords="cost function; expectation value; measurement basis change" data-title="Objectives as expectation values" id="topic-9-1-2">
 <p>How do we score a trial state? A variational algorithm minimizes a <em>cost function</em>, usually the expectation value of a Hamiltonian in the trial state:</p>
 <p>\[E(\theta)=\bra{\psi(\theta)}H\ket{\psi(\theta)}.\]</p>
 <p>The quantum computer prepares the state and measures; the classical computer averages. For \(H=\sum_jh_jP_j\), each Pauli string is measured separately: rotate each qubit so its Pauli becomes \(Z\) (a <em>measurement basis change</em>: a Hadamard gate for \(X\), \(S^\dagger\) then a Hadamard gate for \(Y\)), measure in the computational basis, and multiply the outcomes \(\pm1\). The average of that product estimates the <em>expectation value</em> \(\langle P_j\rangle\).</p>
@@ -29,7 +27,7 @@
 <li><p>Is \(E(\theta)\) ever below the true ground energy? Why not?</p><div class="solution"><p>No. Expand the trial state in eigenstates of \(H\): \(E=\sum_k|c_k|^2E_k\ge E_0\sum_k|c_k|^2=E_0\). Any trial state’s energy is an upper bound on the ground energy, by the variational principle. A measured estimate can fall below it only through statistical or hardware error.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-9-1-3" data-title="Measurement budgets" data-keywords="shot noise; shot allocation">
+<article class="reading-topic" data-keywords="shot noise; shot allocation" data-title="Measurement budgets" id="topic-9-1-3">
 <p>How many measurements does one energy estimate need? Each measurement of a Pauli string gives \(\pm1\), so its variance is \(1-\langle P\rangle^2\le1\). Averaging \(R\) independent shots gives an estimate with variance at most \(1/R\). This statistical uncertainty is <em>shot noise</em>. For a sum \(H=\sum_jh_jP_j\) estimated term by term with \(R_j\) shots for term \(j\),</p>
 <p>\[\mathrm{Var}(\hat E)=\sum_j\frac{h_j^2\,\sigma_j^2}{R_j},\qquad\sigma_j^2=1-\langle P_j\rangle^2.\]</p>
 <p>How should a fixed total \(R=\sum_jR_j\) be divided? Write \(a_j=|h_j|\sigma_j\). The Cauchy–Schwarz inequality gives</p>
@@ -45,23 +43,29 @@
 <li><p>How many shots are needed to estimate an energy to \(\epsilon=10^{-3}\) for a Hamiltonian with \(\lambda=50\), by the bound above? How does phase estimation compare?</p><div class="solution"><p>\(\lambda^2/\epsilon^2=2500/10^{-6}=2.5\times10^9\) shots. Phase estimation on a qubitized walk needs about \(\lambda/\epsilon=5\times10^4\) walk steps in one coherent run (repeated a few times), but each step is a full block encoding and the circuit must stay coherent throughout.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-9-2" data-title="Optimization">
-<p>With an objective that can be estimated, how should the classical side change the parameters? We first find that gradients can be measured exactly, up to shot noise, from two shifted circuits. Then we separate the two kinds of noise that disturb each step, one that more shots remove and one that they do not. Finally we ask whether the gradients are large enough to follow at all, and find that for many circuits they shrink exponentially with the number of qubits.</p>
-</section>
-<article class="reading-topic" id="topic-9-2-1" data-title="Parameter-shift gradients" data-keywords="parameter-shift rule; gradient descent">
+<section class="book-part" data-title="Optimization" id="section-9-2"><p class="qp-intuition">Parameter-shift rules yield exact analytic gradients from circuit evaluations, but shot noise, hardware noise, and exponentially vanishing barren plateaus constrain trainability.</p></section>
+<article class="reading-topic" data-keywords="parameter-shift rule; gradient descent" data-title="Parameter-shift gradients" id="topic-9-2-1">
 <p>Gradient descent updates \(\theta\leftarrow\theta-\eta\,\partial E/\partial\theta\) with a step size \(\eta\). How do we get the derivative from measurements? Finite differences, \((E(\theta+h)-E(\theta-h))/2h\), are biased for finite \(h\) and amplify shot noise as \(h\to0\). There is something better.</p>
 <p>Suppose \(\theta\) enters the circuit once, through a gate \(e^{-i\theta P/2}\) with \(P^2=I\) (any Pauli rotation). Then \(E(\theta)\) has the form \(a+b\cos\theta+c\sin\theta\): the gate contributes \(\cos\frac\theta2\) and \(\sin\frac\theta2\) to the amplitudes, and the expectation value is quadratic in those, hence a trigonometric polynomial of frequency one. For such a function, the <em>parameter-shift rule</em> holds exactly:</p>
 <p>\[\frac{dE}{d\theta}=\frac{E(\theta+\pi/2)-E(\theta-\pi/2)}{2}.\]</p>
 <p>Check on our example: \[\frac12\big(-1-\sin(\theta+\frac\pi2)+1+\sin(\theta-\frac\pi2)\big)=\frac12(-\cos\theta-\cos\theta)=-\cos\theta\], which is the derivative of \(-1-\sin\theta\). The shifts are large, \(\pm\pi/2\), so the two evaluations differ by a quantity of order one and shot noise is not amplified.</p>
 <figure data-figure="parameter-shift"></figure>
 <p>Each parameter needs two circuit evaluations per gradient component, so a gradient of \(m\) parameters costs \(2m\) energy estimates, each with its own shot budget. If one parameter controls several gates, apply the rule to each occurrence separately and add the results (the chain rule); applying a single shift to the shared parameter would be wrong.</p>
+
+<figure class="qa-demo" data-demo="ch9-vqe" id="demo-ch9-vqe">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive visualizer · Parameter-shift gradient &amp; shot noise</p><p class="qa-demo-title">Exact energy landscape \(E(\theta) = \cos\theta\), shift points \(\theta\pm\pi/2\), and finite-shot scatter</p></div></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive visualizer · Parameter-shift gradient &amp; shot noise" class="qa-demo-svg" role="img"></svg></div>
+<div class="qa-demo-controls"><label>Angle \(\theta\) <input data-control="th" max="360" min="0" step="15" type="range" value="60"/> <output data-val="th">60°</output></label><label>Shots \(R\) <select data-control="shots"><option value="16">16 shots</option><option selected="" value="100">100 shots</option><option value="1000">1000 shots</option></select></label></div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>The slope at \(\theta\) equals \(\frac{1}{2}[E(\theta+\pi/2)-E(\theta-\pi/2)]\) exactly—no small step size required—while finite shots add \(O(1/\sqrt{R})\) noise.</figcaption>
+</figure>
 <ol class="problems">
 <li><p>Use the parameter-shift rule at \(\theta=0\) for \(E=-1-\sin\theta\). Which way should \(\theta\) move?</p><div class="solution"><p>\(E(\pi/2)=-2\), \(E(-\pi/2)=0\), so \(dE/d\theta=(-2-0)/2=-1\). The derivative is negative, so increasing \(\theta\) decreases \(E\): move toward \(\pi/2\).</p></div></li>
 <li><p>Show that the rule is exact for \(E(\theta)=a+b\cos\theta+c\sin\theta\).</p><div class="solution"><p>\(E(\theta\pm\pi/2)=a\mp b\sin\theta\pm c\cos\theta\). Half the difference is \(-b\sin\theta+c\cos\theta=E'(\theta)\).</p></div></li>
 <li><p>A parameter appears in two gates, \(e^{-i\theta X_1/2}\) and \(e^{-i\theta X_2/2}\). Why does the simple rule fail, and what is the correct procedure?</p><div class="solution"><p>\(E\) then contains frequencies up to two in \(\theta\) (terms like \(\cos2\theta\)), for which the two-point rule is not exact. Treat the gates as having separate parameters \(\theta_1,\theta_2\), apply the rule to each with the other fixed, and add: \[dE/d\theta=\partial E/\partial\theta_1+\partial E/\partial\theta_2\] evaluated at \(\theta_1=\theta_2=\theta\). That costs four evaluations.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-9-2-2" data-title="Shot noise and hardware noise" data-keywords="hardware noise; stochastic optimization">
+<article class="reading-topic" data-keywords="hardware noise; stochastic optimization" data-title="Shot noise and hardware noise" id="topic-9-2-2">
 <p>A gradient estimated from finitely many shots is a random variable. Gradient descent with noisy gradients is <em>stochastic optimization</em>: on average it moves downhill, but each step jitters. Near a minimum, the true gradient becomes small and the noise dominates, so the optimizer wanders. A sensible stopping rule halts when the estimated improvement is smaller than its uncertainty, rather than chasing digits the measurements cannot resolve. Increasing shots as the optimization proceeds is a common compromise.</p>
 <p><em>Hardware noise</em> is different in kind. A device interacts with its surroundings, which can acquire which-path records of the computation, just as garbage did; this unwanted recording is called <em>decoherence</em>. It turns the prepared state into a mixture, and together with gate errors it biases the measured energy toward the energy of that mixture. More shots do not remove a bias. They only estimate the biased value more precisely. Error mitigation techniques, such as extrapolating results from deliberately amplified noise back to zero noise, reduce the bias at a cost in shots that grows rapidly with circuit size. They do not provide the guarantees of error correction.</p>
 <figure data-figure="noise-table"></figure>
@@ -72,7 +76,7 @@
 <li><p>Why does a variational energy that is below the exact ground energy indicate an error, while one above it does not by itself indicate success?</p><div class="solution"><p>The variational principle forbids energies below \(E_0\) for any physical state, so a lower estimate signals statistical fluctuation, bias, or a measurement mistake. An energy above \(E_0\) is always possible; without knowing \(E_0\), being low does not show that the state is close to the ground state, only that it is no worse than other trial states.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-9-2-3" data-title="Barren plateaus and trainability" data-keywords="barren plateau; trainability">
+<article class="reading-topic" data-keywords="barren plateau; trainability" data-title="Barren plateaus and trainability" id="topic-9-2-3">
 <p>Are the gradients large enough to follow? For many ansätze, the landscape \(E(\theta)\) becomes extremely flat as the number of qubits grows. <a href="https://arxiv.org/abs/1803.11173">McClean, Boixo, Smelyanskiy, Babbush, and Neven (2018)</a> showed that for sufficiently deep random circuits, the variance of any gradient component over random parameter choices decays exponentially in \(n\). At a random starting point, the gradient is then exponentially small with high probability, and estimating it to useful accuracy requires exponentially many shots. Such a landscape is a <em>barren plateau</em>.</p>
 <p>The intuition is concentration of measure. In a space of dimension \(2^n\), a random state has nearly the same expectation value for any fixed observable, close to its average over all states. Circuits deep enough to scramble their input behave like random states, so the energy barely depends on the parameters.</p>
 <figure data-figure="barren-plateau"></figure>
@@ -83,10 +87,8 @@
 <li><p>Initializing parameters so the circuit is close to the identity avoids a barren plateau at the start. Does it guarantee finding the global minimum?</p><div class="solution"><p>No. It gives non-vanishing gradients near the starting point, but the landscape can still have many local minima, and the path to the global minimum may cross flat regions. Trainability at initialization is necessary, not sufficient, for success.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-9-3" data-title="Variational Algorithms">
-<p>Two variational algorithms dominate the literature: the variational eigensolver for ground states and the quantum approximate optimization algorithm for combinatorial problems. What can actually be proved about them? For the eigensolver, the variational principle gives a one-sided guarantee on the energy. For the optimization algorithm, small cases can be computed exactly and a few bounds are known. Beyond that, claims rest on evidence, so we ask what kind of evidence would establish an advantage.</p>
-</section>
-<article class="reading-topic" id="topic-9-3-1" data-title="The variational eigensolver" data-keywords="variational principle; variational quantum eigensolver">
+<section class="book-part" data-title="Variational Algorithms" id="section-9-3"><p class="qp-intuition">VQE for chemistry and QAOA for combinatorial optimization illustrate the variational paradigm—and show why honest benchmarking against classical heuristics is essential.</p></section>
+<article class="reading-topic" data-keywords="variational principle; variational quantum eigensolver" data-title="The variational eigensolver" id="topic-9-3-1">
 <p>What does minimizing the energy guarantee? The <em>variational principle</em> answers this. For any normalized state \(\ket\psi=\sum_kc_k\ket{E_k}\) expanded in eigenstates of \(H\),</p>
 <p>\[\bra\psi H\ket\psi=\sum_k|c_k|^2E_k\ge E_0,\]</p>
 <p>with equality exactly when \(\ket\psi\) is a ground state. So minimizing the energy over a family of trial states gives an upper bound on the ground energy, and the minimizer is the family’s best approximation in energy.</p>
@@ -101,7 +103,7 @@
 <li><p>Why can the variational eigensolver not, by itself, certify that it has found the ground state?</p><div class="solution"><p>It produces an upper bound on \(E_0\) but no lower bound. Without an independent lower bound (from theory, a classical method, or a quantum algorithm with guarantees such as phase estimation), one cannot tell whether a lower energy exists outside the trial family or beyond the optimizer’s reach.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-9-3-2" data-title="The quantum approximate optimization algorithm" data-keywords="QAOA; mixer">
+<article class="reading-topic" data-keywords="QAOA; mixer" data-title="The quantum approximate optimization algorithm" id="topic-9-3-2">
 <p>Can a short alternating circuit approximate slow evolution for optimization? For a combinatorial problem with cost \(C(x)\) on bit strings, the <em>quantum approximate optimization algorithm</em> (QAOA, <a href="https://arxiv.org/abs/1411.4028">Farhi, Goldstone, and Gutmann, 2014</a>) prepares</p>
 <p>\[\ket{\gamma,\beta}=e^{-i\beta_pB}e^{-i\gamma_pC}\cdots e^{-i\beta_1B}e^{-i\gamma_1C}\ket+^{\otimes n},\qquad B=\sum_jX_j,\]</p>
 <p>with \(2p\) parameters, and measures to sample bit strings. The cost layer \(e^{-i\gamma C}\) is diagonal: it only changes phases, so by itself it cannot change any measurement probability. The <em>mixer</em> \(e^{-i\beta B}\) does not commute with \(C\), and it converts phase differences into probability differences, the same partnership of phase and interference that drove every algorithm since Deutsch’s circuit. As \(p\to\infty\), suitable parameters approximate adiabatic evolution by a product formula, so QAOA can do at least as well as the adiabatic algorithm in that limit.</p>
@@ -118,12 +120,25 @@
 <li><p>Why does a high expected cost not guarantee that the best sampled string is optimal?</p><div class="solution"><p>The expected cost averages over the output distribution; a distribution concentrated on near-optimal strings can have high expectation while rarely producing the optimum. Conversely, a distribution with modest expectation can occasionally produce the optimum. Users keep the best of several samples, so the probability of sampling an optimal or near-optimal string is the relevant figure, and it should be reported alongside the expectation.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-9-3-3" data-title="Evidence and benchmarking" data-keywords="benchmarking; heuristic">
+<article class="reading-topic" data-keywords="benchmarking; heuristic" data-title="Evidence and benchmarking" id="topic-9-3-3">
 <p>If there is no proof, what would convince us? Variational algorithms are <em>heuristics</em>: procedures that may work well in practice without a proof that they do. Heuristics are valuable. Most of classical optimization runs on them. But claims about them must rest on evidence, and the evidence must be of the right kind.</p>
 <figure data-figure="evidence-table"></figure>
 <p>Good <em>benchmarking</em> compares against the best classical methods for the same instances, including tuned heuristics and specialized solvers, not a convenient baseline. It reports how performance scales with problem size, since a fixed-size advantage can be overtaken. It counts total resources: shots, optimizer iterations, calibration, and classical preprocessing, and reports time-to-solution or cost at matched solution quality. It uses instance families not chosen to favour the method. And it states what was simulated, what was run on hardware, and what was extrapolated.</p>
 <p>Two further cautions. Shallow circuits on restricted geometries can sometimes be simulated classically, for example with tensor networks, which store weakly entangled states compactly, so small instances showing good quantum results do not show a quantum advantage. And the absence of proven guarantees means that negative results matter as much as positive ones. Variational methods have taught much about devices and problems; whether they offer an asymptotic advantage for any practical task is an open question.</p>
 <p>Throughout, measurement has served as the last step, or as feedback to a classical optimizer between circuits. Could an outcome obtained in the middle of a circuit steer the rest of it?</p>
+<figure class="qa-demo" data-demo="ch9-practice" id="demo-ch9-practice">
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Variational circuits drill</p><p class="qa-demo-title">Random expectation values, parameter-shift gradients, and shot budgets</p></div><p class="qa-practice-score" data-score="">Score: 0 / 0</p></div>
+<div class="qa-practice-box">
+<p class="qa-practice-prompt" data-prompt=""></p>
+<div class="qa-practice-choices" data-choices=""></div>
+</div>
+<div class="qa-demo-controls">
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="exp">Expectation values</option><option value="shift">Parameter-shift rule</option><option value="shots">Shot budget</option></select></label>
+<button data-action="next" type="button">New problem →</button>
+</div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
+<figcaption>Practice computing Pauli expectation values, exact parameter-shift derivatives, and \(O(1/\epsilon^2)\) measurement shot budgets.</figcaption>
+</figure>
 <ol class="problems">
 <li><p>A study reports that QAOA at depth 3 beat a greedy classical algorithm on 20-node graphs. List three things missing before concluding an advantage.</p><div class="solution"><p>Comparison against strong classical solvers (Goemans–Williamson, simulated annealing, exact solvers, which handle 20 nodes instantly); scaling with graph size; and total resource accounting including parameter optimization and shots. Also whether the quantum results came from hardware or noiseless simulation.</p></div></li>
 <li><p>Why can classical simulation of the variational circuit be part of good benchmarking, rather than a threat to it?</p><div class="solution"><p>Simulating small instances exactly reveals the expressiveness and optimization gaps separately from hardware noise, and identifies the classical cost of reproducing the quantum result. If the circuits are classically simulable at the sizes studied, any claimed advantage at those sizes is ruled out, which is exactly what a careful benchmark should establish.</p></div></li>

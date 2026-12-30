@@ -1,7 +1,10 @@
 <div class="chapter-opening"><div class="qp-ch-obj"><div class="qp-ch-obj-meta"><span>Part 3 · Execution</span><span class="qp-ch-obj-pill">Apply</span></div><p><strong>Chapter objective:</strong> Submit transpiled circuits to real quantum processors and interpret returned job results.</p><ul><li><strong>Service setup &amp; backend selection:</strong> Authenticate safely via QiskitRuntimeService and select backends by qubit count, error rates, and queue. <em>(Try it: Write a backend-selection helper using least_busy() filters.)</em></li><li><strong>Job submission, monitoring &amp; archival:</strong> Submit Runtime Sampler/Estimator jobs, track status, and archive circuit metadata for reproducibility. <em>(Try it: Package a complete job script with metadata logging (mock/fake-tested).)</em></li></ul></div><p class="source-note">Companion notebook: <a download="" href="notebooks/14-runtime.ipynb">14-runtime.ipynb</a>. Code cells run with the pinned environment in <a href="TESTING.md">TESTING.md</a>.</p></div>
-<section aria-labelledby="section-14-1-heading" class="book-section" id="section-14-1"><h2 id="section-14-1-heading">14.1 IBM Runtime Service</h2><p class="qp-intuition">Submit transpiled circuits to real quantum processors and interpret returned job results.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Local Aer simulator</h4><ul><li>Instant feedback, zero queue time, controllable random seeds.</li><li>Noise is only as accurate as the chosen error model.</li><li>Ideal for debugging and parameter sweeps.</li></ul></div><div class="qp-contrast-card is-accent"><h4>IBM Quantum Runtime (QPU)</h4><ul><li>Executes on real superconducting hardware with real noise.</li><li>Requires transpiled ISA circuits matching chip connectivity.</li><li>Managed via <code>QiskitRuntimeService</code> jobs &amp; queues.</li></ul></div></div>
+<section aria-labelledby="section-14-1-heading" class="book-section" id="section-14-1">
+<h2 id="section-14-1-heading">14.1 Service setup &amp; backend selection</h2>
+<p class="qp-intuition">Submit transpiled circuits to real quantum processors and interpret returned job results.</p>
+<div class="qp-contrast"><div class="qp-contrast-card"><h4>Local Aer simulator</h4><ul><li>Instant feedback, zero queue time, controllable random seeds.</li><li>Noise is only as accurate as the chosen error model.</li><li>Ideal for debugging and parameter sweeps.</li></ul></div><div class="qp-contrast-card is-accent"><h4>IBM Quantum Runtime (QPU)</h4><ul><li>Executes on real superconducting hardware with real noise.</li><li>Requires transpiled ISA circuits matching chip connectivity.</li><li>Managed via <code>QiskitRuntimeService</code> jobs &amp; queues.</li></ul></div></div>
 <div class="nb-cell"><pre><code class="language-python">pip install qiskit-ibm-runtime</code></pre><p class="nb-note">Not run on this page: this cell needs an IBM Quantum account.</p></div>
-<h3 id="topic-14-1-1">Credentials</h3>
+<h4>Credentials</h4>
 <div class="nb-cell"><pre><code class="language-python">from qiskit_ibm_runtime import QiskitRuntimeService
 
 QiskitRuntimeService.save_account(
@@ -9,12 +12,12 @@ token="-----------", # Use the 44-character API_KEY you created and saved from t
 instance="--------", # Optional
 overwrite=True
 )</code></pre><p class="nb-note">Not run on this page: this cell needs an IBM Quantum account.</p></div>
-<h3 id="topic-14-1-2">Service</h3>
+<h4>Service</h4>
 <div class="nb-cell"><pre><code class="language-python">    from qiskit_ibm_runtime import QiskitRuntimeService
 
     # Run every time you need the service
     service = QiskitRuntimeService()</code></pre><p class="nb-note">Not run on this page: this cell needs an IBM Quantum account.</p></div>
-<h3 id="topic-14-1-3">Ideal circuit</h3>
+<h4>Ideal circuit</h4>
 <div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.transpiler import generate_preset_pass_manager
@@ -90,12 +93,12 @@ plt.plot(observables_labels, values, "-o")
 plt.xlabel("Observables")
 plt.ylabel("Values")
 plt.show()</code></pre><p class="nb-note">Not run on this page: this cell needs an IBM Quantum account.</p></div>
-<h3 id="topic-14-1-4">Configuration</h3>
+<h4>Configuration</h4>
 <div class="nb-cell"><pre><code class="language-python">print(f"Name: {backend.name}")
 print(f"Qubits: {backend.num_qubits}")
 print(f"Basis Gates: {backend.operation_names}")
 print(f"Coupling Map: {backend.coupling_map}")</code></pre><p class="nb-note">Not run on this page: this cell needs an IBM Quantum account.</p></div>
-<h3 id="topic-14-1-5">Live properties (update every 24 hours)</h3>
+<h4>Live properties (update every 24 hours)</h4>
 <div class="nb-cell"><pre><code class="language-python"># Get T1 time for a specific qubit (e.g., Qubit 0)
 t1_0 = backend.qubit_properties(0).t1
 
@@ -104,4 +107,12 @@ cz_error = backend.target["cz"][(0, 1)].error
 
 print(f"Qubit 0 T1: {t1_0 * 1e6:.2f} µs")
 print(f"CZ (0,1) Error: {cz_error:.4%}")</code></pre><p class="nb-note">Not run on this page: this cell needs an IBM Quantum account.</p></div>
-<p class="qp-takeaway"><strong>Takeaway</strong> Authenticate safely via QiskitRuntimeService and select backends by qubit count, error rates, and queue.</p><aside aria-label="Chapter 14 try it" class="qp-ch-obj"><p><strong>Try it (Chapter 14):</strong> Before moving on, check that you can complete these quick hands-on items: Next up: <a href="15-target-backends.html">Chapter 15: Target Backends &amp; Chip Constraints</a>.</p><ul><li>Write a backend-selection helper using least_busy() filters.</li><li>Package a complete job script with metadata logging (mock/fake-tested).</li></ul></aside></section>
+<p class="qp-takeaway"><strong>Takeaway</strong> Authenticate safely via QiskitRuntimeService and select backends by qubit count, error rates, and queue.</p>
+<aside aria-label="Try it 14.1" class="qp-ch-obj"><p><strong>Try it (14.1):</strong> Write a backend-selection helper using least_busy() filters.</p></aside>
+</section>
+<section aria-labelledby="section-14-2-heading" class="book-section" id="section-14-2">
+<h2 id="section-14-2-heading">14.2 Job submission, monitoring &amp; archival</h2>
+<p>Once a backend is selected, submit transpiled circuits through <code>SamplerV2</code> or <code>EstimatorV2</code>, record the job ID and status with <code>job.status()</code>, and archive backend properties, optimization level, and random seeds alongside returned results for reproducibility.</p>
+<p class="qp-takeaway"><strong>Takeaway</strong> Submit Runtime Sampler/Estimator jobs, track status, and archive circuit metadata for reproducibility.</p>
+<aside aria-label="Try it 14.2" class="qp-ch-obj"><p><strong>Try it (14.2):</strong> Package a complete job script with metadata logging (mock/fake-tested). Next up: <a href="15-target-backends.html">Chapter 15: Target Backends &amp; Chip Constraints</a>.</p></aside>
+</section>

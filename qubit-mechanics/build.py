@@ -9,15 +9,11 @@ from course_builder import METHOD_GUIDE, Course, build
 from qm_figures import prepare
 
 COURSE_TITLE = 'Qubit Mechanics'
-COURSE_SUBTITLE = 'Linear algebra and finite-dimensional quantum mechanics'
+COURSE_SUBTITLE = 'Four parts from complex vector spaces and spectral theory to qubit states, entanglement, and quantum channels'
 COURSE_ABOUT = (
-    'Quantum theory is written in the language of linear algebra. A state is a unit vector, a measurement is an '
-    'orthonormal basis or a Hermitian operator, a change in time is a unitary operator, and two systems together live '
-    'in a tensor product. This course teaches that language and the theory together, for systems with finitely many '
-    'distinguishable outcomes, the qubit above all. The first four chapters build the linear algebra from complex '
-    'numbers to the spectral theorem; the last six state the postulates of quantum mechanics and work out what follows '
-    'from them, up to density operators, generalised measurements and noise. Every other course on this site starts '
-    'from here.'
+    'Ten chapters organized into four parts: Complex Vector Spaces & Inner Products, Operators & Spectral Theory, '
+    'Single-Qubit States, Measurement & Dynamics, and Composite Systems, Mixed States & Open Dynamics. Every chapter '
+    'pairs interactive geometric figures with worked examples, folded proofs, concrete deliverables, and solved exercises.'
 )
 COURSE_PREREQUISITES = (
     'Secondary-school algebra and trigonometry, and the habit of checking a claim on a small example. Matrices and '
@@ -60,30 +56,30 @@ COURSE = Course(book_key='qm',
     landing_map=dict(
         parts=[
             dict(
-                id='linear-algebra',
-                title='Part I · Linear Algebra',
+                id='vector-spaces',
+                title='Part 1 · Complex Vector Spaces & Inner Products',
                 colour='--blue',
-                chapters=['01-complex-vectors', '02-inner-products', '03-operators', '04-spectral'],
+                chapters=['01-complex-vectors', '02-inner-products'],
             ),
             dict(
-                id='quantum-mechanics',
-                title='Part II · Quantum Mechanics of Qubits',
+                id='operators-spectral',
+                title='Part 2 · Operators & Spectral Theory',
                 colour='--violet',
-                chapters=['05-qubit-states', '06-measurement', '07-dynamics', '08-composite', '09-density', '10-operations'],
+                chapters=['03-operators', '04-spectral'],
+            ),
+            dict(
+                id='single-qubit-qm',
+                title='Part 3 · Single-Qubit States, Measurement & Dynamics',
+                colour='--topic-information',
+                chapters=['05-qubit-states', '06-measurement', '07-dynamics'],
+            ),
+            dict(
+                id='composite-open',
+                title='Part 4 · Composite Systems, Mixed States & Open Dynamics',
+                colour='--section-heading',
+                chapters=['08-composite', '09-density', '10-operations'],
             ),
         ],
-        positions={
-            '01-complex-vectors': (210, 210),
-            '02-inner-products':  (220, 490),
-            '03-operators':       (515, 480),
-            '04-spectral':        (525, 205),
-            '05-qubit-states':    (910, 205),
-            '06-measurement':     (1210, 190),
-            '07-dynamics':        (1510, 210),
-            '08-composite':       (1500, 490),
-            '09-density':         (1200, 500),
-            '10-operations':      (915, 485),
-        },
         links=[
             ('02-inner-products', '05-qubit-states'),
             ('04-spectral', '06-measurement'),
