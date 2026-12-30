@@ -306,7 +306,7 @@
   },
   "topic-7-2-3": {
     "foundation": "\\(\\ket{\\psi_2} = \\left(\\frac{\\ket{00}+\\ket{01}+\\ket{10}}{2}\\right)\\otimes\\ket{0} + \\left(\\frac{\\ket{11}}{2}\\right)\\otimes\\ket{1}\\). Because the target value depends on the input, the input register and target qubit are entangled.",
-    "application": "The three inputs with \\(f(x)=0\\) each contribute \\(1/4\\) into \\(\\ket{00}\\ket{0}\\), summing to \\(3/4\\). The input \\(11\\) contributes \\(1/4\\) into \\(\\ket{00}\\ket{1}\\). Since \\(\\braket{0|1}=0\\), the probability of input \\(00\\) is \\(|3/4|^2 + |1/4|^2 = 9/16 + 1/16 = 10/16 = 5/8\\).",
+    "application": "The three inputs with \\(f(x)=0\\) each contribute \\(1/4\\) into \\(\\ket{00}\\ket{0}\\), summing to \\(3/4\\). The input \\(11\\) contributes \\(1/4\\) into \\(\\ket{00}\\ket{1}\\). Since \\(\\braket{0}{1}=0\\), the probability of input \\(00\\) is \\(|3/4|^2 + |1/4|^2 = 9/16 + 1/16 = 10/16 = 5/8\\).",
     "challenge": "Quantum amplitudes interfere only when paths arrive at the exact same joint state vector. Because \\(\\ket{00}\\ket{0}\\) and \\(\\ket{00}\\ket{1}\\) have mutually orthogonal target states, they represent distinct physical configurations and cannot cancel or reinforce; their probabilities sum incoherently. Phase kickback solves this by keeping the target in \\(\\ket{-}\\) across every branch while placing \\((-1)^{f(x)}\\) into the input phases."
   },
   "topic-7-3-1": {

@@ -219,14 +219,50 @@ def check(course=None, root=ROOT):
     return problems
 
 
+def sync(course, root=ROOT):
+    """Regenerate <course>/outline.md from chapters.json and actual chapter headings, preserving {place-id} tags."""
+    path = outline_path(course, root)
+    tag_by_title = {}
+    course_title = course.replace('-', ' ').title()
+    if path.is_file():
+        old_txt = path.read_text()
+        for line in old_txt.splitlines():
+            if line.startswith('# '):
+                course_title = line[2:].strip()
+            m = re.match(r'^(#{2,4})\s+(?:\d+(?:\.\d+)*\s+)?(.*?)\s*\{([^}]+)\}\s*$', line)
+            if m:
+                tag_by_title[(m.group(1), m.group(2).strip())] = m.group(3).strip()
+    chapters_path = root / course / 'chapters.json'
+    chapters = json.loads(chapters_path.read_text()) if chapters_path.is_file() else []
+    files = chapter_files(course, root)
+    lines = [f'# {course_title}', '']
+    for i, c in enumerate(chapters, 1):
+        stem = c['stem']
+        num = int(stem[:2]) if stem[:2].isdigit() else i
+        title = c['title'].strip()
+        tag = tag_by_title.get(('##', title))
+        lines.append(f'## {num} {title}' + (f' {{{tag}}}' if tag else ''))
+        if num in files:
+            for level, _, hnum, htitle in headings(files[num][1]):
+                hashes = '###' if level == 2 else '####'
+                htag = tag_by_title.get((hashes, htitle.strip()))
+                lines.append(f'{hashes} {hnum} {htitle.strip()}' + (f' {{{htag}}}' if htag else ''))
+        lines.append('')
+    path.write_text('\n'.join(lines).rstrip() + '\n')
+    print(f'Synced {path.relative_to(root)} ({len(chapters)} chapters).')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('draft').add_argument('course')
+    sub.add_parser('sync').add_argument('course')
     sub.add_parser('check').add_argument('course', nargs='*')
     args = parser.parse_args()
     if args.command == 'draft':
         draft(args.course)
+    elif args.command == 'sync':
+        sync(args.course)
     else:
         problems = check(args.course)
         print('\n'.join(problems) or 'Outlines match their chapters and every place id is on the map.')

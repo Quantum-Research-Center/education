@@ -247,6 +247,10 @@ def main():
     for old in (ROOT / 'content').glob('[0-9][0-9]-*.html'): old.unlink()
     chapters = [chapter(n, p) for n, p in enumerate(sorted(NOTEBOOKS.glob('*.ipynb')), 1)]
     (ROOT / 'chapters.json').write_text(json.dumps(chapters, indent=1, ensure_ascii=False) + '\n')
+    import sys
+    sys.path.insert(0, str(ROOT.parent))
+    import course_outline
+    course_outline.sync('programming')
     print(f'Wrote {len(chapters)} chapters from notebooks.')
 
 
