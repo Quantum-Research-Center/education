@@ -51,6 +51,13 @@ python3 checks/check_courses.py
 python3 -m unittest discover -s tests
 ```
 
+Install the check that runs before every push once per checkout. It does what the deploy does, on the commit being pushed, and
+stops a push that would fail to publish:
+
+```sh
+ln -s ../../checks/check_push.sh .git/hooks/pre-push
+```
+
 The Quantum Computing course packs the site's static files into its offline edition. They come from the checkout of the site
 beside this one, or the folder named by `QRC_SITE`.
 
