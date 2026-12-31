@@ -217,3 +217,5 @@ html[data-theme=dark] .chapter-banner{--cb-1:#63c7c4;--cb-2:#e39a68}
 .ptree-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px 18px;margin:0 0 6px;padding:10px 0 0;border-top:1px solid var(--line);font:13px/1.45 var(--sans);color:var(--muted)}
 .ptree-key>div{display:flex;gap:8px;align-items:baseline;padding:2px 4px;border-radius:3px}.ptree-key dt{flex:0 0 4.6em;color:var(--ink);font-size:14px}.ptree-key dd{margin:0}.ptree-key>div.is-hl{background:#e7eef5;color:#1b4f78}
 .ptree-panel .ptree-uses{font:13px/1.6 var(--sans);color:var(--muted)}
+/* On a phone a wide table, or a wide formula in a question, scrolls on its own instead of widening the page. */
+@media(max-width:800px){.ebook .book-exposition>table{display:block;overflow-x:auto}.ebook .quiz-question{overflow-x:auto;overflow-y:hidden}}
