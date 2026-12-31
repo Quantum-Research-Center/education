@@ -13,7 +13,7 @@ COURSE_TITLE = 'Quantum Error Correction'
 COURSE_SUBTITLE = 'How to protect an unknown state and compute when operations can fail'
 COURSE_ABOUT = 'You have stored an unknown qubit. An interaction with its environment may have changed it. How could you discover what went wrong without discovering the state you wanted to preserve? Starting with this question, we construct quantum codes, extract error syndromes, build logical operations, and account for the resources needed to make a computation reliable.'
 COURSE_PREREQUISITES = 'Complete <a href="../information-theory/index.html">Quantum Information Theory</a> and the basic <a href="../computing/index.html">Quantum Computing</a> course, or bring equivalent knowledge of states, channels, reference systems, Pauli operators, and elementary circuits. Binary linear algebra and classical codes are developed as needed. Hardware knowledge is helpful but not required.'
-COURSE_EXTRA = '<p>The ten chapters form a cumulative argument. Chapters 1–2 establish what recovery must preserve. Chapters 3–5 construct and analyze codes. Chapters 6–7 turn syndromes into decoding decisions and local geometric codes. Chapters 8–10 confront faulty recovery, universal gates, and the cost of a reliable computation.</p><p>Work through the small cases before reading the general statement. Each chapter includes three worked checks and ten exercises with hints and reasoned solutions. Deep no-go and threshold theorems are stated with scope and references; numerical models are labeled as models. The course is an initial draft textbook, not a hardware performance forecast.</p><p>Conventions: qubits are ordered left to right; Pauli subscripts label physical positions; binary arithmetic is modulo two; stabilizer syndromes use 0 for eigenvalue +1 and 1 for −1. Code parameters are [[n,k,d]]. Gate conjugations use UPU†, and fidelity means squared fidelity. Unless specified otherwise, syndrome measurements and recovery are ideal through Chapter 7.</p><p>Reference reading: <a href="https://arxiv.org/abs/0904.2557">Daniel Gottesman, An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation</a>, and <a href="https://arxiv.org/abs/1302.3428">Barbara Terhal, Quantum Error Correction for Quantum Memories</a>. The final chapter links a reproducible numerical verifier and proposes a resource-estimation project.</p>'
+COURSE_EXTRA = '<p>The ten chapters form a cumulative four-part argument: Recovery Foundations establish what recovery must preserve; Stabilizer &amp; CSS Codes construct and analyze algebraic codes; Decoding &amp; Surface Codes turn noisy syndromes into local geometric codes; and Fault Tolerance &amp; Resources confront faulty recovery, universal logical gates, and full hardware budgets.</p><p>Work through the small cases and interactive causal labs before reading the general statement. Each chapter includes three worked checks, randomized audit drills, and ten exercises with hints and reasoned solutions. Deep no-go and threshold theorems are stated with scope and references; numerical models are labeled as models.</p><p>Conventions: qubits are ordered left to right; Pauli subscripts label physical positions; binary arithmetic is modulo two; stabilizer syndromes use 0 for eigenvalue +1 and 1 for −1. Code parameters are [[n,k,d]]. Gate conjugations use UPU†, and fidelity means squared fidelity. Unless specified otherwise, syndrome measurements and recovery are ideal prior to fault-tolerant circuit analysis.</p><p>Reference reading: <a href="https://arxiv.org/abs/0904.2557">Daniel Gottesman, An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation</a>, and <a href="https://arxiv.org/abs/1302.3428">Barbara Terhal, Quantum Error Correction for Quantum Memories</a>. The resource-estimation capstone links a reproducible numerical verifier and project rubric.</p>'
 
 COURSE = Course(book_key='qec',
     root=ROOT,
@@ -28,7 +28,45 @@ COURSE = Course(book_key='qec',
     search_example='stabilizer, syndrome, or threshold',
     guide=METHOD_GUIDE,
     styles=('../shared/minimal-reader.css',),
-    scripts=('../computing/assets/chapter-mindmap.js',),
+    scripts=('assets/qec-labs.js',),
+    landing_map=dict(
+        parts=[
+            dict(
+                id='foundations',
+                title='Part 1 · Recovery Foundations',
+                colour='--blue',
+                chapters=['01-protecting-a-qubit', '02-correctable-errors'],
+            ),
+            dict(
+                id='codes-stabilizers',
+                title='Part 2 · Stabilizer & CSS Codes',
+                colour='--violet',
+                chapters=['03-stabilizer-codes', '04-css-codes', '05-logical-operators'],
+            ),
+            dict(
+                id='decoding-surface',
+                title='Part 3 · Decoding & Surface Codes',
+                colour='--topic-information',
+                chapters=['06-syndromes-and-decoding', '07-surface-codes'],
+            ),
+            dict(
+                id='fault-tolerance',
+                title='Part 4 · Fault Tolerance & Resources',
+                colour='--warm',
+                chapters=['08-fault-tolerant-operations', '09-universal-logical-computation', '10-thresholds-and-resources'],
+            ),
+        ],
+        links=[
+            ('02-correctable-errors', '05-logical-operators'),
+            ('03-stabilizer-codes', '06-syndromes-and-decoding'),
+            ('04-css-codes', '07-surface-codes'),
+            ('04-css-codes', '08-fault-tolerant-operations'),
+            ('05-logical-operators', '07-surface-codes'),
+            ('06-syndromes-and-decoding', '08-fault-tolerant-operations'),
+            ('07-surface-codes', '09-universal-logical-computation'),
+            ('07-surface-codes', '10-thresholds-and-resources'),
+        ],
+    ),
     prepare=make_circuits,
 )
 

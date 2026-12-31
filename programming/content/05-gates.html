@@ -94,7 +94,7 @@ T &amp;= a\vert 0\rangle\langle 0\vert  + b\vert 0\rangle\langle 1\vert  + c\ver
     \[\begin{aligned}X\ket{0} &amp;= \ket{1}\\ X\ket{1} &amp;= \ket{0}\end{aligned}\]
     \[X =\begin{bmatrix}0 &amp; 1\\1 &amp; 0\end{bmatrix} = \vert 0\rangle\langle 1\vert  + \vert 1\rangle\langle 0\vert\]</li>
 <li><code>YGate</code>: The single-qubit Pauli-Y gate (\(\sigma_y\)) 
-    \[\begin{aligned}Y\ket{0} &amp;= -i\ket{1}\\ Y\ket{1} &amp;= i\ket{0}\end{aligned}\]
+    \[\begin{aligned}Y\ket{0} &amp;= i\ket{1}\\ Y\ket{1} &amp;= -i\ket{0}\end{aligned}\]
     \[Y=i\begin{bmatrix}0 &amp; -1\\1 &amp; 0\end{bmatrix} = -i\vert 0\rangle\langle 1\vert  + i\vert 1\rangle\langle 0\vert\]</li>
 <li><code>ZGate</code>: The single-qubit Pauli-Z gate (\(\sigma_z\))
     \[\begin{aligned}Z\ket{0} &amp;= \ket{0}\\ Z\ket{1} &amp;= -\ket{1}\end{aligned}\]
@@ -143,20 +143,20 @@ display(array_to_latex(H.to_matrix()))
 display(array_to_latex(RX.to_matrix()))
 display(array_to_latex(RY.to_matrix()))
 display(array_to_latex(RV.to_matrix()))</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
-0 &amp;amp; 1  \\
- 1 &amp;amp; 0  \\
+0 &amp; 1  \\
+ 1 &amp; 0  \\
  \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
-\frac{\sqrt{2}}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
- \frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2}}{2}  \\
+\frac{\sqrt{2}}{2} &amp; \frac{\sqrt{2}}{2}  \\
+ \frac{\sqrt{2}}{2} &amp; - \frac{\sqrt{2}}{2}  \\
  \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
-\frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2} i}{2}  \\
- - \frac{\sqrt{2} i}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
+\frac{\sqrt{2}}{2} &amp; - \frac{\sqrt{2} i}{2}  \\
+ - \frac{\sqrt{2} i}{2} &amp; \frac{\sqrt{2}}{2}  \\
  \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
-\frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2}}{2}  \\
- \frac{\sqrt{2}}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
+\frac{\sqrt{2}}{2} &amp; - \frac{\sqrt{2}}{2}  \\
+ \frac{\sqrt{2}}{2} &amp; \frac{\sqrt{2}}{2}  \\
  \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
-0.6478593449 - 0.4398023303 i &amp;amp; -0.4398023303 - 0.4398023303 i  \\
- 0.4398023303 - 0.4398023303 i &amp;amp; 0.6478593449 + 0.4398023303 i  \\
+0.6478593449 - 0.4398023303 i &amp; -0.4398023303 - 0.4398023303 i  \\
+ 0.4398023303 - 0.4398023303 i &amp; 0.6478593449 + 0.4398023303 i  \\
  \end{bmatrix}\]</div></div>
 <h4>Unitary gate decompositions</h4>
 <ul>
@@ -171,8 +171,8 @@ import numpy as np
 # theta=pi/2, phi=0, lambda=pi corresponds to a Hadamard-like operation
 u = UGate(theta=np.pi/2, phi=0, lam=np.pi)
 array_to_latex(u.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
-\frac{\sqrt{2}}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
- \frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2}}{2}  \\
+\frac{\sqrt{2}}{2} &amp; \frac{\sqrt{2}}{2}  \\
+ \frac{\sqrt{2}}{2} &amp; - \frac{\sqrt{2}}{2}  \\
  \end{bmatrix}\]</div></div>
 <div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
 from qiskit.visualization import visualize_transition
@@ -240,10 +240,10 @@ from qiskit.visualization import array_to_latex
 
 cnot = CXGate()
 array_to_latex(cnot.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
-1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1  \\
- 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
- 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
+1 &amp; 0 &amp; 0 &amp; 0  \\
+ 0 &amp; 0 &amp; 0 &amp; 1  \\
+ 0 &amp; 0 &amp; 1 &amp; 0  \\
+ 0 &amp; 1 &amp; 0 &amp; 0  \\
  \end{bmatrix}\]</div></div>
 <h4>Arbitrary Unitary Gate</h4>
 <ul>
@@ -256,10 +256,10 @@ matrix = [[0, 0, 0, 1],
             [0, 1, 0, 0]]
 gate = UnitaryGate(matrix, label="U")
 array_to_latex(gate.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
-0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1  \\
- 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
- 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
+0 &amp; 0 &amp; 0 &amp; 1  \\
+ 0 &amp; 0 &amp; 1 &amp; 0  \\
+ 1 &amp; 0 &amp; 0 &amp; 0  \\
+ 0 &amp; 1 &amp; 0 &amp; 0  \\
  \end{bmatrix}\]</div></div>
 <h4>Controlled Gate</h4>
 <ul>
@@ -285,14 +285,14 @@ from qiskit.visualization import array_to_latex
 CH = HGate().control(num_ctrl_qubits=2, ctrl_state="11")
 CH_op = Operator(CH)
 array_to_latex(CH_op.data)</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
-1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; \frac{\sqrt{2}}{2} &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; \frac{\sqrt{2}}{2}  \\
- 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; \frac{\sqrt{2}}{2} &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; - \frac{\sqrt{2}}{2}  \\
+1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0  \\
+ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0  \\
+ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0  \\
+ 0 &amp; 0 &amp; 0 &amp; \frac{\sqrt{2}}{2} &amp; 0 &amp; 0 &amp; 0 &amp; \frac{\sqrt{2}}{2}  \\
+ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0  \\
+ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0  \\
+ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0  \\
+ 0 &amp; 0 &amp; 0 &amp; \frac{\sqrt{2}}{2} &amp; 0 &amp; 0 &amp; 0 &amp; - \frac{\sqrt{2}}{2}  \\
  \end{bmatrix}\]</div></div>
 <h4>SWAP gate</h4>
 <ul>
@@ -303,10 +303,10 @@ from qiskit.visualization import array_to_latex
 
 swp = SwapGate()
 array_to_latex(swp.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
-1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
- 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
- 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1  \\
+1 &amp; 0 &amp; 0 &amp; 0  \\
+ 0 &amp; 0 &amp; 1 &amp; 0  \\
+ 0 &amp; 1 &amp; 0 &amp; 0  \\
+ 0 &amp; 0 &amp; 0 &amp; 1  \\
  \end{bmatrix}\]</div></div>
 <h3>Universality</h3>
 <ul>

@@ -24,7 +24,6 @@
 <figure data-figure="iteration-circuit"></figure>
 <p>This is <em>amplitude amplification</em>, due to <a href="https://arxiv.org/abs/quant-ph/0005055">Brassard, Høyer, Mosca, and Tapp (2002)</a>, generalizing <a href="https://arxiv.org/abs/quant-ph/9605043">Grover (1996)</a>. When \(p\) is small, \(\theta\approx\sqrt p\), and reaching angle near \(\pi/2\) takes about \(\frac{\pi}{4\sqrt p}\) iterations. Classical repetition of \(A\) with checking needs about \(1/p\) tries. The speedup is quadratic, in units of calls to \(A\) and the predicate.</p>
 <p>Each iteration costs one oracle call for \(S_G\), one \(A^\dagger\), one \(A\), and a zero-state reflection. If \(A\) is expensive, as it often is in applications, the count of \(A\)-calls dominates the cost, not the count of oracle queries.</p>
-
 <figure class="qa-demo" data-demo="ch4-grover" id="demo-ch4-grover">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive visualizer · Planar reflection geometry</p><p class="qa-demo-title">Two reflections rotate the state by \(2\theta\) toward \(\ket{\text{good}}\)—and overshoot past \(\pi/2\)</p></div></div>
 <div class="qa-demo-stage"><svg aria-label="Interactive visualizer · Planar reflection geometry" class="qa-demo-svg" role="img"></svg></div>
@@ -66,7 +65,7 @@
 </ol>
 </article>
 <article class="reading-topic" data-keywords="fixed-point amplification" data-title="Fixed-point amplification" id="topic-4-2-2">
-<p>Overshoot comes from rotating by a fixed angle. Is there a way to move toward the good axis that never goes past it, whatever \(p\) is? Replace the two \(-1\) phases by \(e^{i\pi/3}\). Define</p>
+<p>Overshoot comes from rotating by a fixed angle. Is there a way to move toward the good axis that never goes past it, whatever \(p\) is? Replace the two \(-1\) phases by \(e^{i\pi/3}\). Define</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Standard Grover search</h4><ul><li>Fixed \(\pi\)-phase reflections rotate by \(2\theta\) each step.</li><li><strong>Overshoots</strong> past \(\pi/2\) if \(k\) is too large.</li><li>Requires knowing (or guessing) the marked fraction \(p\).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Fixed-point amplification</h4><ul><li>Tuned phase sequences keep success probability monotonic.</li><li>Never overshoots—extra queries only improve accuracy.</li><li>Works reliably with only a lower bound on \(p\).</li></ul></div></div>
 <p>\[R_0=I+(e^{i\pi/3}-1)\ket{0^n}\bra{0^n},\qquad R_G=I+(e^{i\pi/3}-1)\Pi_G,\]</p>
 <p>and the new preparation \(A_1=A\,R_0\,A^\dagger\,R_G\,A\). How likely is \(A_1\) to fail? Write \(\omega=e^{i\pi/3}\), \(\epsilon=1-p\), and \(\ket\psi=A\ket{0^n}=\sqrt p\ket G+\sqrt\epsilon\ket B\). Then \(AR_0A^\dagger=I+(\omega-1)\ket\psi\bra\psi\), so</p>
 <p>\[A_1\ket{0^n}=R_G\ket\psi+(\omega-1)\braket{\psi}{R_G\psi}\,\ket\psi.\]</p>
@@ -157,7 +156,7 @@
 <div class="qa-practice-choices" data-choices=""></div>
 </div>
 <div class="qa-demo-controls">
-<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="steps">Optimal iterations</option><option value="prob">Success probability</option><option value="est">Amplitude estimation</option></select></label>
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="steps">Optimal iterations</option><option value="prob">Success probability</option><option value="est">Amplitude estimation</option><option value="audit">Audit &amp; falsify</option></select></label>
 <button data-action="next" type="button">New problem →</button>
 </div>
 <p aria-live="polite" class="qa-demo-readout" role="status"></p>

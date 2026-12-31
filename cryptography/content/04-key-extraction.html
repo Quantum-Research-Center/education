@@ -36,5 +36,30 @@ T\begin{pmatrix}1\\0\\1\\1\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix}\pmod2.\
 <p>A reviewable ledger should therefore name the theorem supplying the pre-transcript entropy, the systems it conditions on, the smoothing convention, the acceptance conditioning, and each disclosed message. Our executable calculator deliberately takes a certified entropy bound as an input rather than fabricating one from its simulated sample. Its job is to make the arithmetic reproducible and reject impossible lengths; providing that input for a real experiment is the harder security task.</p>
 <div class="exercise"><p><strong>Worked diagnostic.</strong> A report begins with \(H_{\min}(X|E,C)\ge6000\), where C already contains a 1,200-bit syndrome. It then subtracts 1,200 again. What is wrong?</p><details class="problem-solution"><summary>Read the conditioning</summary><p>The report has charged the same leakage twice. The conditional bound already describes Eve after receiving C. It should subtract only disclosures absent from C, followed by the extraction penalty. The corrected accounting does not mean leakage is free; its cost was included earlier when establishing the 6000-bit bound.</p></details></div>
 <p><strong>Laboratory task.</strong> In the supplied Python module, call <code>key_budget(7500, 1300, 40, 40, 128)</code>. The fourth argument is the binary security exponent s, meaning \(\epsilon_{\rm PA}=2^{-s}\). Repeat with a larger leakage budget and explain why every additional disclosed bit removes one output bit under this bound.</p>
+<figure class="qm-l3-lab" id="qcry-lab-budget">
+  <div class="qm-lab-head">
+    <strong>Causal Failure-Mode Lab · Audit a Finite-Key Extraction Budget</strong>
+    <div class="qm-lab-sliders">
+      <label>Sifted \(n\): <output data-val="n">10,000</output><input type="range" data-control="n" min="1000" max="20000" step="500" value="10000"></label>
+      <label>QBER \(Q\): <output data-val="q">4.0%</output><input type="range" data-control="q" min="0.5" max="12" step="0.5" value="4.0"></label>
+      <label>Overhead \(f\): <output data-val="f">1.15</output><input type="range" data-control="f" min="1.00" max="1.35" step="0.05" value="1.15"></label>
+    </div>
+  </div>
+  <svg class="qm-lab-svg" role="img" aria-label="Interactive finite-key extraction budget waterfall lab"></svg>
+  <p class="qm-lab-readout" aria-live="polite"></p>
+</figure>
+<figure class="qa-practice-box" id="qcry-practice-ch4">
+  <div class="qa-practice-head">
+    <strong>Randomized Drill · Key Budgets, Min-Entropy &amp; Audit</strong>
+    <div class="qa-practice-controls">
+      <button type="button" data-action="new">New problem</button>
+      <button type="button" data-action="hint">Show hint</button>
+      <button type="button" data-action="answer">Show solution</button>
+    </div>
+  </div>
+  <div class="qa-practice-prompt"></div>
+  <div class="qa-practice-hint" hidden></div>
+  <div class="qa-practice-answer" hidden></div>
+</figure>
 <p class="qp-takeaway"><strong>Takeaway</strong> Account for every bit consumed by parameter estimation, reconciliation leakage, privacy amplification, and authentication.</p><aside aria-label="Try it 4.3" class="qp-ch-obj"><p><strong>Try it (4.3):</strong> Audit a finite-key net length budget across all four subtraction terms.</p></aside></section>
 <section id="reading"><h2>Further reading</h2><ul><li><a href="https://arxiv.org/abs/1103.4130">Tomamichel et al., Tight finite-key analysis for quantum cryptography</a></li></ul></section>

@@ -22,4 +22,28 @@
 <p>Add a separate resource-state budget. If a computation uses M injected states and each fails with probability at most q, then Mq is a union-bound contribution. Include the acceptance yield from Chapter 9, factory throughput, storage while waiting, and space occupied by factories. If logical gates require patches to move, merge, or interact, account for their extra area and duration rather than treating every gate as a free single-patch operation.</p>
 <p>The <a href="tools/check_examples.py">course verification script</a> reproduces small code syndromes, CSS ranks, logical distances, parity extraction, injection branches, and the numerical estimates. Use it as a baseline. A complete project submission should specify its noise and circuit models, equations, decoder assumptions, executable calculation, endpoint checks, and uncertainty or sensitivity analysis. It should clearly separate exact finite-code certificates, theorem statements, numerical observations, and hypothetical planning models.</p>
 <p>We began by asking whether an error could be identified without exposing an unknown state. That led to syndrome subspaces, algebraic correction conditions, local code geometry, controlled fault propagation, and a resource budget. Further study can now branch toward quantum LDPC codes, bosonic codes, device-specific noise, or decoder design. In each direction, keep the same discipline: identify the operational task, prove or verify the relevant claim, and state the assumptions that make it true.</p>
-<div class="exercise"><p><strong>Worked check 10.3.</strong> If M=10⁶ injected states receive a failure budget of 0.001, what per-state error target suffices?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>q≤0.001/10⁶=10⁻⁹ suffices by the union bound. This allocation is separate from data-memory and Clifford-operation failure budgets and does not specify which distillation circuit can achieve the target.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Run the course numerical verifier and document assumptions, noise model scope, and sensitivity bounds.</p><aside aria-label="Try it 10.3" class="qp-ch-obj"><p><strong>Try it (10.3):</strong> Compare how halving physical gate error changes required code distance and footprint.</p></aside></section>
+<div class="exercise"><p><strong>Worked check 10.3.</strong> If M=10⁶ injected states receive a failure budget of 0.001, what per-state error target suffices?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>q≤0.001/10⁶=10⁻⁹ suffices by the union bound. This allocation is separate from data-memory and Clifford-operation failure budgets and does not specify which distillation circuit can achieve the target.</p></details></div><figure class="qm-l3-lab" id="qec-lab-threshold">
+  <div class="qm-lab-head">
+    <strong>Causal Failure-Mode Lab · Threshold &amp; Distance Scaling</strong>
+    <div class="qm-lab-sliders">
+      <label>Physical error \(p\): <output data-val="p">0.30%</output><input type="range" data-control="p" min="0.05" max="1.50" step="0.05" value="0.30"></label>
+      <label>Code distance \(d\): <output data-val="d">7</output><input type="range" data-control="d" min="3" max="21" step="2" value="7"></label>
+    </div>
+  </div>
+  <svg class="qm-lab-svg" role="img" aria-label="Interactive threshold and distance scaling lab"></svg>
+  <p class="qm-lab-readout" aria-live="polite"></p>
+</figure>
+<figure class="qa-practice-box" id="qec-practice-ch10">
+  <div class="qa-practice-head">
+    <strong>Randomized Drill · Distance, Threshold &amp; Resource Audit</strong>
+    <div class="qa-practice-controls">
+      <button type="button" data-action="new">New problem</button>
+      <button type="button" data-action="hint">Show hint</button>
+      <button type="button" data-action="answer">Show solution</button>
+    </div>
+  </div>
+  <div class="qa-practice-prompt"></div>
+  <div class="qa-practice-hint" hidden></div>
+  <div class="qa-practice-answer" hidden></div>
+</figure>
+<p class="qp-takeaway"><strong>Takeaway</strong> Run the course numerical verifier and document assumptions, noise model scope, and sensitivity bounds.</p><aside aria-label="Try it 10.3" class="qp-ch-obj"><p><strong>Try it (10.3):</strong> Compare how halving physical gate error changes required code distance and footprint.</p></aside></section>

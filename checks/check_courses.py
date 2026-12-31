@@ -69,7 +69,7 @@ def main(courses=None):
                 el=by_id(folder/'content'/path.name,sec['id']);assert el,(path,sec)
                 assert el.h2.get_text()==sec['number']+' '+sec['title']
                 headings=el.find_all('h3')
-                assert [h.get_text().removesuffix('§').split(' ',1)[1] for h in headings]==sec['subsections']
+                assert [re.sub(r'^\d+\.\d+\.\d+\s+','',h.get_text().removesuffix('§')).strip() for h in headings]==sec['subsections']
                 for heading in headings:
                     following=heading.find_next_sibling()
                     assert following and following.name not in ('h2','h3'),(path,heading)

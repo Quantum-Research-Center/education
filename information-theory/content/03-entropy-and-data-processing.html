@@ -1,18 +1,84 @@
 <aside class="prediction"><p><strong>Scenario to verify.</strong> This chapter develops von Neumann entropy \(S(\rho)\), conditional entropy \(S(A|B)=S(AB)-S(B)\), mutual information \(I(A:B)\), and the data-processing inequality for relative entropy \(D(\rho\|\sigma)\). Evaluate \(S(AB)\) and \(S(B)\) for a maximally entangled Bell state \(\ket{\Phi^+}_{AB}\).</p><details class="prediction-answer"><summary>Key mechanism</summary><p>For \(\ket{\Phi^+}_{AB}\), the joint state is pure so \(S(AB)=0\), while the reduced state \(\rho_B=I/2\) has \(S(B)=1\) bit. Consequently \(S(A|B)=0-1=-1\) bit—a signature of entanglement that is impossible for classical joint distributions.</p></details></aside>
-<section aria-labelledby="section-3-1-heading" class="book-section" id="section-3-1"><h2 id="section-3-1-heading">3.1 Entropy and relative entropy</h2><p class="qp-intuition">Use von Neumann entropy, quantum relative entropy, and data processing to bound correlations and asymptotic testing.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Classical Shannon entropy</h4><ul><li>\(H(X) = -\sum_x p_x \log_2 p_x \ge 0\).</li><li>Conditional entropy \(H(X|Y)\) is always nonnegative.</li><li>Measures uncertainty of classical outcomes.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Quantum von Neumann entropy</h4><ul><li>\(S(\rho) = -\mathrm{Tr}(\rho \log_2 \rho) \ge 0\).</li><li>Conditional entropy \(S(A|B)\) can be <strong>negative</strong> (entanglement!).</li><li>Relative entropy \(D(ho\|\sigma)\) is monotone under every CPTP map.</li></ul></div></div><h3>3.1.1 Spectra, support, and the reference state</h3>
-<p>The entropy of a state is \(S(\rho)=-\tr\rho\log_2\rho=-\sum_i\lambda_i\log_2\lambda_i\), with \(0\log0=0\). It measures the spread of the spectrum, not the spread of outcomes in an arbitrary basis. A pure qubit has zero entropy even if an incompatible measurement gives a uniformly random bit. The maximal entropy in dimension \(d\) is \(\log_2d\), reached by \(I/d\).</p>
-<p>Relative entropy compares a state with a reference: \(D(\rho\|\sigma)=\tr\rho(\log_2\rho-\log_2\sigma)\) when \(\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma\), and infinity otherwise. It is nonnegative but generally asymmetric and does not obey a triangle inequality. For diagonal states it becomes the classical expression \(\sum_i p_i\log_2(p_i/q_i)\). The support condition is operational: assigning zero probability to an event that actually occurs is a decisive modeling failure.</p>
-<p>To evaluate a noncommuting example, diagonalize each matrix separately. The term \(\tr\rho\log\sigma\) depends on how the eigenvectors overlap; subtracting two lists of eigenvalues is not enough. For the special reference \(I/d\), however, \(\log_2(I/d)=-(\log_2d)I\), giving \(D(\rho\|I/d)=\log_2d-S(\rho)\). This identity measures deviation from maximal mixing and will later provide a resource monotone.</p>
-<div class="exercise"><p><strong>Worked check 3.1.</strong> Compute \(D(\operatorname{diag}(0.8,0.2)\|I/2)\).</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The binary entropy is \(h_2(0.2)\approx0.721928\), so the relative entropy is \(1-h_2(0.2)\approx0.278072\) bits.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Compute S(ρ) and D(ρ‖σ) and apply Klein’s inequality and monotonicity under CPTP maps.</p><aside aria-label="Try it 3.1" class="qp-ch-obj"><p><strong>Try it (3.1):</strong> Compute S(ρ) and D(ρ‖σ) for two qubit density matrices and check Klein’s inequality.</p></aside></section>
-<section aria-labelledby="section-3-2-heading" class="book-section" id="section-3-2"><h2 id="section-3-2-heading">3.2 Correlations and conditioning</h2><h3>3.2.1 Negative conditional entropy is consistent</h3>
-<p>For a bipartite state, define \(I(A:B)=S(A)+S(B)-S(AB)\) and \(S(A|B)=S(AB)-S(B)\). Expanding the logarithm of \(\rho_A\otimes\rho_B\) shows \(I(A:B)=D(\rho_{AB}\|\rho_A\otimes\rho_B)\). Thus mutual information is nonnegative and vanishes precisely for product states. It counts total correlation, including classical correlation; it is not an entanglement measure.</p>
-<p>A Bell pair has entropies \(S(A)=S(B)=1\), \(S(AB)=0\), giving \(I(A:B)=2\) and \(S(A|B)=-1\). Dephasing one half yields \((|00\rangle\langle00|+|11\rangle\langle11|)/2\), with joint entropy one. Its mutual information is one and conditional entropy zero. The local states have not changed, but coherent correlations have been lost.</p>
-<p>The central theorem is data processing: for a channel \(\mathcal N\), \(D(\mathcal N(\rho)\|\mathcal N(\sigma))\le D(\rho\|\sigma)\). We state the full operator inequality without proof; its noncommuting proof is substantially deeper than the diagonal case. Applying it to a channel on one half proves that local processing cannot increase mutual information. Applying it to \(\rho_{ABC}\) and \(\rho_A\otimes\rho_{BC}\), then tracing out \(C\), gives strong subadditivity:</p>
-\[I(A:C|B)=S(AB)+S(BC)-S(B)-S(ABC)\ge0.\]
-<p>See <a href="https://jhwatrous.github.io/books-and-courses.html">Watrous, Chapter 5</a> for entropy inequalities and their proofs. The derivation of strong subadditivity here depends on the stated data-processing theorem, rather than proving that theorem.</p>
-<div class="exercise"><p><strong>Worked check 3.2.</strong> For three classical copies of one fair bit, compute \(I(A:C|B)\).</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Every nonempty subset has entropy one, so \(I(A:C|B)=1+1-1-1=0\). A and C are correlated without conditioning, but B already supplies the common bit.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Interpret conditional entropy S(A|B) (which can be negative for entangled states) and quantum mutual information I(A:B).</p><aside aria-label="Try it 3.2" class="qp-ch-obj"><p><strong>Try it (3.2):</strong> Evaluate S(A|B) and I(A:B) for a Bell pair and compare with a classical correlated bit.</p></aside></section>
-<section aria-labelledby="section-3-3-heading" class="book-section" id="section-3-3"><h2 id="section-3-3-heading">3.3 Many-copy testing</h2><h3>3.3.1 Relative entropy as an error exponent</h3>
-<p>Return to the asymmetric test in Chapter 1, now with hypotheses \(\rho^{\otimes n}\) and \(\sigma^{\otimes n}\). Fix a tolerated miss probability \(0&lt;\epsilon&lt;1\), independently of \(n\), and minimize the false-acceptance probability \(\beta_{n,\epsilon}\). Quantum Stein’s lemma states that \(-\lim_{n\to\infty}n^{-1}\log_2\beta_{n,\epsilon}=D(\rho\|\sigma)\) for finite-dimensional states with finite relative entropy. Collective measurements are allowed. The <a href="https://arxiv.org/abs/quant-ph/9906090">Ogawa–Nagaoka strong-converse result</a> completes the quantum Stein theorem. This is a theorem statement, not a proof; the asymptotic testing discussion in <a href="https://arxiv.org/abs/1604.07450">Preskill’s notes</a> provides further context.</p>
-<p>Why should a logarithm appear? For commuting states, probabilities of independent strings multiply. Their likelihood ratio is a product, and its logarithm is a sum. Under the first hypothesis, the average log likelihood approaches \(\sum_i p_i\log_2(p_i/q_i)\). This gives an intuition for the exponent; controlling error tails and noncommuting measurements needs additional arguments.</p>
-<p>For the biased coin and fair coin above, the exponent is approximately 0.278072 bits per sample. That does not assert the exact finite-sample formula \(\beta=2^{-0.278072n}\); subleading terms and the allowed miss probability matter. Nor does it describe equal-prior minimum-error testing, where both errors are penalized symmetrically. Keeping these tasks separate prevents an entropy formula from being applied to the wrong experiment.</p>
-<div class="exercise"><p><strong>Worked check 3.3.</strong> Does the exponent alone determine the false-positive probability at n=20?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>No. It specifies the limiting normalized logarithm. Finite-block bounds or an explicit test are needed at n=20; substituting the leading exponential is only an asymptotic estimate.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Connect relative entropy D(ρ‖σ) to the optimal error exponent in quantum Stein’s lemma.</p><aside aria-label="Try it 3.3" class="qp-ch-obj"><p><strong>Try it (3.3):</strong> Compute the asymptotic decay exponent for distinguishing two qubit states over n copies.</p></aside></section>
+<section aria-labelledby="section-3-1-heading" class="book-section" id="section-3-1">
+<h2 id="section-3-1-heading">3.1 Entropy and relative entropy</h2>
+<p class="qp-intuition">Eigenvalues measure intrinsic quantum uncertainty, and relative entropy \(D(\rho\|\sigma)\) measures the directional surprise of mistaking \(\rho\) for a reference model \(\sigma\).</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Von Neumann entropy \(S(\rho)\)</h4>
+<ul>
+<li>\(S(\rho) = -\tr(\rho\log_2\rho) = -\sum_i \lambda_i\log_2\lambda_i\).</li>
+<li>Zero for pure states; maximized at \(\log_2 d\) by \(I/d\).</li>
+<li>Measures spectral spread, not randomness in one basis.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Relative entropy \(D(\rho\|\sigma)\)</h4>
+<ul>
+<li>\(D(\rho\|\sigma) = \tr[\rho(\log_2\rho - \log_2\sigma)] \ge 0\).</li>
+<li>Infinite whenever \(\operatorname{supp}\rho \not\subseteq \operatorname{supp}\sigma\).</li>
+<li>Reduces to \(\log_2 d - S(\rho)\) when \(\sigma = I/d\).</li>
+</ul>
+</div>
+</div>
+<h3>Spectra, support, and the reference state</h3>
+<p>A pure qubit has \(S(\rho) = 0\) even when an incompatible measurement returns a random bit. Relative entropy compares \(\rho\) against a model \(\sigma\): it is nonnegative (Klein's inequality), asymmetric, and depends on eigenvector overlap whenever \([\rho,\sigma] \neq 0\). For \(\sigma = I/d\), it simplifies cleanly to \(D(\rho\|I/d) = \log_2 d - S(\rho)\).</p>
+<div class="exercise"><p><strong>Worked check 3.1.</strong> Compute \(D(\operatorname{diag}(0.8, 0.2)\|I/2)\).</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The binary entropy is \(h_2(0.2) \approx 0.721928\), so the relative entropy is \(1 - h_2(0.2) \approx 0.278072\) bits.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Compute \(S(\rho)\) from eigenvalues and \(D(\rho\|\sigma)\) with its support condition to quantify purity and model mismatch.</p>
+<aside aria-label="Try it 3.1" class="qp-ch-obj"><p><strong>Try it (3.1):</strong> Compute \(S(\rho)\) and \(D(\rho\|I/2)\) for a qubit density matrix with eigenvalues \(0.9\) and \(0.1\).</p></aside>
+</section>
+<section aria-labelledby="section-3-2-heading" class="book-section" id="section-3-2">
+<h2 id="section-3-2-heading">3.2 Correlations and conditioning</h2>
+<p class="qp-intuition">Entanglement breaks classical intuition cleanly: a Bell pair is globally certain (\(S(AB)=0\)) yet locally random (\(S(B)=1\)), making conditional entropy negative while mutual information hits \(2\) bits.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Classically correlated bit</h4>
+<ul>
+<li>\(\rho = \tfrac{1}{2}(\ketbra{00}{00} + \ketbra{11}{11})\).</li>
+<li>\(S(A) = S(B) = S(AB) = 1\) bit.</li>
+<li>\(I(A:B) = 1\) bit and \(S(A|B) = 0\).</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Maximally entangled Bell pair</h4>
+<ul>
+<li>\(\rho = \ketbra{\Phi^+}{\Phi^+}\).</li>
+<li>\(S(A) = S(B) = 1\) bit, \(S(AB) = 0\).</li>
+<li>\(I(A:B) = 2\) bits and \(S(A|B) = -1\) bit.</li>
+</ul>
+</div>
+</div>
+<h3>Negative conditional entropy is consistent</h3>
+<p>Defining \(I(A:B) = S(A) + S(B) - S(AB) = D(\rho_{AB}\|\rho_A\otimes\rho_B)\) proves mutual information is always nonnegative and zero iff product. Data processing for relative entropy—\(D(\mathcal{N}(\rho)\|\mathcal{N}(\sigma)) \le D(\rho\|\sigma)\)—immediately implies local channels cannot increase \(I(A:B)\) and yields <em>strong subadditivity</em>:</p>
+<p>\[I(A:C|B) = S(AB) + S(BC) - S(B) - S(ABC) \ge 0.\]</p>
+<div class="exercise"><p><strong>Worked check 3.2.</strong> For three classical copies of one fair bit, compute \(I(A:C|B)\).</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Every nonempty subset has entropy \(1\), so \(I(A:C|B) = 1 + 1 - 1 - 1 = 0\). \(A\) and \(C\) are correlated unconditionally, but \(B\) already supplies the common bit.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Data processing for \(D(\rho\|\sigma)\) underpins both mutual-information monotonicity and strong subadditivity, while \(S(A|B) &lt; 0\) flags entanglement.</p>
+<aside aria-label="Try it 3.2" class="qp-ch-obj"><p><strong>Try it (3.2):</strong> Evaluate \(S(A|B)\) and \(I(A:B)\) for a Bell pair and compare with a classically correlated fair bit.</p></aside>
+</section>
+<section aria-labelledby="section-3-3-heading" class="book-section" id="section-3-3">
+<h2 id="section-3-3-heading">3.3 Many-copy testing</h2>
+<p class="qp-intuition">Relative entropy earns its exact operational meaning when you hold \(n\) copies: it is the exact exponential rate at which false alarms vanish under a fixed missed-signal cap.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Single-copy test</h4>
+<ul>
+<li>Asymmetric SDP optimizes \(\beta_\epsilon\) on one copy \(\rho\) vs. \(\sigma\).</li>
+<li>Exact optimal value depends on matrix geometry.</li>
+<li>No asymptotic exponent appears yet.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Quantum Stein's lemma (\(n\) copies)</h4>
+<ul>
+<li>Fixes miss rate \(\epsilon \in (0,1)\) independent of \(n\).</li>
+<li>\(-\lim_{n\to\infty} n^{-1}\log_2 \beta_{n,\epsilon} = D(\rho\|\sigma)\).</li>
+<li>Finite \(n\) still carries subleading terms.</li>
+</ul>
+</div>
+</div>
+<h3>Relative entropy as an error exponent</h3>
+<p>Given \(n\) copies \(\rho^{\otimes n}\) vs. \(\sigma^{\otimes n}\) and a fixed tolerated miss rate \(0 &lt; \epsilon &lt; 1\), the <em>quantum Stein's lemma</em> (with the Ogawa–Nagaoka strong converse) proves that the optimal false-alarm probability decays exponentially at rate \(D(\rho\|\sigma)\) bits per copy—though finite-block bounds are still required at small \(n\) such as \(n = 20\).</p>
+<div class="exercise"><p><strong>Worked check 3.3.</strong> Does the exponent alone determine the false-positive probability at \(n = 20\)?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>No. It specifies the limiting normalized logarithm. Finite-block bounds or an explicit test are needed at \(n = 20\); substituting the leading exponential is only an asymptotic estimate.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Quantum Stein's lemma gives \(D(\rho\|\sigma)\) its exact operational meaning as the optimal asymptotic error exponent.</p>
+<aside aria-label="Try it 3.3" class="qp-ch-obj"><p><strong>Try it (3.3):</strong> Compute the asymptotic decay exponent \(D(\operatorname{diag}(0.8,0.2)\|I/2)\) for distinguishing a biased qubit from \(I/2\) over \(n\) copies.</p></aside>
+</section>
+<p class="source-note">Further reading: <a href="https://jhwatrous.github.io/books-and-courses.html">Watrous, Chapter 5</a>; <a href="https://arxiv.org/abs/quant-ph/9906090">Ogawa–Nagaoka strong converse</a>; <a href="https://arxiv.org/abs/1604.07450">Preskill’s notes</a>.</p>

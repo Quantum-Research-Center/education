@@ -17,9 +17,9 @@
 <p><strong>Preparation.</strong> Alice samples independent uniform bits \(a_1,\dots,a_n\) and independent uniform bases \(\theta_1,\dots,\theta_n\). She sends signal \(i\) prepared in basis \(\theta_i\) encoding \(a_i\).</p>
 <p><strong>Measurement.</strong> Bob chooses an independent uniform basis \(\phi_i\) for each arriving signal, measures, and records the outcome \(b_i\). He notes which signals actually arrived; loss is a fact of the channel, not an error.</p>
 <p><strong>Sifting.</strong> Only after all detections are recorded do they announce their bases over the authenticated classical channel. They keep positions with \(\theta_i=\phi_i\) and discard the rest. Discarded positions carry no key material, and their outcomes are irrelevant in the ideal model. Announcing bases earlier, however, would let Eve measure in the right basis and resend, so the delay is a security requirement rather than a convenience.</p>
-<p>The announcement gives nothing away about the ideal signal. Averaged over its two bit values, each basis state is \(I/2\), so the basis label carries no information about the bit (Section <a href="01-security-foundations.html#topic-1-2-2">1.2.2</a>). That conclusion is about the ideal qubit only. A real source that leaks timing, spectrum, or intensity can label its own preparations through a side channel, which is why device assumptions are treated separately in Chapter 5 (Section <a href="05-practical-devices.html#section-5-3">5.3</a>).</p>
+<p>The announcement gives nothing away about the ideal signal. Averaged over its two bit values, each basis state is \(I/2\), so the basis label carries no information about the bit (Section <a href="01-security-foundations.html#topic-1-2-2">1.2.2</a>). That conclusion is about the ideal qubit only. A real source that leaks timing, spectrum, or intensity can label its own preparations through a side channel, which is why device assumptions are treated separately under <a href="05-practical-devices.html#section-5-3">practical device security</a>.</p>
 <p><strong>Parameter estimation.</strong> From the sifted positions they reveal a randomly selected subset and compare values. This measures the error rate Eve's interference would have caused. The revealed positions are removed from the key: they are public.</p>
-<p><strong>Post-processing.</strong> The remaining raw bits are reconciled, verified, and compressed into a shorter key. Chapters 3 and 4 show why the compression is necessary and how much is affordable.</p>
+<p><strong>Post-processing.</strong> The remaining raw bits are reconciled, verified, and compressed into a shorter key. Entanglement-based security proofs and key extraction show why the compression is necessary and how much is affordable.</p>
 <div class="exercise"><h4>Worked example</h4>
 <p>Alice uses bases Z X Z X with bits 0 1 1 0, and Bob uses Z Z Z X on an ideal channel. Which bits survive sifting?</p>
 <details class="problem-solution"><summary>Solution and reasoning</summary>
@@ -294,13 +294,26 @@
 <tbody>
 <tr><td>Observed rate \(t/m\)</td><td>Counting revealed outcomes</td><td>The empirical error rate on the revealed bits</td><td>Anything about the unrevealed bits</td></tr>
 <tr><td>Population bound \(W_U\)</td><td>The fixed sampling rule and an exact or Hoeffding tail</td><td>An upper bound on errors in the same-basis block, except with probability \(\varepsilon\)</td><td>A bound on complementary-basis errors</td></tr>
-<tr><td>Phase-error or entropy bound</td><td>A quantum security proof (Chapter 3)</td><td>A bound on Eve's information, hence a key length</td><td>Correctness of the device model, or the absence of side channels</td></tr>
+<tr><td>Phase-error or entropy bound</td><td>A quantum security proof (entanglement &amp; entropy)</td><td>A bound on Eve's information, hence a key length</td><td>Correctness of the device model, or the absence of side channels</td></tr>
 </tbody>
 </table>
 </div>
 <p>The numerical laboratory reproduces the first two rows and exposes their assumptions; it does not silently substitute them for the third.</p>
-<p>A design trade-off follows. Revealing more bits improves estimation but shrinks the candidate pool for extraction. Tightening \(\varepsilon\) increases the statistical margin and therefore the abort rate. Both choices have to be fixed before the block is analysed, or else justified by a proof that tolerates adaptation: trying thresholds until one passes is itself a selection procedure whose failure probability must be charged. Chapter 3 supplies the missing layer—how a classical error rate becomes a statement about phase errors and Eve's information—and Chapter 4 turns that statement into a key length.</p>
+<p>A design trade-off follows. Revealing more bits improves estimation but shrinks the candidate pool for extraction. Tightening \(\varepsilon\) increases the statistical margin and therefore the abort rate. Both choices have to be fixed before the block is analysed, or else justified by a proof that tolerates adaptation: trying thresholds until one passes is itself a selection procedure whose failure probability must be charged. Entanglement-based security proofs supply the missing layer—how a classical error rate becomes a statement about phase errors and Eve's information—and key extraction turns that statement into a usable key length.</p>
 <p><strong>Laboratory task.</strong> Run <code>python3 education/cryptography/examples/bb84_lab.py --signals 20000 --attack 0.2 --seed 7</code>. Record the emitted, sifted, tested, and unrevealed counts, and compare the test QBER with 0.05. Repeat with a second seed. Sampling variation should move the estimate; changing the seed must not move the expected attack formula.</p>
+<figure class="qa-practice-box" id="qcry-practice-ch2">
+  <div class="qa-practice-head">
+    <strong>Randomized Drill · BB84 Sifting, Disturbance &amp; Audit</strong>
+    <div class="qa-practice-controls">
+      <button type="button" data-action="new">New problem</button>
+      <button type="button" data-action="hint">Show hint</button>
+      <button type="button" data-action="answer">Show solution</button>
+    </div>
+  </div>
+  <div class="qa-practice-prompt"></div>
+  <div class="qa-practice-hint" hidden></div>
+  <div class="qa-practice-answer" hidden></div>
+</figure>
 <p class="qp-takeaway"><strong>Takeaway</strong> Use random sample checks and Hoeffding/Serfling bounds to decide when to accept or abort a protocol run.</p><aside aria-label="Try it 2.3" class="qp-ch-obj"><p><strong>Try it (2.3):</strong> Compute the sample size needed to bound QBER within a chosen confidence margin.</p></aside></section>
 <section id="reading">
 <h2>Further reading</h2>
@@ -312,6 +325,6 @@
 <li><a href="https://arxiv.org/abs/quant-ph/0011056">Lo, Chau, and Ardehali, Efficient quantum key distribution scheme and proof of its unconditional security (2005)</a> — why unequal basis weights can raise the key rate, the trade-off noted in Section 2.1.3.</li>
 <li><a href="https://arxiv.org/abs/0802.4155">Scarani et al., The security of practical quantum key distribution (2009)</a> — a review that separates protocol-level from device-level assumptions.</li>
 <li><a href="https://doi.org/10.1080/01621459.1963.10500830">Hoeffding, Probability inequalities for sums of bounded random variables (1963)</a> — the bound used in Section 2.3.1, with its independence requirements.</li>
-<li><a href="https://arxiv.org/abs/1103.4130">Tomamichel, Lim, Gisin, and Renner, Tight finite-key analysis for quantum cryptography (2012)</a> — the finite-key accounting developed in Chapter 4.</li>
+<li><a href="https://arxiv.org/abs/1103.4130">Tomamichel, Lim, Gisin, and Renner, Tight finite-key analysis for quantum cryptography (2012)</a> — the finite-key accounting developed in key extraction.</li>
 </ul>
 </section>

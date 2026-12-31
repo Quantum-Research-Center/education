@@ -1,56 +1,104 @@
 <div class="chapter-opening">
-<p class="chapter-intro">Inside a chosen two-level subspace, with the free evolution removed by a rotating frame, a qubit sits still. To compute we must move it, and the handle a laboratory has is an applied field that oscillates in time. Why should an oscillating field produce a clean rotation, and what goes wrong when the field is slightly off?</p>
-<p>We first ask why only a drive at the transition frequency moves population. The answer, phase matching, gives resonance and the Rabi oscillation. Varying the strength and phase of the pulse then turns that oscillation into a rotation with a chosen angle and axis. Asking how a mistuned or mis-scaled pulse fails gives the control errors, and asking how a short pulse spreads in frequency gives leakage to neighbouring levels. Finally we ask how rotations are calibrated, and find that a change of reference phase can stand in for a Z rotation.</p>
-<p>Our first question is why the frequency of a drive must match the transition.</p>
+<p class="chapter-intro">In a frame rotating at its own frequency, an isolated qubit stands still. To steer it into any gate, a lab applies an oscillating field—and every real pulse carries a frequency, an area, a phase, and a spectral footprint.</p>
 </div>
-<section aria-labelledby="section-3-1-heading" class="book-section" id="section-3-1"><h2 id="section-3-1-heading">3.1 Driven Transitions</h2>
-<p>A field that oscillates near the qubit frequency is the basic control. Why must the two frequencies match, and what does the qubit do while the field is on? Phase matching explains resonance and leads to the Rabi oscillation. Varying the strength and phase of the field then turns the oscillation into rotations with a chosen angle and axis.</p>
-<h3>3.1.1 Resonance and Rabi oscillations</h3>
-<p>Suppose a field at the device adds to the Hamiltonian a term proportional to some operator \(D\), with a strength that oscillates at angular frequency \(\omega_d\). For an electric-dipole drive, \(D\) is the dipole operator and the strength is the electric field. Within the qubit pair, and with a real entry \(\bra1D\ket0\), we write the added term as \(\hbar\Omega\cos(\omega_dt-\phi)X\), where \(\Omega\) measures its strength and \(\phi\) is its phase. Why should only a drive with \(\omega_d\) near \(\omega_{01}\) move population?</p>
-<p>Look at the amplitudes. Without the drive, \(c_1\) turns as \(e^{-i\omega_{01}t}\) while \(c_0\) stays fixed. So we write \(c_0=b_0\) and \(c_1=b_1e^{-i\omega_{01}t}\), and \(b_0,b_1\) change only because of the drive. Start in \(\ket0\). While little population has moved, \(b_0\simeq1\), and the evolution law for \(c_1\) gives</p>
-<p>\[\dot b_1\simeq-i\Omega\cos(\omega_dt-\phi)\,e^{i\omega_{01}t}=-\frac{i\Omega}{2}\left[e^{i(\omega_{01}+\omega_d)t}e^{-i\phi}+e^{i(\omega_{01}-\omega_d)t}e^{i\phi}\right].\]</p>
-<p>Each instant adds a small complex contribution to \(b_1\). When an exponent turns, successive contributions point in different directions and nearly cancel, so their sum stays small. When an exponent stands still, every contribution points the same way and the sum grows steadily. The first term turns at \(\omega_{01}+\omega_d\), about twice the transition frequency, so it always averages out. The second turns at \(\Delta=\omega_{01}-\omega_d\). At \(\Delta=0\) it stands still, and \(b_1\) grows as \(-i(\Omega/2)e^{i\phi}t\).</p>
-<p>So resonance is phase matching. The drive's own oscillation cancels the turning phase of the transition, and its pushes accumulate instead of averaging away, much as pushes in time with a swing build up its motion. A detuned drive adds contributions whose directions rotate at \(\Delta\), so over times longer than \(1/|\Delta|\) they average out.</p>
-<p>This argument holds only while \(b_0\simeq1\). For the full dynamics we use the rotating frame at the drive frequency. The free part becomes \(-\hbar\Delta Z/2\). The drive term becomes \(\hbar\Omega\cos(\omega_dt-\phi)(\cos\omega_dt\,X+\sin\omega_dt\,Y)\). That product contains a slow part, \(\hbar\Omega(\cos\phi\,X+\sin\phi\,Y)/2\), plus parts oscillating at \(2\omega_d\). Dropping the fast parts, as phase matching justifies, is the <em>rotating-wave approximation</em>. It requires \(\Omega\) and \(|\Delta|\) to be small compared with \(\omega_d\), and other transitions to stay negligible. For \(\phi=0\),</p>
-<p>\[H_r/\hbar=\tfrac12(-\Delta Z+\Omega X),\qquad\Delta=\omega_{01}-\omega_d.\]</p>
-<p>This is the matrix whose transfer we bounded for a constant coupling between two mismatched levels. On resonance \(X^2=I\), so \(U=\cos(\Omega t/2)I-i\sin(\Omega t/2)X\), and starting from \(\ket0\),</p>
-<p>\[\ket\psi(t)=\cos(\Omega t/2)\ket0-i\sin(\Omega t/2)\ket1.\]</p>
-<p>The excited population \(P_1=\sin^2(\Omega t/2)\) swings between zero and one. This coherent swing is called a <em>Rabi oscillation</em>, and \(\Omega\), the angular frequency of the swing, is the <em>Rabi frequency</em>. The Hamiltonian was our physical assumption; the population curve follows from it by calculation.</p>
-<h3>3.1.2 Pulse area and phase</h3>
-<p>A real pulse is not constant: its strength rises and falls. What angle does it produce? On resonance and with a fixed phase, the Hamiltonian at every instant is a multiple of the same \(X\). Hamiltonians at different times then commute, so the short rotations about that axis simply add their angles. The total is the <em>pulse area</em>,</p>
-<p>\[\theta=\int\Omega(t)\,dt,\qquad P_1=\sin^2(\theta/2).\]</p>
-<p>A π pulse, with \(\theta=\pi\), takes \(\ket0\) to \(\ket1\). A π/2 pulse makes the two populations equal. If \(\Omega/(2\pi)=1\) MHz, a constant π pulse lasts 0.5 μs.</p>
-<p>What does the drive phase do? With phase \(\phi\), the drive term is \(\hbar\Omega(\cos\phi\,X+\sin\phi\,Y)/2\). Starting at zero, a pulse gives</p>
-<p>\[\cos(\theta/2)\ket0-ie^{i\phi}\sin(\theta/2)\ket1.\]</p>
-<p>The phase sets the relative phase of the two amplitudes and leaves the populations unchanged. If the phase changes partway through a pulse, the Hamiltonians at different times no longer commute, and adding areas is no longer enough.</p>
-<p>Where does the rotation axis point? A pure state \(\cos(\vartheta/2)\ket0+e^{i\varphi}\sin(\vartheta/2)\ket1\) has expectation values \((\langle X\rangle,\langle Y\rangle,\langle Z\rangle)=(\sin\vartheta\cos\varphi,\sin\vartheta\sin\varphi,\cos\vartheta)\), which form a unit vector. This vector is called the <em>Bloch vector</em>, and the unit sphere it lies on is the <em>Bloch sphere</em>. We quote the standard fact that \(e^{-i\theta\,\mathbf n\cdot\vec\sigma/2}\), with \(\mathbf n\cdot\vec\sigma=n_xX+n_yY+n_zZ\), turns the Bloch vector by the angle \(\theta\) about the unit axis \(\mathbf n\). A resonant pulse of phase \(\phi\) thus turns the state about an axis at angle \(\phi\) in the equatorial plane \(z=0\).</p>
+<section aria-labelledby="section-3-1-heading" class="book-section" id="section-3-1">
+<h2 id="section-3-1-heading">3.1 Driven Transitions</h2>
+<p class="qp-intuition">A resonant drive pushes the qubit in step with its own phase precession, turning a tiny oscillating field into smooth, full-contrast Rabi oscillations between \(\ket{0}\) and \(\ket{1}\).</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Pulse area \(\theta = \int \Omega(t)\,dt\)</h4>
+<ul>
+<li>Sets how far the Bloch vector rotates.</li>
+<li>\(\theta = \pi\) flips \(\ket{0}\to\ket{1}\); \(\theta = \pi/2\) builds an equal superposition.</li>
+<li>Population follows \(P_1 = \sin^2(\theta/2)\) on resonance.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Drive phase \(\phi\)</h4>
+<ul>
+<li>Sets which equatorial axis (\(\cos\phi\,X + \sin\phi\,Y\)) the state rotates about.</li>
+<li>Leaves populations unchanged while steering relative phase.</li>
+<li>Must stay coherent across consecutive pulses in a circuit.</li>
+</ul>
+</div>
+</div>
+<h3>Resonance and Rabi oscillations</h3>
+<p>Add an oscillating drive \(\hbar\Omega\cos(\omega_d t - \phi)X\) and move into the frame rotating at \(\omega_d\). Multiplying out the cosines splits the drive into a slow term \(\hbar\Omega(\cos\phi\,X + \sin\phi\,Y)/2\) and counter-rotating terms oscillating at \(2\omega_d\).</p>
+<p>Because rapid oscillations average out when \(\Omega, |\Delta| \ll \omega_d\), dropping the \(2\omega_d\) terms gives the <em>rotating-wave approximation</em>. For \(\phi = 0\):</p>
+<p>\[H_r/\hbar = \tfrac{1}{2}(-\Delta Z + \Omega X), \qquad \Delta = \omega_{01} - \omega_d.\]</p>
+<p>On resonance (\(\Delta = 0\)), starting from \(\ket{0}\) yields \(\ket{\psi(t)} = \cos(\Omega t/2)\ket{0} - i\sin(\Omega t/2)\ket{1}\). The excited population swings cleanly as \(P_1(t) = \sin^2(\Omega t/2)\)—a <em>Rabi oscillation</em> at angular frequency \(\Omega\).</p>
+<h3>Pulse area and phase</h3>
+<p>For a shaped envelope \(\Omega(t)\) on resonance with fixed phase \(\phi\), the Hamiltonians at different times commute, so rotation angles simply integrate into the <em>pulse area</em> \(\theta = \int \Omega(t)\,dt\).</p>
+<p>On the Bloch sphere, \(e^{-i\theta\,\mathbf{n}\cdot\vec{\sigma}/2}\) rotates the Bloch vector by angle \(\theta\) about unit axis \(\mathbf{n}\). A resonant pulse of phase \(\phi\) chooses an axis at angle \(\phi\) in the equatorial plane, sending \(\ket{0}\) to \(\cos(\theta/2)\ket{0} - ie^{i\phi}\sin(\theta/2)\ket{1}\).</p>
 <figure class="book-drawing hardware-figure" id="figure-rabi-detuning"><div aria-label="Detuning changes both frequency and oscillation height; scroll horizontally on narrow screens" class="drawing-scroll" role="region" tabindex="0"><img alt="Detuning changes both frequency and oscillation height" loading="lazy" src="assets/figures/rabi-detuning.svg"/></div><figcaption>All traces start in zero under the constant-drive two-state model. Resonance reaches full inversion; detuning imposes a ceiling that changing duration cannot remove.</figcaption></figure>
-<div class="exercise"><p><strong>Problem 3.1.</strong> What is the π/2-pulse duration at a 5 MHz Rabi rate?</p><details class="problem-solution"><summary>Worked solution</summary><p>50 ns. The angular rate is 2π·5 MHz, so Ωt=π/2.</p></details></div>
+<div class="exercise"><p><strong>Problem 3.1.</strong> What is the \(\pi/2\)-pulse duration at a \(5\,\mathrm{MHz}\) Rabi rate?</p><details class="problem-solution"><summary>Worked solution</summary><p>\(50\,\mathrm{ns}\). The angular rate is \(2\pi\cdot 5\,\mathrm{MHz}\), so \(\Omega t = \pi/2\).</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Resonance matches drive phase to transition precession; pulse area \(\theta = \int\Omega(t)\,dt\) sets the angle and drive phase \(\phi\) sets the equatorial axis.</p>
+<aside aria-label="Try it 3.1" class="qp-try-it"><p><strong>Try it (3.1):</strong> Calculate the \(\pi\)-pulse duration required for a constant Rabi frequency of \(\Omega/(2\pi) = 25\,\mathrm{MHz}\).</p></aside>
 </section>
-<section aria-labelledby="section-3-2-heading" class="book-section" id="section-3-2"><h2 id="section-3-2-heading">3.2 Control Errors</h2>
-<p>A calibrated rotation assumes that the drive sits exactly on resonance with exactly the intended strength, and that nothing else responds. How does each assumption fail? Detuning tilts the rotation axis and caps the transfer, while a wrong amplitude over- or under-rotates. A pulse of finite length also contains a spread of frequencies, which can reach a neighbouring transition.</p>
-<h3>3.2.1 Detuning and amplitude error</h3>
-<p>What if the drive is slightly off resonance? The rotating-frame Hamiltonian \(\tfrac12(-\Delta Z+\Omega X)\) is a rotation about an axis tilted out of the equatorial plane toward \(Z\), at angular frequency \(\Omega_R=\sqrt{\Omega^2+\Delta^2}\). We already found its transfer from \(\ket0\):</p>
-<p>\[P_1(t)=\frac{\Omega^2}{\Omega_R^2}\sin^2(\Omega_Rt/2).\]</p>
-<p>Detuning speeds up the oscillation and lowers its maximum. At \(\Delta=\Omega\), the population never exceeds one half, and no choice of duration removes that ceiling.</p>
-<aside class="prediction hardware-prediction"><p><strong>Figure guide.</strong> The figure below plots excited-state population \(P_1(t)\) under resonant (\(\Delta=0\)) and detuned (\(\Delta\neq 0\)) Rabi drives. Compare the oscillation amplitude and period of the two curves to see how detuning imposes a population ceiling \(\Omega^2/(\Omega^2+\Delta^2)\).</p><details class="prediction-answer"><summary>What to observe</summary><p>Detuning tilts the Bloch rotation axis away from the equator, capping the maximum inversion at \(\Omega^2/(\Omega^2+\Delta^2)<1\) while shortening the oscillation period. Waiting for a later peak repeats the same ceiling rather than reaching full inversion.</p></details></aside>
-<p>What if the strength is wrong instead? A fractional amplitude error \(\epsilon\) turns an intended π pulse into the angle \(\pi(1+\epsilon)\). Its transfer is \(\sin^2(\pi(1+\epsilon)/2)=\cos^2(\pi\epsilon/2)\), so the population error is \(\sin^2(\pi\epsilon/2)\simeq\pi^2\epsilon^2/4\). The population error is quadratic in \(\epsilon\), while the angle error is linear. One pulse followed by a population measurement therefore hides the error. Repeating the pulse lets the angle errors add coherently, as amplitudes do when errors share a phase.</p>
-<h3>3.2.2 Pulse shaping and leakage</h3>
-<p>A pulse lasts a finite time \(T\). How strongly does it drive a transition it was not tuned to? The weak-drive argument for resonance answers this. If the unwanted level stays nearly empty, each instant adds to its amplitude a contribution proportional to \(\Omega(t)e^{i\Delta t}\), where \(\Delta\) is now the mismatch to the unwanted transition. So that amplitude is proportional to \(\int_0^T\Omega(t)e^{i\Delta t}dt\). Holding the starting amplitude fixed on the right-hand side in this way is called <em>first-order perturbation theory</em>. For a rectangular pulse the integral is \(\Omega Te^{i\Delta T/2}\operatorname{sinc}(\Delta T/2)\), where \(\operatorname{sinc}x=\sin x/x\).</p>
-<p>The sinc first vanishes at \(|\Delta|T=2\pi\), so a shorter pulse responds over a wider range of mismatches. A pulse of length \(T\) has a frequency spread of order \(1/T\). This settles how much anharmonicity is enough. A pulse spares a neighbouring transition at mismatch \(|\alpha|\) only if \(T\) is long compared with \(1/|\alpha|\) and \(\Omega\) is small compared with \(|\alpha|\). Turning a pulse on and off smoothly reduces the side lobes of the sinc, but does not remove all leakage. The integral is a weak-excitation estimate, not the exact π-pulse dynamics, so close to a neighbouring transition a full multilevel calculation is needed.</p>
-<figure class="book-drawing hardware-figure" id="figure-pulse-spectrum"><div aria-label="A rectangular pulse has spectral sidelobes; scroll horizontally on narrow screens" class="drawing-scroll" role="region" tabindex="0"><img alt="A rectangular pulse has spectral sidelobes" loading="lazy" src="assets/figures/pulse-spectrum.svg"/></div><figcaption>The curve is sinc²(ΔT/2), normalized to its zero-detuning value. It describes a Fourier-weight estimate in weak excitation, not an exact resonant π-pulse probability.</figcaption></figure>
-<div class="exercise"><p><strong>Problem 3.2.</strong> If |Δ|=Ω, can a square pulse invert perfectly?</p><details class="problem-solution"><summary>Worked solution</summary><p>No. The maximum excited probability in this model is Ω²/(Ω²+Δ²)=1/2.</p></details></div>
+<section aria-labelledby="section-3-2-heading" class="book-section" id="section-3-2">
+<h2 id="section-3-2-heading">3.2 Control Errors</h2>
+<p class="qp-intuition">Every pulse error has its own fingerprint: detuning caps population transfer, amplitude error acts quadratically in a single shot, and shortening a pulse widens its frequency spread.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Detuning error (\(\Delta \neq 0\))</h4>
+<ul>
+<li>Tilts rotation axis out of the equatorial plane.</li>
+<li>Speeds oscillation to \(\Omega_R = \sqrt{\Omega^2 + \Delta^2}\).</li>
+<li>Caps transfer at \(\Omega^2/(\Omega^2 + \Delta^2) &lt; 1\) for all durations.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Amplitude error (\(\epsilon\))</h4>
+<ul>
+<li>Changes rotation angle linearly: \(\theta = \pi(1 + \epsilon)\).</li>
+<li>Population error grows only quadratically: \(\sin^2(\pi\epsilon/2) \simeq \pi^2\epsilon^2/4\).</li>
+<li>Hidden in single-shot readout; amplified by repeating pulses.</li>
+</ul>
+</div>
+</div>
+<h3>Detuning and amplitude error</h3>
+<p>With nonzero detuning, the effective Rabi rate rises to \(\Omega_R = \sqrt{\Omega^2 + \Delta^2}\) and the excited population follows:</p>
+<p>\[P_1(t) = \frac{\Omega^2}{\Omega_R^2}\sin^2\!\left(\frac{\Omega_R t}{2}\right).\]</p>
+<p>Even at \(\Delta = \Omega\), inversion never exceeds \(1/2\), no matter how long the pulse runs. By contrast, a fractional amplitude error \(\epsilon\) on resonance leaves a small population error \(\simeq \pi^2\epsilon^2/4\) after one \(\pi\) pulse—easy to miss until repeated pulses stack the linear angle error coherently.</p>
+<aside class="prediction hardware-prediction"><p><strong>Figure guide.</strong> The figure below plots excited-state population \(P_1(t)\) under resonant (\(\Delta=0\)) and detuned (\(\Delta\neq 0\)) Rabi drives. Compare the oscillation amplitude and period of the two curves to see how detuning imposes a population ceiling \(\Omega^2/(\Omega^2+\Delta^2)\).</p><details class="prediction-answer"><summary>What to observe</summary><p>Detuning tilts the Bloch rotation axis away from the equator, capping the maximum inversion at \(\Omega^2/(\Omega^2+\Delta^2)&lt;1\) while shortening the oscillation period. Waiting for a later peak repeats the same ceiling rather than reaching full inversion.</p></details></aside>
+<h3>Pulse shaping and leakage</h3>
+<p>A pulse of duration \(T\) has a frequency spread of order \(1/T\). In first-order perturbation theory, the weak excitation amplitude of a neighboring transition at detuning \(\Delta\) is proportional to the pulse's Fourier weight \(\int_0^T \Omega(t)e^{i\Delta t}\,dt\).</p>
+<p>For a rectangular pulse, that weight follows \(\operatorname{sinc}(\Delta T/2)\) with tall sidelobes. Smoothly tapered envelopes (and techniques like DRAG) suppress those sidelobes, sparing neighboring levels whenever \(T \gg 1/|\alpha|\) and \(\Omega \ll |\alpha|\).</p>
+<figure class="book-drawing hardware-figure" id="figure-pulse-spectrum"><div aria-label="A rectangular pulse has spectral sidelobes; scroll horizontally on narrow screens" class="drawing-scroll" role="region" tabindex="0"><img alt="A rectangular pulse has spectral sidelobes" loading="lazy" src="assets/figures/pulse-spectrum.svg"/></div><figcaption>The curve is \(\operatorname{sinc}^2(\Delta T/2)\), normalized to its zero-detuning value. It describes a Fourier-weight estimate in weak excitation, not an exact resonant \(\pi\)-pulse probability.</figcaption></figure>
+<div class="exercise"><p><strong>Problem 3.2.</strong> If \(|\Delta| = \Omega\), can a square pulse invert perfectly?</p><details class="problem-solution"><summary>Worked solution</summary><p>No. The maximum excited probability in this model is \(\Omega^2/(\Omega^2+\Delta^2) = 1/2\).</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Detuning imposes an unbreakable inversion ceiling, amplitude error scales quadratically per shot, and pulse shaping curbs spectral leakage.</p>
+<aside aria-label="Try it 3.2" class="qp-try-it"><p><strong>Try it (3.2):</strong> Compute the state infidelity \(\sin^2(\pi\epsilon/2)\) of a \(\pi\)-pulse with a \(2\%\) amplitude over-rotation error (\(\epsilon = 0.02\)).</p></aside>
 </section>
-<section aria-labelledby="section-3-3-heading" class="book-section" id="section-3-3"><h2 id="section-3-3-heading">3.3 Gate Calibration</h2>
-<p>Each error has a signature, but a calibration must find the right pulse without knowing the errors in advance. How do we measure a rotation angle, and what sets the phase reference that later pulses use? Sweeping durations and repeating pulses finds the angle and exposes phase errors. Asking what a Z rotation physically requires then shows that a change of reference phase can replace it.</p>
-<h3>3.3.1 Rotation experiments</h3>
-<p>How do we find the duration of a π pulse? We could take the first large signal as full inversion, but a detuning ceiling or a readout error would mislead us. Instead we sweep the duration, fit the Rabi oscillation's frequency and offsets, and then test the predicted π and π/2 durations in new sequences. Repeating a pulse magnifies its angle error.</p>
-<p>Which sequences test more than populations? Two π/2 pulses about X should act as one π pulse. If we shift the phase of the second pulse by π, its axis reverses, and it should undo the first. Each pulse alone gives the same populations, yet the two sequences end differently. So they test phase and coherence as well as amplitude. Repeating with a delay between the pulses reveals a frequency mismatch, because the relative phase then grows with the delay. Repeating while a neighbouring qubit is driven reveals crosstalk between the controls.</p>
-<h3>3.3.2 Frames and virtual phases</h3>
-<p>Do we need a physical pulse for every Z rotation? Define \(R_z(\lambda)=e^{-i\lambda Z/2}\). Direct multiplication gives \(R_z(\lambda)XR_z(-\lambda)=\cos\lambda\,X+\sin\lambda\,Y\), and hence</p>
-<p>\[R_\phi(\theta)=R_z(\phi)R_x(\theta)R_z(-\phi).\]</p>
-<p>A rotation about the axis at phase \(\phi\) is an X rotation between two Z rotations. The same identity gives \(R_\phi(\theta)R_z(\lambda)=R_z(\lambda)R_{\phi-\lambda}(\theta)\). So a Z rotation followed by later pulses equals those pulses with every phase shifted by \(-\lambda\), followed by one final Z rotation. A final Z rotation does not change Z-basis outcome probabilities. A Z rotation can therefore be carried out by updating the phase reference of later pulses, with no physical pulse at all. This is called a <em>virtual Z gate</em>.</p>
-<p>What has changed physically? Nothing in the qubit. The phase reference of every later control must change consistently, and so must the interpretation of every later phase-sensitive measurement. In a two-qubit operation the interaction phase can depend on that reference too. We therefore validate a frame update with an interference sequence, such as two π/2 pulses with a varied phase between them, since a Z-basis population measurement cannot see it.</p>
+<section aria-labelledby="section-3-3-heading" class="book-section" id="section-3-3">
+<h2 id="section-3-3-heading">3.3 Gate Calibration</h2>
+<p class="qp-intuition">A single \(0\to 1\) flip hides phase and small angle errors. Calibration combines repeated-pulse amplification with interference checks—and executes \(Z\) rotations for free by updating the software phase frame.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Physical \(X/Y\) pulse</h4>
+<ul>
+<li>Consumes finite duration \(t_g\) and energy.</li>
+<li>Exposes the qubit to \(T_1/T_2\) decay and leakage.</li>
+<li>Requires amplitude, frequency, and envelope calibration.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Virtual \(Z\) gate</h4>
+<ul>
+<li>Shifts the phase reference of all subsequent pulses by \(-\lambda\).</li>
+<li>Zero duration, zero leakage, and exact up to frame tracking.</li>
+<li>Verified with two \(\pi/2\) pulses enclosing a swept phase.</li>
+</ul>
+</div>
+</div>
+<h3>Rotation experiments</h3>
+<p>Rather than trusting a single peak, calibration sweeps pulse duration to fit the Rabi frequency and offset, then amplifies tiny errors using pulse trains. Pairing two \(\pi/2\) pulses at relative phase \(0\) (giving \(\pi\)) versus \(\pi\) (undoing the first) tests phase accuracy directly; inserting delays reveals frequency mismatch, and driving neighbors exposes crosstalk.</p>
+<h3>Frames and virtual phases</h3>
+<p>Because \(R_z(\lambda)XR_z(-\lambda) = \cos\lambda\,X + \sin\lambda\,Y\), any equatorial rotation commutes past a \(Z\) rotation by shifting its axis phase:</p>
+<p>\[R_\phi(\theta)R_z(\lambda) = R_z(\lambda)R_{\phi-\lambda}(\theta).\]</p>
+<p>Moving \(R_z(\lambda)\) to the end of the circuit leaves \(Z\)-basis measurement probabilities unchanged. A <em>virtual Z gate</em> therefore requires no physical pulse at all—only a consistent \(-\lambda\) phase offset tracked across every subsequent pulse and phase-sensitive readout.</p>
 <div class="exercise"><p><strong>Problem 3.3.</strong> Why is a successful zero-to-one pulse insufficient as a gate test?</p><details class="problem-solution"><summary>Worked solution</summary><p>Its phase action on superpositions may be wrong even when the output population is correct. An interference experiment is needed.</p></details></div>
-<p>A drive on one qubit supplies every single-qubit rotation, but no product of such rotations entangles two qubits. What physical interaction can?</p>
-<div class="exercise hardware-model-check" id="model-check-3"><p><strong>Worked model check.</strong> A drive has angular detuning twice its resonant Rabi strength. Can a longer pulse give 90% transfer in the isolated two-level model?</p><details class="problem-solution"><summary>Worked solution</summary><p>No. Its maximal transfer is \(\Omega^2/(\Omega^2+4\Omega^2)=1/5\). Duration changes the sine factor but cannot remove the detuning ceiling.</p></details></div><p class="source-note">Models and further derivations: <a href="https://arxiv.org/abs/1904.06560">Krantz et al.: coherent control and pulse calibration</a>. Numerical examples in this chapter are illustrative, not device specifications.</p></section>
+<div class="exercise hardware-model-check" id="model-check-3"><p><strong>Worked model check.</strong> A drive has angular detuning twice its resonant Rabi strength. Can a longer pulse give \(90\%\) transfer in the isolated two-level model?</p><details class="problem-solution"><summary>Worked solution</summary><p>No. Its maximal transfer is \(\Omega^2/(\Omega^2+4\Omega^2) = 1/5\). Duration changes the sine factor but cannot remove the detuning ceiling.</p></details></div>
+<p class="source-note">Models and further derivations: <a href="https://arxiv.org/abs/1904.06560">Krantz et al.: coherent control and pulse calibration</a>. Numerical examples in this chapter are illustrative, not device specifications.</p>
+<p class="qp-takeaway"><strong>Takeaway</strong> Calibrate gates with amplified, phase-sensitive pulse sequences and implement \(R_z(\lambda)\) with zero-duration virtual frame updates.</p>
+<aside aria-label="Try it 3.3" class="qp-try-it"><p><strong>Try it (3.3):</strong> Show algebraically how shifting subsequent drive phases by \(-\theta\) implements \(R_z(\theta)\) without physical pulses.</p></aside>
+</section>

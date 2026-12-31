@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from site_navigation import COURSE_NAV, course_bits
 from course_landing_map import render_course_landing_map
 from course_map import render_chapter_map
+from course_objectives import load_objectives
 from asset_versions import version_pages
 from concept_asides import inject_concept_asides
 import chapter_summary
@@ -17,12 +18,49 @@ from diagrams import svg, scene_svg
 CHAPTERS=json.loads((ROOT/'chapters.json').read_text())
 LABS=json.loads((ROOT/'labs.json').read_text())
 SUMMARIES=chapter_summary.load(ROOT,{c['stem'] for c in CHAPTERS})
+COLOUR_MAP={'--teal':'--topic-information','--purple':'--violet','--amber':'--warm','--red':'--section-heading'}
+
+def _blueprint_index():
+ data=load_objectives(ROOT)
+ by_stem={}
+ if not data or 'parts' not in data:return by_stem
+ idx=0
+ for p_num,p in enumerate(data['parts'],1):
+  col=COLOUR_MAP.get(p.get('colour','--blue'),p.get('colour','--blue'))
+  for mod in p.get('modules',[]):
+   if idx<len(CHAPTERS):
+    stem=CHAPTERS[idx]['stem']
+    by_stem[stem]=dict(part_num=p_num,part_id=p['id'],part_title=p['title'],colour=col,module=mod)
+    idx+=1
+ return by_stem
+
+BLUEPRINT=_blueprint_index()
+
+def _chapter_objective_card(info):
+ if not info:return ''
+ mod=info['module']
+ items=''.join(
+  f'<li><strong>{esc(s["title"])}:</strong> {esc(s["objective"])}'
+  +(f' <em>(Try it: {esc(s["deliverable"])})</em>' if s.get('deliverable') else '')
+  +'</li>'
+  for s in mod.get('sections',[])
+ )
+ return (
+  f'<div class="qp-ch-obj" style="--swatch:var({esc(info["colour"])})">'
+  f'<div class="qp-ch-obj-meta"><span>Part {info["part_num"]} · {esc(info["part_title"])}</span>'
+  f'<span class="qp-ch-obj-pill">{esc(mod.get("level","Recognize"))}</span></div>'
+  f'<p><strong>Chapter objective:</strong> {esc(mod.get("objective",""))}</p>'
+  f'<ul>{items}</ul></div>'
+ )
 
 def nav(current):
  out='<a class="book-home" href="index.html">Quantum Experiments<span>Apparatus, arguments, and evidence</span></a><a class="nav-introduction" href="index.html">About this course</a>'
- part=''
+ last_part=None
  for i,c in enumerate(CHAPTERS,1):
-  if part!=c['part']:part=c['part'];out+=f'<p class="nav-group">{esc(part)}</p>'
+  info=BLUEPRINT.get(c['stem'])
+  if info and info['part_id']!=last_part:
+   last_part=info['part_id']
+   out+=f'<p class="nav-part" style="--swatch:var({esc(info["colour"])})">Part {info["part_num"]} · {esc(info["part_title"])}</p>'
   out+=f'<details class="nav-chapter"'+(' open' if c['stem']==current else '')+f'><summary><span>{i:02}</span> {esc(c["title"])}</summary><a href="{c["stem"]}.html"'+(' aria-current="page"' if current==c['stem'] else '')+'>Chapter overview</a>'
   for sec in c['sections']+[dict(id='explore',title='Interactive experiment'),dict(id='practice',title='Problems and solutions')]:out+=f'<a href="{c["stem"]}.html#{sec["id"]}" data-topic="{sec["id"]}">{esc(sec["title"])}</a>'
   out+='</details>'
@@ -31,7 +69,7 @@ def nav(current):
 def shell(stem,title,body):
  _logo,_crumbs=course_bits('experiments','Quantum Experiments',stem,title)
  styles=['../shared/topic-map.css','../shared/book.css','../../styles.css','../shared/learning.css','../shared/minimal-reader.css','../course.css','assets/experiments.css']
- scripts=['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/models.js','assets/experiments.js','assets/search-index.js','../computing/assets/book.js','../computing/assets/chapter-mindmap.js']
+ scripts=['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/models.js','assets/experiments.js','assets/search-index.js','../computing/assets/book.js','../shared/qp-mindmap.js','../shared/qp-practice.js','assets/qe-drills.js']
  description=next((c['question'] for c in CHAPTERS if c['stem']==stem),'Laboratory and thought experiments in 24 lessons, with interactive models, worked examples, and solved problems.')
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · Quantum Experiments</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="https://quantumresearch.center/education/experiments/{'' if stem=='index' else stem+'.html'}"><link rel="icon" href="../../icons/icon.svg"><script src="../../assets/theme.js"></script><script src="../../navigation.js"></script>{''.join(f'<link rel="stylesheet" href="{s}">' for s in styles)}{''.join(f'<script defer src="{s}"></script>' for s in scripts)}</head>
@@ -75,7 +113,10 @@ def main():
   for section in soup.select('section[id]'):search.append(dict(title=section.h2.get_text(),chapter=c['title'],url=c['stem']+'.html#'+section['id'],text=section.get_text(' ',strip=True)))
   inject_concept_asides(soup)
   toc=''.join(f'<li><a href="#{s["id"]}">{esc(s["title"])}</a></li>' for s in c['sections'])+'<li><a href="#explore">Interactive experiment</a></li><li><a href="#practice">Problems and solutions</a></li>'
-  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">Quantum Experiments · {esc(c["part"])} · Chapter {i+1:02}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}<p class="chapter-subtitle">{esc(c["question"])}</p><details class="chapter-contents"><summary>In this chapter</summary><ol>{toc}</ol></details></header>'+str(soup)
+  part_info=BLUEPRINT.get(c['stem'])
+  obj_card=_chapter_objective_card(part_info)
+  kicker=f'Quantum Experiments · Part {part_info["part_num"]} · Chapter {i+1:02}' if part_info else f'Quantum Experiments · {c["part"]} · Chapter {i+1:02}'
+  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(kicker)}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}'+(f'<p class="chapter-subtitle">{esc(c["question"])}</p>' if not part_info else '')+f'{obj_card}<details class="chapter-contents"><summary>In this chapter</summary><ol>{toc}</ol></details></header>'+str(soup)
   prev=CHAPTERS[i-1] if i else None;nxt=CHAPTERS[i+1] if i+1<len(CHAPTERS) else None
   links=(f'<a rel="prev" href="{prev["stem"]}.html">← {esc(prev["title"])}</a>' if prev else '<a href="index.html">← Course overview</a>')+(f'<a rel="next" href="{nxt["stem"]}.html">{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html">Course overview →</a>')
   body+='<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'
@@ -84,13 +125,34 @@ def main():
   root=ROOT,
   title='Quantum Experiments',
   subtitle='See the apparatus. Follow the argument. Question the evidence.',
-  about='From individual detector clicks to Wigner’s friend, learn how laboratory experiments and thought experiments constrain our explanations of the quantum world across 24 interactive models, 72 solved problems, and 1 reproducible capstone.',
-  prerequisites='Begin with basic algebra, waves, and probability. Chapters 1–12 introduce amplitudes and experimental reasoning in context; the later chapters use two-component vectors, simple matrices, and tensor products, explained through examples. <a href="../foundations/index.html">Quantum Foundations</a> and <a href="../interpretations/index.html">Interpretations of Quantum Mechanics</a> offer deeper mathematical and philosophical treatments.',
+  about='From individual detector clicks to Wigner’s friend, learn how laboratory experiments and thought experiments constrain our explanations of the quantum world across 24 interactive models, randomized audit drills, 72 solved problems, and 1 reproducible capstone.',
+  prerequisites='Begin with basic algebra, waves, and probability. The first two parts introduce amplitudes and experimental reasoning in context; later parts use two-component vectors, simple matrices, and tensor products, explained through examples. <a href="../foundations/index.html">Quantum Foundations</a> and <a href="../interpretations/index.html">Interpretations of Quantum Mechanics</a> offer deeper mathematical and philosophical treatments.',
   extra='<p>Every chapter develops a question, an apparatus or thought scenario, a quantitative prediction, and the limits of the inference. Each includes an interactive visualization, a worked example, three problems with hints and solutions, and sources.</p><p>The visualizations are idealized teaching models. Detector clicks and the downloadable capstone scan are labelled synthetic; they are not laboratory measurements. Thought scenarios explicitly separate controlled quantum memories from human observers. No interpretation is presented as experimentally selected by the animation.</p>',
   description='Laboratory and thought experiments in 24 lessons, with interactive models, worked examples, and solved problems.',
   credit='Quantum Research Center',
   book_key='qe',
-  landing_map=dict(),
+  landing_map=dict(
+   parts=[
+    dict(id='observations',title='Part 1 · Observations and Models',colour='--blue',chapters=['01-evidence','02-energy','03-matter-waves','04-stern-gerlach','05-polarization','06-photon-counting']),
+    dict(id='paths',title='Part 2 · Paths, Information, and Time',colour='--topic-information',chapters=['07-interferometer','08-recoiling-slit','09-delayed-choice','10-quantum-eraser','11-interaction-free']),
+    dict(id='control',title='Part 3 · Control and Reconstruction',colour='--violet',chapters=['12-tunnelling','13-rabi','14-ramsey','15-tomography']),
+    dict(id='correlations',title='Part 4 · Correlations and Constraints',colour='--warm',chapters=['16-two-photon','17-epr-bell','18-ghz-contextuality','19-teleportation']),
+    dict(id='observers',title='Part 5 · Records and Observers',colour='--section-heading',chapters=['20-schrodinger-cat','21-wigners-friend','22-extended-friends']),
+    dict(id='investigation',title='Part 6 · From Models to Investigation',colour='--blue',chapters=['23-sensing','24-investigation']),
+   ],
+   links=[
+    ('01-evidence','15-tomography'),
+    ('03-matter-waves','07-interferometer'),
+    ('04-stern-gerlach','13-rabi'),
+    ('06-photon-counting','16-two-photon'),
+    ('07-interferometer','14-ramsey'),
+    ('08-recoiling-slit','20-schrodinger-cat'),
+    ('10-quantum-eraser','21-wigners-friend'),
+    ('14-ramsey','23-sensing'),
+    ('16-two-photon','17-epr-bell'),
+    ('17-epr-bell','22-extended-friends'),
+   ],
+  ),
  )
  (ROOT/'index.html').write_text(render_course_landing_map(landing_course,CHAPTERS,len(CHAPTERS)))
  (ROOT/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(search,ensure_ascii=False)+';\n')

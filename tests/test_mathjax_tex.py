@@ -53,6 +53,23 @@ class MathJaxTexTests(unittest.TestCase):
                     bad.append(f'{rel}: uses 1-arg \\braket{{a|b}} (use 2-arg \\braket{{a}}{{b}})')
         self.assertEqual(bad, [])
 
+    def test_objectives_blueprints_match_chapters(self):
+        """Ensure every content/objectives.json part blueprint matches chapters.json chapter count 1-to-1."""
+        bad = []
+        for course in COURSES:
+            obj_path = course / 'content' / 'objectives.json'
+            if not obj_path.is_file():
+                continue
+            data = json.loads(obj_path.read_text())
+            if 'parts' not in data:
+                continue
+            chapters = json.loads((course / 'chapters.json').read_text())
+            numbered = [c for c in chapters if (c['stem'] if isinstance(c, dict) else c[0])[:2].isdigit()]
+            modules = [m for p in data['parts'] for m in p.get('modules', [])]
+            if len(modules) not in (len(chapters), len(numbered)):
+                bad.append(f'{course.name}: objectives has {len(modules)} modules vs {len(numbered)} numbered chapters ({len(chapters)} total)')
+        self.assertEqual(bad, [])
+
 
 if __name__ == '__main__':
     unittest.main()

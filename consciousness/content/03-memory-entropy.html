@@ -1,48 +1,101 @@
-<p class="chapter-intro">Why does recording, maintaining, and updating knowledge require free energy and an arrow of time?</p>
-<section class="book-section" id="section-3-1" aria-labelledby="section-3-1-heading">
+<div class="chapter-opening">
+<p class="chapter-intro">Acquiring knowledge is not free: a memory must begin in a low-entropy ready state, and clearing it to learn again must dump entropy into a thermal bath as heat—tying every observing mind to the arrow of time.</p>
+</div>
+<section aria-labelledby="section-3-1-heading" class="book-section" id="section-3-1">
 <h2 id="section-3-1-heading">3.1 Physical memory as a low-entropy subspace</h2>
-<h3>3.1.1 What makes a state a reliable record</h3>
-<p>An intelligent system cannot merely react instantaneously like a bouncing billiard ball; it must store information about past events and update that information when new data arrive. Physically, a memory register \(M\) requires at least two distinguishable, metastable pointer states \(\rho_0, \rho_1\) separated by an energy barrier large compared to \(k_B T\) so thermal fluctuations do not scramble them over the timescale of interest.</p>
+<p class="qp-intuition">A maximally mixed register cannot record a single bit—learning presupposes both a bistable barrier (\(\Delta E \gg k_B T\)) and a clean, low-entropy ready state.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Ready memory (\(\ket{0}_M\))</h4>
+<ul>
+<li>Low entropy \(S(\rho_M) \approx 0\) inside a bistable well \(\Delta E \gg k_B T\).</li>
+<li>Coupling via CNOT correlates \(M\) cleanly with data \(D\).</li>
+<li>Preserves records stably against thermal noise.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Thermalized memory (\(I/2\))</h4>
+<ul>
+<li>Maximal entropy \(S(\rho_M) = \ln 2\) nats (\(1\) bit).</li>
+<li>CNOT leaves \(D\) and \(M\) completely uncorrelated (\(I(D:M) = 0\)).</li>
+<li>Useless for recording new observations.</li>
+</ul>
+</div>
+</div>
+<h3>What makes a state a reliable record</h3>
+<p>A physical memory needs metastable pointer wells separated by \(\Delta E \gg k_B T\) so thermal kicks cannot scramble stored bits, plus a low-entropy ready state \(\ket{0}_M\). If \(M\) starts maximally mixed (\(I/2\)), a reversible CNOT from any data state leaves \(\rho_D \otimes (I/2)\) with zero mutual information.</p>
 <figure class="book-drawing">
-<svg viewBox="0 0 560 190" width="560" height="190" role="img" aria-label="Double-well potential curve separating two metastable memory states">
-  <line x1="56" y1="22" x2="56" y2="156" stroke="currentColor" stroke-width="1.3"/>
-  <line x1="56" y1="156" x2="516" y2="156" stroke="currentColor" stroke-width="1.3"/>
-  <path d="M 92 34 C 118 142, 162 152, 200 132 C 242 108, 256 68, 286 68 C 316 68, 330 108, 372 132 C 410 152, 454 142, 480 34" fill="none" stroke="currentColor" stroke-width="2.2"/>
-  <line x1="168" y1="138" x2="286" y2="138" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>
-  <line x1="286" y1="68" x2="286" y2="138" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <text x="296" y="106" text-anchor="start" font-size="11" fill="currentColor" data-tex="\Delta E \gg k_B T">ΔE ≫ k_B T</text>
-  <circle cx="168" cy="138" r="5" fill="currentColor"/>
-  <text x="168" y="124" text-anchor="middle" font-size="12" fill="currentColor" data-tex="|0\rangle_M">|0⟩_M</text>
-  <text x="404" y="124" text-anchor="middle" font-size="12" fill="currentColor" data-tex="|1\rangle_M">|1⟩_M</text>
-  <text x="32" y="92" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 32 92)" data-tex="V(x)">V(x)</text>
-  <text x="286" y="176" text-anchor="middle" font-size="12" fill="currentColor">Memory coordinate x</text>
+<svg aria-label="Double-well potential curve separating two metastable memory states" height="190" role="img" viewbox="0 0 560 190" width="560">
+  <line stroke="currentColor" stroke-width="1.3" x1="56" x2="56" y1="22" y2="156"></line>
+  <line stroke="currentColor" stroke-width="1.3" x1="56" x2="516" y1="156" y2="156"></line>
+  <path d="M 92 34 C 118 142, 162 152, 200 132 C 242 108, 256 68, 286 68 C 316 68, 330 108, 372 132 C 410 152, 454 142, 480 34" fill="none" stroke="currentColor" stroke-width="2.2"></path>
+  <line opacity="0.55" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1" x1="168" x2="286" y1="138" y2="138"></line>
+  <line stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.2" x1="286" x2="286" y1="68" y2="138"></line>
+  <text data-tex="\Delta E \gg k_B T" fill="currentColor" font-size="11" text-anchor="start" x="296" y="106">ΔE ≫ k_B T</text>
+  <circle cx="168" cy="138" fill="currentColor" r="5"></circle>
+  <text data-tex="|0\rangle_M" fill="currentColor" font-size="12" text-anchor="middle" x="168" y="124">|0⟩_M</text>
+  <text data-tex="|1\rangle_M" fill="currentColor" font-size="12" text-anchor="middle" x="404" y="124">|1⟩_M</text>
+  <text data-tex="V(x)" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 32 92)" x="32" y="92">V(x)</text>
+  <text fill="currentColor" font-size="12" text-anchor="middle" x="286" y="176">Memory coordinate x</text>
 </svg>
 <figcaption>Bistable physical memory: two pointer wells separated by an energy barrier \(\Delta E \gg k_B T\) keep a stored bit stable against thermal noise.</figcaption>
 </figure>
-<p>Crucially, before recording an unknown bit, the memory must sit in a known <em>ready</em> state—say \(\ket{0}_M\)—with low von Neumann entropy \(S(\rho_M) = -\operatorname{Tr}(\rho_M \ln \rho_M) \approx 0\). If \(M\) began in the maximally mixed thermal state \(\rho_M = I/2\) (carrying \(S = \ln 2\) nats, or \(1\) bit of entropy), coupling it via a reversible CNOT to an unknown system bit would leave the memory completely uncorrelated with the system’s input! Knowledge acquisition therefore presupposes a low-entropy physical substrate.</p>
 <div class="exercise"><p><strong>Worked check 3.1.</strong> Apply a CNOT from a data qubit \(\rho_D = p\ketbra{0}{0} + (1-p)\ketbra{1}{1}\) onto a maximally mixed memory \(\rho_M = I/2\). What is the resulting reduced state of \(M\) and the mutual information \(I(D:M)\)?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Since CNOT flips \(I/2\) into \(I/2\) regardless of the control state, the output is \(\rho_D \otimes (I/2)\). The memory remains completely uncorrelated with the data, giving \(I(D:M) = 0\).</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Recording information requires both bistable physical barriers and a low-entropy initialized memory register.</p>
+<aside aria-label="Try it 3.1" class="qp-try-it"><p><strong>Try it (3.1):</strong> Verify that a CNOT from \(\ket{0}\) or \(\ket{1}\) into a thermal state \(I/2\) leaves \(I(D:M) = 0\).</p></aside>
 </section>
-
-<section class="book-section" id="section-3-2" aria-labelledby="section-3-2-heading">
+<section aria-labelledby="section-3-2-heading" class="book-section" id="section-3-2">
 <h2 id="section-3-2-heading">3.2 Landauer’s principle and quantum erasure</h2>
-<h3>3.2.1 The thermodynamic price of resetting a qubit</h3>
-<p>Suppose a finite memory \(M\) has already recorded data and now needs to be cleared so the agent can learn something new. Resetting an arbitrary state \(\rho_M\) back to a fixed reference state \(\ketbra{0}{0}\) is a many-to-one logical operation: two distinct inputs (\(\ket{0}\) and \(\ket{1}\)) map to the same output (\(\ket{0}\)). Because microscopic unitary evolution is strictly one-to-one (bijective), a memory cannot be erased in isolation.</p>
-<p>Instead, erasure couples \(M\) to a thermal reservoir \(R\) at temperature \(T\) under a joint unitary \(U_{MR}\). By unitarity, the total entropy \(S(\rho_{MR})\) cannot decrease, and standard quantum thermodynamics gives <strong>Landauer’s bound</strong>:</p>
-\[\Delta Q_R \ge k_B T \, \Delta S_M = k_B T \bigl(S(\rho_M^{\text{initial}}) - S(\rho_M^{\text{final}})\bigr).\]
-<p>For a maximally mixed single-bit memory (\(S(\rho_M^{\text{initial}}) = \ln 2\)) reset to a pure state (\(S(\rho_M^{\text{final}}) = 0\)), the heat dissipated into the reservoir satisfies</p>
-\[W_{\text{erase}} \ge \Delta Q_R \ge k_B T \ln 2.\]
-<p>Notice how quantum mechanics and thermodynamics lock together here: unitary evolution preserves global information, so clearing a local memory necessarily pushes entropy out into the environment as heat. Thinking, forgetting, and updating beliefs are physical, dissipative processes.</p>
+<p class="qp-intuition">Because microscopic unitarity is strictly reversible, clearing a finite memory cannot destroy information—it must export entropy into a thermal reservoir as heat \(\ge k_B T \ln 2\) per bit.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Reversible unitary gate</h4>
+<ul>
+<li>One-to-one (bijective) map on the closed Hilbert space.</li>
+<li>Preserves global von Neumann entropy \(S(\rho_{MR})\).</li>
+<li>Cannot map both \(\ket{0}\) and \(\ket{1}\) onto \(\ket{0}\) alone.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Memory erasure (Landauer)</h4>
+<ul>
+<li>Couples \(M\) to thermal bath \(R\) at temperature \(T\).</li>
+<li>Exports \(\Delta Q_R \ge k_B T(S_{\mathrm{init}} - S_{\mathrm{final}})\).</li>
+<li>Resetting 1 maximally mixed bit costs \(W_{\mathrm{erase}} \ge k_B T \ln 2\).</li>
+</ul>
+</div>
+</div>
+<h3>The thermodynamic price of resetting a qubit</h3>
+<p>Resetting an unknown memory \(\rho_M\) back to \(\ketbra{0}{0}\) is logically many-to-one. Coupling \(M\) to a reservoir \(R\) at temperature \(T\) enforces <strong>Landauer's bound</strong>: \(\Delta Q_R \ge k_B T\,\Delta S_M\), or at least \(k_B T \ln 2\) per erased maximally mixed bit. Forgetting and updating beliefs are unavoidably dissipative physical acts.</p>
 <div class="exercise"><p><strong>Worked check 3.2.</strong> If an agent erases a 3-qubit register initially in the maximally mixed state \(I_8/8\) at temperature \(T\), what is the minimum heat dissipated?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The initial entropy is \(\ln 8 = 3\ln 2\) (or 3 bits). Resetting to \(\ket{000}\) dissipates at least \(\Delta Q_R \ge 3 k_B T \ln 2\).</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Landauer's bound links unitary reversibility directly to the heat cost \(k_B T \ln 2\) of resetting each bit of memory.</p>
+<aside aria-label="Try it 3.2" class="qp-try-it"><p><strong>Try it (3.2):</strong> Compute the minimum Landauer heat to reset a 1-bit memory at \(T = 300\,\mathrm{K}\) in joules.</p></aside>
 </section>
-
-<section class="book-section" id="section-3-3" aria-labelledby="section-3-3-heading">
+<section aria-labelledby="section-3-3-heading" class="book-section" id="section-3-3">
 <h2 id="section-3-3-heading">3.3 Maxwell’s demon and the arrow of observation</h2>
-<h3>3.3.1 Why acquiring and using information respects the second law</h3>
-<p>In 1867, Maxwell imagined a microscopic intelligent being—a “demon”—that measures gas molecules and sorts fast from slow without doing mechanical work, apparently lowering total entropy. Quantum information thermodynamics resolves the paradox cleanly by treating the demon’s memory as a physical quantum register \(M\).</p>
-<p>During a feedback cycle, the demon acquires \(I(S:M)\) mutual information about the system \(S\), allowing it to extract work up to \(W_{\text{ext}} \le k_B T \, I(S:M)\). At that moment, the system’s entropy drops, but the demon’s memory is now correlated and disordered. To run a true cycle—returning \(M\) to its ready state \(\ket{0}_M\)—Landauer’s principle demands at least \(W_{\text{erase}} \ge k_B T \, I(S:M)\) of work to dump that entropy into the bath. Across a full cycle,</p>
-\[W_{\text{net}} = W_{\text{ext}} - W_{\text{erase}} \le 0.\]
-<p>This insight anchors the <strong>arrow of observation</strong>. An agent remembers the past rather than the future because forming a stable record and resetting memory to acquire the next record are coupled to irreversible entropy export into a low-entropy cosmic past. Every observing, learning, and conscious system is fundamentally a far-from-equilibrium open system powered by a free-energy gradient.</p>
+<p class="qp-intuition">A demon can extract up to \(k_B T I(S:M)\) of work using correlations—but must pay at least that much to reset its memory, locking every learning agent to a free-energy gradient.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Single feedback step</h4>
+<ul>
+<li>Acquires \(I(S:M)\) information using a clean tape \(\ket{0}^{\otimes N}\).</li>
+<li>Extracts work \(W_{\mathrm{ext}} \le k_B T I(S:M)\).</li>
+<li>Consumes the tape's pre-prepared low entropy.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Closed thermodynamic cycle</h4>
+<ul>
+<li>Must reset \(M\) back to \(\ket{0}_M\) at cost \(W_{\mathrm{erase}} \ge k_B T I(S:M)\).</li>
+<li>Net work: \(W_{\mathrm{net}} = W_{\mathrm{ext}} - W_{\mathrm{erase}} \le 0\).</li>
+<li>Respects the second law strictly.</li>
+</ul>
+</div>
+</div>
+<h3>Why acquiring and using information respects the second law</h3>
+<p>Treating Maxwell's demon as a physical register \(M\) closes the loop cleanly: work gained from feedback never exceeds the Landauer cost of resetting \(M\) for the next cycle. Remembering the past rather than the future reflects the same thermodynamic arrow—every observing mind is an open far-from-equilibrium system exporting entropy.</p>
 <div class="exercise"><p><strong>Worked check 3.3.</strong> Why can a demon extract positive work during a <em>single</em> one-shot step if it starts with a clean \(\ket{0}^{\otimes N}\) tape of unused memory?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>A clean \(\ket{0}^{\otimes N}\) tape is itself a low-entropy thermodynamic fuel (worth \(k_B T \ln 2\) of free energy per bit). The demon is consuming that pre-prepared negentropy, not violating the second law.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Across a closed cycle, feedback work never beats Landauer erasure cost—anchoring observation firmly to the arrow of time.</p>
+<aside aria-label="Try it 3.3" class="qp-try-it"><p><strong>Try it (3.3):</strong> Write the full cycle balance \(W_{\mathrm{net}} = W_{\mathrm{ext}} - W_{\mathrm{erase}}\) when an agent acquires \(2\) bits of mutual information.</p></aside>
 </section>
-
 <section class="book-section" id="further-reading"><h2>Sources and further reading</h2><ul><li><a href="https://arxiv.org/abs/1401.6621">Juan M. R. Parrondo, Jordan M. Horowitz, and Takahiro Sagawa, Thermodynamics of information</a>. Modern review connecting Landauer’s principle, Maxwell’s demon, and quantum feedback control.</li><li><a href="https://arxiv.org/abs/1012.3827">Lidia del Rio et al., The thermodynamic meaning of negative entropy</a>. Shows how quantum correlations modify erasure costs when an observer holds side information.</li></ul></section>

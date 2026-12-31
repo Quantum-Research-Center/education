@@ -18,7 +18,56 @@ from asset_versions import version_pages
 from site_navigation import COURSE_NAV, course_bits
 META=json.loads((ROOT/'chapters.json').read_text())
 SUMMARIES=chapter_summary.load(ROOT,{m[0] for m in META})
+OBJECTIVES=json.loads((ROOT/'content/objectives.json').read_text()) if (ROOT/'content/objectives.json').is_file() else None
 def esc(s):return html.escape(str(s),quote=True)
+
+def _build_blueprint():
+ by_stem={};parts_cfg=[]
+ if not OBJECTIVES or 'parts' not in OBJECTIVES:return by_stem,parts_cfg
+ numbered=[m[0] for m in META if m[0][:2].isdigit()]
+ idx=0
+ for p_num,p in enumerate(OBJECTIVES['parts'],1):
+  stems=[]
+  for mod in p.get('modules',[]):
+   if idx<len(numbered):
+    stem=numbered[idx];stems.append(stem)
+    by_stem[stem]=dict(part_num=p_num,part_id=p['id'],part_title=p['title'],colour=p.get('colour','--blue'),module=mod)
+    idx+=1
+  parts_cfg.append(dict(id=p['id'],title=p['title'],colour=p.get('colour','--blue'),chapters=stems))
+ return by_stem,parts_cfg
+
+BLUEPRINT_BY_STEM,PARTS_CFG=_build_blueprint()
+COMPANION_BRIDGES={
+ '02-boolean-reversible-computation':('../algorithms/02-phase-encoding.html','Quantum Algorithms Ch. 02 (Clean Uncomputation & Phase Oracles)'),
+ '07-queries-phase-kickback':('../programming/08-deutsch-jozsa.html','Quantum Programming Ch. 08 (Deutsch–Jozsa in Qiskit)'),
+ '09-amplitude-amplification':('../algorithms/04-amplitude-manipulation.html','Quantum Algorithms Ch. 04 (Amplitude Manipulation & Estimation)'),
+}
+
+def chapter_objective_card(stem):
+ info=BLUEPRINT_BY_STEM.get(stem)
+ if not info:return ''
+ mod=info['module']
+ items=''.join(
+  f'<li><strong>{esc(s["title"])}:</strong> {esc(s["objective"])}'
+  +(f' <em>(Try it: {esc(s["deliverable"])})</em>' if s.get('deliverable') else '')
+  +'</li>'
+  for s in mod.get('sections',[])
+ )
+ bridge=''
+ if stem in COMPANION_BRIDGES:
+  href,label=COMPANION_BRIDGES[stem]
+  bridge=f'<p class="qa-qiskit-bridge">Next-step companion: <a href="{esc(href)}">{esc(label)} →</a></p>'
+ return (
+  f'<div class="qp-ch-obj" style="--swatch:var({esc(info["colour"])})">'
+  f'<div class="qp-ch-obj-meta">'
+  f'<span>Part {info["part_num"]} · {esc(info["part_title"])}</span>'
+  f'<span class="qp-ch-obj-pill">{esc(mod.get("level","Recognize"))}</span>'
+  f'</div>'
+  f'<p><strong>Chapter objective:</strong> {esc(mod.get("objective",""))}</p>'
+  f'<ul>{items}</ul>'
+  f'{bridge}'
+  f'</div>'
+ )
 def chapter_redirect(previous,target):
  """Preserve topic bookmarks when a numbered chapter moves."""
  renumber={'07-amplitude-amplification':(7,9),'08-circuits-universality':(8,8),'05-composite-systems':(5,6),'06-queries-phase-kickback':(6,7),'07-circuits-universality':(7,8),'08-amplitude-amplification':(8,9),'09-complexity-advantage':(9,10)}
@@ -28,9 +77,14 @@ def chapter_redirect(previous,target):
   script=f'<script>location.replace({json.dumps(target+".html")}+location.hash.replace(/^#(topic|section)-{old}-/,"#$1-{new}-"));</script>'
  return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter moved</title><link rel="canonical" href="https://quantumresearch.center/education/computing/{target}.html">{script}<meta http-equiv="refresh" content="0;url={target}.html"></head><body><main><h1>Chapter moved</h1><p>The book has been reorganized. <a href="{target}.html">Continue to the revised book</a>.</p></main></body></html>'
 def navigation(current,data):
- pieces=['<a class="book-home" href="index.html">Quantum Computing<span>From classical to quantum</span></a><a class="nav-introduction" href="index.html">About this book</a>']
+ pieces=['<a class="book-home" href="index.html">Quantum Computing<span>Four parts from classical logic to quantum advantage</span></a><a class="nav-introduction" href="index.html">About this book</a>']
+ last_part=None
  for i,(meta,m) in enumerate(zip(META,data)):
   stem,title,*_=meta
+  info=BLUEPRINT_BY_STEM.get(stem)
+  if info and info['part_id']!=last_part:
+   last_part=info['part_id']
+   pieces.append(f'<p class="nav-part" style="--swatch:var({esc(info["colour"])})">Part {info["part_num"]} · {esc(info["part_title"])}</p>')
   badge = 'A–E' if stem == 'appendices' else ('HW' if stem == 'assignments' else ('EX' if stem == 'exams' else str(i+1).zfill(2)))
   is_open = 'open' if (current == stem or (stem == 'assignments' and current.startswith('assignment-')) or (stem == 'exams' and current.startswith('exam-'))) else ''
   start_label = "Assignments directory" if stem=="assignments" else ("Examinations directory" if stem=="exams" else "Chapter overview")
@@ -66,9 +120,9 @@ def inline_figures(soup):
   img.replace_with(BeautifulSoup(svg,'html.parser'))
 def shell(stem,title,body,data,styles=(),scripts=(),classes=()):
  _logo,_crumbs=course_bits('computing','Quantum Computing',stem,title)
- css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../shared/slides.css','../shared/classical.css','../shared/math.css',*styles,*(['../shared/topic-map.css'] if stem=='index' or stem in {m[0] for m in META} else []),'../shared/book.css','../../styles.css','../shared/learning.css']))
+ css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../shared/slides.css','../shared/classical.css','../shared/math.css',*styles,*(['../shared/topic-map.css'] if stem=='index' or stem in {m[0] for m in META} else []),'../shared/book.css','../../styles.css','../shared/learning.css','../shared/minimal-reader.css']))
  css+='<link rel="stylesheet" href="assets/reader.css">'
- js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js',*scripts,'assets/experiments.js','assets/search-index.js','assets/book.js','assets/chapter-mindmap.js','../shared/learning.js'])
+ js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js',*scripts,'assets/experiments.js','assets/search-index.js','assets/book.js','assets/chapter-mindmap.js','../shared/qp-mindmap.js','../shared/qp-practice.js','assets/qc-labs.js','../shared/learning.js'])
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Quantum computing from classical computation and logic to quantum states, circuits, and algorithms, by Mithilesh Kumar."><title>{esc(title)} · Quantum Computing</title><link rel="icon" href="../../icons/icon.svg"><link rel="canonical" href="https://quantumresearch.center/education/computing/{"" if stem=="index" else stem+".html"}"><script src="../../assets/theme.js"></script><script src="../../navigation.js"></script>{css}{js}</head>
 <body class="ebook {' '.join(classes)}" data-chapter="{stem}"><a class="skip-link" href="#main">Skip to content</a>
@@ -138,8 +192,9 @@ def main():
   for paragraph in ([continuation] if isinstance(continuation,str) else continuation): opening+=f'<p>{esc(paragraph)}</p>'
   intro_continuation=f'<p>{esc(manifest["intro_continuation"])}</p>' if manifest.get('intro_continuation') else ''
   slide_link=(f'<p class="chapter-slides"><a href="{stem}-slides.html">Presentation slides <span aria-hidden="true">↗</span></a><span>{slide_counts[stem]} slides · Fullscreen presentation or print to PDF</span></p>' if stem in slide_counts else '')
-  kicker = "Quantum Computing · Appendices" if stem=="appendices" else ("Quantum Computing · Assignments" if stem=="assignments" else ("Quantum Computing · Exams" if stem=="exams" else f"Quantum Computing · Chapter {i+1:02}"))
-  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{kicker}</p><h1>{title}</h1>{chapter_banner(stem)}{render_chapter_map(title,manifest)}{slide_link}{opening}{f'<p class="chapter-subtitle">{subtitle}</p>' if subtitle else ""}<p class="chapter-intro">{intro}</p>{intro_continuation}{f'<p class="reading-prompt">{prompt}</p>' if prompt else ""}<details class="chapter-contents"><summary>In this chapter · {contents_label}</summary><ol>{toc}</ol></details></header>'+learning.guide(stem)+str(soup)+chapter_summary.render(SUMMARIES.get(stem))+learning.exercises(stem,index,title)
+  part_info=BLUEPRINT_BY_STEM.get(stem)
+  kicker = "Quantum Computing · Appendices" if stem=="appendices" else ("Quantum Computing · Assignments" if stem=="assignments" else ("Quantum Computing · Exams" if stem=="exams" else (f'Quantum Computing · Part {part_info["part_num"]} · Chapter {i+1:02}' if part_info else f"Quantum Computing · Chapter {i+1:02}")))
+  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{kicker}</p><h1>{title}</h1>{chapter_banner(stem)}{render_chapter_map(title,manifest)}{slide_link}{opening}{f'<p class="chapter-subtitle">{subtitle}</p>' if subtitle and not part_info else ""}<p class="chapter-intro">{intro}</p>{intro_continuation}{chapter_objective_card(stem)}{f'<p class="reading-prompt">{prompt}</p>' if prompt else ""}<details class="chapter-contents"><summary>In this chapter · {contents_label}</summary><ol>{toc}</ol></details></header>'+learning.guide(stem)+str(soup)+chapter_summary.render(SUMMARIES.get(stem))+learning.exercises(stem,index,title)
   prev=META[i-1] if i else None; nxt=META[i+1] if i+1<len(META) else None
   links=(f'<a rel="prev" href="{prev[0]}.html"><small>Previous chapter</small>{prev[1]} ←</a>' if prev else '<a href="index.html"><small>Book overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt[0]}.html"><small>Next chapter</small>{nxt[1]} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Book contents →</a>')
   body='<nav class="chapter-pagination chapter-pagination-top" aria-label="Chapter navigation, top of page">'+links+'</nav>'+body+'<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'
@@ -187,6 +242,15 @@ def main():
   book_key='qc',
   landing_map=dict(
    colour='--blue',
+   parts=PARTS_CFG,
+   links=[
+    ('02-boolean-reversible-computation', '07-queries-phase-kickback'),
+    ('03-amplitudes-interference', '07-queries-phase-kickback'),
+    ('04-states-measurement', '06-composite-systems'),
+    ('06-composite-systems', '08-circuits-universality'),
+    ('07-queries-phase-kickback', '09-amplitude-amplification'),
+    ('09-amplitude-amplification', '10-complexity-advantage'),
+   ],
    actions=[('Map and slides', 'explore.html'), ('Study guide', 'study-guide.html'), ('Glossary', 'glossary.html')],
   ),
  )

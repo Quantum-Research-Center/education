@@ -19,4 +19,17 @@
 <p>A flag is not a correction by itself. The full syndrome-and-flag record must distinguish every harmful logical class permitted by the chosen fault budget. Similarly, repeating a syndrome measurement can protect against a wrong recorded bit but does not automatically repair correlated data errors that the measurement circuit created. Each method needs a circuit-specific proof.</p>
 <p>A useful audit for a distance-three gadget is to enumerate each location at which one fault may occur, propagate representative Pauli components through the remaining Clifford circuit, and group cases by the observable record. For cases sharing a record, verify that the proposed correction leaves only an allowed residual error and does not create an ambiguous logical action. Also check propagation of one incoming data error through a fault-free gadget. Composing these properties requires a consistent treatment of which neighboring correction steps belong to each logical operation.</p>
 <p>The general theory, including stronger multi-fault conditions and composition into arbitrarily long computations, is developed in <a href="https://arxiv.org/abs/0904.2557">Gottesman’s fault-tolerance lectures</a>. Here we have identified what must be verified, not certified an unspecified flag circuit. Next we face another limitation: the safest gates do not automatically supply every logical operation we need.</p>
-<div class="exercise"><p><strong>Worked check 8.3.</strong> Why is “the flag clicks whenever an ancilla fails” neither necessary nor sufficient as a design claim?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Not every ancilla fault is harmful, so flagging all of them is unnecessary. A click also does not identify a unique correction. What matters is that each syndrome-and-flag record supports a safe recovery for all faults compatible with it, under the declared fault budget.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Use Shor/flag qubits and repeated rounds to catch dangerous multi-qubit hook errors during measurement.</p><aside aria-label="Try it 8.3" class="qp-ch-obj"><p><strong>Try it (8.3):</strong> Explain how a single flag qubit detects a weight-2 fault during a 4-body check.</p></aside></section>
+<div class="exercise"><p><strong>Worked check 8.3.</strong> Why is “the flag clicks whenever an ancilla fails” neither necessary nor sufficient as a design claim?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Not every ancilla fault is harmful, so flagging all of them is unnecessary. A click also does not identify a unique correction. What matters is that each syndrome-and-flag record supports a safe recovery for all faults compatible with it, under the declared fault budget.</p></details></div><figure class="qa-practice-box" id="qec-practice-ch8">
+  <div class="qa-practice-head">
+    <strong>Randomized Drill · Fault Propagation, Transversal Gates &amp; Audit</strong>
+    <div class="qa-practice-controls">
+      <button type="button" data-action="new">New problem</button>
+      <button type="button" data-action="hint">Show hint</button>
+      <button type="button" data-action="answer">Show solution</button>
+    </div>
+  </div>
+  <div class="qa-practice-prompt"></div>
+  <div class="qa-practice-hint" hidden></div>
+  <div class="qa-practice-answer" hidden></div>
+</figure>
+<p class="qp-takeaway"><strong>Takeaway</strong> Use Shor/flag qubits and repeated rounds to catch dangerous multi-qubit hook errors during measurement.</p><aside aria-label="Try it 8.3" class="qp-ch-obj"><p><strong>Try it (8.3):</strong> Explain how a single flag qubit detects a weight-2 fault during a 4-body check.</p></aside></section>

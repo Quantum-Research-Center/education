@@ -27,8 +27,6 @@ COURSE = Course(book_key='qf',
     resources='<nav class="book-resources" aria-label="Related courses"><a href="../qubit-mechanics/index.html">Qubit Mechanics</a><a href="../information/index.html">Quantum Information</a><a href="../computing/index.html">Quantum Computing</a></nav>',
     search_example='local tomography, Bloch ball, or Gleason',
     guide=FOIL_GUIDE,
-    styles=('assets/foundations.css',),
-    scripts=('assets/foundations.js',),
     landing_map=dict(
         parts=[
             dict(

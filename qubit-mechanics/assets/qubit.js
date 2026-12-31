@@ -528,6 +528,7 @@
   function initChapterMindMaps() {
     const NS = 'http://www.w3.org/2000/svg';
     document.querySelectorAll('.chapter-header > .chapter-topic-map').forEach((nav) => {
+      if (nav.classList.contains('is-obsidian')) return;
       const rootEl = nav.querySelector('.topic-map-root');
       const branchEls = [...nav.querySelectorAll('.topic-map-branch')];
       if (!rootEl || !branchEls.length) return;
@@ -741,12 +742,357 @@
     });
   }
 
+  // ================= LEVEL-3 CAUSAL FAILURE-MODE LABS & AUDIT DRILLS =================
+  const NS_SVG = 'http://www.w3.org/2000/svg';
+  const PAL = { blue: '#246593', teal: '#2b6e6d', violet: '#6b4c9a', emerald: '#2f7a5a', amber: '#a64d26', coral: '#b43b4e' };
+  const elS = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS_SVG, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const txtS = (svg, x, y, text, attrs = {}) => {
+    const t = elS('text', Object.assign({ x, y, 'font-family': 'var(--sans, system-ui, sans-serif)', 'font-size': 12, fill: 'var(--ink, #272c30)' }, attrs), svg);
+    t.textContent = text;
+    return t;
+  };
+  const texCache = new Map();
+  function mathS(svg, x, y, tex, opts = {}) {
+    const size = opts.size || 12.5, anchor = opts.anchor || 'middle', color = opts.color || 'var(--ink, #272c30)';
+    const g = elS('g', { transform: `translate(${x}, ${y})`, style: `color:${color}` }, svg);
+    const place = (eq) => {
+      if (!eq) return;
+      const vb = (eq.getAttribute('viewBox') || '0 0 1000 1000').split(/\s+/).map(Number);
+      const scale = size / 820;
+      const w = vb[2] * scale, h = vb[3] * scale;
+      const ox = anchor === 'middle' ? -w / 2 : (anchor === 'end' ? -w : 0);
+      const inner = elS('g', { transform: `translate(${ox.toFixed(1)}, ${(-h * 0.35).toFixed(1)}) scale(${scale.toFixed(5)})` });
+      [...eq.childNodes].forEach(ch => inner.appendChild(ch.cloneNode(true)));
+      g.innerHTML = '';
+      g.appendChild(inner);
+    };
+    if (texCache.has(tex)) { place(texCache.get(tex)); return g; }
+    const run = () => {
+      if (!window.MathJax || !MathJax.tex2svgPromise) return;
+      MathJax.tex2svgPromise(tex, { display: false }).then((node) => {
+        const eq = node.querySelector('svg');
+        if (eq) { texCache.set(tex, eq); place(eq); }
+      }).catch(() => {});
+    };
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(run);
+    else setTimeout(run, 250);
+    return g;
+  }
+  function setLabReadout(el, html) {
+    if (!el) return;
+    el.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {});
+  }
+
+  // L3 Lab 1 (Ch 2): Break Conjugate Linearity
+  function initLabInnerBreak(fig) {
+    const W = 720, H = 216;
+    const svg = fig.querySelector('svg.qm-lab-svg');
+    const readout = fig.querySelector('.qm-lab-readout');
+    const btns = [...fig.querySelectorAll('[data-mode]')];
+    const bIn = fig.querySelector('[data-control="b"]');
+    const bOut = fig.querySelector('[data-val="b"]');
+    let mode = 'hermitian';
+
+    function draw() {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = '';
+      const b = Number(bIn ? bIn.value : 1);
+      if (bOut) bOut.textContent = b.toFixed(2);
+      btns.forEach(bt => bt.setAttribute('aria-pressed', String(bt.dataset.mode === mode)));
+
+      const val = mode === 'hermitian' ? (1 + b * b) : (1 - b * b);
+      const brokenZero = mode === 'broken' && Math.abs(val) < 1e-6;
+      const brokenNeg = mode === 'broken' && val < -1e-6;
+      const col = mode === 'hermitian' ? PAL.emerald : (val > 1e-6 ? PAL.amber : PAL.coral);
+
+      elS('rect', { x: 14, y: 12, width: 692, height: 192, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.28 }, svg);
+      const formula = mode === 'hermitian'
+        ? `\\braket{v}{v} = |1|^2 + |${b.toFixed(2)}i|^2 = 1 + ${(b * b).toFixed(2)} = ${val.toFixed(2)}`
+        : `v\\cdot v = 1^2 + (${b.toFixed(2)}i)^2 = 1 - ${(b * b).toFixed(2)} = ${val.toFixed(2)}`;
+      mathS(svg, 360, 40, formula, { size: 14, color: col });
+
+      // Signed bar centered at x = 360
+      const cx = 360, by = 92, bh = 32, scale = 55;
+      elS('line', { x1: 60, y1: by + bh / 2, x2: 660, y2: by + bh / 2, stroke: 'var(--line-strong, #c4d1dc)', 'stroke-width': 1.2 }, svg);
+      elS('line', { x1: cx, y1: by - 12, x2: cx, y2: by + bh + 12, stroke: 'var(--ink, #272c30)', 'stroke-width': 1.5 }, svg);
+      txtS(svg, cx, by + bh + 26, '0', { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)' });
+      txtS(svg, cx - 220, by + bh + 26, 'Negative (impossible length!)', { 'text-anchor': 'middle', 'font-size': 11.5, fill: PAL.coral });
+      txtS(svg, cx + 220, by + bh + 26, 'Positive squared norm', { 'text-anchor': 'middle', 'font-size': 11.5, fill: PAL.emerald });
+
+      const w = Math.abs(val) * scale;
+      if (w > 1) {
+        elS('rect', { x: val >= 0 ? cx : cx - w, y: by, width: Math.min(280, w), height: bh, rx: 5, fill: col, 'fill-opacity': 0.85 }, svg);
+      } else {
+        elS('circle', { cx, cy: by + bh / 2, r: 8, fill: PAL.coral, stroke: '#ffffff', 'stroke-width': 2 }, svg);
+      }
+
+      const verdict = mode === 'hermitian'
+        ? `\\text{Norm }\\|v\\| = \\sqrt{${val.toFixed(2)}} = ${Math.sqrt(val).toFixed(2)} > 0`
+        : (brokenZero ? '\\text{COLLAPSE: } v \\neq 0 \\text{ has length } 0!' : (brokenNeg ? `\\text{BROKEN: } \\sqrt{${val.toFixed(2)}} \\text{ is imaginary!}` : `\\text{Accidentally positive only because } b < 1`));
+      mathS(svg, 360, 178, verdict, { size: 12.5, color: col });
+
+      setLabReadout(readout, mode === 'hermitian'
+        ? `<strong>Valid Hermitian inner product:</strong> conjugating the first slot makes \\(\\bar v_2 v_2 = (-${b.toFixed(2)}i)(${b.toFixed(2)}i) = +${(b * b).toFixed(2)}\\), guaranteeing \\(\\|v\\| = ${Math.sqrt(val).toFixed(2)} &gt; 0\\).`
+        : brokenZero
+          ? `<strong>Failure at \\(b = 1\\):</strong> the nonzero vector \\(v = (1, i)\\) collapses to length \\(0\\)—normalization \\(v/\\|v\\|\\) divides by zero!`
+          : brokenNeg
+            ? `<strong>Failure at \\(b = ${b.toFixed(2)}\\):</strong> squared length is \\(${val.toFixed(2)} &lt; 0\\), giving an imaginary norm and negative probabilities.`
+            : `<strong>Hidden trap:</strong> the broken bilinear rule only looks positive while \\(b &lt; 1\\). Slide \\(b \\ge 1\\) to watch positivity collapse.`);
+    }
+    btns.forEach(bt => bt.addEventListener('click', () => { mode = bt.dataset.mode; draw(); }));
+    if (bIn) bIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // L3 Lab 2 (Ch 5): Global vs Relative Phase Invariance
+  function initLabPhaseInvariance(fig) {
+    const W = 720, H = 224;
+    const svg = fig.querySelector('svg.qm-lab-svg');
+    const readout = fig.querySelector('.qm-lab-readout');
+    const gIn = fig.querySelector('[data-control="gamma"]');
+    const pIn = fig.querySelector('[data-control="phi"]');
+    const gOut = fig.querySelector('[data-val="gamma"]');
+    const pOut = fig.querySelector('[data-val="phi"]');
+
+    function draw() {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = '';
+      const gDeg = Number(gIn ? gIn.value : 0), pDeg = Number(pIn ? pIn.value : 0);
+      if (gOut) gOut.textContent = `${gDeg}°`;
+      if (pOut) pOut.textContent = `${pDeg}°`;
+      const gRad = gDeg * Math.PI / 180, pRad = pDeg * Math.PI / 180;
+
+      // Left: Complex plane arrows for alpha and beta
+      elS('rect', { x: 14, y: 12, width: 256, height: 200, rx: 8, fill: PAL.blue, 'fill-opacity': 0.04, stroke: PAL.blue, 'stroke-opacity': 0.24 }, svg);
+      mathS(svg, 142, 32, '\\text{Amplitudes in }\\mathbb{C}', { size: 12, color: PAL.blue });
+      const cx = 142, cy = 122, R = 58;
+      elS('circle', { cx, cy, r: R, fill: 'var(--card, #ffffff)', stroke: 'var(--line-strong, #c4d1dc)', 'stroke-width': 1.2 }, svg);
+      elS('line', { x1: cx - R - 8, y1: cy, x2: cx + R + 8, y2: cy, stroke: 'var(--line-strong, #c4d1dc)' }, svg);
+      elS('line', { x1: cx, y1: cy - R - 8, x2: cx, y2: cy + R + 8, stroke: 'var(--line-strong, #c4d1dc)' }, svg);
+      const ax = cx + R * Math.cos(gRad), ay = cy - R * Math.sin(gRad);
+      const bx = cx + R * Math.cos(gRad + pRad), by = cy - R * Math.sin(gRad + pRad);
+      elS('line', { x1: cx, y1: cy, x2: ax, y2: ay, stroke: PAL.blue, 'stroke-width': 2.6 }, svg);
+      elS('circle', { cx: ax, cy: ay, r: 4.5, fill: PAL.blue }, svg);
+      elS('line', { x1: cx, y1: cy, x2: bx, y2: by, stroke: PAL.violet, 'stroke-width': 2.6 }, svg);
+      elS('circle', { cx: bx, cy: by, r: 4.5, fill: PAL.violet }, svg);
+      mathS(svg, 142, 198, `\\gamma=${gDeg}^\\circ\\;\\text{(both)},\\;\\;\\phi=${pDeg}^\\circ\\;\\text{(gap)}`, { size: 11.5, color: 'var(--muted)' });
+
+      // Right: Measurement probabilities in Z, X, Y bases (strictly independent of gamma!)
+      elS('rect', { x: 286, y: 12, width: 420, height: 200, rx: 8, fill: 'var(--card, #ffffff)', stroke: 'var(--line-strong, #c4d1dc)', 'stroke-opacity': 0.7 }, svg);
+      mathS(svg, 496, 32, '\\text{Observable probabilities across }Z,\\;X,\\;Y\\text{ bases}', { size: 12, color: 'var(--ink)' });
+
+      const pZ0 = 0.5;
+      const pXp = 0.5 * (1 + Math.cos(pRad));
+      const pYp = 0.5 * (1 + Math.sin(pRad));
+      const bars = [
+        { lbl: '\\Pr[0]_Z', p: pZ0, col: PAL.blue },
+        { lbl: '\\Pr[+]_X', p: pXp, col: PAL.emerald },
+        { lbl: '\\Pr[+i]_Y', p: pYp, col: PAL.violet },
+      ];
+      bars.forEach((b, i) => {
+        const y = 66 + i * 44;
+        mathS(svg, 344, y + 10, b.lbl, { size: 12, anchor: 'end', color: b.col });
+        elS('rect', { x: 358, y, width: 254, height: 22, rx: 5, fill: 'var(--muted)', 'fill-opacity': 0.14 }, svg);
+        elS('rect', { x: 358, y, width: Math.max(2, 254 * b.p), height: 22, rx: 5, fill: b.col, 'fill-opacity': 0.86 }, svg);
+        txtS(svg, 622, y + 15, `${(b.p * 100).toFixed(1)}%`, { 'font-size': 12, 'font-weight': 700, fill: b.col });
+      });
+
+      setLabReadout(readout, `<strong>Physical invariance:</strong> at \\(\\gamma = ${gDeg}^\\circ,\\; \\phi = ${pDeg}^\\circ\\), \\(\\Pr[+]_X = ${(pXp * 100).toFixed(1)}\\%\\) and \\(\\Pr[+i]_Y = ${(pYp * 100).toFixed(1)}\\%\\). Scrub \\(\\gamma\\) freely—not a single bar moves!`);
+    }
+    if (gIn) gIn.addEventListener('input', draw);
+    if (pIn) pIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // L3 Lab 3 (Ch 8): Entanglement Determinant & Schmidt Rank Threshold
+  function initLabEntangleDet(fig) {
+    const W = 720, H = 224;
+    const svg = fig.querySelector('svg.qm-lab-svg');
+    const readout = fig.querySelector('.qm-lab-readout');
+    const cIn = fig.querySelector('[data-control="c11"]');
+    const cOut = fig.querySelector('[data-val="c11"]');
+
+    function draw() {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = '';
+      const c11 = Number(cIn ? cIn.value : 1);
+      if (cOut) cOut.textContent = (c11 >= 0 ? '+' : '') + c11.toFixed(2);
+      const norm2 = 3 + c11 * c11;
+      const det = (c11 - 1) / norm2;
+      const absDet = Math.abs(det);
+      const disc = Math.sqrt(Math.max(0, 1 - 4 * absDet * absDet));
+      const l1sq = 0.5 * (1 + disc), l2sq = 0.5 * (1 - disc);
+      const purity = l1sq * l1sq + l2sq * l2sq;
+      const sep = absDet < 1e-6;
+      const col = sep ? PAL.emerald : PAL.violet;
+
+      // Left: 2x2 matrix M
+      elS('rect', { x: 14, y: 12, width: 280, height: 200, rx: 8, fill: col, 'fill-opacity': 0.04, stroke: col, 'stroke-opacity': 0.28 }, svg);
+      mathS(svg, 154, 34, '\\text{Amplitude matrix } M', { size: 12.5, color: col });
+      mathS(svg, 154, 108, `M = \\frac{1}{\\sqrt{${norm2.toFixed(2)}}}\\begin{pmatrix} 1 & 1 \\\\ 1 & ${c11.toFixed(2)} \\end{pmatrix}`, { size: 14, color: 'var(--ink)' });
+      mathS(svg, 154, 184, `\\det(M) = ${det.toFixed(3)}\\;\\;(${sep ? '\\text{Rank 1}' : '\\text{Rank 2}'})`, { size: 12.5, color: col });
+
+      // Right: Schmidt weights & reduced purity
+      elS('rect', { x: 310, y: 12, width: 396, height: 200, rx: 8, fill: 'var(--card, #ffffff)', stroke: 'var(--line-strong, #c4d1dc)', 'stroke-opacity': 0.7 }, svg);
+      mathS(svg, 508, 34, sep ? '\\text{Product state: }\\ket{+}\\ket{+}' : '\\text{Entangled state (non-factorable)}', { size: 12.5, color: col });
+
+      const rows = [
+        { lbl: '\\lambda_1^2', v: l1sq, c: PAL.blue },
+        { lbl: '\\lambda_2^2', v: l2sq, c: PAL.violet },
+        { lbl: '\\operatorname{tr}(\\rho_A^2)', v: purity, c: sep ? PAL.emerald : PAL.amber },
+      ];
+      rows.forEach((r, i) => {
+        const y = 66 + i * 44;
+        mathS(svg, 386, y + 10, r.lbl, { size: 12, anchor: 'end', color: r.c });
+        elS('rect', { x: 398, y, width: 222, height: 22, rx: 5, fill: 'var(--muted)', 'fill-opacity': 0.14 }, svg);
+        elS('rect', { x: 398, y, width: Math.max(2, 222 * r.v), height: 22, rx: 5, fill: r.c, 'fill-opacity': 0.86 }, svg);
+        txtS(svg, 630, y + 15, r.v.toFixed(3), { 'font-size': 12, 'font-weight': 700, fill: r.c });
+      });
+
+      setLabReadout(readout, sep
+        ? `<strong>Product threshold (\\(c_{11} = +1\\)):</strong> \\(\\det(M) = 0\\), Schmidt rank is \\(1\\), and each qubit is pure (\\(\\tr(\\rho_A^2) = 1.000\\)).`
+        : `<strong>Entangled (\\(c_{11} = ${c11.toFixed(2)}\\)):</strong> \\(\\det(M) = ${det.toFixed(3)} \\neq 0\\) forces Schmidt rank \\(2\\) and drops marginal purity to \\(\\tr(\\rho_A^2) = ${purity.toFixed(3)}\\).${Math.abs(c11 + 1) < 1e-6 ? ' At \\(c_{11}=-1\\) this is maximally entangled!' : ''}`);
+    }
+    if (cIn) cIn.addEventListener('input', draw);
+    draw();
+  }
+
+  // Randomized MathJax + "Audit & Falsify" Practice Generators (powered by shared/qp-practice.js)
+  function genQMCh2(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['ip', 'dirac', 'audit']) : mode;
+    if (t === 'ip') {
+      const a = pick([1, 2]), b = pick([1, 2, 3]);
+      return {
+        prompt: `Using the physics inner product (conjugate-linear in the first slot), compute \\(\\braket{u}{v}\\) for \\(u = (1, ${a}i)\\) and \\(v = (${b}, i)\\).`,
+        choices: [
+          { label: `\\(${b + a}\\)`, ok: true },
+          { label: `\\(${b - a}\\)`, ok: false },
+          { label: `\\(${b} + ${a}i\\)`, ok: false },
+          { label: `\\(${b} - ${a}i\\)`, ok: false },
+        ],
+        explain: `Conjugating the first vector gives \\(\\bar 1\\cdot ${b} + (-${a}i)(i) = ${b} + ${a} = ${b + a}\\).`,
+      };
+    }
+    if (t === 'dirac') {
+      return {
+        prompt: `For a unit vector \\(\\ket{u}\\), what kind of mathematical object is \\(\\ketbra{u}{u}\\), and what is \\((\\ketbra{u}{u})^2\\)?`,
+        choices: [
+          { label: 'An orthogonal projector satisfying \\(P_u^2 = P_u\\)', ok: true },
+          { label: 'A complex scalar equal to \\(1\\)', ok: false },
+          { label: 'A unitary gate satisfying \\(P_u^2 = I\\)', ok: false },
+          { label: 'Always the zero matrix', ok: false },
+        ],
+        explain: `\\(\\ketbra{u}{u}\\) is a rank-1 operator; since \\(\\braket{u}{u} = 1\\), \\((\\ketbra{u}{u})(\\ketbra{u}{u}) = \\ket{u}\\braket{u}{u}\\bra{u} = \\ketbra{u}{u}\\).`,
+      };
+    }
+    const audits = [
+      { claim: '“Since \\(\\|u+v\\|^2 = \\|u\\|^2 + \\|v\\|^2\\) in \\(\\mathbb C^2\\), the vectors \\(u\\) and \\(v\\) must be orthogonal.”', ans: 'False — it only proves \\(\\operatorname{Re}\\braket{u}{v} = 0\\) (counterexample: \\(u=(1,0),\\;v=(i,0)\\))', wrong: ['True — Pythagoras holds if and only if \\(\\braket{u}{v}=0\\)', 'False — it only holds when \\(u=v\\)', 'True in \\(\\mathbb C^2\\) but false in \\(\\mathbb R^2\\)'], exp: 'In a complex inner product space, \\(\\|u+v\\|^2 = \\|u\\|^2 + 2\\operatorname{Re}\\braket{u}{v} + \\|v\\|^2\\). Purely imaginary \\(\\braket{u}{v} = i\\) still satisfies Pythagoras!' },
+      { claim: '“For \\(v = (1, i)\\), the squared length is \\(1^2 + i^2 = 0\\), so \\(v\\) cannot be normalized.”', ans: 'False — omitting the conjugate broke positivity; \\(\\braket{v}{v} = |1|^2 + |i|^2 = 2\\)', wrong: ['True — complex vectors can have zero length', 'True — only real vectors can be normalized', 'False — its squared length is \\(1 - i\\)'], exp: 'The Hermitian norm uses \\(\\bar v_k v_k = |v_k|^2\\), giving \\(\\|v\\| = \\sqrt{2}\\), so \\(v/\\sqrt{2}\\) is a valid unit vector.' },
+    ];
+    const q = pick(audits);
+    return { prompt: `<strong>Audit &amp; falsify:</strong> ${q.claim}`, choices: [{ label: q.ans, ok: true }, ...q.wrong.map(w => ({ label: w, ok: false }))], explain: q.exp };
+  }
+
+  function genQMCh5(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['phase', 'bloch', 'audit']) : mode;
+    if (t === 'phase') {
+      const pairs = [
+        { a: '\\frac{1}{\\sqrt{2}}(\\ket{0}+i\\ket{1})', b: '\\frac{1}{\\sqrt{2}}(i\\ket{0}-\\ket{1})', same: true, exp: 'Multiplying the first state by global phase \\(i\\) gives \\(i\\ket{0} + i^2\\ket{1} = i\\ket{0} - \\ket{1}\\): identical physical state!' },
+        { a: '\\frac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})', b: '\\frac{1}{\\sqrt{2}}(\\ket{0}-\\ket{1})', same: false, exp: 'The sign flips only on \\(\\ket{1}\\): that is a relative phase of \\(\\pi\\), turning \\(\\ket{+}\\) into the orthogonal state \\(\\ket{-}\\).' },
+        { a: '\\ket{1}', b: '-\\ket{1}', same: true, exp: '\\(-1 = e^{i\\pi}\\) is a global phase on a single basis ket, so both represent the south pole.' },
+      ];
+      const p = pick(pairs);
+      return {
+        prompt: `Do \\(${p.a}\\) and \\(${p.b}\\) describe the same physical qubit state?`,
+        choices: [{ label: p.same ? 'Yes — they differ only by a global phase' : 'No — they differ by a physical relative phase', ok: true }, { label: p.same ? 'No — they differ by a physical relative phase' : 'Yes — they differ only by a global phase', ok: false }],
+        explain: p.exp,
+      };
+    }
+    if (t === 'bloch') {
+      const pts = [
+        { s: '\\ket{+i} = \\frac{1}{\\sqrt{2}}(\\ket{0}+i\\ket{1})', r: '(0, 1, 0)', w: ['(1, 0, 0)', '(0, 0, 1)', '(0, -1, 0)'], exp: '\\(\\langle X\\rangle = 0,\\; \\langle Y\\rangle = +1,\\; \\langle Z\\rangle = 0\\), placing \\(\\ket{+i}\\) on the \\(+y\\) axis.' },
+        { s: '\\ket{-} = \\frac{1}{\\sqrt{2}}(\\ket{0}-\\ket{1})', r: '(-1, 0, 0)', w: ['(1, 0, 0)', '(0, -1, 0)', '(0, 0, -1)'], exp: '\\(\\ket{-}\\) is the \\(-1\\) eigenstate of \\(X\\), so its Bloch vector is \\((-1, 0, 0)\\).' },
+        { s: '\\ket{1}', r: '(0, 0, -1)', w: ['(0, 0, 1)', '(-1, 0, 0)', '(0, 1, 0)'], exp: '\\(\\ket{1}\\) is the \\(-1\\) eigenstate of \\(Z\\), sitting at the south pole \\((0, 0, -1)\\).' },
+      ];
+      const q = pick(pts);
+      return { prompt: `What is the Bloch vector \\((\\langle X\\rangle, \\langle Y\\rangle, \\langle Z\\rangle)\\) of \\(${q.s}\\)?`, choices: [{ label: `\\(${q.r}\\)`, ok: true }, ...q.w.map(x => ({ label: `\\(${x}\\)`, ok: false }))], explain: q.exp };
+    }
+    return {
+      prompt: `<strong>Audit &amp; falsify:</strong> “Since \\(\\ket{+}\\) and \\(\\ket{-}\\) both give \\(50/50\\) outcomes in the \\(Z\\) basis, no experiment can tell them apart.”`,
+      choices: [
+        { label: 'False — they are orthogonal (antipodal on the Bloch sphere) and perfectly distinguished in the \\(X\\) basis', ok: true },
+        { label: 'True — identical \\(Z\\)-basis probabilities imply identical quantum states', ok: false },
+        { label: 'False — only a \\(Y\\)-basis measurement distinguishes them', ok: false },
+        { label: 'True — the minus sign is an unobservable global phase', ok: false },
+      ],
+      explain: 'The relative minus sign moves the Bloch vector from \\((+1,0,0)\\) to \\((-1,0,0)\\); measuring \\(X\\) separates them with \\(100\\%\\) certainty.',
+    };
+  }
+
+  function genQMCh8(mode, { pick }) {
+    const t = mode === 'mixed' ? pick(['det', 'schmidt', 'audit']) : mode;
+    if (t === 'det') {
+      const states = [
+        { s: '\\frac{1}{2}(\\ket{00}+\\ket{01}+\\ket{10}+\\ket{11})', sep: true, exp: '\\(\\det(M) = \\frac{1}{4}(1\\cdot 1 - 1\\cdot 1) = 0\\); it factors cleanly as \\(\\ket{+}\\ket{+}\\).' },
+        { s: '\\frac{1}{2}(\\ket{00}+\\ket{01}+\\ket{10}-\\ket{11})', sep: false, exp: '\\(\\det(M) = \\frac{1}{4}(1\\cdot(-1) - 1\\cdot 1) = -\\frac{1}{2} \\neq 0\\); it is maximally entangled.' },
+        { s: '\\frac{1}{2}(\\ket{00}-\\ket{01}-\\ket{10}+\\ket{11})', sep: true, exp: '\\(\\det(M) = \\frac{1}{4}(1\\cdot 1 - (-1)(-1)) = 0\\); it factors as \\(\\ket{-}\\ket{-}\\).' },
+        { s: '\\frac{1}{\\sqrt{3}}(\\ket{00}+\\ket{01}+\\ket{10})', sep: false, exp: '\\(\\det(M) = \\frac{1}{3}(1\\cdot 0 - 1\\cdot 1) = -\\frac{1}{3} \\neq 0\\); rank is \\(2\\), so it is entangled.' },
+      ];
+      const q = pick(states);
+      return {
+        prompt: `Use the determinant test on \\(M\\) to classify \\(\\ket{\\Psi} = ${q.s}\\):`,
+        choices: [{ label: q.sep ? 'Product state (\\(\\det M = 0\\), Schmidt rank \\(1\\))' : 'Entangled state (\\(\\det M \\neq 0\\), Schmidt rank \\(2\\))', ok: true }, { label: q.sep ? 'Entangled state (\\(\\det M \\neq 0\\), Schmidt rank \\(2\\))' : 'Product state (\\(\\det M = 0\\), Schmidt rank \\(1\\))', ok: false }],
+        explain: q.exp,
+      };
+    }
+    if (t === 'schmidt') {
+      return {
+        prompt: `Applying any local unitary \\(U_A \\otimes U_B\\) to a bipartite state \\(\\ket{\\Psi}\\) changes its Schmidt coefficients \\(\\{\\lambda_i\\}\\) how?`,
+        choices: [
+          { label: 'Not at all — Schmidt coefficients are local-unitary invariants', ok: true },
+          { label: 'Can reduce Schmidt rank from \\(2\\) to \\(1\\)', ok: false },
+          { label: 'Can turn a product state into a Bell state', ok: false },
+          { label: 'Multiplies each \\(\\lambda_i\\) by \\(\\det(U_A)\\)', ok: false },
+        ],
+        explain: 'Local unitaries only rotate the local orthonormal bases \\(\\ket{\\alpha_i}\\) and \\(\\ket{\\beta_i}\\); they never create or destroy entanglement.',
+      };
+    }
+    return {
+      prompt: `<strong>Audit &amp; falsify:</strong> “Alice and Bob share \\(\\ket{\\Phi^+}\\). If Alice chooses to measure in the \\(X\\) basis instead of the \\(Z\\) basis, Bob can immediately detect her choice from his local statistics.”`,
+      choices: [
+        { label: 'False — Bob’s marginal statistics are strictly independent of Alice’s measurement choice (no-signalling)', ok: true },
+        { label: 'True — Bob’s qubit collapses into \\(\\ket{\\pm}\\) instead of \\(\\ket{0},\\ket{1}\\), changing his \\(Z\\) counts', ok: false },
+        { label: 'True — faster-than-light signalling works for maximally entangled Bell states', ok: false },
+        { label: 'False — only because \\(\\ket{\\Phi^+}\\) is a product state', ok: false },
+      ],
+      explain: 'Summing over Alice’s outcomes gives \\(\\sum_a \\bra{\\Psi}(P_a\\otimes Q_b)\\ket{\\Psi} = \\bra{\\Psi}(I\\otimes Q_b)\\ket{\\Psi}\\): Bob always sees \\(50/50\\) regardless of Alice’s basis.',
+    };
+  }
+
   const KINDS = { phasor, combination, projection, gram, matrix: matrixMap, eigen, bloch: blochFig, measure, precession, 'two-qubit': twoQubit, ball, channel };
+  const LABS = { 'inner-break': initLabInnerBreak, 'phase-invariance': initLabPhaseInvariance, 'entangle-det': initLabEntangleDet };
+  const DRILLS = { ch2: genQMCh2, ch5: genQMCh5, ch8: genQMCh8 };
   const start = () => {
     initChapterMindMaps();
     for (const fig of document.querySelectorAll('figure[data-qm]')) {
       const run = KINDS[fig.dataset.qm];
       if (run) { fig.classList.add('qm-live'); run(fig); }
+    }
+    for (const fig of document.querySelectorAll('figure[data-qm-lab]')) {
+      const run = LABS[fig.dataset.qmLab];
+      if (run) run(fig);
+    }
+    if (window.QPPractice) {
+      for (const fig of document.querySelectorAll('figure[data-qm-practice]')) {
+        const gen = DRILLS[fig.dataset.qmPractice];
+        if (gen) window.QPPractice.init(fig, gen);
+      }
     }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

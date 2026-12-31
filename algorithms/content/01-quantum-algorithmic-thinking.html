@@ -1,26 +1,26 @@
-<section class="book-part" id="section-1-1" data-title="How a Quantum Algorithm Works">
+<section class="book-part" data-title="How a Quantum Algorithm Works" id="section-1-1">
 <p>Every quantum algorithm follows one six-stage workflow—<strong>input \(\to\) unitary \(\to\) output \(\to\) measurement \(\to\) analysis \(\to\) inference</strong>—built from three elementary quantum constructions and compiled into a universal gate set.</p>
 </section>
-<article class="reading-topic" id="topic-1-1-1" data-title="The quantum algorithm workflow" data-keywords="decision problem; search problem; estimation problem; sampling problem">
+<article class="reading-topic" data-keywords="decision problem; search problem; estimation problem; sampling problem" data-title="The quantum algorithm workflow" id="topic-1-1-1">
 <figure class="qa-demo" data-demo="pipeline" id="demo-pipeline">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Algorithm workflow</p><p class="qa-demo-title">Workflow of a quantum algorithm: Input \(\to\) Unitary \(\to\) Output \(\to\) Measure \(\to\) Analysis \(\to\) Inference</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive quantum algorithm workflow from Input to Inference; select any stage to inspect it"></svg></div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<div class="qa-demo-stage"><svg aria-label="Interactive quantum algorithm workflow from Input to Inference; select any stage to inspect it" class="qa-demo-svg" role="img"></svg></div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select any stage box above to inspect the \(3\)-qubit state at that point in the workflow. Only in Stages 2–3 do signed amplitudes interfere; Stage 4 returns a single \(3\)-bit string per shot.</figcaption>
 </figure>
 <p>Every algorithm in this course runs this six-stage workflow. <strong>Input</strong> prepares \(\ket{0^n}\) or loads data. A <strong>unitary</strong> \(U\) evolves the register coherently into an <strong>output</strong> state \(\ket{\psi}=U\ket{0^n}=\sum_x \psi_x\ket{x}\) spanning \(2^n\) complex amplitudes. <strong>Measurement</strong> collapses \(\ket{\psi}\) to a single \(n\)-bit string \(x\) with probability \(|\psi_x|^2\). Classical <strong>analysis</strong> combines \(R\) runs—or adapts the next circuit—to produce the final <strong>inference</strong>. (For the full linear-algebraic foundation of states, unitaries, and measurement, see the <a href="../qubit-mechanics/index.html">Qubit Mechanics</a> course.)</p>
 <p>What Stage 6 must deliver depends on the task—a <em>decision problem</em>, <em>search problem</em>, <em>estimation problem</em>, <em>sampling problem</em>, or an unmeasured quantum state:</p>
 <figure class="qa-demo" data-demo="tasks" id="demo-tasks">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Five output types</p><p class="qa-demo-title">One \(8\)-input domain, five distinct computational questions</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive comparison of decision, search, estimation, sampling, and quantum state output types on an 8-input domain"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive comparison of decision, search, estimation, sampling, and quantum state output types on an 8-input domain" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-task="decision" aria-pressed="true">Decision</button>
-<button type="button" data-task="search" aria-pressed="false">Search</button>
-<button type="button" data-task="estimation" aria-pressed="false">Estimation</button>
-<button type="button" data-task="sampling" aria-pressed="false">Sampling</button>
-<button type="button" data-task="state" aria-pressed="false">Quantum state</button>
+<button aria-pressed="true" data-task="decision" type="button">Decision</button>
+<button aria-pressed="false" data-task="search" type="button">Search</button>
+<button aria-pressed="false" data-task="estimation" type="button">Estimation</button>
+<button aria-pressed="false" data-task="sampling" type="button">Sampling</button>
+<button aria-pressed="false" data-task="state" type="button">Quantum state</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select an output type to see how the same \(8\)-input function \(f\) defines a different inference target and verification rule.</figcaption>
 </figure>
 <p>Because measurement compresses \(2^n\) amplitudes into \(n\) classical bits per shot, all algorithmic leverage lives inside \(U\). We next examine the three elementary constructions from which \(U\) is built.</p>
@@ -30,37 +30,37 @@
 <li><p>A circuit prepares \(\sum_x v_x\ket{x}\) for \(v\in\mathbb{C}^{2^{30}}\) using \(30\) qubits and \(10^4\) gates. Why is this not an exponential speedup for computing the classical vector \(v\)?</p><div class="solution"><p>A classical algorithm outputs all \(2^{30}\) entries; the circuit outputs a state from which measurement yields one index \(x\) with probability \(|v_x|^2\). Reading all entries takes \(\Omega(2^{30})\) runs. The two solve different problems.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-1-1-2" data-title="Elements of quantum computation" data-keywords="oracle; query; coherent access; phase oracle; phase kickback; which-path record; orthogonal states; measurement basis">
+<article class="reading-topic" data-keywords="oracle; query; coherent access; phase oracle; phase kickback; which-path record; orthogonal states; measurement basis" data-title="Elements of quantum computation" id="topic-1-1-2">
 <p>Inside the unitary stage \(U\), three elementary constructions recur across the entire course: coherent bit oracles, phase kickback, and controlled unitaries. (Each is developed from first principles in the <a href="../computing/index.html">Quantum Computing</a> course; here we fix only the working identities used throughout the chapters ahead.)</p>
 <p><strong>1. Quantum parallelism and oracles.</strong> A reversible <em>oracle</em> for \(f:\{0,1\}^n\to\{0,1\}\) is the unitary \(U_f\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)}\); one invocation is one <em>query</em>. Acting linearly on a uniform superposition—<em>coherent access</em>—evaluates \(f\) across all \(2^n\) inputs simultaneously:</p>
 <p>\[U_f\,\frac{1}{\sqrt{2^n}}\sum_{x\in\{0,1\}^n}\ket{x}\ket{0} = \frac{1}{\sqrt{2^n}}\sum_{x\in\{0,1\}^n}\ket{x}\ket{f(x)}.\]</p>
 <figure class="qa-demo" data-demo="parallelism" id="demo-parallelism">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Quantum parallelism</p><p class="qa-demo-title">Quantum parallelism and coherent bit oracles \(U_f\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive diagram of quantum parallelism and bit oracle evaluation; select any step"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive diagram of quantum parallelism and bit oracle evaluation; select any step" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
 <label>Function <select data-control="pfn"><option value="xor">f(x₁x₂) = x₁ ⊕ x₂</option><option value="and">f(x₁x₂) = x₁ ∧ x₂</option><option value="first">f(x₁x₂) = x₁</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select each step pill above to watch \(U_f\) compute all four pairs \((x,f(x))\) in one query—and see why immediate measurement yields only a single pair.</figcaption>
 </figure>
 <p>Measuring immediately returns only one random pair \((x,f(x))\). Worse, keeping \(\ket{f(x)}\) in the target creates a <em>which-path record</em>: branches with different values of \(f(x)\) sit in orthogonal target subspaces and cannot cancel, even if the target is never measured.</p>
 <p><strong>2. Phase kickback and phase oracles.</strong> Preparing the target in \(\ket{-}=(\ket{0}-\ket{1})/\sqrt{2}\) removes that record. Because \(X\ket{-}=-\ket{-}\), \(U_f\) leaves \(\ket{-}\) untouched and transfers \(f(x)\) into a relative sign—<em>phase kickback</em>, yielding the <em>phase oracle</em> \(U_f\ket{x}\ket{-}=(-1)^{f(x)}\ket{x}\ket{-}\).</p>
 <figure class="qa-demo" data-demo="kickback" id="demo-kickback">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Phase kickback</p><p class="qa-demo-title">Phase kickback (\(\ket{-}\)) vs. which-path record (\(\ket{0}\))</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive comparison of phase kickback on target minus versus which-path record on target zero"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive comparison of phase kickback on target minus versus which-path record on target zero" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
 <label>Target <select data-control="mode"><option value="minus">Phase kickback |−⟩</option><option value="zero">Which-path record |0⟩</option></select></label>
 <label>Function <select data-control="fn"><option value="01">Balanced: f(0)=0, f(1)=1</option><option value="10">Balanced: f(0)=1, f(1)=0</option><option value="00">Constant: f ≡ 0</option><option value="11">Constant: f ≡ 1</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select any circuit step pill above and switch between target \(\ket{-}\) and target \(\ket{0}\) on a balanced function to watch orthogonal target records suppress destructive interference.</figcaption>
 </figure>
 <aside class="predict"><p>In the diagram above, select a balanced function and target \(\ket{0}\). After the final Hadamard on the input, why does outcome \(1\) occur with probability \(1/2\) instead of \(1\)?</p><div class="answer"><p>The state is \(\frac{1}{2}(\ket{00}+\ket{10}+\ket{01}-\ket{11})\). Because the \(+\) and \(-\) amplitudes on input \(\ket{1}\) sit on orthogonal target states (\(\ket{10}\) vs. \(\ket{11}\)), they cannot cancel, leaving \(\Pr[1]=1/2\).</p></div></aside>
 <p><strong>3. Controlled unitaries and basis readout.</strong> For any unitary \(U\) and eigenstate \(U\ket{u}=e^{i\phi}\ket{u}\), applying controlled-\(U\) to \(\ket{+}\ket{u}\) kicks the eigenphase onto the control qubit: \(\frac{1}{\sqrt{2}}(\ket{0}+e^{i\phi}\ket{1})\ket{u}\). When \(\phi\in\{0,\pi\}\), the control lands in the <em>orthogonal states</em> \(\ket{+}\) or \(\ket{-}\), which a final Hadamard—choosing \(\{\ket{+},\ket{-}\}\) as the <em>measurement basis</em>—separates with certainty.</p>
 <figure class="qa-demo" data-demo="ctrl-u" id="demo-ctrl-u">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Controlled unitaries</p><p class="qa-demo-title">Controlled unitaries (\(\text{c-}U\)) and eigenphase readout</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive diagram of controlled unitary phase kickback and readout; select any step or eigenphase"></svg></div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<div class="qa-demo-stage"><svg aria-label="Interactive diagram of controlled unitary phase kickback and readout; select any step or eigenphase" class="qa-demo-svg" role="img"></svg></div>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select any circuit step pill along the top and any eigenphase \(\phi\) on the left to watch controlled-\(U\) rotate the control qubit’s relative phase and convert it into readout probabilities.</figcaption>
 </figure>
 <p>An oracle or controlled unitary is still an abstract box; next we see how any unitary \(U\) is compiled into elementary hardware gates.</p>
@@ -70,21 +70,21 @@
 <li><p>In the controlled-\(U\) circuit on eigenstate \(U\ket{u}=e^{i\phi}\ket{u}\), verify that measuring the control qubit after the final Hadamard yields \(0\) with probability \(\cos^2(\phi/2)\) and \(1\) with probability \(\sin^2(\phi/2)\).</p><div class="solution"><p>After controlled-\(U\), the control state is \(\frac{1}{\sqrt{2}}(\ket{0}+e^{i\phi}\ket{1})\). Applying \(H\) gives \(\frac{1+e^{i\phi}}{2}\ket{0}+\frac{1-e^{i\phi}}{2}\ket{1}\). Since \(|1+e^{i\phi}|^2/4 = \cos^2(\phi/2)\) and \(|1-e^{i\phi}|^2/4 = \sin^2(\phi/2)\), the readout probabilities follow directly.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-1-1-3" data-title="Universal gate sets" data-keywords="universal gate set; T gate">
+<article class="reading-topic" data-keywords="universal gate set; T gate" data-title="Universal gate sets" id="topic-1-1-3">
 <p>An arbitrary \(n\)-qubit unitary carries \(4^n-1\) real parameters, so almost all unitaries require exponentially many elementary steps. A genuine algorithm decomposes \(U\) efficiently into a fixed <em>universal gate set</em>—a small library of elementary gates from which any unitary can be built or approximated.</p>
 <p>The standard fault-tolerant library, <strong>Clifford + \(T\)</strong>, consists of three single-qubit gates and one two-qubit entangling gate:</p>
 <p>\[H=\frac{1}{\sqrt{2}}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix},\quad S=\begin{pmatrix}1&amp;0\\0&amp;i\end{pmatrix},\quad T=\begin{pmatrix}1&amp;0\\0&amp;e^{i\pi/4}\end{pmatrix},\quad \text{CNOT}=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;1&amp;0\end{pmatrix}.\]</p>
 <p>Here \(H\) creates superpositions, \(S\) applies a \(\pi/2\) phase (\(S^2=Z\)), \(T\) applies a \(\pi/4\) phase (\(T^2=S\)), and \(\text{CNOT}\) flips the target qubit when the control is \(\ket{1}\). (Full universality proofs appear in <a href="../computing/08-circuits-universality.html">Quantum Computing, Chapter 8</a>.)</p>
 <figure class="qa-demo" data-demo="universality" id="demo-universality">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Exact vs. approximate universality</p><p class="qa-demo-title">Why Clifford gates alone stay trapped on \(6\) poles, while adding \(T\) covers the sphere</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive 3D Bloch sphere diagram comparing Clifford-only, Clifford plus T, and continuous universal gate sets"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive 3D Bloch sphere diagram comparing Clifford-only, Clifford plus T, and continuous universal gate sets" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-mode="clifford" aria-pressed="false">Clifford only</button>
-<button type="button" data-mode="cliffordT" aria-pressed="true">Clifford + \(T\)</button>
-<button type="button" data-mode="continuous" aria-pressed="false">Continuous</button>
-<label data-depth-wrap>Depth <select data-control="depth"><option value="3">d = 3</option><option value="6">d = 6</option><option value="9" selected>d = 9</option><option value="12">d = 12</option></select></label>
+<button aria-pressed="false" data-mode="clifford" type="button">Clifford only</button>
+<button aria-pressed="true" data-mode="cliffordT" type="button">Clifford + \(T\)</button>
+<button aria-pressed="false" data-mode="continuous" type="button">Continuous</button>
+<label data-depth-wrap="">Depth <select data-control="depth"><option value="3">d = 3</option><option value="6">d = 6</option><option selected="" value="9">d = 9</option><option value="12">d = 12</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Switch between gate sets—and increase circuit depth \(d\) for Clifford + \(T\)—to watch reachable states fill the Bloch sphere and close in on the non-Clifford target \(\ket{\psi^*}\).</figcaption>
 </figure>
 <p>A <strong>continuous</strong> set (arbitrary single-qubit rotations \(R_x, R_y, R_z\) plus \(\text{CNOT}\)) is <em>exactly</em> universal (\(\epsilon=0\)). A <strong>finite</strong> set such as Clifford + \(T\) is <em>approximately</em> universal: for any single-qubit unitary \(V\) and accuracy \(\epsilon&gt;0\), the <a href="https://arxiv.org/abs/quant-ph/0505030">Solovay–Kitaev theorem</a> (and sharper modern syntheses) constructs a product \(\tilde{V}\) of length \(O(\operatorname{polylog}(1/\epsilon))\) with \(\|V-\tilde{V}\|\le\epsilon\).</p>
@@ -95,23 +95,23 @@
 <li><p>Why does a polylogarithmic synthesis cost \(O(\operatorname{polylog}(1/\epsilon))\) per gate preserve polynomial-time quantum algorithms when compiling from continuous rotations to Clifford + \(T\)?</p><div class="solution"><p>To keep total error \(\epsilon\) across \(m=\operatorname{poly}(n)\) gates, each gate needs accuracy \(\epsilon/m\), costing \(O(\operatorname{polylog}(m/\epsilon))=O(\operatorname{polylog}(n/\epsilon))\) elementary gates—multiplying the total gate count by only a polylogarithmic factor.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-1-2" data-title="Core Quantum Algorithmic Paradigms">
+<section class="book-part" data-title="Core Quantum Algorithmic Paradigms" id="section-1-2">
 <p>Nearly every provable quantum speedup arises from one of three coherent engines inside \(U\)—global structure and Fourier transforms, reflection geometry and quantum walks, or block-encoded operator polynomials.</p>
 </section>
-<article class="reading-topic" id="topic-1-2-1" data-title="Structure and symmetry: phases and the Fourier transform" data-keywords="Deutsch’s problem; balanced function; Deutsch–Jozsa algorithm">
-<p><strong>The type of problem.</strong> Some computational tasks ask for a <em>global property</em> or <em>symmetry</em> of a function \(f\) across its entire domain—such as whether \(f\) is constant or a <em>balanced function</em> (<em>Deutsch’s problem</em> and the <em>Deutsch–Jozsa algorithm</em>), whether it hides a bit-level correlation (Bernstein–Vazirani, Simon), or whether its outputs repeat with an unknown period \(r\) (phase estimation, Shor’s algorithm). Any single evaluation \(f(x)\) looks locally uninformative; the answer lives in how all \(2^n\) inputs relate to one another.</p>
+<article class="reading-topic" data-keywords="Deutsch’s problem; balanced function; Deutsch–Jozsa algorithm" data-title="Structure and symmetry: phases and the Fourier transform" id="topic-1-2-1">
+<p><strong>The type of problem.</strong> Some computational tasks ask for a <em>global property</em> or <em>symmetry</em> of a function \(f\) across its entire domain—such as whether \(f\) is constant or a <em>balanced function</em> (<em>Deutsch’s problem</em> and the <em>Deutsch–Jozsa algorithm</em>), whether it hides a bit-level correlation (Bernstein–Vazirani, Simon), or whether its outputs repeat with an unknown period \(r\) (phase estimation, Shor’s algorithm). Any single evaluation \(f(x)\) looks locally uninformative; the answer lives in how all \(2^n\) inputs relate to one another.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Classical sampling</h4><ul><li>Tracks nonnegative probabilities \(p_x \ge 0\).</li><li>Paths only add—wrong answers never cancel.</li><li>Finding global periodicity requires \(\Omega(\sqrt{N})\) or \(\Omega(N)\) samples.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Quantum interference</h4><ul><li>Tracks signed/complex amplitudes \(\alpha_x \in \mathbb C\).</li><li>Wrong answers destructively cancel via roots of unity.</li><li>Global symmetries focus probability onto sharp frequency peaks.</li></ul></div></div>
 <p><strong>The common strategy.</strong> Every algorithm in this family follows the same four-stage pattern—create a uniform superposition over the domain, imprint the global structure into clean relative phases, apply a basis transform (Hadamard or Quantum Fourier Transform) that turns that symmetry into constructive interference, and measure the resulting peak:</p>
 <figure class="qa-demo" data-demo="symmetry-engine" id="demo-symmetry-engine">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Common strategy for global symmetry</p><p class="qa-demo-title">Superposition \(\to\) Global phase pattern \(\to\) Interference transform \(\to\) Measure solution</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive four-stage strategy diagram showing uniform superposition, global phase encoding, interference transform, and measurement revealing the global solution"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive four-stage strategy diagram showing uniform superposition, global phase encoding, interference transform, and measurement revealing the global solution" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Example <select data-control="sym-ex"><option value="constant">Constant f (Deutsch–Jozsa)</option><option value="balanced">Balanced f (Deutsch–Jozsa)</option><option value="periodic" selected>Periodic f (period r = 4)</option></select></label>
-<button type="button" data-stage="0" aria-pressed="true">1. Superposition</button>
-<button type="button" data-stage="1" aria-pressed="false">2. Phase pattern</button>
-<button type="button" data-stage="2" aria-pressed="false">3. Interference</button>
-<button type="button" data-stage="3" aria-pressed="false">4. Measure</button>
+<label>Example <select data-control="sym-ex"><option value="constant">Constant f (Deutsch–Jozsa)</option><option value="balanced">Balanced f (Deutsch–Jozsa)</option><option selected="" value="periodic">Periodic f (period r = 4)</option></select></label>
+<button aria-pressed="true" data-stage="0" type="button">1. Superposition</button>
+<button aria-pressed="false" data-stage="1" type="button">2. Phase pattern</button>
+<button aria-pressed="false" data-stage="2" type="button">3. Interference</button>
+<button aria-pressed="false" data-stage="3" type="button">4. Measure</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Pick an example and step through the four stages to see how the same strategy turns global symmetry into a measurable answer.</figcaption>
 </figure>
 <ol class="problems">
@@ -120,16 +120,16 @@
 <li><p>In the periodic example above (\(N=8\), period \(r=4\)), why does the QFT concentrate probability onto \(k \in \{0, 2, 4, 6\}\) instead of spreading it across all eight outcomes?</p><div class="solution"><p>Only frequencies that are multiples of \(N/r = 8/4 = 2\) stay in phase across the repeating points and add constructively; all odd frequencies cancel out destructively, so measuring a nonzero peak directly narrows down \(r\).</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-1-2-2" data-title="Geometry and amplification: reflections and quantum walks" data-keywords="Grover; amplitude amplification">
+<article class="reading-topic" data-keywords="Grover; amplitude amplification" data-title="Geometry and amplification: reflections and quantum walks" id="topic-1-2-2">
 <p><strong>The type of problem.</strong> Many search and optimization tasks have <em>no</em> global symmetry—only a checker that marks a tiny fraction \(p \ll 1\) of valid items, or a graph where marked vertices are scattered irregularly (<em>Grover</em> search, unstructured search, and quantum walk search). Without symmetry, no single transform can jump directly to the answer.</p>
 <p><strong>The common strategy.</strong> Prepare an initial superposition with small overlap on the marked subspace, then alternate two reflections—one about the unmarked states and one about the initial state. Each pair of reflections rotates the state vector steadily in a two-dimensional plane toward the marked subspace, reaching near-certainty in \(O(1/\sqrt{p})\) steps (<em>amplitude amplification</em>, generalized to graphs by quantum walks):</p>
 <figure class="qa-demo" data-demo="rotation" id="demo-rotation">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Planar reflection geometry</p><p class="qa-demo-title">Each pair of reflections rotates the state by \(2\theta\) toward \(\ket{\text{good}}\)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive 2D geometric diagram of amplitude amplification rotating from initial state toward marked subspace"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive 2D geometric diagram of amplitude amplification rotating from initial state toward marked subspace" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Marked fraction <select data-control="prob"><option value="0.0625">p = 1/16</option><option value="0.03125" selected>p = 1/32</option><option value="0.015625">p = 1/64</option></select></label>
+<label>Marked fraction <select data-control="prob"><option value="0.0625">p = 1/16</option><option selected="" value="0.03125">p = 1/32</option><option value="0.015625">p = 1/64</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select any iteration dot \(k\) along the curve on the right to see the state vector rotate by \(2\theta\) toward \(\ket{\text{good}}\) on the left—peaking near \(k^*\approx \frac{\pi}{4\sqrt{p}}\) and overshooting past it.</figcaption>
 </figure>
 <ol class="problems">
@@ -138,20 +138,20 @@
 <li><p>Why can repeating the reflection iterate too many times <em>decrease</em> the success probability?</p><div class="solution"><p>The iterate rotates steadily in the \((\ket{\text{good}},\ket{\text{bad}})\) plane. Once \((2k+1)\theta\) passes \(\pi/2\), \(\sin((2k+1)\theta)\) shrinks again—the soufflé problem, addressed by fixed-point amplitude amplification.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-1-2-3" data-title="Linear algebra as a circuit: block encodings and polynomial transforms" data-keywords="block encoding; Hamiltonian simulation">
+<article class="reading-topic" data-keywords="block encoding; Hamiltonian simulation" data-title="Linear algebra as a circuit: block encodings and polynomial transforms" id="topic-1-2-3">
 <p><strong>The type of problem.</strong> Physics and numerical linear algebra revolve around <em>non-unitary</em> matrices—solving linear systems (\(A^{-1}\)), filtering ground states (projectors), or evolving a system under a Hamiltonian \(H\) (<em>Hamiltonian simulation</em>, \(e^{-iHt}\)). Quantum gates, however, are strictly unitary.</p>
 <p><strong>The common strategy.</strong> Embed a rescaled copy \(A/\alpha\) inside the top-left corner of a larger unitary \(U\) using ancilla qubits (a <em>block encoding</em>), then interleave \(U\) with tunable single-qubit phase rotations so a bounded polynomial \(P(x)\) reshapes every singular value of \(A/\alpha\) in parallel (quantum signal processing and QSVT):</p>
 <figure class="qa-demo" data-demo="spectral-engine" id="demo-spectral-engine">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Common strategy for linear algebra</p><p class="qa-demo-title">Non-unitary \(A\) \(\to\) Block encode in \(U\) \(\to\) Apply polynomial \(P(A/\alpha)\) \(\to\) Spectral output</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive four-stage diagram showing how block encoding and polynomial singular value transformation unify matrix inversion, spectral filtering, and Hamiltonian simulation"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive four-stage diagram showing how block encoding and polynomial singular value transformation unify matrix inversion, spectral filtering, and Hamiltonian simulation" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<label>Target function <select data-control="spec-fn"><option value="inverse">Matrix inversion (1/x)</option><option value="filter" selected>Ground-state filter (step)</option><option value="evolution">Hamiltonian simulation (cos/sin)</option></select></label>
-<button type="button" data-sstage="0" aria-pressed="true">1. Matrix \(A\)</button>
-<button type="button" data-sstage="1" aria-pressed="false">2. Block encode</button>
-<button type="button" data-sstage="2" aria-pressed="false">3. Polynomial \(P\)</button>
-<button type="button" data-sstage="3" aria-pressed="false">4. Transformed spectrum</button>
+<label>Target function <select data-control="spec-fn"><option value="inverse">Matrix inversion (1/x)</option><option selected="" value="filter">Ground-state filter (step)</option><option value="evolution">Hamiltonian simulation (cos/sin)</option></select></label>
+<button aria-pressed="true" data-sstage="0" type="button">1. Matrix \(A\)</button>
+<button aria-pressed="false" data-sstage="1" type="button">2. Block encode</button>
+<button aria-pressed="false" data-sstage="2" type="button">3. Polynomial \(P\)</button>
+<button aria-pressed="false" data-sstage="3" type="button">4. Transformed spectrum</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Choose a target function and step through the four stages to see one circuit template unify linear systems, spectral filtering, and time evolution.</figcaption>
 </figure>
 <ol class="problems">
@@ -160,20 +160,20 @@
 <li><p>Why does the subnormalization factor \(\alpha\) directly affect the runtime of a block-encoded algorithm?</p><div class="solution"><p>Postselecting on \(\ket{0}_a\) succeeds with probability \(\|(A/\alpha)\ket{\psi}\|^2\propto 1/\alpha^2\), and polynomial approximations on \([-1,1]\) scale in degree with \(\alpha\). Larger \(\alpha\) increases both query count and amplitude amplification overhead.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-1-3" data-title="Classical Feedback and Algorithm Composition">
+<section class="book-part" data-title="Classical Feedback and Algorithm Composition" id="section-1-3">
 <p>Closing the feedback loop from measurement back to the unitary opens variational and adaptive algorithms—and reveals how every named algorithm arises by composing reusable techniques.</p>
 </section>
-<article class="reading-topic" id="topic-1-3-1" data-title="Variational circuits and adaptive measurement" data-keywords="variational algorithm; adaptive measurement">
+<article class="reading-topic" data-keywords="variational algorithm; adaptive measurement" data-title="Variational circuits and adaptive measurement" id="topic-1-3-1">
 <p><strong>The type of problem.</strong> The three coherent engines assume deep, fault-tolerant circuits measured only at the end. When hardware noise limits circuit depth, or when qubit count is tightly constrained, algorithms must trade coherent depth or width for classical control.</p>
 <p><strong>The common strategy.</strong> Feed measurement outcomes back into the quantum circuit—either <em>between runs</em> in a <em>variational algorithm</em> (updating gate angles \(\vec{\theta}\) classically to minimize a measured energy, as in VQE and QAOA) or <em>mid-circuit</em> via <em>adaptive measurement</em> (choosing the next gate or basis from a live measurement bit, as in iterative phase estimation and measurement-based computation):</p>
 <figure class="qa-demo" data-demo="feedback-engine" id="demo-feedback-engine">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Two forms of classical feedback</p><p class="qa-demo-title">Variational optimization (between runs) vs. adaptive measurement (mid-circuit)</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive comparison of variational feedback between circuit runs versus mid-circuit adaptive measurement feedback"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive comparison of variational feedback between circuit runs versus mid-circuit adaptive measurement feedback" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-fmode="variational" aria-pressed="true">Variational loop (between runs)</button>
-<button type="button" data-fmode="adaptive" aria-pressed="false">Adaptive measurement (mid-circuit)</button>
+<button aria-pressed="true" data-fmode="variational" type="button">Variational loop (between runs)</button>
+<button aria-pressed="false" data-fmode="adaptive" type="button">Adaptive measurement (mid-circuit)</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Compare where classical feedback enters the circuit—and what each strategy trades off in depth, qubits, and provable guarantees.</figcaption>
 </figure>
 <ol class="problems">
@@ -182,21 +182,21 @@
 <li><p>Why does a variational circuit with an exponentially small gradient variance fail to train efficiently?</p><div class="solution"><p>Estimating a gradient of magnitude \(O(2^{-n})\) from finite measurement shots requires \(\Omega(4^n)\) repetitions to resolve the signal above shot noise, making optimization exponentially expensive.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-1-3-2" data-title="How algorithms are built by composition" data-keywords="technique; composition">
+<article class="reading-topic" data-keywords="technique; composition" data-title="How algorithms are built by composition" id="topic-1-3-2">
 <p><strong>The core pattern.</strong> Famous quantum algorithms are not isolated inventions—each is a <em>composition</em> of reusable <em>techniques</em>. Select any algorithm or technique on the map below to trace which building blocks combine to form it:</p>
 <figure class="qa-demo" data-demo="composition-map" id="demo-composition-map">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Technique composition map</p><p class="qa-demo-title">How reusable quantum techniques compose into named algorithms</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive visual map linking ten reusable quantum algorithmic techniques on the left to six named algorithms on the right; select any node to highlight its composition"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive visual map linking ten reusable quantum algorithmic techniques on the left to six named algorithms on the right; select any node to highlight its composition" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-alg="all" aria-pressed="true">All</button>
-<button type="button" data-alg="qpe" aria-pressed="false">Phase estimation</button>
-<button type="button" data-alg="shor" aria-pressed="false">Shor’s factoring</button>
-<button type="button" data-alg="ae" aria-pressed="false">Amplitude est.</button>
-<button type="button" data-alg="qsvt" aria-pressed="false">QSVT</button>
-<button type="button" data-alg="iqpe" aria-pressed="false">Iterative QPE</button>
-<button type="button" data-alg="vqe" aria-pressed="false">VQE / QAOA</button>
+<button aria-pressed="true" data-alg="all" type="button">All</button>
+<button aria-pressed="false" data-alg="qpe" type="button">Phase estimation</button>
+<button aria-pressed="false" data-alg="shor" type="button">Shor’s factoring</button>
+<button aria-pressed="false" data-alg="ae" type="button">Amplitude est.</button>
+<button aria-pressed="false" data-alg="qsvt" type="button">QSVT</button>
+<button aria-pressed="false" data-alg="iqpe" type="button">Iterative QPE</button>
+<button aria-pressed="false" data-alg="vqe" type="button">VQE / QAOA</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select an algorithm (right or buttons) to see its constituent techniques, or click any technique (left) to see every algorithm that reuses it.</figcaption>
 </figure>
 <ol class="problems">
@@ -205,10 +205,10 @@
 <li><p>Why is organizing a course by composable techniques stronger than cataloging famous algorithms one by one?</p><div class="solution"><p>Famous algorithms share the same underlying engines (kickback, Fourier transforms, reflections, block encodings). Learning each technique once—with its exact contract, cost, and error propagation—lets you analyze and construct new algorithms by composition instead of memorizing isolated circuits.</p></div></li>
 </ol>
 </article>
-<section class="book-part" id="section-1-4" data-title="Algorithm Resource Analysis">
+<section class="book-part" data-title="Algorithm Resource Analysis" id="section-1-4">
 <p>Comparing quantum and classical algorithms requires a shared language for how cost grows with problem size—asymptotic notation (\(O, \Omega, \Theta\))—and a clear ledger of every resource a quantum circuit consumes.</p>
 </section>
-<article class="reading-topic" id="topic-1-4-1" data-title="Asymptotic growth and Big-O notation" data-keywords="input family; promise; success criterion; query complexity; classical baseline">
+<article class="reading-topic" data-keywords="input family; promise; success criterion; query complexity; classical baseline" data-title="Asymptotic growth and Big-O notation" id="topic-1-4-1">
 <p><strong>Why asymptotic notation?</strong> Measuring runtime in seconds depends on hardware, clock speed, and compiler tricks. Algorithm analysis instead tracks how operation count scales over a growing <em>input family</em> (size \(n\), or search space \(N = 2^n\)) under an explicit <em>promise</em> and <em>success criterion</em>, ignoring constant factors so we can compare a quantum algorithm fairly against the strongest <em>classical baseline</em>.</p>
 <p><strong>The three core bounds.</strong> Write \(T(N)\) for an algorithm’s cost on input size \(N\):</p>
 <ul class="observations">
@@ -218,26 +218,26 @@
 </ul>
 <figure class="qa-demo" data-demo="bigo-growth" id="demo-bigo-growth">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Asymptotic growth classes</p><p class="qa-demo-title">How \(O(\log N)\), \(O(\sqrt{N})\), \(O(N)\), and \(O(N^2)\) diverge as \(N\) grows</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive comparison of Big-O growth classes showing logarithmic, square-root, linear, and quadratic scaling curves and concrete operation counts"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive comparison of Big-O growth classes showing logarithmic, square-root, linear, and quadratic scaling curves and concrete operation counts" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-growth="all" aria-pressed="true">Compare classes</button>
-<button type="button" data-growth="bounds" aria-pressed="false">\(O\) vs. \(\Omega\) vs. \(\Theta\)</button>
-<label>Problem size <select data-control="nsize"><option value="100">N = 10²</option><option value="10000">N = 10⁴</option><option value="1000000" selected>N = 10⁶</option></select></label>
+<button aria-pressed="true" data-growth="all" type="button">Compare classes</button>
+<button aria-pressed="false" data-growth="bounds" type="button">\(O\) vs. \(\Omega\) vs. \(\Theta\)</button>
+<label>Problem size <select data-control="nsize"><option value="100">N = 10²</option><option value="10000">N = 10⁴</option><option selected="" value="1000000">N = 10⁶</option></select></label>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Switch between growth curves and the \(O/\Omega/\Theta\) envelope view—and scale \(N\)—to see why a lower growth class always wins at large \(N\), regardless of constant factors.</figcaption>
 </figure>
 <figure class="qa-demo" data-demo="bigo-practice" id="demo-bigo-practice">
-<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Asymptotic comparison</p><p class="qa-demo-title">Random Big-\(O\), Big-\(\Omega\), and Big-\(\Theta\) comparison drill</p></div><p class="qa-practice-score" data-score>Score: 0 / 0</p></div>
+<div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive practice · Asymptotic comparison</p><p class="qa-demo-title">Random Big-\(O\), Big-\(\Omega\), and Big-\(\Theta\) comparison drill</p></div><p class="qa-practice-score" data-score="">Score: 0 / 0</p></div>
 <div class="qa-practice-box">
-<p class="qa-practice-prompt" data-prompt></p>
-<div class="qa-practice-choices" data-choices></div>
+<p class="qa-practice-prompt" data-prompt=""></p>
+<div class="qa-practice-choices" data-choices=""></div>
 </div>
 <div class="qa-demo-controls">
-<label>Mode <select data-control="pmode"><option value="mixed" selected>Mixed</option><option value="compare">Compare f(N) vs g(N)</option><option value="theta">Find tight Θ bound</option></select></label>
-<button type="button" data-action="next">New problem →</button>
+<label>Mode <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="compare">Compare f(N) vs g(N)</option><option value="theta">Find tight Θ bound</option></select></label>
+<button data-action="next" type="button">New problem →</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Practice identifying which growth rate dominates as \(N \to \infty\), ignoring constant factors and lower-order terms.</figcaption>
 </figure>
 <ol class="problems">
@@ -246,18 +246,18 @@
 <li><p>What is the difference between proving an algorithm runs in \(O(\sqrt{N})\) queries and proving a problem has <em>query complexity</em> \(\Theta(\sqrt{N})\)?</p><div class="solution"><p>\(O(\sqrt{N})\) is an upper bound showing one algorithm succeeds within \(c\sqrt{N}\) queries; \(\Theta(\sqrt{N})\) adds the matching lower bound \(\Omega(\sqrt{N})\), proving no quantum algorithm can asymptotically do better.</p></div></li>
 </ol>
 </article>
-<article class="reading-topic" id="topic-1-4-2" data-title="Quantum resource metrics and end-to-end cost" data-keywords="resource accounting; inverse access; controlled access; data loading; majority vote; Chebyshev’s inequality">
+<article class="reading-topic" data-keywords="resource accounting; inverse access; controlled access; data loading; majority vote; Chebyshev’s inequality" data-title="Quantum resource metrics and end-to-end cost" id="topic-1-4-2">
 <p><strong>What goes inside the Big-\(O\)?</strong> Complete <em>resource accounting</em> separates five distinct costs across the workflow: <strong>qubits (width)</strong>, <strong>elementary gates &amp; \(T\)-count</strong>, <strong>circuit depth</strong> (parallel time), <strong>access &amp; loading</strong> (<em>data loading</em>, <em>inverse access</em> \(U^\dagger\), <em>controlled access</em> \(\text{c-}U\)), and <strong>repetitions</strong> (<em>majority vote</em> for decisions; \(O(1/\epsilon^2)\) shots via <em>Chebyshev’s inequality</em> for estimation):</p>
 <figure class="qa-demo" data-demo="resource-ledger" id="demo-resource-ledger">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive diagram · Quantum resource ledger</p><p class="qa-demo-title">End-to-end Big-\(O\) profile across width, depth, queries, I/O, and classical baseline</p></div></div>
-<div class="qa-demo-stage"><svg class="qa-demo-svg" role="img" aria-label="Interactive Big-O resource ledger comparing qubits, queries, gate depth, loading and readout, and classical baseline across major quantum algorithms"></svg></div>
+<div class="qa-demo-stage"><svg aria-label="Interactive Big-O resource ledger comparing qubits, queries, gate depth, loading and readout, and classical baseline across major quantum algorithms" class="qa-demo-svg" role="img"></svg></div>
 <div class="qa-demo-controls">
-<button type="button" data-alg="shor" aria-pressed="true">Shor’s factoring</button>
-<button type="button" data-alg="grover" aria-pressed="false">Grover search</button>
-<button type="button" data-alg="qsvt" aria-pressed="false">QSVT / Linear systems</button>
-<button type="button" data-alg="vqe" aria-pressed="false">Variational (VQE)</button>
+<button aria-pressed="true" data-alg="shor" type="button">Shor’s factoring</button>
+<button aria-pressed="false" data-alg="grover" type="button">Grover search</button>
+<button aria-pressed="false" data-alg="qsvt" type="button">QSVT / Linear systems</button>
+<button aria-pressed="false" data-alg="vqe" type="button">Variational (VQE)</button>
 </div>
-<p class="qa-demo-readout" role="status" aria-live="polite"></p>
+<p aria-live="polite" class="qa-demo-readout" role="status"></p>
 <figcaption>Select an algorithm to inspect every Big-\(O\) cost axis side by side against its strongest classical baseline.</figcaption>
 </figure>
 <p>With the workflow, the algorithmic engines, their composition, and asymptotic resource analysis in place, we are ready to build our first concrete quantum algorithms—starting with clean phase encoding and Boolean interference.</p>

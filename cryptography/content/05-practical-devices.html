@@ -126,6 +126,16 @@
 </details>
 </div>
 <p>The decoy bound converts two measured gains into one certified quantity. It does not, by itself, bound Eve's information: that requires relating the single-photon phase error to the observed error rate, which is the entanglement argument of Chapter 3 applied to the single-photon component. Nor does it account for finite counts, which enter through confidence bounds whose signs must be tracked carefully in the subtraction—an upper bound on \(Q_\mu\) and a lower bound on \(Q_\nu\) both make \(Y_1^L\) smaller. <a href="https://arxiv.org/abs/quant-ph/0503005">Ma and colleagues</a> develop the protocol analysis in detail, and the educational laboratory in this course recomputes the bound and checks it against the known pure-loss model.</p>
+<figure class="qm-l3-lab" id="qcry-lab-pns">
+  <div class="qm-lab-head">
+    <strong>Causal Failure-Mode Lab · Break Weak-Pulse Security with Photon-Number Splitting</strong>
+    <div class="qm-lab-sliders">
+      <label>Mean photon number \(\mu\): <output data-val="mu">0.50</output><input type="range" data-control="mu" min="0.05" max="1.50" step="0.05" value="0.50"></label>
+    </div>
+  </div>
+  <svg class="qm-lab-svg" role="img" aria-label="Interactive Poisson weak-coherent-pulse photon-number-splitting lab"></svg>
+  <p class="qm-lab-readout" aria-live="polite"></p>
+</figure>
 <p class="qp-takeaway"><strong>Takeaway</strong> Explain why multi-photon pulses enable photon-number splitting (PNS) and how varying intensities bounds single-photon yield.</p><aside aria-label="Try it 5.1" class="qp-ch-obj"><p><strong>Try it (5.1):</strong> Compute the single-photon fraction of a Poisson laser pulse at μ = 0.5.</p></aside></section>
 <section aria-labelledby="section-5-2-heading" class="book-section" id="section-5-2">
 <h2 id="section-5-2-heading">5.2 Transmission and observed rates</h2>
@@ -314,6 +324,19 @@
 <p>\(S=2\sqrt2(0.9)\approx2.546\), comfortably above the local bound of 2. The white-noise part gives a Z disagreement probability of \(1/2\), so the observed error is \((1-0.9)/2=0.05\). Both numbers look promising, and neither is a key length: a device-independent theorem must turn the violation into a min-entropy bound, finite statistics must cover the estimated \(S\), the experiment must close the detection and locality loopholes, and setting choices must be independent. Two favourable expectations are not a proof.</p>
 </details>
 </div>
+<figure class="qa-practice-box" id="qcry-practice-ch5">
+  <div class="qa-practice-head">
+    <strong>Randomized Drill · Weak Pulses, Fiber Loss &amp; Device Trust Audit</strong>
+    <div class="qa-practice-controls">
+      <button type="button" data-action="new">New problem</button>
+      <button type="button" data-action="hint">Show hint</button>
+      <button type="button" data-action="answer">Show solution</button>
+    </div>
+  </div>
+  <div class="qa-practice-prompt"></div>
+  <div class="qa-practice-hint" hidden></div>
+  <div class="qa-practice-answer" hidden></div>
+</figure>
 <p class="qp-takeaway"><strong>Takeaway</strong> Contrast detector-blinding attacks with measurement-device-independent (MDI) and device-independent QKD.</p><aside aria-label="Try it 5.3" class="qp-ch-obj"><p><strong>Try it (5.3):</strong> Identify which hardware assumption MDI-QKD removes using an untrusted relay.</p></aside></section>
 <section id="reading">
 <h2>Further reading</h2>

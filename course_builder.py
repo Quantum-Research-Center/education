@@ -114,9 +114,9 @@ def navigation(course, current):
 
 def shell(course, stem, title, body):
  chapter_stems={c['stem'] for c in course.chapters}
- css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../shared/slides.css','../shared/classical.css','../shared/math.css',*(['../shared/topic-map.css'] if stem=='index' or stem in chapter_stems else []),'../shared/book.css','../../styles.css','../shared/learning.css','../course.css',*course.styles]))
+ css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../shared/slides.css','../shared/classical.css','../shared/math.css',*(['../shared/topic-map.css'] if stem=='index' or stem in chapter_stems else []),'../shared/book.css','../../styles.css','../shared/learning.css','../shared/minimal-reader.css','../course.css',*course.styles]))
  book=f'<script defer src="../shared/book.js" data-key="{esc(course.book_key or course.root.name)}" data-search-prompt="{esc(course.search_prompt)}"></script>'
- js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/search-index.js'])+book+''.join(f'<script defer src="{s}"></script>' for s in course.scripts)
+ js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/search-index.js','../shared/qp-mindmap.js','../shared/qp-practice.js'])+book+''.join(f'<script defer src="{s}"></script>' for s in course.scripts)
  logo,crumbs=course_bits(course.root.name,course.title,stem,title)
  return fill(TEMPLATE,dict(LOGO=logo,CRUMBS=crumbs,DESCRIPTION=course.description,TITLE=esc(title),COURSE=course.title,SLUG=course.root.name,PAGE='' if stem=='index' else stem+'.html',CSS=css,JS=js,STEM=stem,COURSE_NAV=COURSE_NAV,NAVIGATION=navigation(course,stem),CREDIT=course.credit,BODY=body,SEARCH_EXAMPLE=course.search_example))
 

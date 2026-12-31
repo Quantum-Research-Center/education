@@ -25,8 +25,6 @@ COURSE = Course(book_key='consciousness',
     resources='<nav class="book-resources" aria-label="Related courses"><a href="../interpretations/index.html">Interpretations of Quantum Mechanics</a><a href="../information-theory/index.html">Quantum Information Theory</a><a href="../foundations/index.html">Quantum Foundations</a></nav>',
     search_example='decoherence, Landauer, intelligence, or consciousness',
     guide=METHOD_GUIDE,
-    styles=('assets/consciousness.css',),
-    scripts=('assets/consciousness.js',),
     landing_map=dict(
         parts=[
             dict(

@@ -1,10 +1,12 @@
-/* Minimalist interactive left-to-right flowchart tree chapter mind map for Quantum Hardware */
+/* Shared Obsidian-style minimalist left-to-right SVG flowchart chapter mind map.
+   Idempotent: skips any .chapter-topic-map already enhanced with .is-obsidian. */
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
 
   function initChapterMindMaps() {
     document.querySelectorAll('.chapter-header > .chapter-topic-map').forEach((nav) => {
+      if (nav.classList.contains('is-obsidian')) return;
       const rootEl = nav.querySelector('.topic-map-root');
       const branchEls = [...nav.querySelectorAll('.topic-map-branch')];
       if (!rootEl || !branchEls.length) return;

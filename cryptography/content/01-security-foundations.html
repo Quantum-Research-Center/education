@@ -226,7 +226,19 @@
 <p>The distance also composes. Any later processing—hashing, encryption, an adversary's measurement—cannot increase trace distance, so replacing the real key by an ideal key inside a larger protocol changes its output by at most the secrecy error. Applying several such replacements in sequence adds their errors by the triangle inequality. That is what makes a small \(\epsilon_{\rm sec}\) a usable guarantee rather than a decorative number.</p>
 <p>One interpretation of \(\epsilon_{\rm sec}\) should be avoided. It does not mean that Eve knows the entire key with probability \(\epsilon\), or that she knows nothing otherwise. It means the real joint state is close to one in which she knows nothing, and the distance bounds what any distinguisher can notice.</p>
 <p>Authentication fits the same replacement argument. A universal-hash tag with a secret hash choice gives a bounded forgery probability per message, but the hash key is consumed, and reusing it degrades the bound. We will budget authentication bits explicitly rather than treat the public channel as free.</p>
-<p>The chapter's three ideas now connect: a key is a resource with a precise cost (1.1); quantum mechanics constrains how Eve can acquire it and makes her acquisition visible (1.2); and composable security compares the whole joint state, transcript included, with an ideal key (1.3). <a href="02-bb84.html#section-2-1">Chapter 2</a> turns these ingredients into the BB84 protocol.</p>
+<p>The chapter's three ideas now connect: a key is a resource with a precise cost (1.1); quantum mechanics constrains how Eve can acquire it and makes her acquisition visible (1.2); and composable security compares the whole joint state, transcript included, with an ideal key (1.3). <a href="02-bb84.html#section-2-1">Prepare-and-measure BB84</a> turns these ingredients into a concrete quantum protocol.</p>
+<figure class="qm-l3-lab" id="qcry-lab-otp">
+  <div class="qm-lab-head">
+    <strong>Causal Failure-Mode Lab · Break One-Time-Pad Secrecy</strong>
+    <div class="qm-lab-modes" role="group" aria-label="One-time pad mode">
+      <button type="button" data-mode="fresh" aria-pressed="true">Fresh uniform key</button>
+      <button type="button" data-mode="reuse" aria-pressed="false">Reused key (two-time pad)</button>
+      <button type="button" data-mode="parity" aria-pressed="false">Leaked 1-bit parity</button>
+    </div>
+  </div>
+  <svg class="qm-lab-svg" role="img" aria-label="Interactive one-time pad trace-distance failure-mode lab"></svg>
+  <p class="qm-lab-readout" aria-live="polite"></p>
+</figure>
 <p class="qp-takeaway"><strong>Takeaway</strong> Explain why unauthenticated QKD collapses to a man-in-the-middle attack and why trace distance composes safely.</p><aside aria-label="Try it 1.3" class="qp-ch-obj"><p><strong>Try it (1.3):</strong> Calculate the one-time-pad / Wegman–Carter key cost of authenticating one QKD round.</p></aside></section>
 <section id="reading">
 <h2>Further reading</h2>

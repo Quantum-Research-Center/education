@@ -19,10 +19,54 @@ CHAPTERS=json.loads((ROOT/'chapters.json').read_text())
 LEARNING=json.loads((ROOT/'content/learning.json').read_text())
 EXERCISES=chapter_exercises.load(ROOT)
 SUMMARIES=chapter_summary.load(ROOT,{c['stem'] for c in CHAPTERS})
+OBJECTIVES=json.loads((ROOT/'content/objectives.json').read_text()) if (ROOT/'content/objectives.json').is_file() else None
+
+def _build_blueprint():
+ by_stem={};parts_cfg=[]
+ if not OBJECTIVES or 'parts' not in OBJECTIVES:return by_stem,parts_cfg
+ idx=0
+ for p_num,p in enumerate(OBJECTIVES['parts'],1):
+  stems=[]
+  for mod in p.get('modules',[]):
+   if idx<len(CHAPTERS):
+    stem=CHAPTERS[idx]['stem'];stems.append(stem)
+    by_stem[stem]=dict(part_num=p_num,part_id=p['id'],part_title=p['title'],colour=p.get('colour','--blue'),module=mod)
+    idx+=1
+  parts_cfg.append(dict(id=p['id'],title=p['title'],colour=p.get('colour','--blue'),chapters=stems))
+ return by_stem,parts_cfg
+
+BLUEPRINT_BY_STEM,PARTS_CFG=_build_blueprint()
+
+def chapter_objective_card(stem):
+ info=BLUEPRINT_BY_STEM.get(stem)
+ if not info:return ''
+ mod=info['module']
+ items=''.join(
+  f'<li><strong>{esc(s["title"])}:</strong> {esc(s["objective"])}'
+  +(f' <em>(Try it: {esc(s["deliverable"])})</em>' if s.get('deliverable') else '')
+  +'</li>'
+  for s in mod.get('sections',[])
+ )
+ return (
+  f'<div class="qp-ch-obj" style="--swatch:var({esc(info["colour"])})">'
+  f'<div class="qp-ch-obj-meta">'
+  f'<span>Part {info["part_num"]} · {esc(info["part_title"])}</span>'
+  f'<span class="qp-ch-obj-pill">{esc(mod.get("level","Recognize"))}</span>'
+  f'</div>'
+  f'<p><strong>Chapter objective:</strong> {esc(mod.get("objective",""))}</p>'
+  f'<ul>{items}</ul>'
+  f'</div>'
+ )
+
 def navigation(current,data):
  out='<a class="book-home" href="index.html">Quantum Information<span>States, resources, and communication</span></a><a class="nav-introduction" href="index.html">About this course</a>'
+ last_part=None
  for i,c in enumerate(CHAPTERS,1):
   stem=c['stem'];active=' open' if stem==current else ''
+  info=BLUEPRINT_BY_STEM.get(stem)
+  if info and info['part_id']!=last_part:
+   last_part=info['part_id']
+   out+=f'<p class="nav-part" style="--swatch:var({esc(info["colour"])})">Part {info["part_num"]} · {esc(info["part_title"])}</p>'
   out+=f'<details class="nav-chapter"{active}><summary><span>{i:02}</span> {esc(c["title"])}</summary><a class="chapter-start" href="{stem}.html"'+(' aria-current="page"' if stem==current else '')+'>Chapter overview</a>'
   for sec in c['sections']:
    out+=f'<a href="{stem}.html#{sec["id"]}" data-topic="{sec["id"]}"><span>{sec["number"]}</span> {esc(sec["title"])}</a>'
@@ -34,7 +78,7 @@ def navigation(current,data):
 def shell(stem,title,body,data,styles=(),scripts=(),classes=()):
  _logo,_crumbs=course_bits('information','Quantum Information',stem,title)
  css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../shared/slides.css','../shared/classical.css','../shared/math.css',*styles,*(['../shared/topic-map.css'] if stem=='index' or stem in {c['stem'] for c in CHAPTERS} else []),'../shared/book.css','../../styles.css','../shared/learning.css','../shared/minimal-reader.css','../course.css','assets/information.css']))
- js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js',*scripts,'assets/search-index.js','assets/book.js','assets/experiments.js','../computing/assets/chapter-mindmap.js'])
+ js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js',*scripts,'assets/search-index.js','assets/book.js','assets/experiments.js','../shared/qp-mindmap.js','../shared/qp-practice.js','assets/qi-labs.js'])
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Quantum information: states, measurements, entanglement, entropy, error correction, and quantum communication, by Mithilesh Kumar."><title>{esc(title)} · Quantum Information</title><link rel="icon" href="../../icons/icon.svg"><link rel="canonical" href="https://quantumresearch.center/education/information/{"" if stem=="index" else stem+".html"}"><script src="../../assets/theme.js"></script><script src="../../navigation.js"></script>{css}{js}</head>
 <body class="ebook {' '.join(classes)}" data-chapter="{stem}"><a class="skip-link" href="#main">Skip to content</a>
@@ -71,7 +115,9 @@ def main():
   upgrade_predictions(soup)
   inject_concept_asides(soup)
   guide=LEARNING[stem]
-  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{COURSE_TITLE} · Chapter {i:02}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}<p class="chapter-subtitle">{esc(c["question"])}</p></header><details class="chapter-contents"><summary>In this chapter</summary><ol>'
+  part_info=BLUEPRINT_BY_STEM.get(stem)
+  kicker=f'{COURSE_TITLE} · Part {part_info["part_num"]} · Chapter {i:02}' if part_info else f'{COURSE_TITLE} · Chapter {i:02}'
+  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(kicker)}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}{chapter_objective_card(stem)}</header><details class="chapter-contents"><summary>In this chapter</summary><ol>'
   for sec in c['sections']:
    body+=f'<li class="contents-part"><a href="#{sec["id"]}">{sec["number"]} {esc(sec["title"])}</a><ol>'
    for j,title in enumerate(sec['subsections'],1):
@@ -97,7 +143,18 @@ def main():
   book_key='qi',
   guide=(('Starting point', 'prerequisites'), ('Keep in view', 'example')),
   draft_note=' contain draft lessons with worked examples and solved problems. These are teaching manuscripts in development; advanced results are stated with their assumptions and sources where a full proof lies beyond the course.',
-  landing_map=dict(colour='--topic-information'),
+  landing_map=dict(
+   colour='--topic-information',
+   parts=PARTS_CFG,
+   links=[
+    ('03-quantum-states', '08-state-discrimination'),
+    ('04-composite-systems', '10-entanglement-protocols'),
+    ('05-mixed-states', '11-quantum-entropy'),
+    ('08-state-discrimination', '16-quantum-cryptography'),
+    ('11-quantum-entropy', '12-quantum-compression'),
+    ('14-quantum-error-correction', '15-quantum-communication'),
+   ],
+  ),
  )
  (ROOT/'index.html').write_text(render_course_landing_map(landing_course,CHAPTERS,drafts))
  (ROOT/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(search,ensure_ascii=False)+';\n')

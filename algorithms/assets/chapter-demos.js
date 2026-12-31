@@ -10,6 +10,7 @@
   // Minimalist interactive left-to-right flowchart tree chapter mind map
   // (matches Quantum Programming's Obsidian-style chapter header graph)
   document.querySelectorAll('.chapter-header > .chapter-topic-map').forEach((nav) => {
+    if (nav.classList.contains('is-obsidian')) return;
     const rootEl = nav.querySelector('.topic-map-root');
     const branchEls = [...nav.querySelectorAll('.topic-map-branch')];
     if (!rootEl || !branchEls.length) return;
@@ -3620,7 +3621,19 @@
   }
 
   function genCh3(mode, { pick }) {
-    const t = mode === 'mixed' ? pick(['qft', 'qpe', 'order']) : mode;
+    const t = mode === 'mixed' ? pick(['qft', 'qpe', 'order', 'audit']) : mode;
+    if (t === 'audit') {
+      return {
+        prompt: '<strong>Audit &amp; falsify:</strong> “In Shor’s algorithm, measuring the second register collapses the first register to a random shift \\(x_0\\), which shifts the QFT frequency peaks by \\(x_0\\) and ruins period finding.”',
+        choices: [
+          { label: 'False — a shift \\(x_0\\) in position space only multiplies each QFT peak by a phase \\(e^{2\\pi i k x_0/N}\\); peak probabilities stay locked at multiples of \\(N/r\\)', ok: true },
+          { label: 'True — we must know \\(x_0 = 0\\) in advance for the QFT to work', ok: false },
+          { label: 'True — shifting by \\(x_0\\) destroys all constructive interference', ok: false },
+          { label: 'False — measuring the second register does not affect the first register at all', ok: false },
+        ],
+        explain: 'Fourier shift invariance turns a position offset \\(x_0\\) into a pure phase factor \\(\\omega_N^{k x_0}\\) whose squared modulus is \\(1\\).',
+      };
+    }
     if (t === 'qft') {
       const cfg = pick([
         { N: 16, r: 4, peaks: '\\{0, 4, 8, 12\\}', wrong: ['\\{0, 2, 4, 6\\}', '\\{1, 5, 9, 13\\}', '\\{0, 8\\}'] },
@@ -3670,7 +3683,19 @@
   }
 
   function genCh4(mode, { pick }) {
-    const t = mode === 'mixed' ? pick(['steps', 'prob', 'est']) : mode;
+    const t = mode === 'mixed' ? pick(['steps', 'prob', 'est', 'audit']) : mode;
+    if (t === 'audit') {
+      return {
+        prompt: '<strong>Audit &amp; falsify:</strong> “If \\(k^*\\) Grover iterations give \\(96\\%\\) success probability, running \\(2k^*\\) iterations will push the success probability even closer to \\(100\\%\\).”',
+        choices: [
+          { label: 'False — \\(2k^*\\) rotates past \\(\\pi/2\\) toward \\(\\pi\\), driving the success probability back down near \\(0\\%\\) (overshoot)', ok: true },
+          { label: 'True — each Grover iteration monotonically increases marked probability', ok: false },
+          { label: 'True — probability saturates at \\(100\\%\\) after \\(k^*\\) steps', ok: false },
+          { label: 'False — Grover only works for \\(k=1\\)', ok: false },
+        ],
+        explain: 'Standard Grover is a periodic planar rotation: at \\(k^*\\) the angle is \\(\\approx \\pi/2\\), so \\(2k^*\\) rotates to \\(\\approx \\pi\\), returning almost all amplitude to \\(\\ket{\\text{bad}}\\).',
+      };
+    }
     if (t === 'steps') {
       const cfg = pick([
         { N: 64, M: 1, k: 6, wrong: [3, 12, 32] },

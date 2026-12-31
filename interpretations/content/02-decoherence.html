@@ -1,21 +1,88 @@
-<p class="chapter-intro">How can interference disappear from view while remaining in the joint state?</p><section class="book-section" id="section-2-1" aria-labelledby="section-2-1-heading"><h2 id="section-2-1-heading">2.1 Losing access to a phase</h2><h3>2.1.1 Trace out the environmental record</h3>
-<p>Suppose the laboratory has produced \(\alpha|0,A_0\rangle+\beta|1,A_1\rangle\). Now the environment also responds to the record. Its initial state evolves to \(|E_0\rangle\) or \(|E_1\rangle\), giving \(|\Psi\rangle=\alpha|0,A_0,E_0\rangle+\beta|1,A_1,E_1\rangle\). Nothing in this expression has been randomly discarded.</p>
-<p>Trace out the environment and define \(\gamma=\langle E_1|E_0\rangle\). In the correlated system–pointer basis,</p>
-\[\rho_{SA}=\begin{pmatrix}|\alpha|^2&amp;\alpha\beta^*\gamma\\\alpha^*\beta\gamma^*&amp;|\beta|^2\end{pmatrix}.\]
-<p>Every lost interference term has a visible mathematical cause: the overlap of the environmental records. Identical records leave |γ|=1; orthogonal records give γ=0. For N independent environment fragments with overlap g, the combined overlap is \(g^N\). Even moderately distinguishable records can suppress the off-diagonal entries rapidly.</p>
-<p>Independence here is a model assumption. Correlated fragments need not obey this product law. Nor is a small overlap a proof that the environment is fundamentally irreversible. We have shown that the phase becomes inaccessible to operations confined to the chosen subsystem.</p>
-<figure class="book-drawing"><div class="drawing-scroll" role="region" tabindex="0" aria-label="Circuit diagram; scroll horizontally on small screens"><img src="assets/circuits/environment-record.svg" width="900" height="274" alt="The pointer records the system, then an environmental qubit records the pointer." loading="lazy"></div><figcaption>The environment acquires an orthogonal record. All three qubits together remain in a coherent state; tracing out the environment removes coherence from the system–pointer description.</figcaption></figure><div class="exercise"><p><strong>Worked check 2.1.</strong> If g=0.9 and N=100, estimate residual overlap.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>It is 0.9¹⁰⁰≈2.656×10⁻⁵. This is strong suppression in the independent-fragment model, not exactly zero.</p></details></div></section>
-<section class="book-section" id="section-2-2" aria-labelledby="section-2-2-heading"><h2 id="section-2-2-heading">2.2 Why some records persist</h2><h3>2.2.1 The interaction selects stable alternatives</h3>
-<p>Why do tables have stable positions rather than stable superpositions of distant locations? A full answer depends on their interaction with the surroundings. In a simple monitoring model take \(H_{\rm int}=Z\otimes B\). The eigenstates of Z correlate with the environment without being mixed by this interaction. A superposition of them becomes entangled. The interaction therefore distinguishes a preferred set of candidate records.</p>
-<p>This is not the claim that every environment selects the same basis. If the interaction instead monitors X, its stable alternatives differ. A system's own Hamiltonian may also compete with monitoring, so a realistic pointer basis can be approximate and time dependent. Robustness must be demonstrated with the actual dynamics.</p>
-\[\rho_{01}(t)=e^{-\Gamma t}\rho_{01}(0)\]
-<p>is a useful Markovian dephasing model for constant Γ≥0. It leaves Z probabilities fixed while damping X and Y expectations. It specifies an ensemble channel, not a unique microscopic history. Many environmental models can realize it, and many stochastic descriptions can generate the same ensemble equation.</p>
-<p>The conceptual gain is substantial: stable records and suppressed interference can be explained dynamically. The remaining question is how to understand the outcomes represented by those records. Decoherence contributes to several interpretations precisely because that further question is still available.</p>
-<div class="exercise"><p><strong>Worked check 2.2.</strong> At Γt=ln2, what happens to an initial |+⟩ state?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Its Bloch X coordinate falls from one to one half. The density eigenvalues become 3/4 and 1/4, so its purity is 5/8.</p></details></div></section>
-<section class="book-section" id="section-2-3" aria-labelledby="section-2-3-heading"><h2 id="section-2-3-heading">2.3 Mixtures and reversibility</h2><h3>2.3.1 Distinguish local equivalence from global identity</h3>
-<p>Consider the Bell state \(|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2\) and the mixture \(\rho_{\rm mix}=(|00\rangle\langle00|+|11\rangle\langle11|)/2\). Each single qubit has density matrix I/2 in both cases. No local test on only one qubit distinguishes them. Yet the joint observable X⊗X has expectation one in the Bell state and zero in the mixture.</p>
-<p>The same subsystem density operator can therefore arise from entanglement or from an ensemble of preparations. “Improper mixture” names the first origin; “proper mixture” often names the second, relative to an account of how the ensemble was prepared. The distinction concerns the global account, not an extra local observable omitted by the density operator.</p>
-<p>In the two-qubit premeasurement, applying the same CNOT again restores |+⟩|0⟩. If a genuinely nonselective collapse has removed the joint coherence, this reversal instead leaves a 50–50 mixture of |0⟩|0⟩ and |1⟩|0⟩. An X test distinguishes the cases. Reversing an entire macroscopic environment is extraordinarily demanding, but difficulty of control and fundamental dynamical impossibility are different claims.</p>
-<p>This distinction will return in Wigner's friend. Before assigning a conditional state, always ask which degrees of freedom the proposed future experiment can coherently access.</p>
-<div class="exercise"><p><strong>Worked check 2.3.</strong> Find a joint measurement that distinguishes Bell coherence from the mixture.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Measure X on each qubit and multiply the outcomes. The Bell state always has product +1; the mixture has products ±1 with equal probability.</p></details></div></section>
+<div class="chapter-opening">
+<p class="chapter-intro">Interference never vanishes by magic—it disappears from local view whenever the surrounding environment records which alternative occurred, shifting phase information into global correlations.</p>
+</div>
+<section aria-labelledby="section-2-1-heading" class="book-section" id="section-2-1">
+<h2 id="section-2-1-heading">2.1 Losing access to a phase</h2>
+<p class="qp-intuition">Tracing out an environment multiplies every off-diagonal coherence by the overlap \(\gamma = \braket{E_1}{E_0}\)—turning many tiny records into rapid suppression \(g^N\).</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Isolated system–pointer</h4>
+<ul>
+<li>Global state \(\alpha\ket{0,A_0} + \beta\ket{1,A_1}\) stays pure.</li>
+<li>Off-diagonal coherence \(\alpha\beta^*\) remains fully accessible.</li>
+<li>Interference shows up in joint rotated bases.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Coupled to environment (\(E\))</h4>
+<ul>
+<li>State becomes \(\alpha\ket{0,A_0,E_0} + \beta\ket{1,A_1,E_1}\).</li>
+<li>Tracing out \(E\) scales off-diagonals by \(\gamma = \braket{E_1}{E_0}\).</li>
+<li>For \(N\) independent fragments of overlap \(g\): \(\gamma = g^N \to 0\).</li>
+</ul>
+</div>
+</div>
+<h3>Trace out the environmental record</h3>
+<p>Tracing out \(E\) from \(\alpha\ket{0,A_0,E_0} + \beta\ket{1,A_1,E_1}\) leaves the system–pointer density matrix:</p>
+<p>\[\rho_{SA} = \begin{pmatrix}|\alpha|^2 &amp; \alpha\beta^*\gamma \\ \alpha^*\beta\gamma^* &amp; |\beta|^2\end{pmatrix}, \qquad \gamma = \braket{E_1}{E_0}.\]</p>
+<p>For \(N\) independent fragments each carrying overlap \(g &lt; 1\), coherence shrinks exponentially as \(g^N\). Nothing was deleted globally—the phase simply became inaccessible to measurements confined to \(S\) and \(A\).</p>
+<figure class="book-drawing"><div aria-label="Circuit diagram; scroll horizontally on small screens" class="drawing-scroll" role="region" tabindex="0"><img alt="The pointer records the system, then an environmental qubit records the pointer." height="274" loading="lazy" src="assets/circuits/environment-record.svg" width="900"/></div><figcaption>The environment acquires an orthogonal record. All three qubits together remain in a coherent state; tracing out the environment removes coherence from the system–pointer description.</figcaption></figure>
+<div class="exercise"><p><strong>Worked check 2.1.</strong> If \(g = 0.9\) and \(N = 100\), estimate residual overlap.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>It is \(0.9^{100} \approx 2.656\times 10^{-5}\). This is strong suppression in the independent-fragment model, not exactly zero.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Environmental entanglement suppresses local off-diagonal coherence by \(\gamma = \braket{E_1}{E_0}\) without deleting global phase.</p>
+<aside aria-label="Try it 2.1" class="qp-try-it"><p><strong>Try it (2.1):</strong> Compute the residual coherence factor \(g^N\) for \(g = 0.8\) and \(N = 20\) independent fragments.</p></aside>
+</section>
+<section aria-labelledby="section-2-2-heading" class="book-section" id="section-2-2">
+<h2 id="section-2-2-heading">2.2 Why some records persist</h2>
+<p class="qp-intuition">The interaction Hamiltonian decides which states survive undisturbed: a coupling \(H_{\mathrm{int}} = Z \otimes B\) leaves \(Z\) records stable while rapidly damping \(X\) and \(Y\) superpositions.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Pointer eigenstates (\(\ket{0}, \ket{1}\))</h4>
+<ul>
+<li>Commute with \(H_{\mathrm{int}} = Z \otimes B\).</li>
+<li>Leave diagonal populations untouched under dephasing.</li>
+<li>Form stable, reproducible classical records.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Coherent superpositions (\(\ket{+}, \ket{-}\))</h4>
+<ul>
+<li>Entangle rapidly with the environment under \(Z \otimes B\).</li>
+<li>Off-diagonal terms decay as \(\rho_{01}(t) = e^{-\Gamma t}\rho_{01}(0)\).</li>
+<li>Lose local visibility quickly in a Markovian bath.</li>
+</ul>
+</div>
+</div>
+<h3>The interaction selects stable alternatives</h3>
+<p><em>Einselection</em> is dynamical, not universal: switching \(H_{\mathrm{int}}\) from \(Z\otimes B\) to \(X\otimes B\) switches the preferred basis to \(\{\ket{+},\ket{-}\}\). In the Markovian model \(\rho_{01}(t) = e^{-\Gamma t}\rho_{01}(0)\), decoherence explains why records stabilize and interference vanishes—while leaving open which interpretation accounts for a single definite outcome.</p>
+<div class="exercise"><p><strong>Worked check 2.2.</strong> At \(\Gamma t = \ln 2\), what happens to an initial \(\ket{+}\) state?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Its Bloch \(X\) coordinate falls from \(1\) to \(1/2\). The density eigenvalues become \(3/4\) and \(1/4\), so its purity is \(5/8\).</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> The interaction Hamiltonian selects the stable pointer basis dynamically—explaining lost interference, not single outcomes.</p>
+<aside aria-label="Try it 2.2" class="qp-try-it"><p><strong>Try it (2.2):</strong> Compute the purity of \(\ket{+}\) after Markovian dephasing with \(\Gamma t = \ln 4\).</p></aside>
+</section>
+<section aria-labelledby="section-2-3-heading" class="book-section" id="section-2-3">
+<h2 id="section-2-3-heading">2.3 Mixtures and reversibility</h2>
+<p class="qp-intuition">A subsystem of a Bell pair and a classical coin-flip mixture share the exact same local density matrix \(I/2\)—only a global joint measurement like \(X\otimes X\) tells them apart.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Improper mixture (reduced Bell pair)</h4>
+<ul>
+<li>Arises by tracing out part of \(\ket{\Phi^+} = (\ket{00}+\ket{11})/\sqrt{2}\).</li>
+<li>Local reduced state is \(I/2\); global \(X\otimes X\) gives \(+1\).</li>
+<li>Applying a second CNOT restores \(\ket{+}\ket{0}\) reversibly.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Proper mixture (classical ensemble)</h4>
+<ul>
+<li>\(\rho_{\mathrm{mix}} = \frac{1}{2}(\ketbra{00}{00} + \ketbra{11}{11})\).</li>
+<li>Local reduced state is also \(I/2\); global \(X\otimes X\) gives \(0\).</li>
+<li>Applying a second CNOT leaves a \(50/50\) mixture of \(\ket{00},\ket{10}\).</li>
+</ul>
+</div>
+</div>
+<h3>Distinguish local equivalence from global identity</h3>
+<p>Local tests alone cannot separate an improper mixture from a proper classical mixture. In a coherent two-qubit premeasurement, reversing the CNOT restores \(\ket{+}\ket{0}\); if true collapse erased global coherence, reversal yields a mixture instead. Practical difficulty in reversing a macroscopic room is distinct from fundamental dynamical impossibility—a tension that returns in Wigner's friend.</p>
+<div class="exercise"><p><strong>Worked check 2.3.</strong> Find a joint measurement that distinguishes Bell coherence from the mixture.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Measure \(X\) on each qubit and multiply the outcomes. The Bell state always has product \(+1\); the mixture has products \(\pm 1\) with equal probability.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Never confuse a locally diagonal density matrix (improper mixture) with an actual classical collapse (proper mixture).</p>
+<aside aria-label="Try it 2.3" class="qp-try-it"><p><strong>Try it (2.3):</strong> Predict the \(X\)-basis outcome on qubit 1 after applying a second CNOT to both \(\ket{\Phi^+}\) and \(\rho_{\mathrm{mix}}\).</p></aside>
+</section>
 <section class="book-section" id="further-reading"><h2>Sources and further reading</h2><ul><li><a href="https://arxiv.org/abs/quant-ph/0312059">Maximilian Schlosshauer, Decoherence, the measurement problem, and interpretations of quantum mechanics</a>. Review of decoherence and its interpretive scope; compare its distinctions with the calculations here.</li></ul></section>

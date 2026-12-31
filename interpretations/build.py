@@ -27,8 +27,6 @@ COURSE = Course(
     resources='<nav class="book-resources" aria-label="Related courses"><a href="../information-theory/index.html">Quantum Information Theory</a><a href="../foundations/index.html">Quantum Foundations</a></nav>',
     search_example='decoherence, Everett, or contextuality',
     guide=METHOD_GUIDE,
-    styles=('assets/interpretations.css',),
-    scripts=('assets/interpretations.js',),
     landing_map=dict(
         parts=[
             dict(

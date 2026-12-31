@@ -32,7 +32,6 @@ COURSE = Course(book_key='qh',
     search_example='transmon, Rabi, or readout',
     guide=BASIC_GUIDE,
     styles=('assets/hardware.css',),
-    scripts=('assets/hardware.js',),
     landing_map=dict(
         parts=[
             dict(

@@ -1,16 +1,82 @@
 <aside class="prediction"><p><strong>Scenario to verify.</strong> This chapter formulates quantum resource theories in terms of a convex set of free states \(\mathcal{F}\), free operations preserving \(\mathcal{F}\), and monotonic resource measures such as relative entropy of resource. Check whether \(\ket{+}\) is a resource state relative to the computational basis \(\{\ket{0},\ket{1}\}\) versus the Hadamard basis \(\{\ket{+},\ket{-}\}\).</p><details class="prediction-answer"><summary>Key mechanism</summary><p>A state is resourceful only relative to a specified set of free states and operations: in the resource theory of coherence with reference basis \(\{\ket{0},\ket{1}\}\), \(\ket{+}\) has maximal coherence \(1\) bit, whereas relative to the reference basis \(\{\ket{+},\ket{-}\}\) it is a free incoherent basis state.</p></details></aside>
-<section aria-labelledby="section-9-1-heading" class="book-section" id="section-9-1"><h2 id="section-9-1-heading">9.1 Choosing a resource theory</h2><p class="qp-intuition">Generalize entanglement theory to arbitrary choices of free states, free operations, and relative-entropy monotones.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Free states &amp; operations</h4><ul><li>Form the baseline class that costs nothing to prepare or run.</li><li>Examples: separable states (LOCC), incoherent states (DIO).</li><li>Closed under free channels.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Resource monotones</h4><ul><li>Assign a nonnegative score that cannot grow under free maps.</li><li>Relative entropy of resource \(R(\rho) = \min_{\sigma \in \mathcal{F}} D(\rho\|\sigma)\).</li><li>Ratios yield necessary upper bounds on conversion rates.</li></ul></div></div><h3>9.1.1 Free states alone are not enough</h3>
-<p>A resource theory specifies a set of free states \(\mathcal F\) and a collection of allowed channels that preserve this set. Identity and composition should be allowed; tensor-product rules must also be stated for multi-system tasks. A state outside \(\mathcal F\) is a resource only relative to these restrictions. Unrestricted quantum operations could simply prepare the desired state, making the conversion problem trivial.</p>
-<p>For entanglement, free states are separable and a physically motivated operation class is LOCC. For basis coherence, free states are diagonal in a declared basis. Different operation classes can preserve those same diagonal states while permitting different transformations. Calling an operation “free” is therefore a substantive modeling choice, not a consequence of a preferred numerical measure. The broad framework is surveyed by <a href="https://arxiv.org/abs/1806.06107">Chitambar and Gour</a>.</p>
-<p>Take a qubit whose free basis is |0⟩,|1⟩. The state |+⟩ has coherence, but |0⟩ does not. In the X eigenbasis, these roles change. This is not an inconsistency: the laboratory’s reference frame and permitted controls determine which basis has physical significance. For asymmetry under a symmetry group, free states are invariant and free channels are typically chosen covariant with that group; arbitrary basis dephasing is not a substitute for specifying the symmetry.</p>
-<div class="exercise"><p><strong>Worked check 9.1.</strong> Is the Hadamard gate free in a resource theory where all diagonal states must remain diagonal?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>No. It sends the free state |0⟩⟨0| to the coherent state |+⟩⟨+|. The preservation requirement already excludes it.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Specify free states and free operations for entanglement, coherence, or athermality.</p><aside aria-label="Try it 9.1" class="qp-ch-obj"><p><strong>Try it (9.1):</strong> Define the free set and maximal resource state for coherence in the Z basis.</p></aside></section>
-<section aria-labelledby="section-9-2-heading" class="book-section" id="section-9-2"><h2 id="section-9-2-heading">9.2 Relative-entropy monotones</h2><h3>9.2.1 A general proof and a qubit calculation</h3>
-<p>Define \(R(\rho)=\inf_{\sigma\in\mathcal F}D(\rho\|\sigma)\). If a channel \(\Lambda\) maps every free state to a free state, then \(R(\Lambda\rho)\le D(\Lambda\rho\|\Lambda\sigma)\le D(\rho\|\sigma)\) for any free \(\sigma\). Taking the infimum proves monotonicity. The first inequality uses free-state preservation; the second is data processing. This short proof shows exactly which physical assumption supports the bound.</p>
-<p>For coherence, write \(\Delta\) for complete dephasing in the chosen basis. If \(\delta\) is diagonal, then \(\tr\rho\log\delta=\tr\Delta(\rho)\log\delta\). Adding and subtracting \(S(\Delta\rho)\) gives \(D(\rho\|\delta)=S(\Delta\rho)-S(\rho)+D(\Delta\rho\|\delta)\). Nonnegativity makes the optimum occur at \(\delta=\Delta\rho\). Thus \(C_r(\rho)=S(\Delta\rho)-S(\rho)\).</p>
-<p>For \(\rho=\begin{pmatrix}1/2&amp;r/2\\r/2&amp;1/2\end{pmatrix}\), with real \(|r|\le1\), the eigenvalues are \((1\pm r)/2\). Therefore \(C_r=1-h_2((1+r)/2)\). At r=0 the state is free and the value is zero; at r=1 it is |+⟩ and the value is one. The formula was derived for a fixed basis and should not be presented as basis independent.</p>
-<div class="exercise"><p><strong>Worked check 9.2.</strong> Compute Cᵣ for r=0.6.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The eigenvalues are (0.8,0.2), so Cᵣ=1−h₂(0.2)≈0.278072 bits of relative-entropy coherence.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Prove that distance to the free set measured by D(ρ‖σ) never increases under free operations.</p><aside aria-label="Try it 9.2" class="qp-ch-obj"><p><strong>Try it (9.2):</strong> Evaluate the relative entropy of coherence for |+⟩ and a dephased state.</p></aside></section>
-<section aria-labelledby="section-9-3-heading" class="book-section" id="section-9-3"><h2 id="section-9-3-heading">9.3 Conversion bounds and their limits</h2><h3>9.3.1 Monotones constrain protocols</h3>
-<p>If \(\rho\) converts deterministically to \(\tau\) by a free channel, every monotone obeys \(R(\rho)\ge R(\tau)\). A violated inequality rules out the conversion. A satisfied inequality alone usually does not prove a protocol exists. Entanglement majorization provided a complete family of inequalities for a special pure-state problem; a single entropy loses part of that ordering information.</p>
-<p>If a monotone is additive, an exact conversion from n copies of \(\rho\) to m copies of \(\tau\) implies \(nR(\rho)\ge mR(\tau)\). When the target value is positive, this yields \(m/n\le R(\rho)/R(\tau)\). Relative-entropy coherence is additive because both entropy and dephasing factor on product inputs. Extending an exact bound to approximate asymptotic conversion requires an appropriate continuity argument; it does not follow just by deleting the word “exact.”</p>
-<p>Catalysts add another resource question: an auxiliary state participates and must be returned according to a stated criterion. Exact return as an uncorrelated product, approximate return, and returning only the same marginal are different requirements. A resource accounting that hides correlations with the catalyst can produce misleading conclusions. A research calculation should name its free operations, error tolerance, and return condition before optimizing a conversion rate.</p>
-<div class="exercise"><p><strong>Worked check 9.3.</strong> What exact conversion bound follows from an input with Cᵣ≈0.278072 per copy to |+⟩ copies?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>For free operations preserving diagonality, additivity and monotonicity require m/n≤0.278072. This is only a necessary condition; the calculation alone does not construct an exact distillation protocol.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Derive necessary rate bounds using monotones and recognize when they fail to be sufficient.</p><aside aria-label="Try it 9.3" class="qp-ch-obj"><p><strong>Try it (9.3):</strong> Upper-bound conversion rate from the ratio of two resource monotones.</p></aside></section>
+<section aria-labelledby="section-9-1-heading" class="book-section" id="section-9-1">
+<h2 id="section-9-1-heading">9.1 Choosing a resource theory</h2>
+<p class="qp-intuition">A state is a "resource" only because some operations are forbidden. Specify the free states \(\mathcal{F}\) and free operations first—and watch entanglement, coherence, and asymmetry all share the same structure.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Free states (\(\mathcal{F}\)) &amp; operations</h4>
+<ul>
+<li>Separable states under LOCC (entanglement).</li>
+<li>Diagonal states under incoherent channels (coherence).</li>
+<li>Group-invariant states under covariant channels (asymmetry).</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Resource states (outside \(\mathcal{F}\))</h4>
+<ul>
+<li>Dependent on chosen basis/frame (\(\ket{+}\) is coherent in \(Z\), free in \(X\)).</li>
+<li>Cannot be created by composing free channels.</li>
+<li>Operationally valued by conversion rates under the restrictions.</li>
+</ul>
+</div>
+</div>
+<h3>Free states alone are not enough</h3>
+<p>As surveyed by <a href="https://arxiv.org/abs/1806.06107">Chitambar and Gour</a>, declaring an operation class "free" is a substantive physical choice—multiple distinct channel classes can preserve the exact same set \(\mathcal{F}\) while allowing different state conversions. For \(Z\)-basis coherence, \(\ket{+}\) carries maximal resource while Hadamard is forbidden because it maps free \(\ketbra{0}{0}\) to \(\ketbra{+}{+}\).</p>
+<div class="exercise"><p><strong>Worked check 9.1.</strong> Is the Hadamard gate free in a resource theory where all diagonal states must remain diagonal?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>No. It sends the free state \(\ketbra{0}{0}\) to the coherent state \(\ketbra{+}{+}\). The preservation requirement excludes it.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Every resource theory starts by explicitly naming both its free states \(\mathcal{F}\) and its permitted free operations.</p>
+<aside aria-label="Try it 9.1" class="qp-ch-obj"><p><strong>Try it (9.1):</strong> Define the free set \(\mathcal{F}\) and a maximally resourceful state for \(Z\)-basis qubit coherence.</p></aside>
+</section>
+<section aria-labelledby="section-9-2-heading" class="book-section" id="section-9-2">
+<h2 id="section-9-2-heading">9.2 Relative-entropy monotones</h2>
+<p class="qp-intuition">Measuring the relative-entropy distance from \(\rho\) to the free set \(\mathcal{F}\) builds a universal monotone in two lines—and for coherence, it collapses to the exact entropy jump caused by dephasing.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>General monotone \(R(\rho)\)</h4>
+<ul>
+<li>\(R(\rho) = \inf_{\sigma \in \mathcal{F}} D(\rho\|\sigma)\).</li>
+<li>Free-state preservation + data processing guarantee \(R(\Lambda\rho) \le R(\rho)\).</li>
+<li>Works across entanglement, coherence, and asymmetry.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Coherence special case \(C_r(\rho)\)</h4>
+<ul>
+<li>\(C_r(\rho) = S(\Delta(\rho)) - S(\rho)\) where \(\Delta\) is full dephasing.</li>
+<li>Closest free state is always the dephased state \(\Delta(\rho)\).</li>
+<li>For \(\frac{1}{2}(I + rX)\): \(C_r = 1 - h_2((1+r)/2)\).</li>
+</ul>
+</div>
+</div>
+<h3>A general proof and a qubit calculation</h3>
+<p>If \(\Lambda\) maps \(\mathcal{F}\) into \(\mathcal{F}\), then for every \(\sigma \in \mathcal{F}\), \(R(\Lambda\rho) \le D(\Lambda\rho\|\Lambda\sigma) \le D(\rho\|\sigma)\); taking the infimum proves monotonicity. For coherence, writing \(D(\rho\|\delta) = S(\Delta\rho) - S(\rho) + D(\Delta\rho\|\delta)\) places the unique minimum at \(\delta = \Delta\rho\), yielding \(C_r(\rho) = S(\Delta\rho) - S(\rho)\).</p>
+<div class="exercise"><p><strong>Worked check 9.2.</strong> Compute \(C_r\) for \(r = 0.6\).</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The eigenvalues are \((0.8, 0.2)\), so \(C_r = 1 - h_2(0.2) \approx 0.278072\) bits of relative-entropy coherence.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Data processing makes \(R(\rho) = \inf_{\sigma\in\mathcal{F}} D(\rho\|\sigma)\) a universal monotone, simplifying to \(S(\Delta\rho) - S(\rho)\) for coherence.</p>
+<aside aria-label="Try it 9.2" class="qp-ch-obj"><p><strong>Try it (9.2):</strong> Evaluate the relative entropy of coherence \(C_r(\rho)\) for \(\ket{+}\) and for the dephased state \(I/2\).</p></aside>
+</section>
+<section aria-labelledby="section-9-3-heading" class="book-section" id="section-9-3">
+<h2 id="section-9-3-heading">9.3 Conversion bounds and their limits</h2>
+<p class="qp-intuition">Ratios of additive monotones give instant necessary upper bounds on conversion rates—yet never prove a protocol exists or cover sloppy catalyst return conditions.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Necessary bound (\(m/n \le R(\rho)/R(\tau)\))</h4>
+<ul>
+<li>Follows from monotonicity + additivity of \(R\).</li>
+<li>Immediately rules out impossible exact conversions.</li>
+<li>Requires continuity proofs to extend to approximate asymptotics.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>What bounds do not guarantee</h4>
+<ul>
+<li>Does not construct an explicit distillation protocol.</li>
+<li>A single number loses ordering details (unlike majorization).</li>
+<li>Catalyst return rules (exact, approximate, marginal) must be explicit.</li>
+</ul>
+</div>
+</div>
+<h3>Monotones constrain protocols</h3>
+<p>Exact conversion \(\rho^{\otimes n} \to \tau^{\otimes m}\) under an additive monotone forces \(m/n \le R(\rho)/R(\tau)\). When catalysts participate, always state whether the catalyst must return as an uncorrelated product state, approximately, or only with matching marginal—hidden correlations can break naive resource accounting.</p>
+<div class="exercise"><p><strong>Worked check 9.3.</strong> What exact conversion bound follows from an input with \(C_r \approx 0.278072\) per copy to \(\ket{+}\) copies?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>For free operations preserving diagonality, additivity and monotonicity require \(m/n \le 0.278072\). This is a necessary condition, not a distillation protocol.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Use additive monotone ratios to rule out impossible rates, while explicitly specifying error tolerances and catalyst return rules.</p>
+<aside aria-label="Try it 9.3" class="qp-ch-obj"><p><strong>Try it (9.3):</strong> Upper-bound the exact conversion rate from \(\rho\) with \(C_r = 0.5\) bits to \(\ket{+}\) copies.</p></aside>
+</section>

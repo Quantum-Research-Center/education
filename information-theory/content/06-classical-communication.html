@@ -1,16 +1,85 @@
 <aside class="prediction"><p><strong>Scenario to verify.</strong> This chapter establishes the Holevo bound on accessible classical information and the Holevo–Schumacher–Westmoreland (HSW) classical capacity theorem. Compare the continuous two-parameter family of pure qubit states \((\theta,\phi)\) on the Bloch sphere with the two outcomes of any binary measurement.</p><details class="prediction-answer"><summary>Key mechanism</summary><p>Although preparation parameters \((\theta,\phi)\) are continuous, any measurement on a single qubit has POVM elements summing to \(I_2\), and Holevo’s bound proves that at most \(1\) bit of mutual information can be extracted from a single transmitted qubit without shared entanglement.</p></details></aside>
-<section aria-labelledby="section-6-1-heading" class="book-section" id="section-6-1"><h2 id="section-6-1-heading">6.1 An ensemble is a communication model</h2><p class="qp-intuition">Compute the Holevo information χ and analyze classical capacity bounds on quantum channels.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Product measurement</h4><ul><li>Measures each channel output independently.</li><li>Achieves good rates for orthogonal or classical signals.</li><li>Can fall strictly short of the Holevo–Schumacher–Westmoreland bound.</li></ul></div><div class="qp-contrast-card is-accent"><h4>Joint entangled decoding</h4><ul><li>Measures all \(n\) output systems collectively.</li><li>Achieves the Holevo quantity \(\chi = S(\sum_x p_x \rho_x) - \sum_x p_x S(\rho_x)\).</li><li>For the erasure channel, exact capacity is \(C = 1 - p\).</li></ul></div></div><h3>6.1.1 The Holevo quantity</h3>
-<p>A sender samples a classical label \(X=x\) with probability \(p_x\), prepares \(\rho_x\), and transmits it. The joint description is \(\rho_{XB}=\sum_xp_x|x\rangle\langle x|\otimes\rho_x\). Because the label blocks are orthogonal, its entropy is \(H(p)+\sum_xp_xS(\rho_x)\). Consequently, \(I(X:B)=S(\bar\rho)-\sum_xp_xS(\rho_x)\), where \(\bar\rho=\sum_xp_x\rho_x\). This expression is the Holevo quantity \(\chi\).</p>
-<p>The receiver measures B and obtains a classical record Y. Measurement is a channel, so data processing gives \(I(X:Y)\le I(X:B)=\chi\). This is the Holevo bound. Maximizing the left-hand side over all POVMs defines accessible information. It need not equal \(\chi\). The bound separates information present in a quantum ensemble from information accessible through a chosen single-copy measurement.</p>
-<p>For two equally likely pure states with overlap magnitude \(c\), the average state has eigenvalues \((1+c)/2\) and \((1-c)/2\). Each signal has zero entropy, so \(\chi=h_2((1-c)/2)\). For |0⟩ and |+⟩ this is approximately 0.600876 bits. Continuously many possible amplitudes have not created continuously many perfectly distinguishable messages.</p>
-<div class="exercise"><p><strong>Worked check 6.1.</strong> What is χ for equally likely orthogonal qubit signals?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The average state is I/2 and the individual signals are pure, so χ=1−0=1 bit. Measuring in their common orthogonal basis attains the bound.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Represent classical-to-quantum encoding as an ensemble {p_x, ρ_x} and compute its Holevo quantity χ.</p><aside aria-label="Try it 6.1" class="qp-ch-obj"><p><strong>Try it (6.1):</strong> Compute χ for a binary ensemble of nonorthogonal pure qubit states.</p></aside></section>
-<section aria-labelledby="section-6-2-heading" class="book-section" id="section-6-2"><h2 id="section-6-2-heading">6.2 Coding over independent uses</h2><h3>6.2.1 Why a capacity may need regularization</h3>
-<p>A block code encodes one of \(M_n\) messages into \(n\) uses of a memoryless channel \(\mathcal N\), followed by a joint decoding measurement. Its rate is \(\log_2M_n/n\). We define unassisted classical capacity using uniformly distributed messages and average decoding error tending to zero, with no preshared entanglement or free side communication. Arbitrary input states across a block are allowed.</p>
-<p>For one use, define \(\chi^*(\mathcal N)=\max_{\{p_x,\rho_x\}}\chi(\{p_x,\mathcal N(\rho_x)\})\). Product-state coding and collective decoding attain rates approaching this quantity. With arbitrary entangled block inputs the full expression is \(C(\mathcal N)=\sup_{n\ge1}\chi^*(\mathcal N^{\otimes n})/n\). This coding theorem is stated with its resource assumptions; it is not proved by applying the single-copy Holevo bound. See <a href="https://jhwatrous.github.io/books-and-courses.html">Watrous, Chapter 8</a>.</p>
-<p>Regularization matters: optimizing one-use ensembles does not generally settle the unrestricted capacity. Conversely, a particular ensemble’s \(\chi\) is not even the optimized one-use value. These three quantities—chosen ensemble information, optimized one-use information, and regularized capacity—must be named separately. Joint decoding may help even when the sender uses product codewords, so collective measurements and entangled encodings should not be conflated.</p>
-<div class="exercise"><p><strong>Worked check 6.2.</strong> What does a code with 1024 messages and 100 channel uses transmit per use?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Its rate is log₂1024/100=0.1 bits per use. This is an achieved code rate only after its decoding error is specified; it is not by itself a capacity.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> State the Holevo–Schumacher–Westmoreland (HSW) theorem and distinguish single-letter vs. regularized capacity.</p><aside aria-label="Try it 6.2" class="qp-ch-obj"><p><strong>Try it (6.2):</strong> Explain why joint entangled measurements can outperform product decoding.</p></aside></section>
-<section aria-labelledby="section-6-3-heading" class="book-section" id="section-6-3"><h2 id="section-6-3-heading">6.3 The erasure channel</h2><h3>6.3.1 A noise model with a readable flag</h3>
-<p>A d-dimensional erasure channel transmits the input intact with probability \(1-p\) and outputs an orthogonal erasure flag with probability \(p\): \(\mathcal E_p(\rho)=(1-p)\rho\oplus p|e\rangle\langle e|\). The flag lies outside the input’s signal space. It tells the receiver where a loss occurred, without telling them the missing message. This differs from replacing a qubit by I/2 within its ordinary output space.</p>
-<p>Use equally likely orthogonal signals. The output reveals the label when the signal survives and reveals none when the flag appears. The mutual information is \((1-p)\log_2d\). The entropy calculation agrees: the average output entropy is \(h_2(p)+(1-p)\log_2d\), while each signal output has entropy \(h_2(p)\). Their difference is the same rate. Classical erasure coding achieves the asymptotic unassisted capacity \(C=(1-p)\log_2d\); the matching converse is a theorem, not established merely by evaluating this ensemble. See <a href="https://arxiv.org/abs/quant-ph/9701015">Bennett, DiVincenzo, and Smolin</a>.</p>
-<p>For a qubit erased with probability 0.2, the classical capacity is 0.8 bits per use. The next chapter asks about preserving an unknown quantum state. The readable flag remains useful, but copying the surviving classical symbols is no longer an available repair strategy.</p>
-<div class="exercise"><p><strong>Worked check 6.3.</strong> What is the classical capacity of a four-level erasure channel with p=0.25?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>It is (1−0.25)log₂4=1.5 bits per use. The erasure flag does not add a message bit because its occurrence is independent of the chosen label.</p></details></div><p class="qp-takeaway"><strong>Takeaway</strong> Derive the exact classical capacity C = 1 − p of the qubit erasure channel.</p><aside aria-label="Try it 6.3" class="qp-ch-obj"><p><strong>Try it (6.3):</strong> Evaluate capacity and plot C(p) across erasure probabilities p ∈ [0, 1].</p></aside></section>
+<section aria-labelledby="section-6-1-heading" class="book-section" id="section-6-1">
+<h2 id="section-6-1-heading">6.1 An ensemble is a communication model</h2>
+<p class="qp-intuition">Continuous Bloch-sphere angles never give infinite classical capacity: the Holevo quantity \(\chi\) caps the mutual information any measurement can pull out of a quantum ensemble.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Accessible information (\(\max I(X:Y)\))</h4>
+<ul>
+<li>Optimizes mutual information over single-copy POVMs.</li>
+<li>Attains \(1\) bit for orthogonal qubits \(\{\ket{0},\ket{1}\}\).</li>
+<li>Can fall strictly below \(\chi\) for nonorthogonal ensembles.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Holevo quantity (\(\chi\))</h4>
+<ul>
+<li>\(\chi = S(\bar{\rho}) - \sum_x p_x S(\rho_x)\) with \(\bar{\rho} = \sum_x p_x\rho_x\).</li>
+<li>Upper-bounds every measurement via data processing: \(I(X:Y) \le \chi\).</li>
+<li>For \(\{\ket{0},\ket{+}\}\) (overlap \(c = 1/\sqrt{2}\)): \(\chi \approx 0.601\) bits.</li>
+</ul>
+</div>
+</div>
+<h3>The Holevo quantity</h3>
+<p>Encoding classical label \(X = x\) with probability \(p_x\) into state \(\rho_x\) creates the classical–quantum state \(\rho_{XB} = \sum_x p_x \ketbra{x}{x}\otimes\rho_x\), whose mutual information is the <em>Holevo quantity</em>:</p>
+<p>\[\chi = I(X:B) = S(\bar{\rho}) - \sum_x p_x S(\rho_x).\]</p>
+<p>Because any measurement on \(B\) is a channel \(B \to Y\), data processing immediately gives <em>Holevo's bound</em>: \(I(X:Y) \le \chi\). For two equal-prior pure states with overlap magnitude \(c\), \(\chi = h_2((1-c)/2)\)—at most \(1\) bit per qubit even with continuously many angles.</p>
+<div class="exercise"><p><strong>Worked check 6.1.</strong> What is \(\chi\) for equally likely orthogonal qubit signals?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The average state is \(I/2\) and the individual signals are pure, so \(\chi = 1 - 0 = 1\) bit. Measuring in their common orthogonal basis attains the bound.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Holevo's quantity \(\chi = S(\bar{\rho}) - \sum_x p_x S(\rho_x)\) upper-bounds the classical information extractable from any ensemble.</p>
+<aside aria-label="Try it 6.1" class="qp-ch-obj"><p><strong>Try it (6.1):</strong> Compute \(\chi\) for an equal-prior binary ensemble of pure qubit states with overlap magnitude \(c = 1/2\).</p></aside>
+</section>
+<section aria-labelledby="section-6-2-heading" class="book-section" id="section-6-2">
+<h2 id="section-6-2-heading">6.2 Coding over independent uses</h2>
+<p class="qp-intuition">Measuring each qubit one at a time leaves rate on the table. Joint collective decoding achieves the one-use Holevo rate \(\chi^*(\mathcal{N})\)—and entangled block inputs can push capacity higher still.</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>One-use Holevo (\(\chi^*(\mathcal{N})\))</h4>
+<ul>
+<li>\(\chi^*(\mathcal{N}) = \max_{\{p_x,\rho_x\}} \chi(\{p_x, \mathcal{N}(\rho_x)\})\).</li>
+<li>Achieved with product encodings and collective decoding.</li>
+<li>Can be strictly smaller than full capacity due to superadditivity.</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Classical capacity (\(C(\mathcal{N})\))</h4>
+<ul>
+<li>\(C(\mathcal{N}) = \sup_{n \ge 1} \chi^*(\mathcal{N}^{\otimes n}) / n\).</li>
+<li>Allows entangled inputs across \(n\) uses plus joint decoding.</li>
+<li>No pre-shared entanglement or side communication permitted.</li>
+</ul>
+</div>
+</div>
+<h3>Why a capacity may need regularization</h3>
+<p>The HSW coding theorem distinguishes three quantities that must never be conflated: \(\chi\) of one chosen ensemble, the optimized single-use \(\chi^*(\mathcal{N})\), and the regularized unassisted classical capacity \(C(\mathcal{N}) = \sup_n \chi^*(\mathcal{N}^{\otimes n})/n\). A block code transmitting \(M_n\) messages in \(n\) uses achieves rate \((\log_2 M_n)/n\) only alongside a vanishing decoding-error specification.</p>
+<div class="exercise"><p><strong>Worked check 6.2.</strong> What does a code with \(1024\) messages and \(100\) channel uses transmit per use?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Its rate is \(\log_2(1024)/100 = 0.1\) bits per use. This is an achieved code rate only after its decoding error is specified.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Keep ensemble \(\chi\), one-use \(\chi^*(\mathcal{N})\), and regularized HSW capacity \(C(\mathcal{N})\) strictly distinct.</p>
+<aside aria-label="Try it 6.2" class="qp-ch-obj"><p><strong>Try it (6.2):</strong> Explain why joint entangled decoding can beat independent single-copy measurements even on product codewords.</p></aside>
+</section>
+<section aria-labelledby="section-6-3-heading" class="book-section" id="section-6-3">
+<h2 id="section-6-3-heading">6.3 The erasure channel</h2>
+<p class="qp-intuition">A heralded erasure flag announces exactly where a symbol vanished without leaking what it was—giving an exact, single-letter classical capacity \(C = (1-p)\log_2 d\).</p>
+<div class="qp-contrast">
+<div class="qp-contrast-card">
+<h4>Erasure channel (\(\mathcal{E}_p\))</h4>
+<ul>
+<li>Outputs \(\rho\) intact with prob \(1-p\), or orthogonal flag \(\ketbra{e}{e}\) with prob \(p\).</li>
+<li>Receiver knows exactly which uses were lost.</li>
+<li>Exact classical capacity: \(C = (1 - p)\log_2 d\).</li>
+</ul>
+</div>
+<div class="qp-contrast-card is-accent">
+<h4>Unflagged replacement (\(I/d\))</h4>
+<ul>
+<li>Replaces lost qubit with \(I/d\) inside the same signal space.</li>
+<li>Receiver cannot tell which symbols were corrupted.</li>
+<li>Strictly harder to decode than heralded erasures.</li>
+</ul>
+</div>
+</div>
+<h3>A noise model with a readable flag</h3>
+<p>For \(\mathcal{E}_p(\rho) = (1-p)\rho \oplus p\ketbra{e}{e}\), equal-prior orthogonal inputs yield average output entropy \(h_2(p) + (1-p)\log_2 d\) and per-signal entropy \(h_2(p)\), leaving \(\chi = (1-p)\log_2 d\). The matching converse proves this is the exact unassisted classical capacity—for a qubit at \(p = 0.2\), exactly \(0.8\) bits per channel use.</p>
+<div class="exercise"><p><strong>Worked check 6.3.</strong> What is the classical capacity of a four-level erasure channel with \(p = 0.25\)?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>It is \((1 - 0.25)\log_2 4 = 1.5\) bits per use. The erasure flag adds no message bit because it is independent of the chosen label.</p></details></div>
+<p class="qp-takeaway"><strong>Takeaway</strong> Heralded erasures preserve orthogonal signaling at exact unassisted classical capacity \(C = (1-p)\log_2 d\).</p>
+<aside aria-label="Try it 6.3" class="qp-ch-obj"><p><strong>Try it (6.3):</strong> Evaluate and sketch \(C(p)\) for a qubit erasure channel across \(p \in [0, 1]\).</p></aside>
+</section>
+<p class="source-note">Further reading: <a href="https://jhwatrous.github.io/books-and-courses.html">Watrous, Chapter 8</a>; <a href="https://arxiv.org/abs/quant-ph/9701015">Bennett, DiVincenzo, and Smolin: erasure channel capacities</a>.</p>

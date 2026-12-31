@@ -19,7 +19,7 @@
 </ol>
 </article>
 <article class="reading-topic" data-keywords="period; frequency" data-title="Periodic states and frequency peaks" id="topic-3-1-2">
-<p>What does \(F_N\) do to a state whose amplitudes repeat? Take \(N=8\) and the state supported on every second position,</p>
+<p>What does \(F_N\) do to a state whose amplitudes repeat? Take \(N=8\) and the state supported on every second position,</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Before QFT (position basis)</h4><ul><li>Probability is spread evenly across \(x_0 + mr\).</li><li>Measuring returns one random point, hiding \(r\).</li><li>Shift \(x_0\) moves every support index.</li></ul></div><div class="qp-contrast-card is-accent"><h4>After QFT (frequency basis)</h4><ul><li>Probability concentrates at multiples of \(N/r\).</li><li>Measuring immediately reveals a multiple of \(N/r\).</li><li>Shift \(x_0\) becomes a harmless phase—peaks stay fixed.</li></ul></div></div>
 <p>\[\ket{\psi_0}=\tfrac12(\ket0+\ket2+\ket4+\ket6).\]</p>
 <aside class="predict"><p>The figure plots a period-2 amplitude comb on an 8-dimensional register before and after the discrete Fourier transform \(F_8\). Compare the input spacing \(r=2\) against the output frequency peaks to see where constructive interference concentrates the probability.</p><div class="answer"><p>Two outcomes, \(0\) and \(4\), each with probability \(\frac12\). A pattern of <em>period</em> 2 in a register of size 8 produces peaks at multiples of \(8/2=4\).</p></div></aside>
 <p>The amplitude of \(\ket y\) is \(\frac{1}{2\sqrt8}\sum_{k=0}^{3}\omega^{2ky}\). With \(\omega^2=e^{2\pi i/4}\), this is a sum of fourth roots of unity raised to the power \(y\): it is \(4\) when \(4\mid y\) and \(0\) otherwise. So</p>
@@ -27,7 +27,6 @@
 <p>Now shift the pattern by one: \(\ket{\psi_1}=\tfrac12(\ket1+\ket3+\ket5+\ket7)\). Every term gains an extra factor \(\omega^{y}\), so \(F_8\ket{\psi_1}=\tfrac{1}{\sqrt2}(\ket0-\ket4)\). The probabilities are unchanged. The Fourier transform converts a shift into a phase, exactly as the Hadamard transform did in Simon’s algorithm, and a phase is invisible to measurement.</p>
 <figure data-figure="periodic-fourier"></figure>
 <p>In general, if \(r\) divides \(N\) and a state is uniform on \(x_0,x_0+r,x_0+2r,\ldots\), its Fourier transform is uniform over the \(r\) multiples of \(N/r\), the <em>frequencies</em> \(0,N/r,2N/r,\ldots\), with phases depending on \(x_0\). For \(N=8\) and \(r=2\) these are \(0\) and \(4\), as we found. Measuring gives a random frequency \(kN/r\), which carries information about \(r\). When \(r\) does not divide \(N\), the peaks are no longer exact: they spread over nearby integers, and recovering \(r\) then needs more work.</p>
-
 <figure class="qa-demo" data-demo="ch3-qft" id="demo-ch3-qft">
 <div class="qa-demo-head"><div><p class="qa-demo-kicker">Interactive visualizer · Quantum Fourier Transform</p><p class="qa-demo-title">Periodic superposition in position space \(\to\) sharp constructive peaks in frequency space</p></div></div>
 <div class="qa-demo-stage"><svg aria-label="Interactive visualizer · Quantum Fourier Transform" class="qa-demo-svg" role="img"></svg></div>
@@ -214,7 +213,7 @@
 <div class="qa-practice-choices" data-choices=""></div>
 </div>
 <div class="qa-demo-controls">
-<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="qft">QFT frequency peaks</option><option value="qpe">Phase estimation bits</option><option value="order">Modular order</option></select></label>
+<label>Topic <select data-control="pmode"><option selected="" value="mixed">Mixed</option><option value="qft">QFT frequency peaks</option><option value="qpe">Phase estimation bits</option><option value="order">Modular order</option><option value="audit">Audit &amp; falsify</option></select></label>
 <button data-action="next" type="button">New problem →</button>
 </div>
 <p aria-live="polite" class="qa-demo-readout" role="status"></p>
