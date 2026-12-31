@@ -1,5 +1,5 @@
 <p>Chapter 1 turned a fast matrix multiplication algorithm into an instruction: start from the diagonal tensor on three parties, and let each party apply its own linear map until a triangle of wires appears. Before we can price tensors, we have to know which such conversions are possible at all. What can a party do to its own index, and what is out of its reach? This chapter answers that question with three tools. <em>Restriction</em> is the conversion itself. <em>Rank</em> measures a tensor by the smallest diagonal tensor that produces it. <em>Cuts</em> give lower bounds that any conversion must respect. A fourth tool, approximation, appears because one innocent-looking tensor slips between the others.</p>
-<section aria-labelledby="section-2-1-heading" class="book-section" id="section-2-1"><h2 id="section-2-1-heading">2.1 Restriction</h2><h3>2.1.1 One linear map at each party</h3>
+<section aria-labelledby="section-2-1-heading" class="book-section" id="section-2-1"><h2 id="section-2-1-heading">2.1 Restriction</h2><p class="qp-intuition">Test which tensors can be built by one local linear map per party—and see where flattening cut ranks stop telling tensors apart.</p><div class="qp-contrast"><div class="qp-contrast-card"><h4>Exact rank \(R(T)\)</h4><ul><li>Smallest diagonal tensor restricting to \(T\) via finite local maps.</li><li>Monotone under restriction, but not closed under limits.</li><li>\(R(\langle 2\rangle) = 2\), whereas \(R(W) = 3\).</li></ul></div><div class="qp-contrast-card is-accent"><h4>Border rank \(\underline{R}(T)\)</h4><ul><li>Smallest rank of a sequence \(T_\varepsilon \to T\) as \(\varepsilon \to 0\).</li><li>Captures degenerations with \(1/\varepsilon\) cancelling terms.</li><li>\(\underline{R}(W) = 2\), matching its asymptotic cost per copy.</li></ul></div></div><h3>2.1.1 One linear map at each party</h3>
 <p>Let \(X\) and \(Y\) be tensors on the parties \(A,B,C\). We say that \(X\) is a <em>restriction</em> of \(Y\), and write \(X\le Y\), if there are linear maps \(M_A\), \(M_B\), \(M_C\), one acting on each party’s space, with</p>
 \[X=(M_A\otimes M_B\otimes M_C)\,Y .\]
 <p>The maps need not be invertible, need not be square, and need not preserve length. A party can rename its basis, merge two values into one, discard values by sending them to zero, or enlarge its space by an inclusion. Restriction is <em>transitive</em>: two rounds of local maps compose into one round. Every tensor is a restriction of itself. Two tensors that are restrictions of each other are called <em>equivalent</em>; for instance, any two bases give equivalent descriptions of the same tensor.</p>
@@ -59,4 +59,30 @@
 <p>Approximation is not free, and the price is visible in the figure. The two terms of \(W_\varepsilon\) have size \(1/\varepsilon\), and the tensor appears only through their near-cancellation. Bini showed in 1980 that such approximate decompositions of matrix tensors can be turned back into exact algorithms with only a modest loss, by treating \(\varepsilon\) as a formal variable and interpolating. As a result, border rank gives the same matrix multiplication exponent as rank (Chapter 3). The large cancelling terms return in Chapter 8. There, arithmetic tensor geometry asks what happens when a tensor is approximated well at one embedding of a number field while its conjugates, at other embeddings, are allowed to be large.</p>
 <p>In quantum language, \(W\) is not reachable from a GHZ state by SLOCC, but it lies in the closure of the states that are, so states arbitrarily close to it are reachable. The probability of success shrinks as the approximation improves, since a normalized local map must divide by the large \(1/\varepsilon\) factors.</p>
 <div class="exercise"><p><strong>Worked check 2.4.</strong> At \(\varepsilon=0.1\), what is the largest entry of \(W_\varepsilon-W\), and what is the size of each of the two terms?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The differences are \(\varepsilon=0.1\) in three positions and \(\varepsilon^2=0.01\) in one, so the largest is \(0.1\). The term \(\varepsilon^{-1}f\otimes f\otimes f\) has entry \(10\) at \((1,1,1)\), and \(-\varepsilon^{-1}e_1\otimes e_1\otimes e_1\) has entry \(-10\) there. They cancel to \(0\), the value of \(W\) at that position. Improving the error by a factor of ten makes the cancelling terms ten times larger.</p></details></div>
-<p><strong>What we have, and what is missing.</strong> Restriction says which conversions are possible. Rank measures a tensor by the smallest diagonal tensor that produces it. Cut ranks are lower bounds that are easy to compute, but they are blind to some differences. None of these tools yet tells us how large a diagonal is needed per copy when the parties process many copies at once. For \(T_n\), many copies are again a matrix multiplication tensor, so the per-copy count is the exponent \(\omega\). Chapter 3 makes this precise.</p></section>
+<p><strong>What we have, and what is missing.</strong> Restriction says which conversions are possible. Rank measures a tensor by the smallest diagonal tensor that produces it. Cut ranks are lower bounds that are easy to compute, but they are blind to some differences. None of these tools yet tells us how large a diagonal is needed per copy when the parties process many copies at once. For \(T_n\), many copies are again a matrix multiplication tensor, so the per-copy count is the exponent \(\omega\). Asymptotic tensor powers make this precise.</p>
+<figure class="qm-l3-lab" id="tg-lab-cutrank">
+  <div class="qm-lab-head">
+    <strong>Causal Failure-Mode Lab · Break Cut-Rank Equivalence</strong>
+    <div class="qm-lab-modes" role="group" aria-label="Three-party tensor">
+      <button type="button" data-mode="ghz" aria-pressed="true">Diagonal bit ⟨2⟩ (rank 2)</button>
+      <button type="button" data-mode="w" aria-pressed="false">W tensor (rank 3, same cuts!)</button>
+      <button type="button" data-mode="deg" aria-pressed="false">Degeneration W_ε → W</button>
+    </div>
+  </div>
+  <svg class="qm-lab-svg" role="img" aria-label="Interactive cut-rank equivalence and border-rank degeneration lab"></svg>
+  <p class="qm-lab-readout" aria-live="polite"></p>
+</figure>
+<figure class="qa-practice-box" id="tg-practice-ch02">
+  <div class="qa-practice-head">
+    <strong>Randomized Drill · Cut Ranks, Strassen Powers &amp; Audit</strong>
+    <div class="qa-practice-controls">
+      <button type="button" data-action="new">New problem</button>
+      <button type="button" data-action="hint">Show hint</button>
+      <button type="button" data-action="answer">Show solution</button>
+    </div>
+  </div>
+  <div class="qa-practice-prompt"></div>
+  <div class="qa-practice-hint" hidden></div>
+  <div class="qa-practice-answer" hidden></div>
+</figure>
+</section>

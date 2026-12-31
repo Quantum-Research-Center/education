@@ -1,5 +1,5 @@
 <p>The course began with two tensors on three parties, the diagonal tensor and the triangle of wires, and with two questions: which gives the parties more to work with, and can either be turned into the other by local processing? We now have the tools to answer them with many copies, which is the setting in which quantum laboratories think about entanglement. This chapter computes the conversion rates between GHZ states, EPR pairs and the triangle of EPR pairs, finds that the round trip between them loses exactly what \(\omega\) exceeds two, and extends the accounting to many parties placed in a plane. It ends by sorting every result of the course into what is proved, what is cited and what is announced.</p>
-<section aria-labelledby="section-9-1-heading" class="book-section" id="section-9-1"><h2 id="section-9-1-heading">9.1 Rates on the triangle</h2><h3>9.1.1 GHZ states and EPR pairs</h3>
+<section aria-labelledby="section-9-1-heading" class="book-section" id="section-9-1"><h2 id="section-9-1-heading">9.1 Rates on the triangle</h2><p class="qp-intuition">Translate every spectral price into an entanglement conversion bound—and see why converting EPR triangles into GHZ states is tight while the reverse trip is governed by \(\omega\).</p><h3>9.1.1 GHZ states and EPR pairs</h3>
 <p>Read every tensor as a state and every asymptotic restriction as asymptotic SLOCC conversion. A GHZ state of three qubits is the diagonal bit \(\Delta_{ABC}(2)\), and an EPR pair is a binary wire. Three rates follow from earlier chapters.</p>
 <ul><li><strong>GHZ to one EPR pair, rate one.</strong> One party collapses its index set (Section 2.1.2). A gauge point shows that one GHZ state cannot give more than one EPR bit between a fixed pair.</li><li><strong>EPR pairs to GHZ, at most two pairs per GHZ.</strong> Pairs \(A\)–\(B\) and \(B\)–\(C\) make a GHZ state when \(B\) keeps only the assignments in which its two bits agree (Worked check 4.2).</li><li><strong>EPR pairs to GHZ, at least three halves of a pair per GHZ.</strong> Every cut of the three parties must be crossed by one bit per GHZ state. If \(x_{AB}\), \(x_{BC}\) and \(x_{CA}\) are the numbers of pairs per GHZ, the cut that isolates \(A\) gives \(x_{AB}+x_{CA}\ge1\), and similarly for \(B\) and \(C\). Adding the three inequalities gives \(x_{AB}+x_{BC}+x_{CA}\ge\tfrac32\).</li></ul>
 <p>The same three halves appear in the cut average of Chapter 5. On a unit equilateral triangle an EPR pair costs one and a GHZ state costs \(\tfrac32\), and the cut average is monotone, so any conversion needs \(\tfrac32\) pairs per GHZ state. Can the bound be reached? The path construction spends two pairs per GHZ state. With many copies the bound itself is reached. The matrix tensor \(T_n\) is a triangle of EPR pairs of \(n\) levels each, \(3\log_2n\) EPR bits in all. Strassen proved that \(T_n\) degenerates to a diagonal tensor of about \(\tfrac34n^2\) values, and that its <em>asymptotic subrank</em>, the size of the diagonal it yields per copy when there are many copies, is exactly \(n^2\) (J. reine angew. Math. 375/376, 1987, and 384, 1988; cited). So \(3\log_2n\) EPR bits yield \(2\log_2n\) GHZ bits, three halves of a pair per GHZ state. The cut bound is reached, and the conversion from EPR triangles to GHZ states is fully understood.</p>
@@ -36,4 +36,30 @@
 <p>Some of the questions that the course raised have no answer here.</p>
 <ul><li>Is the announced lower bound \(\omega\ge9/4\) correct? Its proof is long, and at the time of writing only a version for circuits without division has a machine-checked proof, according to OpenAI.</li><li>What is the exact rate at which \(W\) converts to GHZ? Chapter 4 proved an upper bound of \(h(1/3)\approx0.918\) GHZ bits per copy. This course does not give a matching construction.</li><li>Which points make up the asymptotic spectrum? Gauge points, support functionals, quantum functionals and Euclidean prices are explicit families. Strassen’s program asks for all of them, and the extreme tripod point of Chapter 6 is not yet described by a formula of the same kind.</li><li>Do networks of EPR pairs reach the cut bound for GHZ states on four or more parties, as they do for three?</li></ul>
 <p>The two tensors of Chapter 1 turned out to hold the exponent of matrix multiplication and the rates of multipartite entanglement in the same three numbers: the lengths of three wires and the price of one diagonal tensor. The geometry of the course is the study of how those numbers can be arranged.</p>
-<div class="exercise"><p><strong>Worked check 9.3.</strong> Classify the statement “\(\widetilde R(W)=2\)” and the statement “every spectral point that maximizes the value of \(T_2\) has wire lengths \(3/4\)” by the ledger.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The first is proved in Chapter 3: interpolation gives \(R(W^{\otimes m})\le(2m+1)2^m\), and the cut ranks give the matching lower bound. The second is announced: it is Corollary 11.1 of the unreviewed preprint on the nine-fourths exponent, and it depends on the lower bound \(\omega\ge9/4\) as well as on the established upper bound.</p></details></div></section>
+<div class="exercise"><p><strong>Worked check 9.3.</strong> Classify the statement “\(\widetilde R(W)=2\)” and the statement “every spectral point that maximizes the value of \(T_2\) has wire lengths \(3/4\)” by the ledger.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The first is proved in Chapter 3: interpolation gives \(R(W^{\otimes m})\le(2m+1)2^m\), and the cut ranks give the matching lower bound. The second is announced: it is Corollary 11.1 of the unreviewed preprint on the nine-fourths exponent, and it depends on the lower bound \(\omega\ge9/4\) as well as on the established upper bound.</p></details></div>
+<figure class="qm-l3-lab" id="tg-lab-convert">
+  <div class="qm-lab-head">
+    <strong>Causal Failure-Mode Lab · Multipartite Entanglement Conversion Rate Audit</strong>
+    <div class="qm-lab-modes" role="group" aria-label="Conversion direction">
+      <button type="button" data-mode="epr_to_ghz" aria-pressed="true">3 EPR → GHZ (tight)</button>
+      <button type="button" data-mode="ghz_to_epr" aria-pressed="false">GHZ → 3 EPR (governed by ω)</button>
+      <button type="button" data-mode="w_to_ghz" aria-pressed="false">W ↔ GHZ (irreversible)</button>
+    </div>
+  </div>
+  <svg class="qm-lab-svg" role="img" aria-label="Interactive multipartite entanglement conversion rate audit lab"></svg>
+  <p class="qm-lab-readout" aria-live="polite"></p>
+</figure>
+<figure class="qa-practice-box" id="tg-practice-ch09">
+  <div class="qa-practice-head">
+    <strong>Randomized Drill · Polygon Prices, Tripod Ratios &amp; Reversibility Audit</strong>
+    <div class="qa-practice-controls">
+      <button type="button" data-action="new">New problem</button>
+      <button type="button" data-action="hint">Show hint</button>
+      <button type="button" data-action="answer">Show solution</button>
+    </div>
+  </div>
+  <div class="qa-practice-prompt"></div>
+  <div class="qa-practice-hint" hidden></div>
+  <div class="qa-practice-answer" hidden></div>
+</figure>
+</section>

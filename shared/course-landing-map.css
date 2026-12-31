@@ -178,13 +178,32 @@
 /* No-JS fallback: show overview card and directory cleanly in flow. */
 .cmap-noscript { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
 
-/* Mobile: search on top, card as bottom sheet (identical to quantum-map/map.css). */
+/* Mobile: search bar on top, unobstructed interactive map, compact bottom sheet. */
 @media (max-width: 720px) {
-  .cmap-panel { left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px; max-height: none; justify-content: space-between; }
-  .cmap-card { max-height: 58%; }
-  .cmap-directory { max-height: 44%; }
-  .cmap-controls { bottom: auto; top: 60px; right: 8px; }
+  .cmap-panel {
+    left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px;
+    max-height: none; justify-content: flex-start; pointer-events: none;
+  }
+  .cmap-panel > * { pointer-events: auto; }
+  .cmap-search { height: 40px; }
+  .cmap-search input, .cmap-dir-toggle { height: 40px; font-size: 14px; }
+  .cmap-card {
+    margin-top: auto; max-height: 44%; padding: 12px 14px 14px; font-size: 13px;
+  }
+  .cmap-directory {
+    margin-top: auto; max-height: 52%;
+  }
+  .cmap-controls {
+    bottom: auto; top: 56px; right: 8px; gap: 4px;
+  }
+  .cmap-controls button {
+    min-width: 34px; height: 34px; font-size: 16px; padding: 0 8px;
+  }
   .cmap-level { display: none; }
+  .cmap-page.has-objectives #course-map {
+    height: clamp(380px, 68dvh, 560px); min-height: 360px;
+  }
+  .obj-band { padding: 36px 14px 52px; }
 }
 
 /* Scrollable Learning Objectives matrix below #course-map (courses with content/objectives.json). */

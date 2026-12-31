@@ -133,6 +133,12 @@ html[data-theme=dark] .ebook aside.qp-try-it {
 }
 @media (max-width: 720px) {
   .ebook .qp-contrast { grid-template-columns: 1fr; }
+  .ebook .chapter-topic-map.is-obsidian {
+    overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px;
+  }
+  .ebook .chapter-topic-map.is-obsidian .qp-graph-svg {
+    min-width: 620px; width: auto; max-width: none;
+  }
 }
 
 /* Sidebar part divider labels */

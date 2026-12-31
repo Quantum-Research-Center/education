@@ -1,0 +1,264 @@
+{
+  "course": {
+    "statement": "By the end of this course, you will be able to represent multipartite states and matrix multiplication as tensors on index sets, analyze local restrictions and asymptotic conversion rates via Strassen’s asymptotic spectrum, compute Euclidean and quantum-functional tensor prices, and audit arithmetic and entanglement-transformation bounds.",
+    "note": "Three-part, 9-chapter progression: Tensors & Many Copies → Spectral Points & Euclidean Prices → Quantum Functionals, Arithmetic & Entanglement.",
+    "pillars": []
+  },
+  "parts": [
+    {
+      "id": "tensors-copies",
+      "title": "Tensors, Restrictions & Many Copies",
+      "colour": "--blue",
+      "outcome": "Model multipartite states and matrix multiplication as tensors, test local linear restrictions, and measure asymptotic cost per copy.",
+      "modules": [
+        {
+          "title": "Tensors on Index Sets",
+          "level": "Recognize",
+          "objective": "Read a tensor through its support on a product of index sets, represent wires as identity relations, and encode matrix multiplication as a triangle of three wires.",
+          "sections": [
+            {
+              "title": "Tensors as functions on index sets",
+              "objective": "Represent multipartite tensors by their support and verify how tensor products multiply index sets.",
+              "level": "Recognize",
+              "deliverable": "Write the support of the 3-party diagonal bit ⟨2⟩ and count its entries on {0,1}³."
+            },
+            {
+              "title": "Wires",
+              "objective": "Interpret a pairwise wire as the identity relation (one EPR pair) and contraction as relational composition.",
+              "level": "Apply",
+              "deliverable": "Show that contracting two wires in series produces a single wire between the outer parties."
+            },
+            {
+              "title": "The triangle of wires multiplies matrices",
+              "objective": "Read the 3-wire matrix-multiplication tensor ⟨n,n,n⟩ as a bilinear algorithm and bound its naive rank.",
+              "level": "Build",
+              "deliverable": "Verify that the triangle of three 2-dimensional wires encodes 2×2 matrix multiplication with 8 support triples."
+            }
+          ]
+        },
+        {
+          "title": "What Local Maps Can Do",
+          "level": "Apply",
+          "objective": "Construct local linear restrictions, separate rank from cut-rank flattenings, and analyze border-rank degenerations.",
+          "sections": [
+            {
+              "title": "Restriction",
+              "objective": "Express local conversion S ≥ T via one linear map per party and restrict a diagonal bit to a wire.",
+              "level": "Apply",
+              "deliverable": "Write explicit local maps restricting the GHZ diagonal tensor ⟨2⟩ to an EPR wire."
+            },
+            {
+              "title": "Rank",
+              "objective": "Define tensor rank as the smallest diagonal tensor restricting to T and check Strassen’s 7-product decomposition.",
+              "level": "Build",
+              "deliverable": "Verify that Strassen’s 7 bilinear products compute 2×2 matrix multiplication with rank ≤ 7."
+            },
+            {
+              "title": "Cuts",
+              "objective": "Compute flattening ranks across all bipartitions and explain why equal cut ranks do not guarantee equivalence.",
+              "level": "Analyze",
+              "deliverable": "Check that ⟨2⟩ and the W tensor both have cut ranks (2, 2, 2) despite having different ranks."
+            },
+            {
+              "title": "Approximation",
+              "objective": "Construct W as a limit of rank-2 tensors and track the cancelling-term cost of degeneration.",
+              "level": "Analyze",
+              "deliverable": "Expand (|0⟩+ε|1⟩)⊗³ − |000⟩ to first order in ε to verify that W has border rank 2."
+            }
+          ]
+        },
+        {
+          "title": "Many Copies",
+          "level": "Analyze",
+          "objective": "Define asymptotic rank, the matrix-multiplication exponent ω, and asymptotic restriction rates across many tensor copies.",
+          "sections": [
+            {
+              "title": "Matrix tensors compose",
+              "objective": "Show that tensor powers of a wire triangle build larger matrix-multiplication tensors and define ω.",
+              "level": "Apply",
+              "deliverable": "Derive ω ≤ log₂ 7 ≈ 2.807 from Strassen’s rank-7 decomposition of ⟨2,2,2⟩."
+            },
+            {
+              "title": "Rank per copy",
+              "objective": "Define asymptotic rank and explain why border-rank approximations suffice after taking tensor powers.",
+              "level": "Analyze",
+              "deliverable": "Explain why W has exact rank 3 yet asymptotic rank 2 (costing 1 diagonal bit per copy)."
+            },
+            {
+              "title": "Asymptotic restriction",
+              "objective": "Formulate asymptotic conversion rates between tensor families and interpret ω as diagonal bits per triangle.",
+              "level": "Analyze",
+              "deliverable": "Express the asymptotic rate of converting ⟨2⟩ into ⟨2,2,2⟩ in terms of ω."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectrum-euclidean",
+      "title": "Spectral Points & Euclidean Prices",
+      "colour": "--violet",
+      "outcome": "Use Strassen’s asymptotic spectrum to rule out conversions, test cut-averaging against additivity, and derive Euclidean triangle prices.",
+      "modules": [
+        {
+          "title": "The Asymptotic Spectrum",
+          "level": "Analyze",
+          "objective": "Characterize spectral points by their four axioms, apply Strassen’s duality theorem, and evaluate support functionals.",
+          "sections": [
+            {
+              "title": "Spectral points",
+              "objective": "Verify monotonicity, multiplicativity, additivity, and normalization—and check that cut ranks satisfy all four.",
+              "level": "Apply",
+              "deliverable": "Verify all four spectral-point axioms for the flattening rank across one bipartition."
+            },
+            {
+              "title": "Strassen’s duality",
+              "objective": "State Strassen’s theorem equating asymptotic restriction with pointwise inequality across the entire asymptotic spectrum.",
+              "level": "Analyze",
+              "deliverable": "Interpret ω as the supremum of log Φ(⟨2,2,2⟩)/log Φ(⟨2⟩) over spectral points Φ."
+            },
+            {
+              "title": "Support functionals",
+              "objective": "Compute Shannon-entropy support functionals on tight tensors and prove asymptotic irreversibility between W and ⟨2⟩.",
+              "level": "Analyze",
+              "deliverable": "Evaluate the support functional on W and verify it strictly exceeds 2 while remaining below 3."
+            }
+          ]
+        },
+        {
+          "title": "Cuts and Widths",
+          "level": "Apply",
+          "objective": "Average cut ranks over all straight lines in the plane to recover Euclidean widths and diagnose why direct sums break additivity.",
+          "sections": [
+            {
+              "title": "Straight cuts",
+              "objective": "Integrate the indicator of a line separating two sites to recover Euclidean segment length (Crofton’s formula).",
+              "level": "Apply",
+              "deliverable": "Compute the average cut value for a wire of length L in the plane."
+            },
+            {
+              "title": "The width of a diagonal tensor",
+              "objective": "Compute the mean width (half-perimeter) of a placed diagonal tensor from its projected range.",
+              "level": "Apply",
+              "deliverable": "Verify that three parties on a unit equilateral triangle give mean width 3/2."
+            },
+            {
+              "title": "Why the average is not a price",
+              "objective": "Construct a direct-sum counterexample showing that the geometric cut average violates additivity.",
+              "level": "Analyze",
+              "deliverable": "Check that averaging cuts over a direct sum of two wires fails Φ(S⊕T) = Φ(S)+Φ(T)."
+            }
+          ]
+        },
+        {
+          "title": "Euclidean Prices",
+          "level": "Analyze",
+          "objective": "Derive the half-perimeter price of a placed diagonal tensor from compatible spectral systems and compare triangles against tripods.",
+          "sections": [
+            {
+              "title": "Prices on placed tensors",
+              "objective": "Formulate compatible spectral prices for tensors placed on metric sites and track how moving an index changes price.",
+              "level": "Recognize",
+              "deliverable": "State how compatibility relates a 3-site placed tensor to its 2-site wire restrictions."
+            },
+            {
+              "title": "The width is forced",
+              "objective": "Use the triangle-plus-reflection construction to prove that any Euclidean-compatible price must equal half the perimeter.",
+              "level": "Analyze",
+              "deliverable": "Verify that pricing a triangle and its reflection forces the GHZ price to be 3/2 on a unit equilateral triangle."
+            },
+            {
+              "title": "Triangles and tripods",
+              "objective": "Contrast Euclidean triangle prices with tripod geometry and state the exact scope of the unreviewed nine-fourths claim.",
+              "level": "Analyze",
+              "deliverable": "Compute the perimeter-to-width ratio on a unit equilateral triangle vs. an equal-arm tripod."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantum-arithmetic",
+      "title": "Quantum Functionals, Arithmetic & Entanglement",
+      "colour": "--warm",
+      "outcome": "Compare quantum functionals with Euclidean prices, audit arithmetic two-error rank bounds, and derive multipartite entanglement conversion rates.",
+      "modules": [
+        {
+          "title": "Quantum Functionals",
+          "level": "Analyze",
+          "objective": "Define quantum functionals from marginal entanglement polytopes and determine what they capture and what they miss.",
+          "sections": [
+            {
+              "title": "Marginal spectra",
+              "objective": "Compute reduced density matrices and describe the entanglement polytopes of three-qubit GHZ and W states.",
+              "level": "Apply",
+              "deliverable": "Find the reduced 1-qubit eigenvalues of the 3-qubit GHZ and W states."
+            },
+            {
+              "title": "Quantum functionals",
+              "objective": "Maximize weighted sums of marginal von Neumann entropies over local orbits to evaluate quantum functionals.",
+              "level": "Apply",
+              "deliverable": "Evaluate the symmetric quantum functional on a wire, on GHZ, and on the matrix triangle ⟨n,n,n⟩."
+            },
+            {
+              "title": "The geometry of quantum functionals",
+              "objective": "Interpret weighted quantum functionals as tripod metrics and explain why every quantum functional assigns ⟨n,n,n⟩ value n².",
+              "level": "Analyze",
+              "deliverable": "Verify that changing tripod weights leaves the ratio between ⟨n,n,n⟩ and ⟨n⟩ unchanged at 2."
+            }
+          ]
+        },
+        {
+          "title": "Arithmetic Tensor Geometry",
+          "level": "Analyze",
+          "objective": "Combine Archimedean size and p-adic divisibility constraints on minors to derive rank and rate bounds that survive two simultaneous errors.",
+          "sections": [
+            {
+              "title": "Two kinds of error",
+              "objective": "Combine an absolute-value error bound with a prime-power divisibility constraint on a determinant or minor.",
+              "level": "Apply",
+              "deliverable": "Show why a nonzero integer minor cannot simultaneously be tiny in absolute value and divisible by a large power of 2."
+            },
+            {
+              "title": "What cut ranks miss",
+              "objective": "Analyze the little Coppersmith–Winograd tensor and explain why cut ranks alone fail to detect its structure.",
+              "level": "Analyze",
+              "deliverable": "Compute the cut ranks of the little Coppersmith–Winograd tensor and compare them with its true asymptotic cost."
+            },
+            {
+              "title": "The two-error bound",
+              "objective": "Convert a finite two-error spectral estimate into an asymptotic rate bound and track field-trace behavior.",
+              "level": "Analyze",
+              "deliverable": "Trace how taking n-th tensor powers turns a finite-error determinant inequality into a clean asymptotic rate."
+            }
+          ]
+        },
+        {
+          "title": "Entanglement Transformations",
+          "level": "Analyze",
+          "objective": "Translate spectral prices into tight and irreversible multipartite entanglement conversion rates and separate proved theorems from open questions.",
+          "sections": [
+            {
+              "title": "Rates on the triangle",
+              "objective": "Compute asymptotic SLOCC conversion rates between GHZ states and EPR triangles and identify round-trip irreversibility.",
+              "level": "Apply",
+              "deliverable": "Compare the achievable 3 EPR → 2 GHZ rate against the reverse GHZ → EPR triangle bound."
+            },
+            {
+              "title": "Many parties",
+              "objective": "Price multipartite network states on polygons and isolate where spectral prices strictly beat bipartition cuts.",
+              "level": "Analyze",
+              "deliverable": "Compute the Euclidean price of a 4-party GHZ state on a unit square vs. four boundary EPR pairs."
+            },
+            {
+              "title": "What is proved and what is open",
+              "objective": "Audit the ledger separating established theorems, conditional bounds, and unreviewed preprint claims.",
+              "level": "Analyze",
+              "deliverable": "Classify three course results into proved theorems, conditional consequences, and open conjectures."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

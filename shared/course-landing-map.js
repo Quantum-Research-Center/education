@@ -58,10 +58,10 @@
   // Radii for concentric mind-map rings, scaled cleanly for larger courses (up to 24 chapters)
   const scaleR = Math.max(1, Math.sqrt(chapters.length / 10));
   const multiPart = data.parts.length > 1;
-  const R_PART = Math.round(128 * scaleR);
-  const R_CH = Math.round((multiPart ? 285 : 225) * scaleR);
-  const R_SEC = Math.round((multiPart ? 445 : 385) * scaleR);
-  const R_SUB = Math.round((multiPart ? 590 : 525) * scaleR);
+  const R_PART = Math.round(140 * scaleR);
+  const R_CH = Math.round((multiPart ? 305 : 225) * scaleR);
+  const R_SEC = Math.round((multiPart ? 475 : 385) * scaleR);
+  const R_SUB = Math.round((multiPart ? 635 : 525) * scaleR);
 
   // Allocate angular sectors proportional to chapter count in each part.
   const totalCh = Math.max(1, chapters.length);
@@ -71,7 +71,7 @@
     chapters: chapters.filter(c => c.part === p.id),
   }));
 
-  const partGap = multiPart ? 0.20 : 0;
+  const partGap = multiPart ? 0.26 : 0;
   const usableArc = Math.PI * 2 - partGap * (multiPart ? parts.length : 0);
   let cursorAngle;
   if (parts.length === 2) {
@@ -261,7 +261,7 @@
 
   // --- Camera & animation ---
   const view = { x: 0, y: 0, s: 0.7 };
-  let W = 1, H = 1, dpr = 1, minScale = 0.25, maxScale = 3.8, sized = false;
+  let W = 1, H = 1, dpr = 1, minScale = 0.12, maxScale = 3.8, sized = false;
   let anim = null;
   let showCrossLinks = true;
 
@@ -271,13 +271,16 @@
   const toWorld = (px, py) => [(px - W / 2) / view.s + view.x, (py - H / 2) / view.s + view.y];
 
   function fitted(withPanel = true) {
-    const padX = withPanel && W > 840 ? 404 : 44;
-    const availW = Math.max(240, W - padX - 40);
-    const availH = Math.max(200, H - 64);
-    const span = (R_SUB + 125) * 2;
-    const s = clamp(Math.min(availW / span, availH / span), 0.28, 1.15);
+    const isMobile = W <= 720;
+    const padX = withPanel && W > 840 ? 404 : (isMobile ? 28 : 44);
+    const availW = Math.max(220, W - padX - (isMobile ? 20 : 40));
+    const availH = Math.max(180, H - (isMobile ? 108 : 64));
+    // On mobile phones, frame the Part + Chapter ring so nodes and labels stay legible.
+    const span = (isMobile ? (R_CH + 135) : (R_SUB + 125)) * 2;
+    const s = clamp(Math.min(availW / span, availH / span), 0.14, 1.15);
     const shiftX = withPanel && W > 840 ? (186 / s) : 0;
-    return { x: -shiftX, y: 0, s };
+    const shiftY = isMobile ? (-22 / s) : 0;
+    return { x: -shiftX, y: shiftY, s };
   }
 
   function settle() {
@@ -341,8 +344,8 @@
     const activeNode = hoveredNode || selectedNode;
     const spot = activeNode ? spotlightSet(activeNode) : null;
 
-    const secLabelAlpha = smoothstep(0.62, 0.95, s);
-    const subLabelAlpha = smoothstep(1.05, 1.48, s);
+    const secLabelAlpha = smoothstep(0.76, 1.12, s);
+    const subLabelAlpha = smoothstep(1.22, 1.65, s);
 
     if (levelEl) {
       levelEl.textContent = activeNode
@@ -479,6 +482,8 @@
       return order[a.kind] - order[b.kind];
     });
 
+    const clipLabel = (str, maxLen) => (str.length > maxLen ? str.slice(0, maxLen - 1).trimEnd() + '…' : str);
+
     for (const n of sortedNodes) {
       const lit = !spot || spot.has(n.id);
       const isActive = activeNode && activeNode.id === n.id;
@@ -504,39 +509,42 @@
       let text, font, colour, align, base, lx, ly;
       if (n.kind === 'root') {
         text = n.label;
-        font = `400 16px Georgia, 'Times New Roman', serif`;
+        font = `400 15.5px Georgia, 'Times New Roman', serif`;
         colour = palette.heading;
         align = 'center'; base = 'bottom';
-        lx = x; ly = y - n.r - 7;
+        lx = x; ly = y - n.r - 8;
       } else if (n.kind === 'part') {
         text = n.shortLabel || n.label;
-        font = `400 14.5px Georgia, 'Times New Roman', serif`;
+        font = `500 13.5px Georgia, 'Times New Roman', serif`;
         colour = colourOf(n);
         align = 'center'; base = 'bottom';
-        lx = x; ly = y - n.r - 6;
+        lx = x; ly = y - n.r - 7;
       } else if (n.kind === 'chapter') {
-        text = `${n.num} · ${n.label}`;
-        font = `${isActive ? 700 : 600} 12.5px ${palette.family}`;
+        const raw = isActive ? n.label : clipLabel(n.label, s < 0.72 ? 22 : 34);
+        text = `${n.num} · ${raw}`;
+        font = `${isActive ? 700 : 500} 11.5px ${palette.family}`;
         colour = isActive ? colourOf(n) : palette.heading;
         align = isLeft ? 'right' : isRight ? 'left' : 'center';
         base = (isLeft || isRight) ? 'middle' : (Math.sin(n.angle) < 0 ? 'bottom' : 'top');
-        lx = isLeft ? x - n.r - 7 : isRight ? x + n.r + 7 : x;
-        ly = (isLeft || isRight) ? y : (Math.sin(n.angle) < 0 ? y - n.r - 6 : y + n.r + 6);
+        lx = isLeft ? x - n.r - 8 : isRight ? x + n.r + 8 : x;
+        ly = (isLeft || isRight) ? y : (Math.sin(n.angle) < 0 ? y - n.r - 7 : y + n.r + 7);
       } else if (n.kind === 'section') {
-        text = `${n.num} ${n.label}`;
-        font = `${isActive ? 600 : 500} 11.5px ${palette.family}`;
+        const raw = isActive ? n.label : clipLabel(n.label, 28);
+        text = `${n.num} ${raw}`;
+        font = `${isActive ? 600 : 500} 11px ${palette.family}`;
         colour = isActive ? colourOf(n) : palette.ink;
         align = isLeft ? 'right' : 'left';
         base = 'middle';
-        lx = isLeft ? x - n.r - 6 : x + n.r + 6;
+        lx = isLeft ? x - n.r - 7 : x + n.r + 7;
         ly = y;
       } else {
-        text = `${n.num} ${n.label}`;
+        const raw = isActive ? n.label : clipLabel(n.label, 24);
+        text = `${n.num} ${raw}`;
         font = `400 10.5px ${palette.family}`;
         colour = isActive ? colourOf(n) : palette.soft;
         align = isLeft ? 'right' : 'left';
         base = 'middle';
-        lx = isLeft ? x - n.r - 5 : x + n.r + 5;
+        lx = isLeft ? x - n.r - 6 : x + n.r + 6;
         ly = y;
       }
 
@@ -544,7 +552,9 @@
       const h = n.kind === 'root' ? 18 : n.kind === 'part' ? 16 : 14;
       const x0 = align === 'center' ? lx - w / 2 : align === 'left' ? lx : lx - w;
       const y0 = base === 'top' ? ly : base === 'bottom' ? ly - h : ly - h / 2;
-      const box = [x0 - 3, y0 - 2, x0 + w + 3, y0 + h + 2];
+      const padX = n.kind === 'chapter' ? 8 : 6;
+      const padY = n.kind === 'chapter' ? 5 : 4;
+      const box = [x0 - padX, y0 - padY, x0 + w + padX, y0 + h + padY];
 
       if (!isActive && !free(box)) continue;
       claim(box);
@@ -554,6 +564,11 @@
       ctx.font = font;
       ctx.textAlign = align;
       ctx.textBaseline = base;
+      ctx.lineJoin = 'round';
+      ctx.miterLimit = 2;
+      ctx.strokeStyle = palette.bg;
+      ctx.lineWidth = n.kind === 'root' || n.kind === 'part' ? 4.5 : 3.5;
+      ctx.strokeText(text, lx, ly);
       ctx.fillStyle = colour;
       ctx.fillText(text, lx, ly);
       ctx.restore();
@@ -978,8 +993,11 @@
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     const fit = fitted(true);
-    minScale = Math.min(0.25, fit.s * 0.72);
+    minScale = Math.min(0.14, fit.s * 0.62);
     if (!sized) {
+      if (W <= 720) {
+        overviewCard.hidden = true;
+      }
       Object.assign(view, fit);
       sized = true;
       applyHash();
