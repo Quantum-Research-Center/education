@@ -20,7 +20,7 @@
               "title": "Tensors as functions on index sets",
               "objective": "Represent multipartite tensors by their support and verify how tensor products multiply index sets.",
               "level": "Recognize",
-              "deliverable": "Write the support of the 3-party diagonal bit ⟨2⟩ and count its entries on {0,1}³."
+              "deliverable": "Write the support of the 3-party diagonal bit \\(\\langle2\\rangle\\) and count its entries on \\(\\{0,1\\}^3\\)."
             },
             {
               "title": "Wires",
@@ -30,9 +30,9 @@
             },
             {
               "title": "The triangle of wires multiplies matrices",
-              "objective": "Read the 3-wire matrix-multiplication tensor ⟨n,n,n⟩ as a bilinear algorithm and bound its naive rank.",
+              "objective": "Read the 3-wire matrix-multiplication tensor \\(\\langle n,n,n\\rangle\\) as a bilinear algorithm and bound its naive rank.",
               "level": "Build",
-              "deliverable": "Verify that the triangle of three 2-dimensional wires encodes 2×2 matrix multiplication with 8 support triples."
+              "deliverable": "Verify that the triangle of three 2-dimensional wires encodes \\(2\\times2\\) matrix multiplication with 8 support triples."
             }
           ]
         },
@@ -43,40 +43,40 @@
           "sections": [
             {
               "title": "Restriction",
-              "objective": "Express local conversion S ≥ T via one linear map per party and restrict a diagonal bit to a wire.",
+              "objective": "Express local conversion \\(S\\ge T\\) via one linear map per party and restrict a diagonal bit to a wire.",
               "level": "Apply",
-              "deliverable": "Write explicit local maps restricting the GHZ diagonal tensor ⟨2⟩ to an EPR wire."
+              "deliverable": "Write explicit local maps restricting the GHZ diagonal tensor \\(\\langle2\\rangle\\) to an EPR wire."
             },
             {
               "title": "Rank",
-              "objective": "Define tensor rank as the smallest diagonal tensor restricting to T and check Strassen’s 7-product decomposition.",
+              "objective": "Define tensor rank as the smallest diagonal tensor restricting to \\(T\\) and check Strassen’s 7-product decomposition.",
               "level": "Build",
-              "deliverable": "Verify that Strassen’s 7 bilinear products compute 2×2 matrix multiplication with rank ≤ 7."
+              "deliverable": "Verify that Strassen’s 7 bilinear products compute \\(2\\times2\\) matrix multiplication with rank \\(\\le7\\)."
             },
             {
               "title": "Cuts",
               "objective": "Compute flattening ranks across all bipartitions and explain why equal cut ranks do not guarantee equivalence.",
               "level": "Analyze",
-              "deliverable": "Check that ⟨2⟩ and the W tensor both have cut ranks (2, 2, 2) despite having different ranks."
+              "deliverable": "Check that \\(\\langle2\\rangle\\) and the W tensor both have cut ranks \\((2,2,2)\\) despite having different ranks."
             },
             {
               "title": "Approximation",
               "objective": "Construct W as a limit of rank-2 tensors and track the cancelling-term cost of degeneration.",
               "level": "Analyze",
-              "deliverable": "Expand (|0⟩+ε|1⟩)⊗³ − |000⟩ to first order in ε to verify that W has border rank 2."
+              "deliverable": "Expand \\((\\ket0+\\varepsilon\\ket1)^{\\otimes3}-\\ket{000}\\) to first order in \\(\\varepsilon\\) to verify that W has border rank 2."
             }
           ]
         },
         {
           "title": "Many Copies",
           "level": "Analyze",
-          "objective": "Define asymptotic rank, the matrix-multiplication exponent ω, and asymptotic restriction rates across many tensor copies.",
+          "objective": "Define asymptotic rank, the matrix-multiplication exponent \\(\\omega\\), and asymptotic restriction rates across many tensor copies.",
           "sections": [
             {
               "title": "Matrix tensors compose",
-              "objective": "Show that tensor powers of a wire triangle build larger matrix-multiplication tensors and define ω.",
+              "objective": "Show that tensor powers of a wire triangle build larger matrix-multiplication tensors and define \\(\\omega\\).",
               "level": "Apply",
-              "deliverable": "Derive ω ≤ log₂ 7 ≈ 2.807 from Strassen’s rank-7 decomposition of ⟨2,2,2⟩."
+              "deliverable": "Derive \\(\\omega\\le\\log_27\\approx2.807\\) from Strassen’s rank-7 decomposition of \\(\\langle2,2,2\\rangle\\)."
             },
             {
               "title": "Rank per copy",
@@ -86,9 +86,9 @@
             },
             {
               "title": "Asymptotic restriction",
-              "objective": "Formulate asymptotic conversion rates between tensor families and interpret ω as diagonal bits per triangle.",
+              "objective": "Formulate asymptotic conversion rates between tensor families and interpret \\(\\omega\\) as diagonal bits per triangle.",
               "level": "Analyze",
-              "deliverable": "Express the asymptotic rate of converting ⟨2⟩ into ⟨2,2,2⟩ in terms of ω."
+              "deliverable": "Express the asymptotic rate of converting \\(\\langle2\\rangle\\) into \\(\\langle2,2,2\\rangle\\) in terms of \\(\\omega\\)."
             }
           ]
         }
@@ -115,13 +115,13 @@
               "title": "Strassen’s duality",
               "objective": "State Strassen’s theorem equating asymptotic restriction with pointwise inequality across the entire asymptotic spectrum.",
               "level": "Analyze",
-              "deliverable": "Interpret ω as the supremum of log Φ(⟨2,2,2⟩)/log Φ(⟨2⟩) over spectral points Φ."
+              "deliverable": "Interpret \\(\\omega\\) as the supremum of \\(\\log\\Phi(\\langle2,2,2\\rangle)/\\log\\Phi(\\langle2\\rangle)\\) over spectral points \\(\\Phi\\)."
             },
             {
               "title": "Support functionals",
-              "objective": "Compute Shannon-entropy support functionals on tight tensors and prove asymptotic irreversibility between W and ⟨2⟩.",
+              "objective": "Compute Shannon-entropy support functionals on tight tensors and prove asymptotic irreversibility between W and \\(\\langle2\\rangle\\).",
               "level": "Analyze",
-              "deliverable": "Evaluate the support functional on W and verify it strictly exceeds 2 while remaining below 3."
+              "deliverable": "Evaluate the support functional on W and verify it strictly exceeds \\(2\\) while remaining below \\(3\\)."
             }
           ]
         },
@@ -134,19 +134,19 @@
               "title": "Straight cuts",
               "objective": "Integrate the indicator of a line separating two sites to recover Euclidean segment length (Crofton’s formula).",
               "level": "Apply",
-              "deliverable": "Compute the average cut value for a wire of length L in the plane."
+              "deliverable": "Compute the average cut value for a wire of length \\(L\\) in the plane."
             },
             {
               "title": "The width of a diagonal tensor",
               "objective": "Compute the mean width (half-perimeter) of a placed diagonal tensor from its projected range.",
               "level": "Apply",
-              "deliverable": "Verify that three parties on a unit equilateral triangle give mean width 3/2."
+              "deliverable": "Verify that three parties on a unit equilateral triangle give mean width \\(3/2\\)."
             },
             {
               "title": "Why the average is not a price",
               "objective": "Construct a direct-sum counterexample showing that the geometric cut average violates additivity.",
               "level": "Analyze",
-              "deliverable": "Check that averaging cuts over a direct sum of two wires fails Φ(S⊕T) = Φ(S)+Φ(T)."
+              "deliverable": "Check that averaging cuts over a direct sum of two wires fails \\(\\Phi(S\\oplus T)=\\Phi(S)+\\Phi(T)\\)."
             }
           ]
         },
@@ -165,7 +165,7 @@
               "title": "The width is forced",
               "objective": "Use the triangle-plus-reflection construction to prove that any Euclidean-compatible price must equal half the perimeter.",
               "level": "Analyze",
-              "deliverable": "Verify that pricing a triangle and its reflection forces the GHZ price to be 3/2 on a unit equilateral triangle."
+              "deliverable": "Verify that pricing a triangle and its reflection forces the GHZ price to be \\(3/2\\) on a unit equilateral triangle."
             },
             {
               "title": "Triangles and tripods",
@@ -198,13 +198,13 @@
               "title": "Quantum functionals",
               "objective": "Maximize weighted sums of marginal von Neumann entropies over local orbits to evaluate quantum functionals.",
               "level": "Apply",
-              "deliverable": "Evaluate the symmetric quantum functional on a wire, on GHZ, and on the matrix triangle ⟨n,n,n⟩."
+              "deliverable": "Evaluate the symmetric quantum functional on a wire, on GHZ, and on the matrix triangle \\(\\langle n,n,n\\rangle\\)."
             },
             {
               "title": "The geometry of quantum functionals",
-              "objective": "Interpret weighted quantum functionals as tripod metrics and explain why every quantum functional assigns ⟨n,n,n⟩ value n².",
+              "objective": "Interpret weighted quantum functionals as tripod metrics and explain why every quantum functional assigns \\(\\langle n,n,n\\rangle\\) value \\(n^2\\).",
               "level": "Analyze",
-              "deliverable": "Verify that changing tripod weights leaves the ratio between ⟨n,n,n⟩ and ⟨n⟩ unchanged at 2."
+              "deliverable": "Verify that changing tripod weights leaves the ratio between \\(\\langle n,n,n\\rangle\\) and \\(\\langle n\\rangle\\) unchanged at \\(2\\)."
             }
           ]
         },

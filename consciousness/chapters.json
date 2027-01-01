@@ -4,7 +4,7 @@
     "title": "The Observer Gap in Physics",
     "question": "Why does quantum mechanics invoke observers and measurements without ever defining what an observer is?",
     "prerequisites": "Quantum Foundations and basic quantum formalism: kets, unitary operators, and Born probabilities.",
-    "example": "A spin-1/2 particle measured by an apparatus treated first as an external classical box, then as a second qubit.",
+    "example": "A spin-\\(1/2\\) particle measured by an apparatus treated first as an external classical box, then as a second qubit.",
     "method": "Contrast external-observer postulates with internal unitary descriptions, and list the physical constraints any theory of mind must obey.",
     "pitfall": "Treating 'consciousness causes collapse' as an explanation replaces one undefined term with another while risking violations of unitarity or no-signalling.",
     "sections": [
@@ -76,7 +76,7 @@
     "title": "Memory, Entropy, and the Cost of Knowing",
     "question": "Why does recording, maintaining, and updating knowledge require free energy and an arrow of time?",
     "prerequisites": "Chapters 1–2; von Neumann entropy and elementary thermodynamics.",
-    "example": "Resetting a single-bit quantum memory register coupled to a thermal bath at temperature T.",
+    "example": "Resetting a single-bit quantum memory register coupled to a thermal bath at temperature \\(T\\).",
     "method": "Track entropy flow between system, memory, and thermal reservoir during measurement and erasure.",
     "pitfall": "Unitary measurement pre-correlations are reversible; thermodynamic irreversibility enters when records are stabilized or memory is reset.",
     "sections": [

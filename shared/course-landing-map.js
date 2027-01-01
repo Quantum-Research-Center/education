@@ -668,7 +668,7 @@
 
     const subHtml = (sec.subsections || []).map(sub =>
       `<li><span class="cmap-item-main"><span class="cmap-num">${escHtml(sub.number)}</span>` +
-      `<a href="${escHtml(sub.url || (c.stem + '.html#' + sub.id))}">${escHtml(sub.title)}</a></span></li>`
+      `<a href="${escHtml(sub.url || (c.stem + '.html#' + sub.id))}">${escHtml(sub.tex || sub.title)}</a></span></li>`
     ).join('');
 
     const placesHtml = (sec.places && sec.places.length)
@@ -1130,6 +1130,9 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     }[c]));
 
+    // The panel is filled before or after MathJax has set the page, so it asks for its own formulas each time.
+    const setMath = () => window.MathJax?.startup?.promise?.then(() => MathJax.typesetPromise([inspector])).catch(() => {});
+
     function markSelected(key) {
       selectBtns.forEach((btn) => {
         const on = btn.dataset.objSelect === key;
@@ -1174,6 +1177,7 @@
         + `<div class="obj-sec-wrap"><table class="obj-sec-table"><tbody>${rows}</tbody></table></div>`
       );
 
+      setMath();
       inspector.querySelectorAll('[data-jump-ch]').forEach((btn) => {
         btn.addEventListener('click', () => renderChapter(Number(btn.dataset.jumpCh)));
       });
@@ -1221,6 +1225,7 @@
         + `<div class="obj-sec-wrap"><table class="obj-sec-table"><tbody>${rows}</tbody></table></div>`
       );
 
+      setMath();
       const partBtn = inspector.querySelector('[data-jump-part]');
       if (partBtn) partBtn.addEventListener('click', () => renderPart(partBtn.dataset.jumpPart));
       const prevBtn = inspector.querySelector('[data-obj-prev]');

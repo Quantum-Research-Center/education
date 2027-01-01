@@ -26,6 +26,8 @@ import re
 import sys
 from pathlib import Path
 
+import tex
+
 ROOT = Path(__file__).resolve().parent
 HEADING = re.compile(r'^(#{1,4})\s+(?:(\d+(?:\.\d+)*)\s+)?(.*?)\s*(?:\{([^}]*)\})?\s*$')
 
@@ -73,11 +75,12 @@ def chapter_files(course, root=ROOT):
 def headings(path):
     """[(level, id, number, title)] of the numbered h2 and h3 headings in a chapter page. The number is read from the
     heading's text ("4.1 Eigenvalues") or, where the text has none, from its anchor (id="section-4-1-heading");
-    headings with neither, such as "Before you begin", are not part of the outline."""
+    headings with neither, such as "Before you begin", are not part of the outline. A formula is given in its text form:
+    the outline names places of the map, which hold no TeX."""
     text = path.read_text(errors='ignore') if path.is_file() else ''
     found = []
     for tag, attrs, inner in re.findall(r'<(h[23])([^>]*)>(.*?)</\1>', text, re.S):
-        plain = ' '.join(html.unescape(re.sub(r'<[^>]+>', '', inner)).split())
+        plain = tex.plain(' '.join(html.unescape(re.sub(r'<[^>]+>', '', inner)).split()))
         anchor = re.search(r'id="([^"]+)"', attrs)
         match = re.match(r'(\d+(?:\.\d+)+)\.?\s+(.*)', plain, re.S)
         if match:
@@ -188,6 +191,11 @@ def draft(course, root=ROOT):
     print(f'{target.relative_to(root)}: {total} headings, {matched} with a place id to review')
 
 
+def spelled(title):
+    """A title without spaces and underscores: the text form of a formula writes K_A as KA, an outline may keep K_A."""
+    return re.sub(r'[\s_]', '', title)
+
+
 def check(course=None, root=ROOT):
     """Problems: ids not on the map, and headings that differ between the outline and the chapter pages.
     course is one course name, a list of them, or None for every course with an outline."""
@@ -208,11 +216,12 @@ def check(course=None, root=ROOT):
                 continue
             written = [(n, t) for level, _, n, t in headings(files[number][1])]
             planned = [(s['n'], s['title']) for sec in chapter['sections'] for s in [sec] + sec['subsections']]
+            in_chapter, in_outline = ({(n, spelled(t)) for n, t in side} for side in (written, planned))
             for n, t in planned:
-                if (n, t) not in written:
+                if (n, spelled(t)) not in in_chapter:
                     problems.append(f'{name} {n}: "{t}" is in the outline but not the chapter')
             for n, t in written:
-                if (n, t) not in planned:
+                if (n, spelled(t)) not in in_outline:
                     problems.append(f'{name} {n}: "{t}" is in the chapter but not the outline')
         missing = sorted(set(files) - {int(c['n']) for c in outline['chapters'] if c['n'].isdigit()})
         problems += [f'{name}: chapter {n} is not in the outline' for n in missing]
@@ -222,13 +231,16 @@ def check(course=None, root=ROOT):
 def sync(course, root=ROOT):
     """Regenerate <course>/outline.md from chapters.json and actual chapter headings, preserving {place-id} tags."""
     path = outline_path(course, root)
-    tag_by_title = {}
+    tag_by_title, kept = {}, {}
     course_title = course.replace('-', ' ').title()
     if path.is_file():
         old_txt = path.read_text()
         for line in old_txt.splitlines():
             if line.startswith('# '):
                 course_title = line[2:].strip()
+            named = re.match(r'^#{3,4}\s+\d+(?:\.\d+)+\s+(.*?)\s*(?:\{[^}]*\})?\s*$', line)
+            if named:
+                kept[spelled(named[1])] = named[1]
             m = re.match(r'^(#{2,4})\s+(?:\d+(?:\.\d+)*\s+)?(.*?)\s*\{([^}]+)\}\s*$', line)
             if m:
                 tag_by_title[(m.group(1), m.group(2).strip())] = m.group(3).strip()
@@ -245,6 +257,7 @@ def sync(course, root=ROOT):
         if num in files:
             for level, _, hnum, htitle in headings(files[num][1]):
                 hashes = '###' if level == 2 else '####'
+                htitle = kept.get(spelled(htitle), htitle)
                 htag = tag_by_title.get((hashes, htitle.strip()))
                 lines.append(f'{hashes} {hnum} {htitle.strip()}' + (f' {{{htag}}}' if htag else ''))
         lines.append('')

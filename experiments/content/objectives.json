@@ -99,7 +99,7 @@
             },
             {
               "title": "Half-angle spin projections and cascaded filtering",
-              "objective": "Compute cascaded transmission probabilities using the spin-1/2 half-angle rule \\(P = \\cos^2(\\theta/2)\\).",
+              "objective": "Compute cascaded transmission probabilities using the spin-\\(1/2\\) half-angle rule \\(P = \\cos^2(\\theta/2)\\).",
               "level": "Build",
               "deliverable": "Calculate the final \\(-z\\) output fraction of an unpolarized beam passing through \\(+z\\), then \\(+x\\), then \\(-z\\) analyzers."
             },
@@ -124,7 +124,7 @@
             },
             {
               "title": "Malus’s law and noncommuting projections",
-              "objective": "Apply Malus’s law \\(\\cos^2\\Delta\\theta\\) and compare full-angle polarization projection to half-angle spin-1/2 projection.",
+              "objective": "Apply Malus’s law \\(\\cos^2\\Delta\\theta\\) and compare full-angle polarization projection to half-angle spin-\\(1/2\\) projection.",
               "level": "Build",
               "deliverable": "Explain why orthogonal linear polarizations sit \\(90^\\circ\\) apart physically whereas orthogonal spin states sit \\(180^\\circ\\) apart on the Bloch sphere."
             },

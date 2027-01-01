@@ -62,7 +62,7 @@
     "number": "2.2",
     "subsections": [
      "Finitely many numbers fix a state",
-     "The dimension K"
+     "The dimension \\(K\\)"
     ]
    },
    {
@@ -101,7 +101,7 @@
     "number": "3.2",
     "subsections": [
      "Perfectly distinguishable states",
-     "The capacity N"
+     "The capacity \\(N\\)"
     ]
    },
    {
@@ -120,7 +120,7 @@
   "stem": "04-composition",
   "title": "Composite Systems",
   "question": "How must a theory describe two systems together if it describes each alone?",
-  "prerequisites": "Chapters 2 and 3: states, effects, the parameters K and N.",
+  "prerequisites": "Chapters 2 and 3: states, effects, the parameters \\(K\\) and \\(N\\).",
   "example": "Two separated laboratories that each measure one of two bits.",
   "principle": "No-signaling and local tomography: joint states are fixed by local measurements and their correlations.",
   "foil": "Boxworld, whose PR boxes reach the algebraic maximum of the CHSH expression.",
@@ -140,7 +140,7 @@
     "number": "4.2",
     "subsections": [
      "Joint states from local statistics",
-     "The rule K_AB = K_A K_B"
+     "The rule \\(K_{AB} = K_A K_B\\)"
     ]
    },
    {
@@ -187,8 +187,8 @@
     "title": "Counting Parameters",
     "number": "5.3",
     "subsections": [
-     "The relation between K and N",
-     "Hardy’s choice: K = N or K = N²"
+     "The relation between \\(K\\) and \\(N\\)",
+     "Hardy’s choice: \\(K = N\\) or \\(K = N^2\\)"
     ]
    }
   ],
@@ -279,7 +279,7 @@
   "prerequisites": "Chapter 7: the qubit, its density matrices, and the probability rule.",
   "example": "A spin-1 particle with three perfectly distinguishable states.",
   "principle": "Equivalence of subspaces, and the availability of all measurements consistent with the state space.",
-  "foil": "Theories with restricted measurements, and Hardy’s classical branch K = N.",
+  "foil": "Theories with restricted measurements, and Hardy’s classical branch \\(K = N\\).",
   "sections": [
    {
     "id": "section-8-1",
@@ -295,7 +295,7 @@
     "title": "Hilbert Space",
     "number": "8.2",
     "subsections": [
-     "The rule K = N²",
+     "The rule \\(K = N^2\\)",
      "Density operators and pure states as rays"
     ]
    },
@@ -394,7 +394,7 @@
   "title": "Measurement and State Update",
   "question": "How does a state change when a measurement reveals an outcome?",
   "prerequisites": "Chapter 10: projective measurements, compatibility, and commutation.",
-  "example": "Three Stern–Gerlach devices in sequence: z, then x, then z.",
+  "example": "Three Stern–Gerlach devices in sequence: \\(z\\), then \\(x\\), then \\(z\\).",
   "principle": "Repeatable measurements that disturb the state as little as their outcome requires.",
   "foil": "Measurement as passive reading of pre-existing values.",
   "sections": [

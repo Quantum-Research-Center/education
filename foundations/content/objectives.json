@@ -49,9 +49,9 @@
             },
             {
               "title": "Fiducial Measurements",
-              "objective": "Identify a minimal fiducial set of outcomes and determine the state-space dimension K.",
+              "objective": "Identify a minimal fiducial set of outcomes and determine the state-space dimension \\(K\\).",
               "level": "Apply",
-              "deliverable": "Count the fiducial parameters K needed to fix a classical die state vs. a polarized photon state."
+              "deliverable": "Count the fiducial parameters \\(K\\) needed to fix a classical die state vs. a polarized photon state."
             },
             {
               "title": "Linearity of Probabilities",
@@ -64,19 +64,19 @@
         {
           "title": "Effects and Measurements",
           "level": "Apply",
-          "objective": "Formulate measurement outcomes as linear effects, define operational capacity N, and compare concrete foil state spaces.",
+          "objective": "Formulate measurement outcomes as linear effects, define operational capacity \\(N\\), and compare concrete foil state spaces.",
           "sections": [
             {
               "title": "Effects",
-              "objective": "Define effects as linear functionals into [0, 1] and complete measurements as sets summing to the unit effect u.",
+              "objective": "Define effects as linear functionals into \\([0,1]\\) and complete measurements as sets summing to the unit effect \\(u\\).",
               "level": "Apply",
               "deliverable": "Check whether two given linear functionals on a 2D state space form a valid complete measurement."
             },
             {
               "title": "Distinguishability",
-              "objective": "Define perfectly distinguishable states and identify the information capacity N of a system.",
+              "objective": "Define perfectly distinguishable states and identify the information capacity \\(N\\) of a system.",
               "level": "Apply",
-              "deliverable": "Determine the capacity N for a line segment, a square (gbit), and a disc."
+              "deliverable": "Determine the capacity \\(N\\) for a line segment, a square (gbit), and a disc."
             },
             {
               "title": "A Gallery of Theories",
@@ -89,19 +89,19 @@
         {
           "title": "Composite Systems",
           "level": "Analyze",
-          "objective": "Derive no-signaling and local tomography (K_AB = K_A K_B) for bipartite systems and explore super-quantum PR-box correlations.",
+          "objective": "Derive no-signaling and local tomography (\\(K_{AB}=K_AK_B\\)) for bipartite systems and explore super-quantum PR-box correlations.",
           "sections": [
             {
               "title": "Causality and No-Signaling",
               "objective": "Enforce that local marginal probabilities cannot depend on distant measurement settings.",
               "level": "Apply",
-              "deliverable": "Check the no-signaling constraints on a 2×2 bipartite correlation table."
+              "deliverable": "Check the no-signaling constraints on a \\(2\\times2\\) bipartite correlation table."
             },
             {
               "title": "Local Tomography",
-              "objective": "Derive the dimension-multiplication rule K_AB = K_A K_B from determining joint states via local measurements.",
+              "objective": "Derive the dimension-multiplication rule \\(K_{AB}=K_AK_B\\) from determining joint states via local measurements.",
               "level": "Analyze",
-              "deliverable": "Verify K_AB = K_A K_B for two classical bits and for two qubits."
+              "deliverable": "Verify \\(K_{AB}=K_AK_B\\) for two classical bits and for two qubits."
             },
             {
               "title": "Correlations Beyond Products",
@@ -138,9 +138,9 @@
             },
             {
               "title": "Counting Parameters",
-              "objective": "Connect local tomography and subspace structure to Hardy’s relation K = N^r, isolating K = N (classical) and K = N² (quantum).",
+              "objective": "Connect local tomography and subspace structure to Hardy’s relation \\(K=N^r\\), isolating \\(K=N\\) (classical) and \\(K=N^2\\) (quantum).",
               "level": "Analyze",
-              "deliverable": "Check how K(N) = N^r behaves under composition K(N_A N_B) = K(N_A) K(N_B)."
+              "deliverable": "Check how \\(K(N)=N^r\\) behaves under composition \\(K(N_AN_B)=K(N_A)K(N_B)\\)."
             }
           ]
         },
@@ -159,7 +159,7 @@
               "title": "Intrinsic Randomness",
               "objective": "Show that continuous paths between distinguishable pure states force intermediate states with irreducible randomness.",
               "level": "Analyze",
-              "deliverable": "Construct an intermediate pure state along a continuous path whose outcome probability is 1/2."
+              "deliverable": "Construct an intermediate pure state along a continuous path whose outcome probability is \\(1/2\\)."
             },
             {
               "title": "The Shape of a Bit",
@@ -172,32 +172,32 @@
         {
           "title": "The Qubit",
           "level": "Build",
-          "objective": "Pin down the 3-dimensional Bloch ball from parameter counting, map it to 2×2 density matrices, and derive the qubit Born rule.",
+          "objective": "Pin down the 3-dimensional Bloch ball from parameter counting, map it to \\(2\\times2\\) density matrices, and derive the qubit Born rule.",
           "sections": [
             {
               "title": "Which Ball?",
-              "objective": "Combine local tomography and two-bit parameter counting to isolate d = 3 (the 3D Bloch ball) among all d-balls.",
+              "objective": "Combine local tomography and two-bit parameter counting to isolate \\(d=3\\) (the 3D Bloch ball) among all \\(d\\)-balls.",
               "level": "Analyze",
-              "deliverable": "Compare K_AB = (d + 1)² against two-bit symmetry degrees of freedom to see why d = 3 is singled out."
+              "deliverable": "Compare \\(K_{AB}=(d+1)^2\\) against two-bit symmetry degrees of freedom to see why \\(d=3\\) is singled out."
             },
             {
               "title": "From the Ball to Matrices",
-              "objective": "Encode Bloch-ball vectors as 2×2 positive unit-trace Hermitian matrices ρ = ½(I + r·σ) and see why complex entries arise.",
+              "objective": "Encode Bloch-ball vectors as \\(2\\times2\\) positive unit-trace Hermitian matrices \\(\\rho=\\tfrac12(I+\\vec r\\cdot\\vec\\sigma)\\) and see why complex entries arise.",
               "level": "Build",
-              "deliverable": "Convert a Bloch vector r = (0, 1, 0) into its 2×2 complex density matrix and check positivity."
+              "deliverable": "Convert a Bloch vector \\(\\vec r=(0,1,0)\\) into its \\(2\\times2\\) complex density matrix and check positivity."
             },
             {
               "title": "The Probability Rule",
-              "objective": "Identify dual effects on the Bloch ball with positive operators and derive the Born rule p = Tr(Eρ) for a qubit.",
+              "objective": "Identify dual effects on the Bloch ball with positive operators and derive the Born rule \\(p=\\operatorname{Tr}(E\\rho)\\) for a qubit.",
               "level": "Build",
-              "deliverable": "Compute Tr(Eρ) for a Bloch vector at angle θ from the measurement axis and recover cos²(θ/2)."
+              "deliverable": "Compute \\(\\operatorname{Tr}(E\\rho)\\) for a Bloch vector at angle \\(\\theta\\) from the measurement axis and recover \\(\\cos^2(\\theta/2)\\)."
             }
           ]
         },
         {
           "title": "Larger Systems",
           "level": "Analyze",
-          "objective": "Lift the qubit reconstruction to arbitrary finite dimension N, establishing K = N², complex Hilbert space, and general POVM effects.",
+          "objective": "Lift the qubit reconstruction to arbitrary finite dimension \\(N\\), establishing \\(K=N^2\\), complex Hilbert space, and general POVM effects.",
           "sections": [
             {
               "title": "Equivalence of Subspaces",
@@ -207,13 +207,13 @@
             },
             {
               "title": "Hilbert Space",
-              "objective": "Derive K = N² and represent general states as positive unit-trace operators on C^N with pure states as unit rays.",
+              "objective": "Derive \\(K=N^2\\) and represent general states as positive unit-trace operators on \\(\\mathbb C^N\\) with pure states as unit rays.",
               "level": "Build",
-              "deliverable": "Count the real parameters of an N×N Hermitian matrix of trace 1 and confirm K = N² − 1 (+1 normalization)."
+              "deliverable": "Count the real parameters of an \\(N\\times N\\) Hermitian matrix of trace \\(1\\) and confirm \\(K=N^2-1\\) (\\(+1\\) normalization)."
             },
             {
               "title": "All Measurements",
-              "objective": "Characterize all valid measurement outcomes as positive semidefinite operators 0 ≤ E ≤ I forming general POVMs.",
+              "objective": "Characterize all valid measurement outcomes as positive semidefinite operators \\(0\\le E\\le I\\) forming general POVMs.",
               "level": "Apply",
               "deliverable": "Check that a set of positive operators summing to I defines a valid probability distribution on every density matrix."
             }
@@ -232,15 +232,15 @@
             },
             {
               "title": "Continuous Groups",
-              "objective": "Connect continuous one-parameter unitary groups U(t) = exp(−iHt/ℏ) to self-adjoint generators H.",
+              "objective": "Connect continuous one-parameter unitary groups \\(U(t)=\\exp(-iHt/\\hbar)\\) to self-adjoint generators \\(H\\).",
               "level": "Build",
-              "deliverable": "Differentiate U†(t)U(t) = I at t = 0 to show the generator H is Hermitian."
+              "deliverable": "Differentiate \\(U^\\dagger(t)U(t)=I\\) at \\(t=0\\) to show the generator \\(H\\) is Hermitian."
             },
             {
               "title": "The Schrödinger Equation",
               "objective": "Derive the Schrödinger and Heisenberg equations from time-translation symmetry and identify the generator with energy.",
               "level": "Build",
-              "deliverable": "Show that d⟨A⟩/dt = (i/ℏ)⟨[H, A]⟩ follows directly from U(t) = exp(−iHt/ℏ)."
+              "deliverable": "Show that \\(d\\langle A\\rangle/dt=(i/\\hbar)\\langle[H,A]\\rangle\\) follows directly from \\(U(t)=\\exp(-iHt/\\hbar)\\)."
             }
           ]
         }
@@ -261,19 +261,19 @@
               "title": "Observables",
               "objective": "Associate real-valued measurements with self-adjoint operators and extract statistics from their spectral projections.",
               "level": "Apply",
-              "deliverable": "Compute the spectral projections and expectation value of a 2×2 Hermitian observable."
+              "deliverable": "Compute the spectral projections and expectation value of a \\(2\\times2\\) Hermitian observable."
             },
             {
               "title": "Compatibility",
               "objective": "Show that projective measurements are jointly measurable if and only if their observables commute.",
               "level": "Analyze",
-              "deliverable": "Construct a joint measurement for two commuting 4×4 observables."
+              "deliverable": "Construct a joint measurement for two commuting \\(4\\times4\\) observables."
             },
             {
               "title": "Uncertainty",
-              "objective": "Derive the Robertson uncertainty inequality ΔA·ΔB ≥ ½|⟨[A, B]⟩| and distinguish preparation from measurement uncertainty.",
+              "objective": "Derive the Robertson uncertainty inequality \\(\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|\\) and distinguish preparation from measurement uncertainty.",
               "level": "Analyze",
-              "deliverable": "Evaluate the Robertson bound for Pauli X and Y on a general Bloch state."
+              "deliverable": "Evaluate the Robertson bound for Pauli \\(X\\) and \\(Y\\) on a general Bloch state."
             }
           ]
         },
@@ -311,13 +311,13 @@
               "title": "Noncontextual Values",
               "objective": "Test noncontextual outcome assignments on the Peres–Mermin magic square and exhibit the parity contradiction.",
               "level": "Analyze",
-              "deliverable": "Verify the product of every row and column in the 3×3 Peres–Mermin observable square."
+              "deliverable": "Verify the product of every row and column in the \\(3\\times3\\) Peres–Mermin observable square."
             },
             {
               "title": "Gleason’s Theorem",
-              "objective": "Define frame functions on orthonormal bases in d ≥ 3 and state how Gleason’s theorem forces the Born rule Tr(ρP).",
+              "objective": "Define frame functions on orthonormal bases in \\(d\\ge3\\) and state how Gleason’s theorem forces the Born rule \\(\\operatorname{Tr}(\\rho P)\\).",
               "level": "Analyze",
-              "deliverable": "Explain why Gleason’s theorem requires dimension d ≥ 3 and fails on a single qubit."
+              "deliverable": "Explain why Gleason’s theorem requires dimension \\(d\\ge3\\) and fails on a single qubit."
             },
             {
               "title": "What Contextuality Excludes",
@@ -336,17 +336,17 @@
               "title": "Reduced States",
               "objective": "Derive the partial trace uniquely from local measurement statistics and show pure joint states can have mixed marginals.",
               "level": "Apply",
-              "deliverable": "Compute Tr_B(|Ψ⁻⟩⟨Ψ⁻|) and verify the local expectation value of every Pauli operator vanishes."
+              "deliverable": "Compute \\(\\operatorname{Tr}_B(\\ketbra{\\Psi^-}{\\Psi^-})\\) and verify the local expectation value of every Pauli operator vanishes."
             },
             {
               "title": "Entanglement",
               "objective": "Distinguish product from entangled states and use the Schmidt decomposition to classify bipartite pure entanglement.",
               "level": "Analyze",
-              "deliverable": "Find the Schmidt rank of a 2-qubit state from its 2×2 coefficient matrix."
+              "deliverable": "Find the Schmidt rank of a 2-qubit state from its \\(2\\times2\\) coefficient matrix."
             },
             {
               "title": "Bell Inequalities",
-              "objective": "Prove the local-hidden-variable CHSH bound 2, derive the quantum violation 2√2 (Tsirelson’s bound), and contrast with no-signaling.",
+              "objective": "Prove the local-hidden-variable CHSH bound \\(2\\), derive the quantum violation \\(2\\sqrt2\\) (Tsirelson’s bound), and contrast with no-signaling.",
               "level": "Analyze",
               "deliverable": "Compute the CHSH expectation value for the singlet state using optimal measurement angles."
             }
@@ -367,11 +367,11 @@
               "title": "Bosons and Fermions",
               "objective": "Separate symmetric (bosonic) and antisymmetric (fermionic) subspaces and derive Pauli exclusion and bosonic bunching.",
               "level": "Apply",
-              "deliverable": "Verify that two fermions cannot occupy the same single-particle state |ϕ⟩⊗|ϕ⟩."
+              "deliverable": "Verify that two fermions cannot occupy the same single-particle state \\(\\ket\\phi\\otimes\\ket\\phi\\)."
             },
             {
               "title": "Limits of the Argument",
-              "objective": "Explain why parastatistics is mathematically allowed for N ≥ 3 and why spin–statistics requires relativistic field theory.",
+              "objective": "Explain why parastatistics is mathematically allowed for \\(N\\ge3\\) and why spin–statistics requires relativistic field theory.",
               "level": "Analyze",
               "deliverable": "State what additional physical assumptions are needed beyond permutation invariance to prove spin–statistics."
             }
@@ -386,7 +386,7 @@
               "title": "Purification",
               "objective": "Prove that every mixed state is the marginal of a pure bipartite state, unique up to a local unitary on the purifying system.",
               "level": "Build",
-              "deliverable": "Write down an explicit purification of ρ = 0.7|0⟩⟨0| + 0.3|1⟩⟨1|."
+              "deliverable": "Write down an explicit purification of \\(\\rho=0.7\\ketbra00+0.3\\ketbra11\\)."
             },
             {
               "title": "Channels",
@@ -398,7 +398,7 @@
               "title": "Decoherence and Measurement",
               "objective": "Compute off-diagonal coherence decay under environment entanglement and distinguish decoherence from definite measurement outcomes.",
               "level": "Analyze",
-              "deliverable": "Show how tracing out an environment that records the Z-basis turns |+⟩⟨+| into I/2."
+              "deliverable": "Show how tracing out an environment that records the \\(Z\\)-basis turns \\(\\ketbra++\\) into \\(I/2\\)."
             }
           ]
         }
@@ -413,19 +413,19 @@
         {
           "title": "Infinite Dimensions",
           "level": "Analyze",
-          "objective": "Show why [x, p] = iℏ requires infinite-dimensional Hilbert space, introduce continuous spectra and Stone’s theorem, and state Stone–von Neumann.",
+          "objective": "Show why \\([x,p]=i\\hbar\\) requires infinite-dimensional Hilbert space, introduce continuous spectra and Stone’s theorem, and state Stone–von Neumann.",
           "sections": [
             {
               "title": "Why Finite Dimensions Are Not Enough",
-              "objective": "Use the trace of a commutator to prove [x, p] = iℏ has no finite-dimensional matrix solution and requires unbounded operators.",
+              "objective": "Use the trace of a commutator to prove \\([x,p]=i\\hbar\\) has no finite-dimensional matrix solution and requires unbounded operators.",
               "level": "Analyze",
-              "deliverable": "Prove Tr(AB − BA) = 0 in finite dimensions and deduce why [x, p] = iℏ is impossible there."
+              "deliverable": "Prove \\(\\operatorname{Tr}(AB-BA)=0\\) in finite dimensions and deduce why \\([x,p]=i\\hbar\\) is impossible there."
             },
             {
               "title": "Spectra and Groups",
               "objective": "Distinguish continuous spectra from discrete eigenvalues and state Stone’s theorem linking strongly continuous unitary groups to self-adjoint generators.",
               "level": "Recognize",
-              "deliverable": "Explain why position eigenstates are not normalizable vectors in L²(ℝ)."
+              "deliverable": "Explain why position eigenstates are not normalizable vectors in \\(L^2(\\mathbb R)\\)."
             },
             {
               "title": "Position and Momentum",

@@ -4,6 +4,39 @@
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
 
+  // SVG text cannot hold MathJax's output: the label is replaced by its words as SVG text and its formulas as shapes.
+  async function setMath(label, tex) {
+    if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
+    if (!window.MathJax?.tex2svgPromise) return;
+    await MathJax.startup.promise;
+    const size = parseFloat(getComputedStyle(label).fontSize), line = document.createElementNS(NS, 'g');
+    line.setAttribute('transform', `translate(${label.getAttribute('x')} ${label.getAttribute('y')})`);
+    line.setAttribute('aria-hidden', 'true');
+    label.after(line);
+    let x = 0;
+    for (const part of tex.split(/(\\\(.*?\\\))/).filter(Boolean)) {
+      if (part.startsWith('\\(')) {
+        const eq = (await MathJax.tex2svgPromise(part.slice(2, -2), { display: false })).querySelector('svg');
+        const math = document.createElementNS(NS, 'g');
+        math.setAttribute('class', 'qp-graph-label');
+        math.setAttribute('transform', `translate(${x} 0) scale(${size / 1000})`);
+        math.append(...eq.childNodes);
+        math.querySelectorAll('[fill="currentColor"]').forEach((n) => { n.removeAttribute('fill'); n.removeAttribute('stroke'); });
+        line.append(math);
+        x += eq.viewBox.baseVal.width * size / 1000;
+      } else {
+        const words = document.createElementNS(NS, 'text');
+        words.setAttribute('class', 'qp-graph-label');
+        words.setAttribute('x', x);
+        words.style.whiteSpace = 'pre';
+        words.textContent = part;
+        line.append(words);
+        x += words.getComputedTextLength();
+      }
+    }
+    label.remove();
+  }
+
   function initChapterMindMaps() {
     document.querySelectorAll('.chapter-header > .chapter-topic-map').forEach((nav) => {
       if (nav.classList.contains('is-obsidian')) return;
@@ -28,8 +61,9 @@
         const topics = [...branch.querySelectorAll(':scope > ul > li > a')].map((tLink, j) => ({
           id: `top-${i}-${j}`,
           kind: 'topic',
-          title: tLink.textContent.trim(),
-          label: truncate(tLink.textContent.trim(), 38),
+          title: tLink.dataset.plain || tLink.textContent.trim(),
+          label: truncate(tLink.dataset.plain || tLink.textContent.trim(), 38),
+          tex: tLink.dataset.texTitle,
           href: tLink.getAttribute('href') || '',
         }));
         return {
@@ -85,7 +119,7 @@
 
         sec.topics.forEach((top, j) => {
           const tNode = {
-            id: top.id, kind: 'topic', label: top.label, fullLabel: top.title,
+            id: top.id, kind: 'topic', label: top.label, fullLabel: top.title, tex: top.tex,
             href: top.href, x: xTop, y: topYs[j], w: topW, h: topH,
             parentId: sNode.id, children: [],
           };
@@ -175,6 +209,7 @@
           text.setAttribute('y', String(n.h / 2 + 4));
           text.textContent = n.label;
           g.append(hit, dot, text);
+          if (n.tex && !n.label.endsWith('…')) setMath(text, n.tex);
         }
         nodeLayer.appendChild(g);
         return g;

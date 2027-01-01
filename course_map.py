@@ -1,6 +1,8 @@
 """Shared, metadata-driven mind map for course overview pages."""
 from html import escape
 
+import tex
+
 
 def render_course_map(title, chapters):
     branches = []
@@ -27,6 +29,11 @@ def render_course_map(title, chapters):
     )
 
 
+def _tex(title):
+    """The title and its text form as attributes, for the drawn map: by the time it is drawn MathJax may have set the link."""
+    return f' data-tex-title="{escape(title)}" data-plain="{escape(tex.plain(title))}"' if '\\(' in title else ''
+
+
 def render_chapter_map(title, chapter):
     """Normalize the course manifests into linked section and topic branches."""
     branches = []
@@ -41,7 +48,7 @@ def render_chapter_map(title, chapter):
                            title=label)
                       for i, label in enumerate(section.get('subsections', []), 1)]
         links = ''.join(
-            f'<li><a href="#{escape(topic["id"])}">{escape(topic["title"])}</a></li>'
+            f'<li><a href="#{escape(topic["id"])}"{_tex(topic["title"])}>{escape(topic["title"])}</a></li>'
             for topic in topics
         )
         branches.append(

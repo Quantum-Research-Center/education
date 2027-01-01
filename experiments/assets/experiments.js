@@ -168,7 +168,7 @@ for(const lab of document.querySelectorAll('.qe-lab')){
  lab.querySelector('.qe-controls').hidden=false;lab.querySelector('.qe-results').hidden=false;render();announce(reduced.matches?'Reduced motion is enabled. Use Step for individual updates.':'Ready. Change a setting, step through the model, or press Play.');
 }
 for(const sceneEl of document.querySelectorAll('.qe-scene[data-scene="section-1-1"]')){
- const svgEl=sceneEl.querySelector('svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
+ const svgEl=sceneEl.querySelector('svg.qe-scene-svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
  const pIn=sceneEl.querySelector('[data-scene-p]'),etaAIn=sceneEl.querySelector('[data-scene-eta-a]'),etaBIn=sceneEl.querySelector('[data-scene-eta-b]');
  const pOut=sceneEl.querySelector('#scene-1-1-p-out'),etaAOut=sceneEl.querySelector('#scene-1-1-eta-a-out'),etaBOut=sceneEl.querySelector('#scene-1-1-eta-b-out');
  const playBtn=sceneEl.querySelector('[data-scene-action="play"]'),stepBtn=sceneEl.querySelector('[data-scene-action="step"]'),batchBtn=sceneEl.querySelector('[data-scene-action="batch"]'),resetBtn=sceneEl.querySelector('[data-scene-action="reset"]'),reseedBtn=sceneEl.querySelector('[data-scene-action="reseed"]');
@@ -302,7 +302,7 @@ for(const sceneEl of document.querySelectorAll('.qe-scene[data-scene="section-1-
  controlsEl.hidden=false;typeset(sceneEl);resetScene(false);
 }
 for(const sceneEl of document.querySelectorAll('.qe-scene[data-scene="section-1-2"]')){
- const svgEl=sceneEl.querySelector('svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
+ const svgEl=sceneEl.querySelector('svg.qe-scene-svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
  const pIn=sceneEl.querySelector('[data-s12-p]'),nIn=sceneEl.querySelector('[data-s12-n]'),etaIn=sceneEl.querySelector('[data-s12-eta]');
  const pOut=sceneEl.querySelector('#scene-1-2-p-out'),nOut=sceneEl.querySelector('#scene-1-2-n-out'),etaOut=sceneEl.querySelector('#scene-1-2-eta-out');
  const playBtn=sceneEl.querySelector('[data-s12-action="play"]'),stepBtn=sceneEl.querySelector('[data-s12-action="step"]'),resetBtn=sceneEl.querySelector('[data-s12-action="reset"]');
@@ -388,7 +388,7 @@ for(const sceneEl of document.querySelectorAll('.qe-scene[data-scene="section-1-
  controlsEl.hidden=false;drawS12(false);
 }
 for(const sceneEl of document.querySelectorAll('.qe-scene[data-scene="section-1-3"]')){
- const svgEl=sceneEl.querySelector('svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
+ const svgEl=sceneEl.querySelector('svg.qe-scene-svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
  const pIn=sceneEl.querySelector('[data-s13-p]'),eta2In=sceneEl.querySelector('[data-s13-eta2]');
  const pOut=sceneEl.querySelector('#scene-1-3-p-out'),eta2Out=sceneEl.querySelector('#scene-1-3-eta2-out');
  const playBtn=sceneEl.querySelector('[data-s13-action="play"]'),swapBtn=sceneEl.querySelector('[data-s13-action="swap"]'),resetBtn=sceneEl.querySelector('[data-s13-action="reset"]');
@@ -440,7 +440,7 @@ for(const sceneEl of document.querySelectorAll('.qe-scene[data-scene="section-1-
  controlsEl.hidden=false;updateS13(0);
 }
 for(const sceneEl of document.querySelectorAll('.qe-scene[data-kind]')){
- const kind=sceneEl.dataset.kind,secIdx=Number(sceneEl.dataset.sec),svgEl=sceneEl.querySelector('svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
+ const kind=sceneEl.dataset.kind,secIdx=Number(sceneEl.dataset.sec),svgEl=sceneEl.querySelector('svg.qe-scene-svg'),controlsEl=sceneEl.querySelector('.qe-scene-controls'),liveEl=sceneEl.querySelector('.qe-scene-live');
  const valIn=sceneEl.querySelector('[data-scene-val]'),valOut=sceneEl.querySelector(`#${sceneEl.dataset.scene}-val-out`);
  const modeSel=sceneEl.querySelector('[data-scene-mode]'),etaIn=sceneEl.querySelector('[data-scene-eta]'),etaOut=sceneEl.querySelector(`#${sceneEl.dataset.scene}-eta-out`);
  const playBtn=sceneEl.querySelector('[data-gen-action="play"]'),stepBtn=sceneEl.querySelector('[data-gen-action="step"]'),resetBtn=sceneEl.querySelector('[data-gen-action="reset"]');

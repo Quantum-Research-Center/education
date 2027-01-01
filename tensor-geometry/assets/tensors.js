@@ -1,6 +1,6 @@
 /* Interactive figures for Tensor Geometry and Entanglement.
    Each figure is a <figure data-tg="kind">; the text around it explains the same content without scripts.
-   Readouts are plain text (not typeset); labels inside SVGs that need TeX carry data-tex. */
+   Readouts carry TeX and are typeset by say(); labels inside SVGs that need TeX carry data-tex. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const el = (name, attrs = {}, text) => {
@@ -10,13 +10,34 @@
     return node;
   };
 
+  // Shows a readout and typesets it, one at a time: while a slider moves only the latest text is set.
+  function say(node, text) {
+    node.next = text;
+    if (node.busy) return;
+    const MJ = window.MathJax;
+    if (!MJ?.typesetPromise) {
+      node.textContent = text;
+      addEventListener('load', () => { if (node.next && window.MathJax?.typesetPromise) say(node, node.next); }, { once: true });
+      return;
+    }
+    node.busy = true;
+    const draft = document.createElement('span');
+    draft.textContent = text;
+    MJ.startup.promise.then(() => MJ.typesetPromise([draft])).catch(() => {}).then(() => {
+      MJ.typesetClear?.([node]);
+      node.replaceChildren(draft);
+      node.busy = false;
+      if (node.next !== text) say(node, node.next);
+    });
+  }
+
   /* ---------- Tensors as {dims, entries: Map "a,b,c" -> value} ---------- */
   const tensor = (dims, list) => ({ dims, entries: new Map(list.map(([idx, v]) => [idx.join(','), v])) });
   const TENSORS = {
     ghz: { name: 'shared bit', t: tensor([2, 2, 2], [[[0, 0, 0], 1], [[1, 1, 1], 1]]) },
     wire: { name: 'wire A–B', t: tensor([2, 2, 1], [[[0, 0, 0], 1], [[1, 1, 0], 1]]) },
     w: { name: 'W', t: tensor([2, 2, 2], [[[1, 0, 0], 1], [[0, 1, 0], 1], [[0, 0, 1], 1]]) },
-    t2: { name: 'matrix tensor for 2×2 matrices', t: (() => {
+    t2: { name: 'matrix tensor for \\(2\\times2\\) matrices', t: (() => {
       const list = [];
       for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) list.push([[2 * i + j, 2 * j + k, 2 * k + i], 1]);
       return tensor([4, 4, 4], list);
@@ -59,7 +80,7 @@
     const choose = cell => {
       cells.forEach(c => c.classList.toggle('tg-picked', c === cell));
       const [i, j, k] = cell.dataset.ijk;
-      readout.textContent = `i=${i}, j=${j}, k=${k}: A holds (i,j)=(${i},${j}), B holds (j,k)=(${j},${k}), C holds (k,i)=(${k},${i})`;
+      say(readout, `\\(i=${i}\\), \\(j=${j}\\), \\(k=${k}\\): A holds \\((i,j)=(${i},${j})\\), B holds \\((j,k)=(${j},${k})\\), C holds \\((k,i)=(${k},${i})\\)`);
     };
     for (const cell of cells) {
       cell.addEventListener('click', () => choose(cell));
@@ -103,7 +124,7 @@
       }
       const rk = rank(M);
       svg.append(el('text', { class: 'tg-tiny', x: x0, y: y0 + rows * cell + 30 }, `rank ${rk}`));
-      status.textContent = `${name}, cut ${PARTY[p]} | ${PARTY[cols[0]]}${PARTY[cols[1]]}: a ${rows} × ${ncol} flattening of rank ${rk}.`;
+      say(status, `${name}, cut \\(${PARTY[p]}\\mid ${PARTY[cols[0]]}${PARTY[cols[1]]}\\): a \\(${rows}\\times${ncol}\\) flattening of rank \\(${rk}\\).`);
     }
     pickT.addEventListener('change', draw);
     pickC.addEventListener('change', draw);
@@ -140,7 +161,7 @@
         svg.append(el('text', { class: 'tg-tiny', x, y: base + 18, 'text-anchor': 'middle' }, l));
       });
       svg.append(el('text', { class: 'tg-small', x: x0 - 20, y: 24 }, 'coefficients of the two-term approximation at each position (A,B,C); outlines show W'));
-      status.textContent = `ε = ${eps}: largest error ${eps}, each of the two product terms has size 1/ε = ${Math.round(1 / eps)}.`;
+      say(status, `\\(\\varepsilon=${eps}\\): largest error \\(${eps}\\), each of the two product terms has size \\(1/\\varepsilon=${Math.round(1 / eps)}\\).`);
     }
     slider.addEventListener('input', draw);
     draw();
@@ -158,7 +179,7 @@
     const f = v => v.toFixed(2);
     function draw() {
       const deg = Number(slider.value), phi = deg * Math.PI / 180;
-      out.textContent = `${deg}°`;
+      say(out, `\\(${deg}^\\circ\\)`);
       const u = [Math.cos(phi), Math.sin(phi)];
       const proj = pts.map(([x, y]) => x * u[0] + y * u[1]);
       const lo = Math.min(...proj), hi = Math.max(...proj), range = hi - lo;
@@ -186,7 +207,7 @@
       });
       g.append(el('rect', { class: 'tg-range-bar', x: x0, y: 176, width: B * range, height: 18 }));
       g.append(el('rect', { class: 'tg-range-bar tg-bar-alt', x: x0 + B * range, y: 176, width: B * range, height: 18 }));
-      status.textContent = `${deg}°: projected sides ${f(sides[0])} + ${f(sides[1])} + ${f(sides[2])} = ${f(2 * range)} = 2 × range ${f(range)}. Averaged over all directions, the width is 6 = half the perimeter.`;
+      say(status, `\\(${deg}^\\circ\\): projected sides \\(${f(sides[0])}+${f(sides[1])}+${f(sides[2])}=${f(2 * range)}=2\\times{}\\)range \\(${f(range)}\\). Averaged over all directions, the width is \\(6\\), half the perimeter.`);
     }
     slider.addEventListener('input', draw);
     draw();
@@ -205,11 +226,11 @@
       g.append(el('line', { class: 'tg-range', x1: x, y1: 112, x2: x, y2: 160 }));
       g.append(el('circle', { class: 'tg-limit', cx: x, cy: 160, r: 7 }));
       g.append(el('text', { class: 'tg-tiny', x, y: 104, 'text-anchor': x > 560 ? 'end' : 'middle' }, `ratio ${r.toFixed(3)}`));
-      const note = delta < 8 / 3 - 1e-9 ? 'excluded: it would prove ω > 9/4, against the established upper bound'
+      const note = delta < 8 / 3 - 1e-9 ? 'excluded: it would prove \\(\\omega>9/4\\), against the established upper bound'
         : delta > 3 - 1e-9 ? 'the Euclidean and quantum value: the shared bit costs the whole tripod'
-        : Math.abs(delta - 8 / 3) < 1e-9 ? 'the announced extreme point: 8/9 of the tripod'
+        : Math.abs(delta - 8 / 3) < 1e-9 ? 'the announced extreme point: \\(8/9\\) of the tripod'
         : 'allowed by the upper bound';
-      status.textContent = `shared bit ${delta.toFixed(3)}: perimeter 6 / ${delta.toFixed(3)} = ${r.toFixed(3)}, a lower bound on ω (${note}).`;
+      say(status, `shared bit \\(${delta.toFixed(3)}\\): perimeter \\(6/${delta.toFixed(3)}=${r.toFixed(3)}\\), a lower bound on \\(\\omega\\) (${note}).`);
     }
     slider.addEventListener('input', draw);
     draw();

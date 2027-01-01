@@ -10,6 +10,7 @@ import re
 
 from course_objectives import render_course_objectives
 from site_navigation import COURSE_NAV, course_bits
+import tex
 
 PLACE_RE = re.compile(r'\{([^}]+)\}')
 PART_COLOURS = ('--blue', '--violet', '--topic-information', '--section-heading', '--warm')
@@ -94,7 +95,8 @@ def _normalize_sections(c, sec_places):
                 {
                     'id': sec['id'].replace('section-', 'topic-') + f'-{j}',
                     'number': f'{sec.get("number", "")}.{j}' if sec.get('number') else str(j),
-                    'title': sub_title,
+                    'title': tex.plain(sub_title),  # the map's canvas holds no formula; the cards show 'tex'
+                    **({'tex': sub_title} if '\\(' in sub_title else {}),
                     'url': f'{stem}.html#{sec["id"].replace("section-", "topic-")}-{j}',
                 }
                 for j, sub_title in enumerate(sec.get('subsections', []), 1)

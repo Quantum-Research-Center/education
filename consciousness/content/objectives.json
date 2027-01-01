@@ -45,7 +45,7 @@
               "title": "Open quantum systems and the partial trace",
               "objective": "Show how entangling a system with an environment reduces subsystem purity and suppresses off-diagonal coherences.",
               "level": "Apply",
-              "deliverable": "Compute the purity Tr(ρ_S²) of a qubit entangled with an environment register as a function of overlap."
+              "deliverable": "Compute the purity \\(\\operatorname{Tr}(\\rho_S^2)\\) of a qubit entangled with an environment register as a function of overlap."
             },
             {
               "title": "Pointer states and einselection",
@@ -55,9 +55,9 @@
             },
             {
               "title": "Quantum Darwinism and objective records",
-              "objective": "Compute mutual information I(S : F) between a system and environment fragments to explain inter-subjective classical objectivity.",
+              "objective": "Compute mutual information \\(I(S:F)\\) between a system and environment fragments to explain inter-subjective classical objectivity.",
               "level": "Analyze",
-              "deliverable": "Explain why a plateau in I(S : F) at H(S) allows multiple observers to agree on a record without disturbing the system."
+              "deliverable": "Explain why a plateau in \\(I(S:F)\\) at \\(H(S)\\) allows multiple observers to agree on a record without disturbing the system."
             }
           ]
         },
@@ -70,19 +70,19 @@
               "title": "Physical memory as a low-entropy subspace",
               "objective": "Connect reliable record storage to orthogonal low-entropy states and quantify storage capacity via von Neumann entropy.",
               "level": "Apply",
-              "deliverable": "Compute the entropy change when a blank memory qubit |0⟩ records a maximally mixed system state."
+              "deliverable": "Compute the entropy change when a blank memory qubit \\(\\ket0\\) records a maximally mixed system state."
             },
             {
               "title": "Landauer’s principle and quantum erasure",
-              "objective": "Derive the minimum heat dissipation ΔQ ≥ k_B T ln 2 required to reset a 1-bit memory and link it to unitarity.",
+              "objective": "Derive the minimum heat dissipation \\(\\Delta Q\\ge k_BT\\ln2\\) required to reset a 1-bit memory and link it to unitarity.",
               "level": "Apply",
-              "deliverable": "Calculate the minimum energy dissipated at T = 300 K to erase 1 kilobit of classical memory."
+              "deliverable": "Calculate the minimum energy dissipated at \\(T=300\\,\\mathrm K\\) to erase 1 kilobit of classical memory."
             },
             {
               "title": "Maxwell’s demon and the arrow of observation",
               "objective": "Close the thermodynamic cycle of a measuring demon by accounting for memory reset and entropy export.",
               "level": "Analyze",
-              "deliverable": "Balance work extracted (k_B T ln 2) against erasure heat in a one-molecule Szilard engine."
+              "deliverable": "Balance work extracted (\\(k_BT\\ln2\\)) against erasure heat in a one-molecule Szilard engine."
             }
           ]
         }
@@ -128,19 +128,19 @@
               "title": "Information-disturbance trade-offs in learning",
               "objective": "Show why extracting information about non-commuting observables inevitably perturbs the environment being modeled.",
               "level": "Analyze",
-              "deliverable": "Compute the state fidelity loss after a weak measurement extracting partial Z-basis information from |+⟩."
+              "deliverable": "Compute the state fidelity loss after a weak measurement extracting partial \\(Z\\)-basis information from \\(\\ket+\\)."
             },
             {
               "title": "Holevo’s bound and quantum Bayesian updating",
-              "objective": "Bound accessible classical bits per qubit via χ(ε) ≤ 1 and formulate quantum state updating under sequential POVMs.",
+              "objective": "Bound accessible classical bits per qubit via \\(\\chi(\\varepsilon)\\le1\\) and formulate quantum state updating under sequential POVMs.",
               "level": "Apply",
-              "deliverable": "Compute the Holevo quantity χ for an equal mixture of |0⟩ and |+⟩."
+              "deliverable": "Compute the Holevo quantity \\(\\chi\\) for an equal mixture of \\(\\ket0\\) and \\(\\ket+\\)."
             },
             {
               "title": "Where quantum resources help intelligence",
               "objective": "Identify genuine quantum advantages in coherent sensing (Heisenberg scaling), entangled measurements, and query complexity.",
               "level": "Analyze",
-              "deliverable": "Contrast standard quantum limit (1/√N) against Heisenberg-limited (1/N) sensing for an adaptive agent."
+              "deliverable": "Contrast standard quantum limit (\\(1/\\sqrt N\\)) against Heisenberg-limited (\\(1/N\\)) sensing for an adaptive agent."
             }
           ]
         },
@@ -153,7 +153,7 @@
               "title": "Shifting the Heisenberg cut",
               "objective": "Verify that moving the boundary between quantum system and classical apparatus leaves empirical predictions invariant.",
               "level": "Apply",
-              "deliverable": "Show that measuring system S directly yields the same probabilities as coupling S→A and measuring A."
+              "deliverable": "Show that measuring system \\(S\\) directly yields the same probabilities as coupling \\(S\\to A\\) and measuring \\(A\\)."
             },
             {
               "title": "Wigner’s friend and multi-agent paradoxes",
@@ -165,7 +165,7 @@
               "title": "Quantum reference frames and self-observation",
               "objective": "Prove why no internal subsystem can distinguish all of its own global states from the inside.",
               "level": "Analyze",
-              "deliverable": "Explain why a strict subsystem S cannot implement a faithful measurement of the full universe S ⊗ E."
+              "deliverable": "Explain why a strict subsystem \\(S\\) cannot implement a faithful measurement of the full universe \\(S\\otimes E\\)."
             }
           ]
         }
@@ -192,7 +192,7 @@
               "title": "The binding problem and phenomenal unity",
               "objective": "Formulate why separate physical degrees of freedom must form a single irreducible causal/informational state.",
               "level": "Analyze",
-              "deliverable": "Explain why two uncoupled subsystems ρ_A ⊗ ρ_B lack unified intrinsic state integration."
+              "deliverable": "Explain why two uncoupled subsystems \\(\\rho_A\\otimes\\rho_B\\) lack unified intrinsic state integration."
             },
             {
               "title": "First-person perspective inside a unitary universe",
@@ -209,9 +209,9 @@
           "sections": [
             {
               "title": "Decoherence bounds in biological matter",
-              "objective": "Calculate thermal decoherence timescales at 310 K and separate fleeting molecular coherence from macroscopic neural firing.",
+              "objective": "Calculate thermal decoherence timescales at \\(310\\,\\mathrm K\\) and separate fleeting molecular coherence from macroscopic neural firing.",
               "level": "Apply",
-              "deliverable": "Compare warm-wet scattering decoherence times (~10⁻¹³ s) against neural spike timescales (~10⁻³ s)."
+              "deliverable": "Compare warm-wet scattering decoherence times (\\(\\sim10^{-13}\\,\\mathrm s\\)) against neural spike timescales (\\(\\sim10^{-3}\\,\\mathrm s\\))."
             },
             {
               "title": "Objective collapse proposals and empirical limits",
@@ -221,7 +221,7 @@
             },
             {
               "title": "Quantum Integrated Information and global workspaces",
-              "objective": "Compare partition-irreducibility measures (Φ across cuts) with broadcast-based global workspace architectures.",
+              "objective": "Compare partition-irreducibility measures (\\(\\Phi\\) across cuts) with broadcast-based global workspace architectures.",
               "level": "Analyze",
               "deliverable": "Compute the minimum-information partition of a 2-qubit product state vs. a Bell state."
             }
@@ -242,7 +242,7 @@
               "title": "Formal definition of a conscious quantum subsystem",
               "objective": "Express a conscious subsystem in terms of coarse-grained pointer states, non-factorizable integration, and persistent self-models.",
               "level": "Build",
-              "deliverable": "Write out the three mathematical conditions defining a conscious subsystem S inside a global unitary universe."
+              "deliverable": "Write out the three mathematical conditions defining a conscious subsystem \\(S\\) inside a global unitary universe."
             },
             {
               "title": "Compatibility check: unitarity, decoherence, and no-signalling",
